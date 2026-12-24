@@ -130,3 +130,6 @@ Kata user: "masih terasa kosong si terutama di jalan jalan bawah jarang pedestri
 - Ambil src/traffic.ts, src/region/streets.ts, src/region/walks.ts, src/game/settings.ts versi terbaru dari proyek sebelum memasang.
 - Target di docs/rasa-ramai.md berlaku di peta baru, terutama jalan oleh-oleh, Junrejo, Beji, dan semua jalan bawah. Ukur dengan cara yang sama sebelum bilang selesai.
 - Tiap jalan harus punya tempat orang muncul dengan wajar: teras, mulut gang, warung, halte, dan tempat parkir di pinggir jalan.
+
+## Landmark yang belum tersambung ke bentuknya
+Delapan titik di peta.json yang namanya belum cocok dengan bentuk mana pun di patokan*.ts (dicek 25 Des 01.10): Mantol Siji, Mantol Telu, Mantol Ijen, Pakan Burung, Kampung Anggrek Manja, Median Cekak, Oleh-Oleh Sak Kampung, Warung Tutup Sak Deret. Sebagian mungkin sudah punya bentuk dengan nama lain (Mantol Loro, "Pakan Burung, Oli, dan Rujak"). Sambungkan namanya atau buat bentuknya sebelum peta dipasang, supaya tidak jadi halaman kosong.
