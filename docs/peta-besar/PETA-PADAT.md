@@ -141,3 +141,9 @@ Kata user: "masih terasa kosong si terutama di jalan jalan bawah jarang pedestri
 - Tugu Jempol: kalau petaknya dipasang, thumb() kasar di build.ts harus hilang, kalau tidak ada dua patung.
 - Hotel Kastil Basah minimal 82 x 78 m. Toko Serba Hampir di pojok jalan, sisi bulat di kiri depan. Gang Warna Temu Mas butuh gang atau tanah kosong di belakangnya.
 - Lebih bagus dengan tanah turun di belakangnya: Gardu Angin Gratis, Kafe Sapi Ngelamun, Pagar Belang, Wit Kaos Kaki, Warung Undak-Undakan.
+
+## Pesan dari penadah dan kendaraan dinas untuk tim peta (25 Des 06.55, dua-duanya sudah terpasang di game)
+- **Penadah Cak Karat** butuh satu landmark di `nama.json` dengan `"penadah": true`: x dan z = tengah halaman, boleh `a` (arah ke jalan), `w` 19 sampai 26, `d` 16,6 sampai 22. Taruh di pinggir jalan Berantas yang agak ke luar kota, tanah rata, mobil bisa masuk. Tanpa itu dipakai titik cadangan `CADANGAN` di `src/game/penadah-halaman.ts`, yang di peta baru bisa jatuh di tengah rumah orang.
+- **Kendaraan dinas** dibaca dari `parkirDinas` per landmark; `node scripts/peta/dinas.mjs` membantu memindahkannya. Gerbang kantor polisi harus bisa dilewati mobil (sekarang ada undakan 60 cm). Ambulans menghadap keluar.
+- Titik pos polisi untuk petugas yang keluar pintu ada di `main.ts` (`post: { x: 98.6, z: -84.8 }`). Kalau posnya pindah, titik ini ikut pindah.
+- Berkas baru di game yang tidak boleh hilang waktu peta dipasang: `src/game/{smash,law,petasan,blows,fightsound,impact,sirene,penadah,penadah-halaman}.ts`, `src/dinas-*.ts`, `src/region/dinas.ts`. Untuk menggabung `main.ts` pakai `scripts/gabung_kata.py`.
