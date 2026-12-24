@@ -34,7 +34,7 @@ export class Pistol {
   onBullet: ((from: THREE.Vector3, to: THREE.Vector3, dir: THREE.Vector3, body: boolean) => boolean | void) | null = null
   /** Leave it out and rounds fly through cars. */ cars: Cars | null = null
   stats = { shots: 0, hits: 0 }
-  private kick = 0; private back = 0; private wait = 0; private want = 0; private queued = false; private scanT = 0; private kids: Actor[] = []; private near: Actor[] = []; private stare = 0; private fx: Effects | null = null; private cross: Cross | null = null; private hit: Hit = { a: null, zone: 'chest', t: 0, car: null }; private seat = false; private loading = false
+  private kick = 0; private back = 0; private wait = 0; private want = 0; private queued = false; private scanT = 0; private kids: Actor[] = []; private near: Actor[] = []; private stare = 0; private fx: Effects | null = null; private cross: Cross | null = null; private hit: Hit = { a: null, zone: 'chest', t: 0, car: null }; /** they rest on somebody in a car */ seat = false; private loading = false
   /** scene: leave it out for tests without a screen. */
   constructor(private c: Combat, private place: Place, private people: People, private ray: Ray, private rng: Rng, scene?: THREE.Object3D) { if (scene) this.fx = new Effects(scene, place, () => this.c.noise('shell', this.c.me, .3)); if (scene && typeof document !== 'undefined') this.cross = new Cross() }
 

@@ -81,7 +81,7 @@ type Shot = { p: [number, number, number, number, number, number]; t: [number, n
 const SHOTS: Shot[] = [
   { p: [-19, 3.4, 62, -9, 6.2, 47], t: [-17, 10, -8, -15, 13, -8], sec: 26 },
   { p: [38, 9, 52, 8, 6, 60], t: [-14, 6, 20, -14, 4, 30], sec: 24 },
-  { p: [-20, 7, 330, 6, 12, 300], t: [-14, 2, 60, -14, 2, 40], sec: 26 },
+  { p: [-20, 15, 330, 6, 13, 300], t: [-14, 2, 60, -14, 2, 40], sec: 26 },
 ]
 
 export class Menu {
@@ -233,13 +233,13 @@ export class Menu {
   }
 
   private pSettings() {
-    const s = this.h.settings, { body, foot } = this.paper('Pengaturan', 'Permohonan Perubahan<br>langsung disetujui'); let r = 0; const Q: Quality[] = ['otomatis', 'rendah', 'sedang', 'tinggi'], up = (t: string) => t[0].toUpperCase() + t.slice(1)
-    const row = (name: string, small: string, show: () => string, step: (d: number) => void) => { const l = el('div', 'line'), t = el('div'), b = this.spot(el('div', 'step'), r++), v = el('span'), less = el('i', '', '‹'), more = el('i', '', '›'), draw = () => { v.textContent = show(); b.setAttribute('aria-valuetext', v.textContent) }, f = (d: number) => { step(d); draw() }; b.tabIndex = 0; b.setAttribute('role', 'spinbutton'); b.setAttribute('aria-label', name); t.append(el('b', '', name), el('small', '', small)); b.append(less, v, more); this.steps.set(b, f); b.addEventListener('click', e => f(e.target === less ? -1 : 1)); draw(); l.append(t, b); body.append(l) }
+    const s = this.h.settings, { body, foot } = this.paper('Pengaturan', 'Permohonan Perubahan<br>langsung disetujui'); let r = 0; const all: (() => void)[] = [], Q: Quality[] = ['otomatis', 'rendah', 'sedang', 'tinggi'], up = (t: string) => t[0].toUpperCase() + t.slice(1)
+    const row = (name: string, small: string, show: () => string, step: (d: number) => void) => { const l = el('div', 'line'), t = el('div'), b = this.spot(el('div', 'step'), r++), v = el('span'), less = el('i', '', '‹'), more = el('i', '', '›'), draw = () => { v.textContent = show(); b.setAttribute('aria-valuetext', v.textContent) }, f = (d: number) => { step(d); for (const q of all) q() /* one row can change what another says */ }; all.push(draw); b.tabIndex = 0; b.setAttribute('role', 'spinbutton'); b.setAttribute('aria-label', name); t.append(el('b', '', name), el('small', '', small)); b.append(less, v, more); this.steps.set(b, f); b.addEventListener('click', e => f(e.target === less ? -1 : 1)); draw(); l.append(t, b); body.append(l) }
     row('Gambar', 'Otomatis turun sendiri kalau mulai patah-patah.', () => (s.now.quality === 'otomatis' ? `Otomatis: ${s.level}` : up(s.now.quality)), d => s.set('quality', Q[(Q.indexOf(s.now.quality) + d + 4) % 4]))
     row('Suara', `Tombol ${this.h.keys.name('mute')} mematikan semuanya.`, () => (s.now.mute || !s.now.volume ? 'Mati' : `${s.now.volume} dari 10`), d => { const was = s.now.mute; s.set('mute', false); s.set('volume', clamp(s.now.volume + (was ? 0 : d), 0, 10)) })
     row('Kecepatan mouse', 'Berlaku juga untuk trackpad. 10 itu biasa.', () => String(s.now.mouse), d => s.set('mouse', clamp(s.now.mouse + d, 1, 20)))
     row('Guncangan kamera', 'Waktu mendarat, tabrakan, dan kena pukul.', () => ['Mati', 'Sedikit', 'Setengah', 'Hampir penuh', 'Penuh'][s.now.shake], d => s.set('shake', clamp(s.now.shake + d, 0, 4)))
-    row('Blur kamera', 'Yang jauh dan yang tidak penting jadi buram, kayak film.', () => (s.now.lens && !s.picture.lens ? 'Mati (gambar rendah)' : ['Mati', 'Halus', 'Dramatis'][s.now.lens]), d => s.set('lens', (s.now.lens + d + 3) % 3))
+    row('Blur kamera', 'Yang jauh dan yang tidak penting jadi buram, kayak film.', () => ['Mati', 'Halus', 'Dramatis'][s.now.lens] + (s.now.lens && !s.picture.lens ? ', mati di gambar rendah' : ''), d => s.set('lens', (s.now.lens + d + 3) % 3))
     row('Silau matahari', 'Kalau kamera pas menghadap matahari.', () => (s.now.glare ? 'Nyala' : 'Mati'), () => s.set('glare', !s.now.glare))
     row('Tangkis dan bidik', 'Sekali tekan lebih enak untuk trackpad.', () => (s.now.latch ? 'Sekali tekan' : 'Tahan'), () => s.set('latch', !s.now.latch)); row('Tulisan', 'Untuk layar kecil atau mata yang capek.', () => (s.now.big ? 'Besar' : 'Biasa'), () => s.set('big', !s.now.big))
     foot.append(this.btn('Kembalikan semua', 9, 0, () => { s.reset(); this.build(); this.note('Kembali seperti awal. Tombol tidak ikut berubah.') }), this.btn('Kembali', 9, 1, () => this.leave()))

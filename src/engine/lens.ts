@@ -30,11 +30,11 @@ void main(){ivec2 p=ivec2(gl_FragCoord.xy)*2,m=textureSize(tC,0)-1;float q[4],k=
 for(int i=0;i<4;i++){q[i]=K(texelFetch(tD,min(p+ivec2(i&1,i>>1),m),0).r);k=min(k,q[i]);}
 for(int i=0;i<4;i++){float e=exp(-abs(q[i]-k));s+=e*min(texelFetch(tC,min(p+ivec2(i&1,i>>1),m),0).rgb,vec3(5.));w+=e;}
 s/=w;s*=1.+1.6*smoothstep(1.3,4.,max(s.r,max(s.g,s.b)))*clamp(k/8.,0.,1.);o=vec4(s,k);}`)
-  // first loop: what lies behind, never wider than the blur of this dot, so that a sharp person has no glowing edge. second loop: what stands close to the camera and spreads over everything
+  // the wider the blur the more samples, otherwise a small lamp falls apart into their dots. first loop: what lies behind, never wider than the blur of this dot, so that a sharp person has no glowing edge. second loop: what stands close to the camera and spreads over everything
   private melt = this.pass({ t: { value: null }, uBlur: this.uniforms.uBlur, uFront: { value: 0 } }, `uniform sampler2D t;uniform float uBlur,uFront;
 void main(){vec2 px=1./vec2(textureSize(t,0));vec4 c=texelFetch(t,ivec2(gl_FragCoord.xy),0);bool hard=c.a<.5;float R=hard?3.:c.a+.5,f=0.,g=0.;vec3 F=vec3(0.),G=vec3(0.);
 if(!hard){F=c.rgb;f=1.;}
-int n=hard?7:R<2.6?9:R<5.?16:30,m=uFront<4.?8:16;
+int n=hard?7:R<2.6?9:R<5.?16:int(clamp(R*R*.6,30.,92.)),m=uFront<4.?8:16;
 for(int i=0;i<n;i++){float r=sqrt((float(i)+.5)/float(n))*R,e=float(i)*2.39996323;vec4 q=texture(t,u+vec2(cos(e),sin(e))*r*px);float w=hard?step(.5,q.a):clamp(q.a-r+1.,0.,1.);F+=q.rgb*w;f+=w;}
 if(uFront>.5)for(int i=0;i<m;i++){float r=sqrt((float(i)+.5)/float(m))*uFront,e=float(i)*2.39996323+.7;vec4 q=texture(t,u+vec2(cos(e),sin(e))*r*px);float s=-q.a,w=clamp(s-r+1.,0.,1.)*min(uFront*uFront/max(s*s,1.),9.);G+=q.rgb*w;g+=w;}
 vec3 back=f>.001?F/f:c.rgb,front=g>.001?G/g:back;float a=clamp(g/float(m),0.,1.),k=(1.-a)*smoothstep(.2,1.,c.a);o=vec4(a+k>.001?(front*a+back*k)/(a+k):back,a);}`)

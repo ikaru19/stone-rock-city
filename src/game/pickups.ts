@@ -69,7 +69,7 @@ function pin(w: What) {
   }, o = own[w], icon = o ? null : weaponIcon(w as Arm, 96), px = icon?.getContext('2d')!.getImageData(48, 13, 1, 1).data, col = o ? o[0] : `rgb(${px![0]},${px![1]},${px![2]})`
   c.lineJoin = 'round'; c.fillStyle = cream; c.beginPath(); c.moveTo(27, 82); c.lineTo(48, 117); c.lineTo(69, 82); c.fill(); c.fillStyle = col; c.beginPath(); c.moveTo(36, 84); c.lineTo(48, 106); c.lineTo(60, 84); c.fill()
   if (o) { c.setTransform(4, 0, 0, 4, 48, 48); c.fillStyle = col; c.strokeStyle = cream; c.lineWidth = 1.6; c.beginPath(); c.arc(0, 0, 10.6, 0, 7); c.fill(); c.stroke(); c.fillStyle = cream; c.lineCap = 'round'; c.scale(1.15, 1.15); o[1]() } else c.drawImage(icon!, 0, 0)
-  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; const m = new THREE.SpriteMaterial({ map: t, color: new THREE.Color(.68, .68, .68), depthWrite: false, fog: false, transparent: true }); pins.set(w, m); return m
+  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; const m = new THREE.SpriteMaterial({ map: t, color: new THREE.Color(.68, .68, .68), /* with depth, or the lens gives it the blur of the street behind */ depthWrite: true, alphaTest: .3, fog: false, transparent: true }); pins.set(w, m); return m
 }
 
 export class Pickups {

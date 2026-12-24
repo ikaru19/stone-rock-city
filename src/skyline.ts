@@ -48,7 +48,7 @@ export function skyline(ring: Ring, far: FarU, sky: SkyU): THREE.Mesh {
   const m = new THREE.Mesh(g, new THREE.ShaderMaterial({
     transparent: true, side: THREE.DoubleSide, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, uniforms: { ...far, uN: sky.uN, uT: sky.uT, uR: sky.uR } as never,
     vertexShader: `attribute vec2 f;attribute vec3 k;varying vec3 vN;varying vec2 vF;varying vec3 vK;varying float vY;
-      void main(){vN=normal;vF=f;vK=k;vY=position.y;vec4 p=projectionMatrix*modelViewMatrix*vec4(position,1.);vec4 q=projectionMatrix*viewMatrix*vec4(cameraPosition+(position-cameraPosition)*.985,1.);p.z=q.z/q.w*p.w;gl_Position=p;}`, // its depth lies a little closer, so the ground at its feet does not flicker through
+      void main(){vN=normal;vF=f;vK=k;vY=position.y;vec4 p=projectionMatrix*modelViewMatrix*vec4(position,1.);vec4 q=projectionMatrix*viewMatrix*vec4(cameraPosition+(position-cameraPosition)*.985,1.);p.z=q.z/q.w*p.w;if(k.z>2.5)p.z=p.w;gl_Position=p;}`, // its depth lies a little closer, so the ground at its feet does not flicker through. The light over the roofs is sky: at the very back, or the lens takes it for a wall and melts the stars in it
     fragmentShader: `varying vec3 vN;varying vec2 vF;varying vec3 vK;varying float vY;uniform vec3 uSun,uSunC,uAmb,uHaze;uniform float uK,uMist,uN,uT,uR;
       float H(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5);}
       void main(){float clear=exp(-4300.*uK)*(1.-vK.y);clear=min(clear*1.06,.62)*(1.-uR*.85);clear*=1.-uMist*(1.-smoothstep(-250.,650.,vY));
