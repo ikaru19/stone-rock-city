@@ -1,0 +1,4255 @@
+{
+ "note": "Kecamatan Junrejo. route/routeMetre/routeOffset: metres along the real road towards the square and metres beside its centre line, measured on the open map (ODbL). side = when driving towards the square. position: map = point from the open map; near = right stretch, exact spot within about 150 m; guess = only the village is known.",
+ "routes": {
+  "Soekarno": {
+   "points": [
+    [
+     112.58151,
+     -7.91103
+    ],
+    [
+     112.58072,
+     -7.91058
+    ],
+    [
+     112.58003,
+     -7.91
+    ],
+    [
+     112.5794,
+     -7.90934
+    ],
+    [
+     112.57893,
+     -7.90858
+    ],
+    [
+     112.57862,
+     -7.90772
+    ],
+    [
+     112.57837,
+     -7.90686
+    ],
+    [
+     112.57766,
+     -7.90631
+    ],
+    [
+     112.57683,
+     -7.90596
+    ],
+    [
+     112.57599,
+     -7.90562
+    ],
+    [
+     112.57513,
+     -7.90531
+    ],
+    [
+     112.57425,
+     -7.90512
+    ],
+    [
+     112.57335,
+     -7.90506
+    ],
+    [
+     112.57244,
+     -7.90505
+    ],
+    [
+     112.57153,
+     -7.90504
+    ],
+    [
+     112.57063,
+     -7.90503
+    ],
+    [
+     112.56972,
+     -7.90505
+    ],
+    [
+     112.56883,
+     -7.90492
+    ],
+    [
+     112.56798,
+     -7.9046
+    ],
+    [
+     112.56714,
+     -7.90427
+    ],
+    [
+     112.56627,
+     -7.90402
+    ],
+    [
+     112.56539,
+     -7.90381
+    ],
+    [
+     112.5645,
+     -7.90361
+    ],
+    [
+     112.56362,
+     -7.9034
+    ],
+    [
+     112.56279,
+     -7.90305
+    ],
+    [
+     112.56197,
+     -7.90266
+    ],
+    [
+     112.56118,
+     -7.90222
+    ],
+    [
+     112.56039,
+     -7.90177
+    ],
+    [
+     112.55959,
+     -7.90134
+    ],
+    [
+     112.55878,
+     -7.90095
+    ],
+    [
+     112.55815,
+     -7.90034
+    ],
+    [
+     112.55773,
+     -7.89954
+    ],
+    [
+     112.55734,
+     -7.89872
+    ],
+    [
+     112.55688,
+     -7.89794
+    ],
+    [
+     112.55626,
+     -7.89729
+    ],
+    [
+     112.55551,
+     -7.89679
+    ],
+    [
+     112.55474,
+     -7.8963
+    ],
+    [
+     112.55399,
+     -7.89579
+    ],
+    [
+     112.55327,
+     -7.89525
+    ],
+    [
+     112.55254,
+     -7.89471
+    ],
+    [
+     112.55182,
+     -7.89416
+    ],
+    [
+     112.55111,
+     -7.8936
+    ],
+    [
+     112.55039,
+     -7.89305
+    ],
+    [
+     112.54968,
+     -7.89248
+    ],
+    [
+     112.54899,
+     -7.8919
+    ],
+    [
+     112.54832,
+     -7.89129
+    ],
+    [
+     112.54764,
+     -7.89069
+    ],
+    [
+     112.54696,
+     -7.89009
+    ],
+    [
+     112.54627,
+     -7.88951
+    ],
+    [
+     112.54556,
+     -7.88894
+    ],
+    [
+     112.54485,
+     -7.88838
+    ],
+    [
+     112.54414,
+     -7.88781
+    ],
+    [
+     112.54373,
+     -7.88748
+    ]
+   ],
+   "metres": 5158
+  },
+  "Pendem-barak": {
+   "points": [
+    [
+     112.59126,
+     -7.89709
+    ],
+    [
+     112.59058,
+     -7.89769
+    ],
+    [
+     112.58989,
+     -7.89828
+    ],
+    [
+     112.58921,
+     -7.89887
+    ],
+    [
+     112.58852,
+     -7.89946
+    ],
+    [
+     112.58783,
+     -7.90005
+    ],
+    [
+     112.58713,
+     -7.90062
+    ],
+    [
+     112.58641,
+     -7.90118
+    ],
+    [
+     112.5856,
+     -7.90157
+    ],
+    [
+     112.58473,
+     -7.90182
+    ],
+    [
+     112.58383,
+     -7.90193
+    ],
+    [
+     112.58292,
+     -7.90198
+    ],
+    [
+     112.58202,
+     -7.90202
+    ],
+    [
+     112.58111,
+     -7.90204
+    ],
+    [
+     112.5802,
+     -7.90207
+    ],
+    [
+     112.5793,
+     -7.90209
+    ],
+    [
+     112.57839,
+     -7.90211
+    ],
+    [
+     112.57748,
+     -7.90209
+    ],
+    [
+     112.57658,
+     -7.902
+    ],
+    [
+     112.57581,
+     -7.90243
+    ],
+    [
+     112.57515,
+     -7.90304
+    ],
+    [
+     112.57456,
+     -7.90374
+    ],
+    [
+     112.574,
+     -7.90445
+    ],
+    [
+     112.57354,
+     -7.90506
+    ]
+   ],
+   "metres": 2285
+  },
+  "Krematorium-Tlekung-OroOroOmbo": {
+   "points": [
+    [
+     112.56946,
+     -7.90506
+    ],
+    [
+     112.56907,
+     -7.90588
+    ],
+    [
+     112.56827,
+     -7.90628
+    ],
+    [
+     112.56741,
+     -7.90657
+    ],
+    [
+     112.56654,
+     -7.90683
+    ],
+    [
+     112.56564,
+     -7.90689
+    ],
+    [
+     112.56473,
+     -7.90691
+    ],
+    [
+     112.56383,
+     -7.90696
+    ],
+    [
+     112.56297,
+     -7.90721
+    ],
+    [
+     112.56217,
+     -7.90765
+    ],
+    [
+     112.56141,
+     -7.90814
+    ],
+    [
+     112.5607,
+     -7.9087
+    ],
+    [
+     112.56001,
+     -7.90928
+    ],
+    [
+     112.55947,
+     -7.9094
+    ],
+    [
+     112.55858,
+     -7.90923
+    ],
+    [
+     112.55768,
+     -7.90915
+    ],
+    [
+     112.55678,
+     -7.90909
+    ],
+    [
+     112.55587,
+     -7.90911
+    ],
+    [
+     112.55496,
+     -7.90907
+    ],
+    [
+     112.55407,
+     -7.90894
+    ],
+    [
+     112.55321,
+     -7.90866
+    ],
+    [
+     112.55233,
+     -7.90846
+    ],
+    [
+     112.55144,
+     -7.90831
+    ],
+    [
+     112.55056,
+     -7.90809
+    ],
+    [
+     112.54968,
+     -7.90787
+    ],
+    [
+     112.5488,
+     -7.90765
+    ],
+    [
+     112.5479,
+     -7.90751
+    ],
+    [
+     112.54701,
+     -7.90735
+    ],
+    [
+     112.54612,
+     -7.90717
+    ],
+    [
+     112.54524,
+     -7.90697
+    ],
+    [
+     112.54436,
+     -7.90676
+    ],
+    [
+     112.54348,
+     -7.90655
+    ],
+    [
+     112.5427,
+     -7.9068
+    ],
+    [
+     112.54186,
+     -7.90714
+    ],
+    [
+     112.54101,
+     -7.90746
+    ],
+    [
+     112.54012,
+     -7.90762
+    ],
+    [
+     112.53923,
+     -7.90773
+    ],
+    [
+     112.53842,
+     -7.90814
+    ],
+    [
+     112.53792,
+     -7.90761
+    ],
+    [
+     112.53734,
+     -7.90697
+    ],
+    [
+     112.53687,
+     -7.90619
+    ],
+    [
+     112.53675,
+     -7.90532
+    ],
+    [
+     112.53643,
+     -7.90448
+    ],
+    [
+     112.53631,
+     -7.9036
+    ],
+    [
+     112.53647,
+     -7.90271
+    ],
+    [
+     112.53635,
+     -7.90183
+    ],
+    [
+     112.53575,
+     -7.90116
+    ],
+    [
+     112.53494,
+     -7.90077
+    ],
+    [
+     112.53422,
+     -7.90053
+    ],
+    [
+     112.53497,
+     -7.90003
+    ],
+    [
+     112.53501,
+     -7.89927
+    ],
+    [
+     112.53485,
+     -7.89838
+    ],
+    [
+     112.53455,
+     -7.89753
+    ],
+    [
+     112.53423,
+     -7.89668
+    ],
+    [
+     112.53391,
+     -7.89584
+    ],
+    [
+     112.53358,
+     -7.89499
+    ],
+    [
+     112.53324,
+     -7.89416
+    ],
+    [
+     112.53302,
+     -7.89328
+    ],
+    [
+     112.53285,
+     -7.89239
+    ],
+    [
+     112.5327,
+     -7.8915
+    ],
+    [
+     112.53235,
+     -7.89068
+    ],
+    [
+     112.53175,
+     -7.89001
+    ],
+    [
+     112.53132,
+     -7.88924
+    ],
+    [
+     112.53114,
+     -7.88837
+    ],
+    [
+     112.53053,
+     -7.8877
+    ],
+    [
+     112.53024,
+     -7.8869
+    ],
+    [
+     112.53031,
+     -7.88607
+    ]
+   ],
+   "metres": 6596
+  },
+  "Raya Junrejo": {
+   "points": [
+    [
+     112.55966,
+     -7.91061
+    ],
+    [
+     112.55877,
+     -7.91057
+    ],
+    [
+     112.55787,
+     -7.91045
+    ],
+    [
+     112.557,
+     -7.91068
+    ],
+    [
+     112.55613,
+     -7.91095
+    ],
+    [
+     112.55523,
+     -7.91093
+    ],
+    [
+     112.55436,
+     -7.91113
+    ],
+    [
+     112.55352,
+     -7.91147
+    ],
+    [
+     112.55268,
+     -7.91182
+    ],
+    [
+     112.55184,
+     -7.91215
+    ],
+    [
+     112.55099,
+     -7.91245
+    ],
+    [
+     112.55012,
+     -7.91272
+    ],
+    [
+     112.54929,
+     -7.91306
+    ],
+    [
+     112.54852,
+     -7.91354
+    ],
+    [
+     112.54769,
+     -7.91386
+    ],
+    [
+     112.54681,
+     -7.91408
+    ],
+    [
+     112.54597,
+     -7.91442
+    ],
+    [
+     112.54513,
+     -7.91477
+    ],
+    [
+     112.54429,
+     -7.9151
+    ],
+    [
+     112.54344,
+     -7.9154
+    ],
+    [
+     112.54256,
+     -7.91561
+    ],
+    [
+     112.54168,
+     -7.91582
+    ],
+    [
+     112.5408,
+     -7.91605
+    ],
+    [
+     112.53991,
+     -7.91625
+    ],
+    [
+     112.53904,
+     -7.9163
+    ],
+    [
+     112.53867,
+     -7.91549
+    ],
+    [
+     112.53795,
+     -7.91514
+    ],
+    [
+     112.53735,
+     -7.91484
+    ],
+    [
+     112.53784,
+     -7.91419
+    ],
+    [
+     112.53832,
+     -7.91354
+    ],
+    [
+     112.53788,
+     -7.91278
+    ],
+    [
+     112.53844,
+     -7.9122
+    ],
+    [
+     112.5393,
+     -7.91197
+    ],
+    [
+     112.53893,
+     -7.91128
+    ],
+    [
+     112.53836,
+     -7.91059
+    ],
+    [
+     112.53823,
+     -7.90983
+    ],
+    [
+     112.53834,
+     -7.90966
+    ]
+   ],
+   "metres": 3522
+  },
+  "Sumbersekar-Proliman": {
+   "points": [
+    [
+     112.56623,
+     -7.92091
+    ],
+    [
+     112.56635,
+     -7.92001
+    ],
+    [
+     112.56637,
+     -7.91911
+    ],
+    [
+     112.56632,
+     -7.91822
+    ],
+    [
+     112.5672,
+     -7.91813
+    ],
+    [
+     112.5676,
+     -7.91738
+    ],
+    [
+     112.56726,
+     -7.91656
+    ],
+    [
+     112.56641,
+     -7.91629
+    ],
+    [
+     112.56552,
+     -7.91617
+    ],
+    [
+     112.56476,
+     -7.91571
+    ],
+    [
+     112.5642,
+     -7.91501
+    ],
+    [
+     112.56346,
+     -7.91451
+    ],
+    [
+     112.56257,
+     -7.91436
+    ],
+    [
+     112.56167,
+     -7.91423
+    ],
+    [
+     112.56077,
+     -7.91411
+    ],
+    [
+     112.56032,
+     -7.91337
+    ],
+    [
+     112.56021,
+     -7.91248
+    ],
+    [
+     112.56005,
+     -7.91159
+    ],
+    [
+     112.55974,
+     -7.91075
+    ],
+    [
+     112.55976,
+     -7.90988
+    ],
+    [
+     112.55982,
+     -7.90969
+    ]
+   ],
+   "metres": 1922
+  },
+  "Torongrejo": {
+   "points": [
+    [
+     112.5713,
+     -7.90185
+    ],
+    [
+     112.57155,
+     -7.90098
+    ],
+    [
+     112.57177,
+     -7.9001
+    ],
+    [
+     112.57217,
+     -7.89933
+    ],
+    [
+     112.57253,
+     -7.89852
+    ],
+    [
+     112.57264,
+     -7.89763
+    ],
+    [
+     112.5727,
+     -7.89674
+    ],
+    [
+     112.57248,
+     -7.89596
+    ],
+    [
+     112.57274,
+     -7.8951
+    ],
+    [
+     112.57297,
+     -7.89437
+    ],
+    [
+     112.57211,
+     -7.89409
+    ],
+    [
+     112.57128,
+     -7.89374
+    ],
+    [
+     112.57052,
+     -7.89378
+    ],
+    [
+     112.56976,
+     -7.89383
+    ],
+    [
+     112.56894,
+     -7.89344
+    ],
+    [
+     112.56819,
+     -7.89304
+    ],
+    [
+     112.56812,
+     -7.8922
+    ],
+    [
+     112.56795,
+     -7.89137
+    ],
+    [
+     112.56761,
+     -7.89053
+    ],
+    [
+     112.56734,
+     -7.88968
+    ],
+    [
+     112.56674,
+     -7.88903
+    ],
+    [
+     112.56589,
+     -7.88875
+    ],
+    [
+     112.565,
+     -7.88888
+    ],
+    [
+     112.56414,
+     -7.88919
+    ],
+    [
+     112.56324,
+     -7.88917
+    ],
+    [
+     112.56234,
+     -7.88909
+    ],
+    [
+     112.56146,
+     -7.88885
+    ],
+    [
+     112.56062,
+     -7.88853
+    ],
+    [
+     112.55979,
+     -7.88816
+    ],
+    [
+     112.55903,
+     -7.88768
+    ],
+    [
+     112.55823,
+     -7.88726
+    ],
+    [
+     112.55736,
+     -7.88702
+    ],
+    [
+     112.55649,
+     -7.88677
+    ],
+    [
+     112.5557,
+     -7.88637
+    ],
+    [
+     112.55509,
+     -7.88577
+    ],
+    [
+     112.55431,
+     -7.88535
+    ],
+    [
+     112.55358,
+     -7.88482
+    ],
+    [
+     112.55276,
+     -7.88443
+    ],
+    [
+     112.55214,
+     -7.88377
+    ],
+    [
+     112.55156,
+     -7.88309
+    ],
+    [
+     112.55091,
+     -7.88245
+    ],
+    [
+     112.55053,
+     -7.8817
+    ],
+    [
+     112.55068,
+     -7.88081
+    ],
+    [
+     112.55062,
+     -7.87992
+    ],
+    [
+     112.5504,
+     -7.87905
+    ],
+    [
+     112.55033,
+     -7.87823
+    ],
+    [
+     112.54958,
+     -7.87856
+    ],
+    [
+     112.54868,
+     -7.87848
+    ],
+    [
+     112.54781,
+     -7.87824
+    ],
+    [
+     112.54694,
+     -7.87806
+    ],
+    [
+     112.54618,
+     -7.87757
+    ],
+    [
+     112.5453,
+     -7.87756
+    ],
+    [
+     112.5444,
+     -7.87749
+    ],
+    [
+     112.54349,
+     -7.87746
+    ],
+    [
+     112.54259,
+     -7.87744
+    ],
+    [
+     112.54171,
+     -7.87749
+    ],
+    [
+     112.54116,
+     -7.87818
+    ],
+    [
+     112.54031,
+     -7.87849
+    ],
+    [
+     112.53942,
+     -7.87866
+    ],
+    [
+     112.53852,
+     -7.87876
+    ],
+    [
+     112.53761,
+     -7.87883
+    ],
+    [
+     112.53672,
+     -7.87901
+    ],
+    [
+     112.53583,
+     -7.87915
+    ],
+    [
+     112.53493,
+     -7.8793
+    ],
+    [
+     112.53476,
+     -7.87934
+    ]
+   ],
+   "metres": 6320
+  },
+  "Pronoyudo": {
+   "points": [
+    [
+     112.5759,
+     -7.92276
+    ],
+    [
+     112.5758,
+     -7.92186
+    ],
+    [
+     112.57571,
+     -7.92096
+    ],
+    [
+     112.57562,
+     -7.92006
+    ],
+    [
+     112.57555,
+     -7.91916
+    ],
+    [
+     112.5756,
+     -7.91826
+    ],
+    [
+     112.57588,
+     -7.9174
+    ],
+    [
+     112.57621,
+     -7.91656
+    ],
+    [
+     112.57666,
+     -7.91578
+    ],
+    [
+     112.57719,
+     -7.91504
+    ],
+    [
+     112.57757,
+     -7.91422
+    ],
+    [
+     112.57783,
+     -7.91336
+    ],
+    [
+     112.57809,
+     -7.91249
+    ],
+    [
+     112.57834,
+     -7.91162
+    ],
+    [
+     112.57863,
+     -7.91076
+    ],
+    [
+     112.57888,
+     -7.9099
+    ],
+    [
+     112.57921,
+     -7.90906
+    ]
+   ],
+   "metres": 1599
+  },
+  "Mojowarno": {
+   "points": [
+    [
+     112.5713,
+     -7.90185
+    ],
+    [
+     112.57098,
+     -7.90269
+    ],
+    [
+     112.57013,
+     -7.90292
+    ],
+    [
+     112.56965,
+     -7.90339
+    ],
+    [
+     112.56876,
+     -7.90322
+    ],
+    [
+     112.5679,
+     -7.90293
+    ],
+    [
+     112.56705,
+     -7.90261
+    ],
+    [
+     112.56621,
+     -7.90228
+    ],
+    [
+     112.56535,
+     -7.90197
+    ],
+    [
+     112.56451,
+     -7.90165
+    ],
+    [
+     112.56367,
+     -7.90131
+    ],
+    [
+     112.56304,
+     -7.90068
+    ],
+    [
+     112.56216,
+     -7.90048
+    ],
+    [
+     112.56161,
+     -7.89979
+    ],
+    [
+     112.56089,
+     -7.89925
+    ],
+    [
+     112.56011,
+     -7.89878
+    ],
+    [
+     112.55925,
+     -7.89852
+    ],
+    [
+     112.55838,
+     -7.89826
+    ],
+    [
+     112.55752,
+     -7.898
+    ],
+    [
+     112.55719,
+     -7.89843
+    ]
+   ],
+   "metres": 1861
+  },
+  "Arhanud-Sekarputih": {
+   "points": [
+    [
+     112.57974,
+     -7.87648
+    ],
+    [
+     112.57969,
+     -7.87719
+    ],
+    [
+     112.57961,
+     -7.87792
+    ],
+    [
+     112.58038,
+     -7.8784
+    ],
+    [
+     112.58115,
+     -7.87887
+    ],
+    [
+     112.58192,
+     -7.87936
+    ],
+    [
+     112.58265,
+     -7.87989
+    ],
+    [
+     112.58332,
+     -7.8805
+    ],
+    [
+     112.58394,
+     -7.88116
+    ],
+    [
+     112.58456,
+     -7.88183
+    ],
+    [
+     112.58515,
+     -7.8825
+    ],
+    [
+     112.58582,
+     -7.88312
+    ],
+    [
+     112.58645,
+     -7.88377
+    ],
+    [
+     112.58709,
+     -7.88441
+    ],
+    [
+     112.58772,
+     -7.88506
+    ],
+    [
+     112.58834,
+     -7.88571
+    ],
+    [
+     112.58897,
+     -7.88637
+    ],
+    [
+     112.58961,
+     -7.88701
+    ],
+    [
+     112.59023,
+     -7.88767
+    ],
+    [
+     112.59086,
+     -7.88832
+    ],
+    [
+     112.59056,
+     -7.88891
+    ],
+    [
+     112.58982,
+     -7.88943
+    ],
+    [
+     112.58904,
+     -7.8899
+    ],
+    [
+     112.58831,
+     -7.89043
+    ],
+    [
+     112.58757,
+     -7.89095
+    ],
+    [
+     112.58684,
+     -7.89149
+    ],
+    [
+     112.5861,
+     -7.89201
+    ],
+    [
+     112.58537,
+     -7.89255
+    ],
+    [
+     112.58447,
+     -7.89264
+    ],
+    [
+     112.58357,
+     -7.8927
+    ],
+    [
+     112.58266,
+     -7.89273
+    ],
+    [
+     112.58223,
+     -7.89325
+    ],
+    [
+     112.58217,
+     -7.89415
+    ],
+    [
+     112.5821,
+     -7.89505
+    ],
+    [
+     112.582,
+     -7.89595
+    ],
+    [
+     112.58193,
+     -7.89685
+    ],
+    [
+     112.58186,
+     -7.89775
+    ],
+    [
+     112.58174,
+     -7.89865
+    ],
+    [
+     112.58162,
+     -7.89955
+    ],
+    [
+     112.58149,
+     -7.90044
+    ],
+    [
+     112.58137,
+     -7.90134
+    ],
+    [
+     112.58126,
+     -7.90204
+    ]
+   ],
+   "metres": 4078
+  }
+ },
+ "places": [
+  {
+   "id": "gapura-separo",
+   "name": "Gapura Separo (half a gate)",
+   "inspiredBy": "The town border on the main road at Dadaprejo, where visitors enter from Malang",
+   "lon": 112.58054,
+   "lat": -7.91045,
+   "road": "Jalan Ir. Soekarno",
+   "side": "in the road",
+   "importance": 5,
+   "ground": [
+    26,
+    6
+   ],
+   "front": "spans the road, faces south-east (towards the arriving rider)",
+   "seenFrom": "Last 300 m coming from Malang; first picture of the town",
+   "shape": "Left half: 16 m of carved stone, split-gate outline. Right half: bare steel rods, bamboo scaffold and a banner TAHAP II. Under it the road narrows to two lanes and the trees begin.",
+   "colours": "grey volcanic stone, rusty rods, faded green banner",
+   "hours": "Always. Night: one lamp on the finished half",
+   "joke": "The year on the banner has been painted over three times. The finished half already has a crack",
+   "play": "Climb the rods; contraband changes cars under the finished half; first photo of the town",
+   "sure": "border sure (map); an arch over the road just inside the border seen in a street picture of Mar 2024; the look is ours",
+   "route": "Soekarno",
+   "routeMetre": 124,
+   "routeOffset": 0,
+   "position": "near"
+  },
+  {
+   "id": "pos-jambu",
+   "name": "Pos Jambu (guava post)",
+   "inspiredBy": "The apple-shaped post beside the main road in Dadaprejo, a named waiting point of the school minibus since 2024",
+   "lon": 112.58119,
+   "lat": -7.91076,
+   "road": "Jalan Ir. Soekarno",
+   "side": "right",
+   "importance": 4,
+   "ground": [
+    4,
+    4
+   ],
+   "front": "south-east, towards arriving traffic",
+   "seenFrom": "150 m in both directions",
+   "shape": "A round concrete guava 3.2 m high with a door and one square window, a leaf as sun roof, a plastic chair outside",
+   "colours": "pale green fruit, pink inside, white window frame",
+   "hours": "Manned at holidays only. Children wait beside it 06.10 and 14.30",
+   "joke": "The officer says 'I am in the guava' on the radio and nobody at the station laughs any more",
+   "play": "Meet a contact; hide inside when it is empty; the radio still works",
+   "sure": "name and road sure (newspaper list of stops), exact metre likely",
+   "route": "Soekarno",
+   "routeMetre": 45,
+   "routeOffset": 9,
+   "position": "near"
+  },
+  {
+   "id": "lorong-wit",
+   "name": "Lorong Wit (the tree tunnel)",
+   "inspiredBy": "Big old leaning trees with whitewashed feet that roof the lower main road",
+   "lon": 112.58,
+   "lat": -7.90985,
+   "road": "Jalan Ir. Soekarno",
+   "side": "both",
+   "importance": 5,
+   "ground": [
+    14,
+    300
+   ],
+   "front": "both sides of the road",
+   "seenFrom": "From inside: 250 m of shade, then a bright hole at the end",
+   "shape": "20 to 26 thick trunks, 1 to 3 m from the asphalt, leaning over the road and touching in the middle, 12 to 16 m high. Roots lift the pavement.",
+   "colours": "dark green, grey bark, chalk-white socks 1.2 m high",
+   "hours": "Always; cool at noon, black at night because lamps hang above the leaves",
+   "joke": "Every tree wears a white sock of another height: the paint always ran out in the middle of the day",
+   "play": "Shade keeps the engine cool; police cannot see you from above",
+   "sure": "sure (street pictures, checked again); species: rain trees fell in Junrejo and on Pattimura (newspaper), so rain tree is likely",
+   "route": "Soekarno",
+   "routeMetre": 214,
+   "routeOffset": 9,
+   "position": "near"
+  },
+  {
+   "id": "makam-dadaprejo",
+   "name": "Makam Dadar Rejo",
+   "inspiredBy": "Village cemetery beside the main road",
+   "lon": 112.57813,
+   "lat": -7.90769,
+   "road": "Jalan Ir. Soekarno",
+   "side": "left",
+   "importance": 3,
+   "ground": [
+    78,
+    100
+   ],
+   "front": "north-east, low wall on the road",
+   "seenFrom": "80 m; frangipani above a low wall",
+   "shape": "Low white wall, small roofed gate, short stones under frangipani and two kapok trees",
+   "colours": "white wall, dark green, pale stones",
+   "hours": "Quiet; visitors on Thursday afternoon and before the fasting month",
+   "joke": "None. Quiet place",
+   "play": "Nothing. Sound becomes softer when you pass",
+   "sure": "sure (map)",
+   "route": "Soekarno",
+   "routeMetre": 518,
+   "routeOffset": 51,
+   "position": "map"
+  },
+  {
+   "id": "kampus-antre",
+   "name": "Sekolah Tinggi Ilmu Antre (College of Queueing)",
+   "inspiredBy": "The big campus on the right of the road in Dadaprejo",
+   "lon": 112.57852,
+   "lat": -7.90656,
+   "road": "Jalan Ir. Soekarno",
+   "side": "right",
+   "importance": 4,
+   "ground": [
+    195,
+    150
+   ],
+   "front": "south-west, green gate at the road",
+   "seenFrom": "200 m; long wall, then a wide lawn and a gate",
+   "shape": "80 m of wall, then a green steel gate, a 60 m forecourt and three long white blocks of three storeys with green tiled roofs set back on a rise",
+   "colours": "white, leaf green, grey paving",
+   "hours": "07.00 to 16.00 lectures; 16.00 to 18.00 students cross the road for food",
+   "joke": "Lecture halls have rails like a bank. Final exam: stand still for four hours",
+   "play": "Student ojek at 15.30; parking lot with 400 scooters; copy a thesis",
+   "sure": "sure (map)",
+   "route": "Soekarno",
+   "routeMetre": 611,
+   "routeOffset": 32,
+   "position": "map"
+  },
+  {
+   "id": "hotel-transit",
+   "name": "Hotel Transit Sebentar",
+   "inspiredBy": "Small older hotel before the junction, on the right",
+   "lon": 112.57663,
+   "lat": -7.90541,
+   "road": "Jalan Ir. Soekarno",
+   "side": "right",
+   "importance": 3,
+   "ground": [
+    110,
+    90
+   ],
+   "front": "south, drive with a lawn",
+   "seenFrom": "70 m through the trees",
+   "shape": "Two low wings around a lawn, red tile roofs, a tall lone cypress at the drive",
+   "colours": "cream walls, terracotta, dark green",
+   "hours": "Reception all night; buses 11.00 to 13.00",
+   "joke": "The banner 'for a short stay' is crossed out and now reads 'until the jam is over'",
+   "play": "Cheap bed on the first night; steal from a coach hold",
+   "sure": "sure (map), look likely",
+   "route": "Soekarno",
+   "routeMetre": 843,
+   "routeOffset": 48,
+   "position": "map"
+  },
+  {
+   "id": "gardu-sabar",
+   "name": "Gardu Sabar (Patience Substation)",
+   "inspiredBy": "The electricity substation with tall pylons just before the Pendem junction",
+   "lon": 112.57515,
+   "lat": -7.90441,
+   "road": "Jalan Ir. Soekarno",
+   "side": "right",
+   "importance": 4,
+   "ground": [
+    250,
+    160
+   ],
+   "front": "south to the main road and north to the barracks road",
+   "seenFrom": "Pylons from 1 km away, in the rice fields as well",
+   "shape": "Fenced gravel yard with grey steel portals, three transformers, four pylons 32 m high, wires crossing the main road",
+   "colours": "grey steel, white gravel, yellow warning plates without any logo",
+   "hours": "Hums day and night; the hum is loudest when it rains",
+   "joke": "Board: PADAM SEBENTAR SEJAK SENIN (short power cut since Monday)",
+   "play": "Switch off one hamlet for four minutes; copper thieves at night",
+   "sure": "sure (map)",
+   "route": "Soekarno",
+   "routeMetre": 1020,
+   "routeOffset": 96,
+   "position": "map"
+  },
+  {
+   "id": "simpang-telu",
+   "name": "Simpang Telu",
+   "inspiredBy": "The three-way junction with lights where the road from Malang and the road from Surabaya join",
+   "lon": 112.57354,
+   "lat": -7.90506,
+   "road": "Jalan Ir. Soekarno",
+   "side": "in the road",
+   "importance": 5,
+   "ground": [
+    60,
+    50
+   ],
+   "front": "open junction",
+   "seenFrom": "200 m on all three arms; everybody in town says its name when he talks about traffic",
+   "shape": "Wide asphalt triangle, two steel gantries, zebra, a police hut on the inner corner, tall thin tree on the right corner, big billboard on the left",
+   "colours": "grey, white stripes, red and white barriers",
+   "hours": "06.30 to 08.00 and 16.00 to 18.30 full; Saturday from 09.00 uphill, Sunday from 13.00 downhill",
+   "joke": "The countdown stops at 99 because it has only two digits",
+   "play": "Volunteer traffic guide; sellers between the cars; change the lights once in a mission",
+   "sure": "sure (map, police jam list)",
+   "route": "Soekarno",
+   "routeMetre": 1179,
+   "routeOffset": 0,
+   "position": "map"
+  },
+  {
+   "id": "jembatan-pendem",
+   "name": "Jembatan Buk Dowo",
+   "inspiredBy": "The bridge over the river Brantas on the barracks road, 330 m before the junction",
+   "lon": 112.57538,
+   "lat": -7.9028,
+   "road": "Jalan Drs. Mohammad Hatta (barracks road, Pendem)",
+   "side": "in the road",
+   "importance": 4,
+   "ground": [
+    16,
+    34
+   ],
+   "front": "in the road",
+   "seenFrom": "Only 100 m before it: the road drops 9 m, then climbs with a bend",
+   "shape": "Concrete bridge 34 m long, 9 m above the river, thick low railings, bamboo on both banks",
+   "colours": "yellow and black railings, brown water, green bamboo",
+   "hours": "Fishermen at dawn",
+   "joke": "'Buk' is the low wall everybody sits on. The sign forbids sitting; it is worn smooth by sitting",
+   "play": "Jump into the river; hide below; anglers know who passed",
+   "sure": "sure (map, height data)",
+   "route": "Pendem-barak",
+   "routeMetre": 1963,
+   "routeOffset": 0,
+   "position": "map"
+  },
+  {
+   "id": "barak-hadap-kanan",
+   "name": "Barak Hadap Kanan (Eyes Right Barracks)",
+   "inspiredBy": "The large army training ground that gives the junction its everyday name",
+   "lon": 112.58606,
+   "lat": -7.8967,
+   "road": "Jalan Drs. Mohammad Hatta (barracks road, Pendem)",
+   "side": "right",
+   "importance": 4,
+   "ground": [
+    420,
+    320
+   ],
+   "front": "south and west: walls along two roads",
+   "seenFrom": "Wall and big trees for 700 m along the road",
+   "shape": "Long low wall with a hedge, a wide gate with two guard boxes, straight rows of long tiled barracks, parade ground, rain trees in rows. Original is 1000 x 950 m: build the two street edges fully, the inside to 40 percent",
+   "colours": "dull green roofs, white kerbs, red earth. No insignia, no unit name",
+   "hours": "05.30 running and counting aloud, 06.00 bugle, 21.00 lights out",
+   "joke": "Everything stands facing right: the flowerpots, the cars, the cat",
+   "play": "Not to be entered: a running column at 05.30 blocks the road and greets you in chorus",
+   "sure": "sure (map); the name is ours",
+   "route": "Pendem-barak",
+   "routeMetre": 401,
+   "routeOffset": 409,
+   "position": "map"
+  },
+  {
+   "id": "simpang-hadap-kanan",
+   "name": "Simpang Hadap Kanan",
+   "inspiredBy": "The traffic lights by the barracks, a well-known waiting point for the minibus",
+   "lon": 112.58126,
+   "lat": -7.90204,
+   "road": "Jalan Drs. Mohammad Hatta (barracks road, Pendem)",
+   "side": "in the road",
+   "importance": 4,
+   "ground": [
+    40,
+    40
+   ],
+   "front": "open junction",
+   "seenFrom": "150 m on four arms",
+   "shape": "Four arms, four lights, two minimarkets on the corners, village hall 30 m before it, minibus stop under a tamarind",
+   "colours": "grey, white, red lamps",
+   "hours": "Minibus 05.30 to 17.00",
+   "joke": "The light turns green for the arm that is empty",
+   "play": "Take or drive the minibus; drop a pursuer at a red light",
+   "sure": "sure (map, newspaper)",
+   "route": "Pendem-barak",
+   "routeMetre": 1283,
+   "routeOffset": 0,
+   "position": "map"
+  },
+  {
+   "id": "balai-pendem",
+   "name": "Balai Desa Gabah",
+   "inspiredBy": "Village hall of Pendem beside the barracks lights",
+   "lon": 112.58198,
+   "lat": -7.90178,
+   "road": "Jalan Drs. Mohammad Hatta (barracks road, Pendem)",
+   "side": "right",
+   "importance": 2,
+   "ground": [
+    40,
+    35
+   ],
+   "front": "south to the main road",
+   "seenFrom": "60 m",
+   "shape": "Open pavilion with a three-step roof, office behind it, a rice barn on legs in front",
+   "colours": "dark wood, white, red roof",
+   "hours": "08.00 to 15.00; Friday sport",
+   "joke": "The barn is real, the rice in it is a photograph",
+   "play": "Letters, village news, borrow a tractor",
+   "sure": "sure (map)",
+   "route": "Pendem-barak",
+   "routeMetre": 1203,
+   "routeOffset": 27,
+   "position": "map"
+  },
+  {
+   "id": "sawah-pendem",
+   "name": "Sawah Jembar (the wide rice plain)",
+   "inspiredBy": "The flat rice land of Pendem between the river and the barracks",
+   "lon": 112.58957,
+   "lat": -7.89392,
+   "road": "Jalan Drs. Mohammad Hatta (barracks road, Pendem)",
+   "side": "right",
+   "importance": 4,
+   "ground": [
+    360,
+    400
+   ],
+   "front": "both sides of the back road",
+   "seenFrom": "Open view for 1 km with both mountains",
+   "shape": "Flat rice terraces of only 30 cm step, straight irrigation ditch, a line of coconut palms, two huts on legs",
+   "colours": "bright green, then gold, then brown water",
+   "hours": "Planting and harvest change it; frogs from 18.00",
+   "joke": "Scarecrow in a town suit: it works against buyers too",
+   "play": "Ride the dykes; hide a scooter in the hut; frogs stop when somebody comes",
+   "sure": "sure (map, harvest news from Pendem)",
+   "route": "Pendem-barak",
+   "routeMetre": 0,
+   "routeOffset": 397,
+   "position": "map"
+  },
+  {
+   "id": "pom-ngarep",
+   "name": "Pom Ngos Ngisor",
+   "inspiredBy": "Petrol station on the left just after the Pendem junction",
+   "lon": 112.57228,
+   "lat": -7.90553,
+   "road": "Jalan Ir. Soekarno",
+   "side": "left",
+   "importance": 3,
+   "ground": [
+    70,
+    60
+   ],
+   "front": "north",
+   "seenFrom": "200 m, first one inside the town",
+   "shape": "Flat canopy on six posts, four pumps, small prayer room and toilets behind",
+   "colours": "white, light blue and orange stripes of our own, no logo",
+   "hours": "24 hours",
+   "joke": "The air is free, the hose is rented",
+   "play": "Fuel, till, toilets where drivers sell news",
+   "sure": "sure (map)",
+   "route": "Soekarno",
+   "routeMetre": 1316,
+   "routeOffset": 54,
+   "position": "map"
+  },
+  {
+   "id": "masjid-menara-kembar",
+   "name": "Masjid Kubah Ijo",
+   "inspiredBy": "The big mosque with a green dome and twin minarets on the right after the junction",
+   "lon": 112.57182,
+   "lat": -7.90483,
+   "road": "Jalan Ir. Soekarno",
+   "side": "right",
+   "importance": 5,
+   "ground": [
+    36,
+    40
+   ],
+   "front": "south, forecourt on the road",
+   "seenFrom": "The minarets from 600 m, over the rice fields too",
+   "shape": "Square hall with a broad green dome, crescent on top, two slim minarets 24 m high, white arches, forecourt with a tap row",
+   "colours": "white, green dome, gold crescent",
+   "hours": "Five calls to prayer; Friday 11.30 parked scooters fill the verge",
+   "joke": "None. Quiet and respected",
+   "play": "Water, shade, shoes stay where you leave them",
+   "sure": "sure (map, street pictures of the route team)",
+   "route": "Soekarno",
+   "routeMetre": 1368,
+   "routeOffset": 24,
+   "position": "map"
+  },
+  {
+   "id": "papan-disponsori",
+   "name": "Papan 'Pemandangan Ini Disponsori'",
+   "inspiredBy": "The straight stretch where Mount Panderman stands exactly above the asphalt, half hidden by a billboard",
+   "lon": 112.57063,
+   "lat": -7.90503,
+   "road": "Jalan Ir. Soekarno",
+   "side": "right",
+   "importance": 5,
+   "ground": [
+    10,
+    3
+   ],
+   "front": "east, towards the rider",
+   "seenFrom": "From m 1200 to 1600 the mountain is dead ahead, 10 degrees high",
+   "shape": "Steel billboard 8 x 5 m on one leg with a painting of the mountain behind it. Road heads 270 degrees here: keep the axis free of tall trees and houses",
+   "colours": "sky blue print, grey steel",
+   "hours": "Best 06.00 to 09.00 before the clouds",
+   "joke": "It covers the view with a picture of the same view: THIS VIEW IS SPONSORED",
+   "play": "From one spot the picture fits the real mountain exactly: take the photo",
+   "sure": "mountain and heading sure (calculated); the board is ours",
+   "route": "Soekarno",
+   "routeMetre": 1499,
+   "routeOffset": 0,
+   "position": "near"
+  },
+  {
+   "id": "pertelon-kremasi",
+   "name": "Pertelon Mlipir (the turn at the crematorium)",
+   "inspiredBy": "The left turn everybody uses to leave the queue; locals call it by the crematorium behind it",
+   "lon": 112.56946,
+   "lat": -7.90506,
+   "road": "Jalan Ir. Soekarno",
+   "side": "in the road",
+   "importance": 5,
+   "ground": [
+    40,
+    30
+   ],
+   "front": "open junction, south arm",
+   "seenFrom": "150 m",
+   "shape": "T-junction with yellow blinking light, green direction boards, a volunteer in a vest, a tyre shop on the corner. The south arm drops and winds",
+   "colours": "grey, green boards",
+   "hours": "Busy when the main road is full",
+   "joke": "The board to the short cut is larger than the board to the town. No joke about the crematorium itself: not shown, only a quiet white wall in the first bend",
+   "play": "Start of the back way to the parks: shorter in time, longer in metres",
+   "sure": "turn and local name sure (map, newspaper); position of the hall itself unknown",
+   "route": "Soekarno",
+   "routeMetre": 1629,
+   "routeOffset": 0,
+   "position": "map"
+  },
+  {
+   "id": "perum-nyicil",
+   "name": "Taman Nyicil Permai",
+   "inspiredBy": "The row of estates with grand gates on the left of the road in Mojorejo",
+   "lon": 112.56663,
+   "lat": -7.90495,
+   "road": "Jalan Ir. Soekarno",
+   "side": "left",
+   "importance": 3,
+   "ground": [
+    120,
+    90
+   ],
+   "front": "north, gate on the road",
+   "seenFrom": "120 m",
+   "shape": "Column gate, half a fountain, white fence, two fat cypresses, forty equal houses on a grid behind it",
+   "colours": "cream, brown stone, white fence",
+   "hours": "Guard 24 hours, asleep from 13.00",
+   "joke": "The fountain is paid in instalments, so only the left half has water",
+   "play": "Break in, sell the same plot twice, use the empty pool",
+   "sure": "sure (map), gate shape likely",
+   "route": "Soekarno",
+   "routeMetre": 1934,
+   "routeOffset": 90,
+   "position": "map"
+  },
+  {
+   "id": "hotel-kipas",
+   "name": "Hotel Kipas Angin",
+   "inspiredBy": "Hotel set back on the left before the village hall of Mojorejo",
+   "lon": 112.5637,
+   "lat": -7.9037,
+   "road": "Jalan Ir. Soekarno",
+   "side": "left",
+   "importance": 3,
+   "ground": [
+    110,
+    65
+   ],
+   "front": "north, wide parking",
+   "seenFrom": "100 m",
+   "shape": "Four storeys, a long balcony front, parking for eight buses, a minimarket beside it",
+   "colours": "warm white, brown balconies",
+   "hours": "Check-in rush 13.00",
+   "joke": "'Air from the mountain in every room': it is a fan with a photo of the mountain",
+   "play": "Valet job; car theft; a bus driver sleeps in his luggage hold",
+   "sure": "sure (map), look likely",
+   "route": "Soekarno",
+   "routeMetre": 2283,
+   "routeOffset": 29,
+   "position": "map"
+  },
+  {
+   "id": "nambah-maneh",
+   "name": "Rumah Makan Nambah Maneh",
+   "inspiredBy": "The large bus restaurant on the right beside the village hall of Mojorejo",
+   "lon": 112.56307,
+   "lat": -7.90276,
+   "road": "Jalan Ir. Soekarno",
+   "side": "right",
+   "importance": 4,
+   "ground": [
+    60,
+    50
+   ],
+   "front": "south, bus parking in front",
+   "seenFrom": "150 m",
+   "shape": "Wide hall with a high double roof, open sides, eight long tables, bus parking larger than the kitchen",
+   "colours": "red tiles, teak brown, yellow lamps",
+   "hours": "07.00 to 21.00; buses 11.30 to 13.00",
+   "joke": "'Nambah maneh' is taking a second helping. The plate gets smaller each time",
+   "play": "Waiter shift, eat a lot for strength, steal a bus while 50 people queue for the toilet",
+   "sure": "sure (map); moved 60 m down the road so that it does not stand on the village hall",
+   "route": "Soekarno",
+   "routeMetre": 2385,
+   "routeOffset": 43,
+   "position": "near"
+  },
+  {
+   "id": "balai-mojorejo",
+   "name": "Balai Desa Rukun",
+   "inspiredBy": "Village hall of Mojorejo, the village known for neighbours of several faiths",
+   "lon": 112.56255,
+   "lat": -7.90248,
+   "road": "Jalan Ir. Soekarno",
+   "side": "right",
+   "importance": 3,
+   "ground": [
+    45,
+    40
+   ],
+   "front": "south",
+   "seenFrom": "80 m",
+   "shape": "White hall with four pillars, open square with a flagpole, a low bench round a mango tree",
+   "colours": "white, dark red roof",
+   "hours": "08.00 to 15.00, evenings gamelan",
+   "joke": "The meeting about noise is held every night and is very loud",
+   "play": "Letters; borrow 200 chairs for whoever has the feast this month",
+   "sure": "sure (map)",
+   "route": "Soekarno",
+   "routeMetre": 2452,
+   "routeOffset": 47,
+   "position": "map"
+  },
+  {
+   "id": "stupa-emas",
+   "name": "Vihara Stupa Emas",
+   "inspiredBy": "The oldest Buddhist monastery of the town in the hamlet Ngandat, with a golden stupa since 2003",
+   "lon": 112.56126,
+   "lat": -7.90362,
+   "road": "Jalan Ir. Soekarno",
+   "side": "left",
+   "importance": 5,
+   "ground": [
+    120,
+    130
+   ],
+   "front": "north, lane from the main road",
+   "seenFrom": "The golden tip above the trees from 300 m; the gate only from the lane",
+   "shape": "Dark gate with two seated guardian figures, long quiet avenue, a bell-shaped golden stupa 20 m high on a square white base, hall with a steep roof, big trees. Own proportions, not a copy",
+   "colours": "gold, white, black gate, deep green",
+   "hours": "Chanting 05.00 and 18.00; once a year monks walk along the road and all neighbours give food",
+   "joke": "None. Quiet and respected; engines are switched off in the lane",
+   "play": "Rest and calm; help carry chairs; no fighting, no loot",
+   "sure": "sure (map, newspaper)",
+   "route": "Soekarno",
+   "routeMetre": 2516,
+   "routeOffset": 131,
+   "position": "map"
+  },
+  {
+   "id": "wit-ndoyong",
+   "name": "Wit Ndoyong (the leaning tree)",
+   "inspiredBy": "Old leaning tree that hangs across the whole road after the village hall",
+   "lon": 112.56127,
+   "lat": -7.90228,
+   "road": "Jalan Ir. Soekarno",
+   "side": "in the road",
+   "importance": 4,
+   "ground": [
+    8,
+    8
+   ],
+   "front": "over the road from the left",
+   "seenFrom": "200 m; the road looks closed",
+   "shape": "One trunk 1.6 m thick leaning 35 degrees over both lanes, underside scarred by trucks, lowest point 4.3 m",
+   "colours": "dark bark with pale scars, white foot",
+   "hours": "Always",
+   "joke": "Sign: MAXIMUM HEIGHT: ASK THE TRUCK",
+   "play": "A stunt jump from a truck roof into the crown; landmark for directions",
+   "sure": "sure (street pictures, route team)",
+   "route": "Soekarno",
+   "routeMetre": 2588,
+   "routeOffset": 1,
+   "position": "near"
+  },
+  {
+   "id": "jembatan-cilik",
+   "name": "Jembatan Pamit",
+   "inspiredBy": "Small bridge with a right bend; after it the road turns almost north and Mount Arjuno appears right ahead",
+   "lon": 112.55825,
+   "lat": -7.90054,
+   "road": "Jalan Ir. Soekarno",
+   "side": "in the road",
+   "importance": 4,
+   "ground": [
+    14,
+    12
+   ],
+   "front": "in the road",
+   "seenFrom": "80 m",
+   "shape": "Culvert bridge 10 m long with knee-high walls, a bend of 27 degrees to the right, bamboo below",
+   "colours": "white and black walls",
+   "hours": "Always",
+   "joke": "Everybody honks here to say goodbye to the last flat piece",
+   "play": "Good place for a police check: no way to turn",
+   "sure": "sure (map)",
+   "route": "Soekarno",
+   "routeMetre": 2975,
+   "routeOffset": 0,
+   "position": "map"
+  },
+  {
+   "id": "kripik-gudang",
+   "name": "Kripik Sak Gudang",
+   "inspiredBy": "The biggest souvenir store: a white box behind a parking field for coaches",
+   "lon": 112.55804,
+   "lat": -7.89889,
+   "road": "Jalan Ir. Soekarno",
+   "side": "right",
+   "importance": 5,
+   "ground": [
+    90,
+    80
+   ],
+   "front": "west, parking for 20 buses",
+   "seenFrom": "250 m; flags and a blinking board",
+   "shape": "Windowless white hall 60 x 40 x 9 m, a red band, plastic fruit 3 m high on the roof, parking 80 x 40 m in front",
+   "colours": "white, red band, yellow board",
+   "hours": "08.00 to 21.00; buses 10.00 to 12.00 and 16.00 to 19.00",
+   "joke": "As large as a factory; inside one shelf of chips and forty tills",
+   "play": "Load crates, tip money from bus guides, chase between the shelves",
+   "sure": "building sure (street pictures, route team), exact point likely",
+   "route": "Soekarno",
+   "routeMetre": 3150,
+   "routeOffset": 62,
+   "position": "near"
+  },
+  {
+   "id": "ladang-lanjaran",
+   "name": "Ladang Lanjaran",
+   "inspiredBy": "The open field on the left where the whole of Panderman is seen",
+   "lon": 112.5562,
+   "lat": -7.89795,
+   "road": "Jalan Ir. Soekarno",
+   "side": "left",
+   "importance": 4,
+   "ground": [
+    120,
+    90
+   ],
+   "front": "open to the road",
+   "seenFrom": "300 m; the only gap in a row of shops",
+   "shape": "Vegetable beds in strips, a hut, a well, no wall, fourteen broker boards stuck in the bean rows. Leave it empty on purpose",
+   "colours": "greens, brown earth",
+   "hours": "Farmer 05.30 to 09.00",
+   "joke": "Fourteen boards of land brokers: WANTED: THIS LAND. The farmer uses them as bean poles (lanjaran)",
+   "play": "Brokers bother the old farmer; plant or pull out boards, for one side or the other",
+   "sure": "sure (street pictures, route team), size likely",
+   "route": "Soekarno",
+   "routeMetre": 3351,
+   "routeOffset": 59,
+   "position": "near"
+  },
+  {
+   "id": "pom-turah-sithik",
+   "name": "Pom Turah Sithik",
+   "inspiredBy": "Petrol station on the left just before the park of old beasts",
+   "lon": 112.55557,
+   "lat": -7.89714,
+   "road": "Jalan Ir. Soekarno",
+   "side": "left",
+   "importance": 2,
+   "ground": [
+    60,
+    50
+   ],
+   "front": "east",
+   "seenFrom": "150 m",
+   "shape": "Flat canopy, two rows of pumps, snack stall",
+   "colours": "white, red, grey, no logo",
+   "hours": "05.00 to 23.00",
+   "joke": "The pump always stops one coin above what you asked",
+   "play": "Fuel, small till",
+   "sure": "sure (map)",
+   "route": "Soekarno",
+   "routeMetre": 3474,
+   "routeOffset": 29,
+   "position": "map"
+  },
+  {
+   "id": "kala-wingi",
+   "name": "Taman Kala Wingi (Park of Yesterday)",
+   "inspiredBy": "The dinosaur park with its giant heads at the road, a large car park and two tall buildings",
+   "lon": 112.55324,
+   "lat": -7.8981,
+   "road": "Jalan Ir. Soekarno",
+   "side": "left",
+   "importance": 5,
+   "ground": [
+    260,
+    220
+   ],
+   "front": "north-east, gate and parking on the road",
+   "seenFrom": "From 600 m on the road, from Torongrejo as well",
+   "shape": "Gate 12 m high, behind it giants of 9 m that died out within one lifetime: a pay phone, a cassette with its tape hanging out, a fat television, a typewriter. A 32 m tower like a film roll. Original 495 x 520 m: build the front 260 x 220",
+   "colours": "rust orange, moss green, cream, neon at night",
+   "hours": "11.00 to 20.00; queue of cars back to the bend at 13.00",
+   "joke": "The extinct animals are things from your youth. Children ask whether they used to bite",
+   "play": "Roaring pay phone at 16.00; job inside a costume; climb the cassette; car park thefts",
+   "sure": "site sure (map); our content is ours",
+   "route": "Soekarno",
+   "routeMetre": 3634,
+   "routeOffset": 257,
+   "position": "map"
+  },
+  {
+   "id": "jembatan-muter",
+   "name": "Jembatan Muter (the bridge that goes round)",
+   "inspiredBy": "The dark roofed footbridge over the road at the park",
+   "lon": 112.55425,
+   "lat": -7.89597,
+   "road": "Jalan Ir. Soekarno",
+   "side": "in the road",
+   "importance": 5,
+   "ground": [
+    46,
+    8
+   ],
+   "front": "spans the road",
+   "seenFrom": "300 m on both sides: the road goes under a black band",
+   "shape": "Covered steel bridge 5.5 m above the asphalt, dark cladding, wide stairs on both sides",
+   "colours": "charcoal, thin warm light line",
+   "hours": "08.00 to 21.00",
+   "joke": "You climb it on the left and come down on the left again, through the souvenir shop",
+   "play": "Cross without cars, drop onto a bus roof, look down the road in both directions",
+   "sure": "sure (street pictures Oct 2026)",
+   "route": "Soekarno",
+   "routeMetre": 3665,
+   "routeOffset": 0,
+   "position": "near"
+  },
+  {
+   "id": "kendi-gedhe",
+   "name": "Kendi Gedhe",
+   "inspiredBy": "The white round building like a giant jar on the right, opposite the park",
+   "lon": 112.5544,
+   "lat": -7.89555,
+   "road": "Jalan Ir. Soekarno",
+   "side": "right",
+   "importance": 4,
+   "ground": [
+    28,
+    28
+   ],
+   "front": "south-west",
+   "seenFrom": "300 m",
+   "shape": "Belly-shaped white tower 16 m high with a narrow neck and a spout, long wall beside it",
+   "colours": "chalk white, one blue ring",
+   "hours": "Lit from 18.00",
+   "joke": "A water tower that everybody expects to pour. It drips once a day at noon and people applaud",
+   "play": "Climb inside, open the tap in a mission: the road floods for ten minutes",
+   "sure": "building sure (street pictures, route team), its real use unknown: ask the user",
+   "route": "Soekarno",
+   "routeMetre": 3679,
+   "routeOffset": 47,
+   "position": "near"
+  },
+  {
+   "id": "median-cekak",
+   "name": "Median Cekak",
+   "inspiredBy": "The only short median of the road, with flower pots and black and yellow kerbs",
+   "lon": 112.5533,
+   "lat": -7.8953,
+   "road": "Jalan Ir. Soekarno",
+   "side": "in the road",
+   "importance": 3,
+   "ground": [
+    2,
+    110
+   ],
+   "front": "in the road",
+   "seenFrom": "100 m",
+   "shape": "Island 110 m long and 1.5 m wide, black and yellow kerb, 14 black pots with round shrubs",
+   "colours": "black, yellow, green",
+   "hours": "Always",
+   "joke": "The shortest median in the world, and still it had an opening ceremony; the ribbon is still there",
+   "play": "Slalom; pot number 7 is missing",
+   "sure": "sure (street pictures, route team), length likely",
+   "route": "Soekarno",
+   "routeMetre": 3794,
+   "routeOffset": 2,
+   "position": "near"
+  },
+  {
+   "id": "pom-kurang-sithik",
+   "name": "Pom Kurang Sithik",
+   "inspiredBy": "Petrol station on the right after the park",
+   "lon": 112.55257,
+   "lat": -7.89436,
+   "road": "Jalan Ir. Soekarno",
+   "side": "right",
+   "importance": 3,
+   "ground": [
+    50,
+    45
+   ],
+   "front": "south-west",
+   "seenFrom": "150 m",
+   "shape": "Low canopy with a green edge, six pumps, coffee corner",
+   "colours": "white, green, grey, no logo",
+   "hours": "24 hours",
+   "joke": "450 m after Pom Turah Sithik (a little too much). This one always stops one coin short. Drivers fill half at each",
+   "play": "Fuel, till, night race start",
+   "sure": "sure (map)",
+   "route": "Soekarno",
+   "routeMetre": 3921,
+   "routeOffset": 32,
+   "position": "map"
+  },
+  {
+   "id": "warung-lawuh",
+   "name": "Warung Lawuh Gunung",
+   "inspiredBy": "The big everyday warung with its own parking field on the right, known for fried side dishes",
+   "lon": 112.55229,
+   "lat": -7.8941,
+   "road": "Jalan Ir. Soekarno",
+   "side": "right",
+   "importance": 4,
+   "ground": [
+    45,
+    40
+   ],
+   "front": "south-west, parking in front",
+   "seenFrom": "150 m; always more scooters than anywhere else",
+   "shape": "Long green-roofed shed without front wall, a glass counter 8 m long, smoke pipe, gravel parking",
+   "colours": "bamboo, green roof, steel counter",
+   "hours": "06.00 to 21.00, full at 12.00",
+   "joke": "You point at the food and the lady counts by looking at your face",
+   "play": "Eat, hear drivers' news, wash dishes for a meal",
+   "sure": "sure (map)",
+   "route": "Soekarno",
+   "routeMetre": 3963,
+   "routeOffset": 37,
+   "position": "map"
+  },
+  {
+   "id": "puri-prasasti",
+   "name": "Puri Prasasti Anyar",
+   "inspiredBy": "The grand resort with Javanese palace roofs on the slope left of the road",
+   "lon": 112.54935,
+   "lat": -7.89489,
+   "road": "Jalan Ir. Soekarno",
+   "side": "left",
+   "importance": 3,
+   "ground": [
+    180,
+    140
+   ],
+   "front": "north-east, lane from the main road",
+   "seenFrom": "Roof ridge from 500 m",
+   "shape": "Three stepped joglo roofs in a row 18 m high above red brick walls, long drive with torches, terraces to the valley",
+   "colours": "dark teak, red brick, gold tips",
+   "hours": "Weddings Saturday 18.00 to 22.00",
+   "joke": "An ancient kingdom founded in 2016, with an ancient lift",
+   "play": "Wedding thief, valet, politicians on the terrace",
+   "sure": "sure (map), look likely",
+   "route": "Soekarno",
+   "routeMetre": 4163,
+   "routeOffset": 232,
+   "position": "map"
+  },
+  {
+   "id": "wit-gedhe",
+   "name": "Wit Gedhe Mbejo",
+   "inspiredBy": "One giant tree on the left whose branches reach the other side of the road",
+   "lon": 112.54996,
+   "lat": -7.89285,
+   "road": "Jalan Ir. Soekarno",
+   "side": "left",
+   "importance": 5,
+   "ground": [
+    12,
+    12
+   ],
+   "front": "left verge, crown over the road",
+   "seenFrom": "400 m; 'turn after the big tree'",
+   "shape": "Trunk 2.5 m thick with buttress roots, crown 30 m wide, a small bench ring and a tyre repair stand beneath",
+   "colours": "grey bark, black-green crown",
+   "hours": "Birds at 17.30, very loud",
+   "joke": "Scooters park below it and are white in the morning",
+   "play": "Direction point; hide in the crown; the tyre man knows everyone",
+   "sure": "sure (street pictures, route team), species unknown",
+   "route": "Soekarno",
+   "routeMetre": 4251,
+   "routeOffset": 12,
+   "position": "near"
+  },
+  {
+   "id": "balai-beji",
+   "name": "Balai Desa Dele",
+   "inspiredBy": "Village hall of Beji, the tempeh village",
+   "lon": 112.54892,
+   "lat": -7.89158,
+   "road": "Jalan Ir. Soekarno",
+   "side": "right",
+   "importance": 3,
+   "ground": [
+    40,
+    35
+   ],
+   "front": "south-west",
+   "seenFrom": "100 m",
+   "shape": "Two storeys, a carved beam with soybean pods, open square with parking",
+   "colours": "yellow, dark green, red roof",
+   "hours": "08.00 to 15.00; tempeh festival in June",
+   "joke": "The coat of arms is a slice of tempeh, thinner every year",
+   "play": "Price board of beans, letters, the festival with a frying record",
+   "sure": "sure (map)",
+   "route": "Soekarno",
+   "routeMetre": 4429,
+   "routeOffset": 21,
+   "position": "map"
+  },
+  {
+   "id": "cerobong-dele",
+   "name": "Cerobong Dele",
+   "inspiredBy": "The kampung of about 260 home tempeh makers behind the village hall of Beji",
+   "lon": 112.547,
+   "lat": -7.8933,
+   "road": "Jalan Ir. Soekarno",
+   "side": "left",
+   "importance": 5,
+   "ground": [
+    70,
+    60
+   ],
+   "front": "lane into the village",
+   "seenFrom": "The steam from the road at dawn; the chimney from 700 m",
+   "shape": "Shared boiling house with a square brick chimney 22 m high, racks of white bundles in front of every house, wood stacks, blue drums, a drain with warm foam",
+   "colours": "red brick, white steam, blue drums",
+   "hours": "Boiling 00.00 to 05.00, crates leave 02.30 to 04.00, smell of cooked beans until noon",
+   "joke": "When the dollar rises the tempeh gets thinner; today's slice is hung on the board",
+   "play": "Crate run at 02.30, steam as cover, price board changes the economy",
+   "sure": "trade and village sure (newspapers), house position likely",
+   "route": "Soekarno",
+   "routeMetre": 4455,
+   "routeOffset": 262,
+   "position": "near"
+  },
+  {
+   "id": "asli-dewe",
+   "name": "Deretan 'Asli'",
+   "inspiredBy": "The row of shops with tempeh chips on the last climb",
+   "lon": 112.5476,
+   "lat": -7.89045,
+   "road": "Jalan Ir. Soekarno",
+   "side": "both",
+   "importance": 4,
+   "ground": [
+    90,
+    14
+   ],
+   "front": "both sides, parking in front",
+   "seenFrom": "200 m; twenty boards in a row",
+   "shape": "Twelve narrow shops with overhanging boards, bags of chips on strings, parking on gravel, thick cables",
+   "colours": "yellow, red, orange boards",
+   "hours": "07.30 to 21.00",
+   "joke": "ASLI, PALING ASLI, ASLINYA ASLI; the last one: THE OTHERS ARE MY BROTHERS",
+   "play": "Tasting as a meal, swap the boards at night, family quarrel",
+   "sure": "row sure (street pictures, route team), wording ours",
+   "route": "Soekarno",
+   "routeMetre": 4621,
+   "routeOffset": 17,
+   "position": "near"
+  },
+  {
+   "id": "halte-nangka",
+   "name": "Halte Nangka",
+   "inspiredBy": "The fruit and vegetable shaped bus shelters, once pride and now a joke",
+   "lon": 112.54938,
+   "lat": -7.89212,
+   "road": "Jalan Ir. Soekarno",
+   "side": "right",
+   "importance": 5,
+   "ground": [
+    6,
+    4
+   ],
+   "front": "on the pavement",
+   "seenFrom": "200 m",
+   "shape": "A jackfruit 4 m high with an opening for ten people, bench inside. Smaller cousins along the road: aubergine, chilli, one never finished",
+   "colours": "faded yellow-green, grey patches",
+   "hours": "Always; a sleeper until 07.00",
+   "joke": "Everything stops here except a bus",
+   "play": "Shelter from rain, sleep, change clothes, meet a contact",
+   "sure": "shelters on this road and in Beji sure (newspaper), exact metre likely",
+   "route": "Soekarno",
+   "routeMetre": 4351,
+   "routeOffset": 9,
+   "position": "near"
+  },
+  {
+   "id": "makam-beji",
+   "name": "Makam Dele",
+   "inspiredBy": "The village cemetery of Beji with three lanes from the main road",
+   "lon": 112.54971,
+   "lat": -7.8883,
+   "road": "Jalan Ir. Soekarno",
+   "side": "right",
+   "importance": 2,
+   "ground": [
+    144,
+    180
+   ],
+   "front": "south-west, behind the first row of houses",
+   "seenFrom": "Only through the lane mouths",
+   "shape": "Green slope with small stones, frangipani, bamboo hedge, one tap",
+   "colours": "dark green, white",
+   "hours": "Quiet",
+   "joke": "None. Quiet place",
+   "play": "Nothing",
+   "sure": "sure (map)",
+   "route": "Soekarno",
+   "routeMetre": 4604,
+   "routeOffset": 349,
+   "position": "map"
+  },
+  {
+   "id": "smp-atap-biru",
+   "name": "SMP Ngisor Dalan",
+   "inspiredBy": "The secondary school with a blue roof that lies lower than the road, last thing on the left",
+   "lon": 112.54428,
+   "lat": -7.88868,
+   "road": "Jalan Ir. Soekarno",
+   "side": "left",
+   "importance": 4,
+   "ground": [
+    120,
+    100
+   ],
+   "front": "north-east, yellow and black railing on the road",
+   "seenFrom": "100 m; you look on its roof",
+   "shape": "Two long blocks 4 m below the road, blue metal roofs, yard with a flagpole, iron railing on the road edge",
+   "colours": "sky blue roofs, cream walls, yellow and black railing",
+   "hours": "06.30 to 07.00 and 14.00 to 15.00 traffic knot",
+   "joke": "The bell is louder than the horns, so nobody hears either",
+   "play": "Lunch-box and ojek jobs. Pupils stay out of all crime mechanics",
+   "sure": "sure (map, street pictures of the route team)",
+   "route": "Soekarno",
+   "routeMetre": 5028,
+   "routeOffset": 66,
+   "position": "map"
+  },
+  {
+   "id": "puskesmas-dele",
+   "name": "Puskesmas Dele",
+   "inspiredBy": "The clinic of Beji on the left just before the stone gate into town",
+   "lon": 112.54334,
+   "lat": -7.88822,
+   "road": "Jalan Ir. Soekarno",
+   "side": "left",
+   "importance": 4,
+   "ground": [
+    22,
+    27
+   ],
+   "front": "north-east",
+   "seenFrom": "80 m",
+   "shape": "Mint-green single storey, a row of plastic chairs outside, number machine",
+   "colours": "mint green, white",
+   "hours": "07.30 to 14.00, emergency all night",
+   "joke": "The machine skips thirteen. A goat is tied to the ambulance sign",
+   "play": "Wake up here after fainting in the south-east; cheap bandage",
+   "sure": "sure (map)",
+   "route": "Soekarno",
+   "routeMetre": 5141,
+   "routeOffset": 91,
+   "position": "map"
+  },
+  {
+   "id": "gumuk-endhog",
+   "name": "Gumuk Endhog",
+   "inspiredBy": "The single round hill in the plain of Torongrejo",
+   "lon": 112.5659,
+   "lat": -7.8915,
+   "road": "Jalan Alternatif Torongrejo, then Jalan Wukir",
+   "side": "left",
+   "importance": 5,
+   "ground": [
+    390,
+    510
+   ],
+   "front": "west foot at the field road",
+   "seenFrom": "From the whole plain, from the main road at the park and from Pendem",
+   "shape": "One round dome 35 to 60 m above the fields, wooded, one kapok on top with a bench, a path winding like orange peel",
+   "colours": "dark green on light green",
+   "hours": "Mist ring until 07.00",
+   "joke": "A stray egg: two villages say it belongs to the other",
+   "play": "Look-out over the plain and the climb, torch signal, race around it",
+   "sure": "sure (map, height data)",
+   "route": "Torongrejo",
+   "routeMetre": 1768,
+   "routeOffset": 214,
+   "position": "map"
+  },
+  {
+   "id": "brambang",
+   "name": "Ladang Brambang",
+   "inspiredBy": "The shallot fields of Torongrejo and Klerek",
+   "lon": 112.557,
+   "lat": -7.885,
+   "road": "Jalan Alternatif Torongrejo, then Jalan Wukir",
+   "side": "right",
+   "importance": 5,
+   "ground": [
+    400,
+    300
+   ],
+   "front": "both sides of the field road",
+   "seenFrom": "All around; flat, open, both mountains in full",
+   "shape": "Raised beds 1.2 m wide with water channels between them, sprinklers of bamboo, bundles drying on racks under roofs",
+   "colours": "blue-green leaves, silver water, red-purple bundles",
+   "hours": "Watering 05.30 and 16.00; harvest every two months; lamps against moths at night",
+   "joke": "At harvest the whole village cries, and everybody says it is the onions",
+   "play": "Load a truck, dry the bundles before the rain, ride on the beds and get chased",
+   "sure": "crop and village sure (studies), field edge likely",
+   "route": "Torongrejo",
+   "routeMetre": 3327,
+   "routeOffset": 197,
+   "position": "near"
+  },
+  {
+   "id": "balai-torongrejo",
+   "name": "Balai Desa Brambang",
+   "inspiredBy": "Village hall of Torongrejo on the field road",
+   "lon": 112.55908,
+   "lat": -7.88741,
+   "road": "Jalan Alternatif Torongrejo, then Jalan Wukir",
+   "side": "right",
+   "importance": 3,
+   "ground": [
+    40,
+    35
+   ],
+   "front": "south-west",
+   "seenFrom": "100 m",
+   "shape": "Open hall with a red-purple roof ridge shaped like a shallot top, drying racks beside it",
+   "colours": "white, purple ridge",
+   "hours": "08.00 to 15.00",
+   "joke": "The scale for the harvest is in the wedding hall: brides are weighed too",
+   "play": "Harvest jobs, letters, night guard list",
+   "sure": "sure (map)",
+   "route": "Torongrejo",
+   "routeMetre": 2914,
+   "routeOffset": 27,
+   "position": "map"
+  },
+  {
+   "id": "jembatan-gentenan",
+   "name": "Jembatan Gentenan (take turns)",
+   "inspiredBy": "The narrow bridge on the back road between Pendem and Torongrejo",
+   "lon": 112.57254,
+   "lat": -7.89805,
+   "road": "Jalan Alternatif Torongrejo, then Jalan Wukir",
+   "side": "in the road",
+   "importance": 4,
+   "ground": [
+    5,
+    24
+   ],
+   "front": "in the road",
+   "seenFrom": "100 m; the road drops to it from both sides",
+   "shape": "One car wide, iron rails, a mirror on a pole on each side, bamboo",
+   "colours": "rust, yellow rail, brown water",
+   "hours": "06.30 and 16.30 blocked",
+   "joke": "An old man with a flag on each side; they have not spoken since 2011",
+   "play": "Block a pursuer by driving on first; settle the quarrel",
+   "sure": "bridge and stream sure (map), width likely",
+   "route": "Torongrejo",
+   "routeMetre": 452,
+   "routeOffset": 0,
+   "position": "map"
+  },
+  {
+   "id": "watu-lungguh",
+   "name": "Watu Lungguh (the seated stone)",
+   "inspiredBy": "The one-metre stone Ganesha in the fields of Klerek, a protected monument that people still visit to pray",
+   "lon": 112.553,
+   "lat": -7.8815,
+   "road": "Jalan Alternatif Torongrejo, then Jalan Wukir",
+   "side": "right",
+   "importance": 3,
+   "ground": [
+    8,
+    8
+   ],
+   "front": "small path from the field road",
+   "seenFrom": "60 m; a small roof in open fields",
+   "shape": "Four posts and a pyramid roof over a seated weathered stone; only its outline is shown, flowers, old red brick as a table",
+   "colours": "grey stone, red brick, yellow flowers",
+   "hours": "Quiet; people with flowers in the morning",
+   "joke": "None. Quiet and respected",
+   "play": "Nothing to take. Engine off; the farmer next to it tells a story",
+   "sure": "village sure (newspaper), position a guess: ask the user",
+   "route": "Torongrejo",
+   "routeMetre": 3915,
+   "routeOffset": 236,
+   "position": "guess"
+  },
+  {
+   "id": "limo-dalan",
+   "name": "Limo Dalan (Proliman) with Tugu Dandang",
+   "inspiredBy": "The junction called 'five roads' with a barrel monument, the meeting point in Junrejo",
+   "lon": 112.55975,
+   "lat": -7.9101,
+   "road": "Jalan Diponegoro (back way, Junrejo)",
+   "side": "left",
+   "importance": 5,
+   "ground": [
+    40,
+    40
+   ],
+   "front": "open junction, monument in the middle",
+   "seenFrom": "200 m on every arm",
+   "shape": "Round island with a copper rice steamer 5 m high on three stones, five arms, three stalls, a motorcycle taxi bench",
+   "colours": "copper, black stones, white kerb",
+   "hours": "All day; stalls 05.00 to 22.00",
+   "joke": "Each arm has a sign to the centre. All five are right",
+   "play": "Lose pursuers by choosing the right arm; earn coins guiding traffic; asking the way gives five answers",
+   "sure": "junction and monument sure (newspapers, map); the exact corner of the monument likely",
+   "route": "Krematorium-Tlekung-OroOroOmbo",
+   "routeMetre": 1250,
+   "routeOffset": 46,
+   "position": "near"
+  },
+  {
+   "id": "kampung-ulek",
+   "name": "Kampung Ulek (mortar village Rejoso)",
+   "inspiredBy": "The hamlet Rejoso in Junrejo that has cut stone mortars and turned wooden kitchen tools since the 1960s",
+   "lon": 112.5646,
+   "lat": -7.9075,
+   "road": "Jalan Diponegoro (back way, Junrejo)",
+   "side": "left",
+   "importance": 4,
+   "ground": [
+    90,
+    70
+   ],
+   "front": "both sides of the back road",
+   "seenFrom": "60 m; you hear it first",
+   "shape": "Low workshops with open fronts, stacks of black mortars up to the eaves, one giant mortar of 2.5 m at the gate, wood shavings on the asphalt",
+   "colours": "black stone, pale wood, red roofs",
+   "hours": "Hammering and lathes 07.30 to 16.00",
+   "joke": "The largest mortar in the province: made for a record, too heavy to leave",
+   "play": "Stone dust hides tracks, carry a mortar as a weapon, a delivery that must not roll downhill",
+   "sure": "trade and hamlet sure (newspapers), position likely",
+   "route": "Krematorium-Tlekung-OroOroOmbo",
+   "routeMetre": 618,
+   "routeOffset": 65,
+   "position": "near"
+  },
+  {
+   "id": "lapangan-dadaprejo",
+   "name": "Lapangan Wetan",
+   "inspiredBy": "The village football field between Dadaprejo and Junrejo with the school beside it",
+   "lon": 112.56825,
+   "lat": -7.9105,
+   "road": "Jalan Diponegoro (back way, Junrejo)",
+   "side": "left",
+   "importance": 2,
+   "ground": [
+    95,
+    100
+   ],
+   "front": "west",
+   "seenFrom": "Open green from the lane",
+   "shape": "Rough pitch, bamboo goals, a small covered stand, a school block",
+   "colours": "green, brown goal mouths",
+   "hours": "16.00 every day",
+   "joke": "The goal keeper is a goat until 16.00",
+   "play": "Play, bet, land a parachute once",
+   "sure": "sure (map)",
+   "route": "Krematorium-Tlekung-OroOroOmbo",
+   "routeMetre": 339,
+   "routeOffset": 442,
+   "position": "map"
+  },
+  {
+   "id": "polres-ngisor",
+   "name": "Kantor Polres Steenberg, 'Kantor Ngisor'",
+   "inspiredBy": "Police headquarters in the government quarter of Junrejo",
+   "lon": 112.55455,
+   "lat": -7.90559,
+   "road": "office street (868 m, leaves Jalan Hasanuddin at route metre 2038 to the north)",
+   "side": "right",
+   "importance": 4,
+   "ground": [
+    120,
+    110
+   ],
+   "front": "west, on the office street north of the back road",
+   "seenFrom": "200 m along the office street",
+   "shape": "Long low building with a two-storey middle, practice course for the scooter test with leaning cones, canteen",
+   "colours": "blue-grey, white, own emblem only",
+   "hours": "24 hours; test Monday to Thursday 08.00",
+   "joke": "The canteen is better than the cells, so some come back",
+   "play": "Released here after a serious arrest; the scooter test nobody passes at first; follow a detective home",
+   "sure": "sure (map)",
+   "route": "Krematorium-Tlekung-OroOroOmbo",
+   "routeMetre": 1989,
+   "routeOffset": 370,
+   "position": "map",
+   "officeStreetMetre": 365
+  },
+  {
+   "id": "gedung-setuju",
+   "name": "Gedung Setuju (House of Agreement)",
+   "inspiredBy": "The town council building next to the police",
+   "lon": 112.55481,
+   "lat": -7.9046,
+   "road": "office street (868 m, leaves Jalan Hasanuddin at route metre 2038 to the north)",
+   "side": "right",
+   "importance": 4,
+   "ground": [
+    90,
+    80
+   ],
+   "front": "west, on the office street",
+   "seenFrom": "250 m",
+   "shape": "Wide white building with a roof like two hands clapping, stairs too steep to use, flagpoles",
+   "colours": "white, dark glass, gold edge",
+   "hours": "09.00 to 11.00 only",
+   "joke": "The button for 'agree' is worn, the button for 'disagree' still has its plastic film",
+   "play": "Protest place, listen under the window, swap the voting card",
+   "sure": "sure (map); shape ours",
+   "route": "Krematorium-Tlekung-OroOroOmbo",
+   "routeMetre": 1999,
+   "routeOffset": 482,
+   "position": "map",
+   "officeStreetMetre": 478
+  },
+  {
+   "id": "sma-gelora",
+   "name": "SMA Gelora",
+   "inspiredBy": "The state senior high school and sports field below the council",
+   "lon": 112.55434,
+   "lat": -7.90673,
+   "road": "office street (868 m, leaves Jalan Hasanuddin at route metre 2038 to the north)",
+   "side": "right",
+   "importance": 3,
+   "ground": [
+    145,
+    190
+   ],
+   "front": "south, near the back road",
+   "seenFrom": "150 m",
+   "shape": "Two-storey school around a yard, field with a running track of red dust",
+   "colours": "cream, red dust, green",
+   "hours": "06.45 and 15.00 traffic knot",
+   "joke": "The wall says DISCIPLINE; the ladder behind it says otherwise",
+   "play": "Lunch-box jobs. Pupils stay out of all crime mechanics",
+   "sure": "sure (map)",
+   "route": "Krematorium-Tlekung-OroOroOmbo",
+   "routeMetre": 1972,
+   "routeOffset": 244,
+   "position": "map",
+   "officeStreetMetre": 237
+  },
+  {
+   "id": "sumber-jeding",
+   "name": "Sumber Jeding",
+   "inspiredBy": "The old square stepped bathing pool with its own spring in the hamlet Jeding",
+   "lon": 112.5535,
+   "lat": -7.9135,
+   "road": "Jalan Raya Junrejo",
+   "side": "left",
+   "importance": 3,
+   "ground": [
+    24,
+    24
+   ],
+   "front": "lane from the village road",
+   "seenFrom": "40 m, under trees",
+   "shape": "Square pool 7.8 x 7.8 m, two steps down, old brick below and newer edge above, stone block in the middle, one big tree",
+   "colours": "green water, red brick, moss",
+   "hours": "Quiet; water carriers at dawn",
+   "joke": "None at the pool. The meeting about its ticket price has lasted since 2016",
+   "play": "Wash wounds, drink, hear the caretaker",
+   "sure": "pool and hamlet sure (newspapers), position a guess: ask the user",
+   "route": "Raya Junrejo",
+   "routeMetre": 788,
+   "routeOffset": 206,
+   "position": "guess"
+  },
+  {
+   "id": "taman-gigit",
+   "name": "Taman Gigit (Bite Park)",
+   "inspiredBy": "The crocodile park on the road to Tlekung",
+   "lon": 112.54841,
+   "lat": -7.91288,
+   "road": "Jalan Raya Junrejo",
+   "side": "right",
+   "importance": 4,
+   "ground": [
+    200,
+    140
+   ],
+   "front": "south-east, gate on the road",
+   "seenFrom": "200 m; giant open jaws at the gate",
+   "shape": "You walk in through a jaw 9 m wide. Inside: everything that bites: a stapler of 6 m, a mousetrap, a car door, a rice cooker lid, an office chair",
+   "colours": "green, white teeth, grey concrete",
+   "hours": "09.00 to 16.00",
+   "joke": "There are no animals. 'Bitten visitors: 214, all by the stapler'",
+   "play": "Snap traps as weapons, drop a pursuer in the stapler, night guard job",
+   "sure": "site sure (map), content ours",
+   "route": "Raya Junrejo",
+   "routeMetre": 1270,
+   "routeOffset": 68,
+   "position": "map"
+  },
+  {
+   "id": "pom-junrejo",
+   "name": "Pom Ngampir Gigit",
+   "inspiredBy": "Petrol station beside the crocodile park",
+   "lon": 112.54957,
+   "lat": -7.91312,
+   "road": "Jalan Raya Junrejo",
+   "side": "left",
+   "importance": 2,
+   "ground": [
+    84,
+    60
+   ],
+   "front": "north-west",
+   "seenFrom": "150 m",
+   "shape": "Flat canopy, rows of trucks behind it",
+   "colours": "white, orange, grey, no logo",
+   "hours": "24 hours",
+   "joke": "The attendant counts his fingers after every shift",
+   "play": "Fuel, truck jobs",
+   "sure": "sure (map)",
+   "route": "Raya Junrejo",
+   "routeMetre": 1175,
+   "routeOffset": 21,
+   "position": "map"
+  },
+  {
+   "id": "polsek-junrejo",
+   "name": "Polsek Ndeso",
+   "inspiredBy": "Small police post on the village road",
+   "lon": 112.55007,
+   "lat": -7.91242,
+   "road": "Jalan Raya Junrejo",
+   "side": "right",
+   "importance": 2,
+   "ground": [
+    40,
+    40
+   ],
+   "front": "south-east",
+   "seenFrom": "80 m",
+   "shape": "One-storey house with a porch, a chessboard on the step",
+   "colours": "light brown, own colours",
+   "hours": "24 hours, in theory",
+   "joke": "Report a theft and he shows you his own list",
+   "play": "Small fines, bribe with coffee",
+   "sure": "sure (map)",
+   "route": "Raya Junrejo",
+   "routeMetre": 1097,
+   "routeOffset": 34,
+   "position": "map"
+  },
+  {
+   "id": "rs-lereng",
+   "name": "Rumah Sakit Lereng",
+   "inspiredBy": "The large hospital with a wide garden at the junction to Tlekung",
+   "lon": 112.53843,
+   "lat": -7.90594,
+   "road": "Jalan Raya Tlekung",
+   "side": "right",
+   "importance": 4,
+   "ground": [
+    200,
+    160
+   ],
+   "front": "west, avenue from the road",
+   "seenFrom": "300 m; the white block above gardens",
+   "shape": "Four white blocks with red roofs on a green slope, water tower, avenue of tall pines, helipad used as a badminton court",
+   "colours": "white, red roofs, dark pines",
+   "hours": "24 hours, visits 16.00 to 18.00",
+   "joke": "Prescription number one is 'don't think about it'",
+   "play": "Wake up here after a heavy fall; scooter ambulance job",
+   "sure": "sure (map)",
+   "route": "Krematorium-Tlekung-OroOroOmbo",
+   "routeMetre": 3938,
+   "routeOffset": 160,
+   "position": "map"
+  },
+  {
+   "id": "simpang-patang-dalan",
+   "name": "Simpang Papat Mlengkung",
+   "inspiredBy": "The four-way junction at Tlekung where the back way meets the road from Oro-Oro Ombo",
+   "lon": 112.53825,
+   "lat": -7.90823,
+   "road": "Jalan Hasanuddin",
+   "side": "in the road",
+   "importance": 3,
+   "ground": [
+    35,
+    35
+   ],
+   "front": "open junction",
+   "seenFrom": "150 m",
+   "shape": "Slanted crossing, a minimarket, a fruit stall, a direction post with nineteen boards",
+   "colours": "grey, green boards",
+   "hours": "07.00 and 16.00",
+   "joke": "Every board names the same park",
+   "play": "Choose between the parks, the forest and the way down",
+   "sure": "sure (map, newspaper)",
+   "route": "Krematorium-Tlekung-OroOroOmbo",
+   "routeMetre": 3721,
+   "routeOffset": 0,
+   "position": "map"
+  },
+  {
+   "id": "gunung-resik",
+   "name": "Gunung Resik (Mount Clean)",
+   "inspiredBy": "The rubbish hill of Tlekung whose neighbours blocked the road in 2023",
+   "lon": 112.53543,
+   "lat": -7.92025,
+   "road": "Jalan Raya Junrejo",
+   "side": "left",
+   "importance": 4,
+   "ground": [
+    170,
+    140
+   ],
+   "front": "north, own road from the village",
+   "seenFrom": "The white birds from 1 km; the smell from 600 m when the wind is from the south",
+   "shape": "Terraced hill 30 m high, grass on the side visitors can see, bulldozer on top, weighbridge, sorting sheds",
+   "colours": "grass green in front, grey-brown behind, white birds",
+   "hours": "Trucks 05.00 to 14.00",
+   "joke": "Clean from the front",
+   "play": "Thrown-away evidence, get rid of a vehicle, help the sorting women, downhill ride",
+   "sure": "sure (map, newspapers)",
+   "route": "Raya Junrejo",
+   "routeMetre": 2399,
+   "routeOffset": 590,
+   "position": "map"
+  },
+  {
+   "id": "balai-tlekung",
+   "name": "Balai Desa Pilah",
+   "inspiredBy": "Village hall of Tlekung among three schools",
+   "lon": 112.5388,
+   "lat": -7.91157,
+   "road": "Jalan Raya Junrejo",
+   "side": "left",
+   "importance": 2,
+   "ground": [
+    40,
+    40
+   ],
+   "front": "east",
+   "seenFrom": "80 m",
+   "shape": "White hall, a row of eleven coloured bins like a choir",
+   "colours": "white, eleven colours",
+   "hours": "08.00 to 15.00",
+   "joke": "Rubbish must be sorted into eleven kinds. There is a twelfth bin for arguments",
+   "play": "Sorting job, letters, village meeting",
+   "sure": "sure (map)",
+   "route": "Raya Junrejo",
+   "routeMetre": 3293,
+   "routeOffset": 34,
+   "position": "map"
+  },
+  {
+   "id": "grojogan-kembar",
+   "name": "Grojogan Kembar Siji",
+   "inspiredBy": "The twin waterfall under the ring road at the foot of Panderman",
+   "lon": 112.52671,
+   "lat": -7.91262,
+   "road": "Jalan Raya Junrejo",
+   "side": "left",
+   "importance": 3,
+   "ground": [
+    60,
+    80
+   ],
+   "front": "ticket hut on the ring road, then a path down",
+   "seenFrom": "Not from the road; mist and a wooden arch",
+   "shape": "Two falls of 20 m side by side, one of them dry, pines, a wooden arch, a jeep track",
+   "colours": "grey rock, white water, dark pines",
+   "hours": "08.00 to 17.00",
+   "joke": "Twins, but one is always on leave",
+   "play": "Jeep track, hide behind the water, camp",
+   "sure": "sure (map, travel texts)",
+   "route": "Raya Junrejo",
+   "routeMetre": 2720,
+   "routeOffset": 1192,
+   "position": "map"
+  },
+  {
+   "id": "kampung-anggrek",
+   "name": "Kampung Anggrek Manja",
+   "inspiredBy": "The orchid growers of Dadaprejo, who also print orchids on batik",
+   "lon": 112.5778,
+   "lat": -7.9133,
+   "road": "Jalan Pronoyudo (village street of Dadaprejo)",
+   "side": "left",
+   "importance": 3,
+   "ground": [
+    60,
+    40
+   ],
+   "front": "east and west of the village street",
+   "seenFrom": "60 m; black shade nets over the roofs",
+   "shape": "Nets on bamboo between houses, rows of hanging pots, cloth drying on lines",
+   "colours": "black net, purple, white, yellow",
+   "hours": "07.00 to 16.00",
+   "joke": "Each plant has a name tag and a better bed than the grower",
+   "play": "Deliver a plant that must not be shaken; expensive theft",
+   "sure": "trade and village sure (newspapers), position likely",
+   "route": "Pronoyudo",
+   "routeMetre": 1105,
+   "routeOffset": 5,
+   "position": "near"
+  },
+  {
+   "id": "puskesmas-ngisor",
+   "name": "Puskesmas Ngisor",
+   "inspiredBy": "The clinic of Junrejo on the village street of Dadaprejo",
+   "lon": 112.57834,
+   "lat": -7.91249,
+   "road": "Jalan Pronoyudo (village street of Dadaprejo)",
+   "side": "right",
+   "importance": 3,
+   "ground": [
+    50,
+    36
+   ],
+   "front": "west",
+   "seenFrom": "100 m",
+   "shape": "Two-storey clinic, ambulance bay, small pitch behind it",
+   "colours": "light yellow, white",
+   "hours": "07.30 to 14.00, emergency all night",
+   "joke": "The scale in the waiting room is always wrong, in your favour",
+   "play": "Wake up here after fainting in the low east",
+   "sure": "sure (map)",
+   "route": "Pronoyudo",
+   "routeMetre": 1208,
+   "routeOffset": 26,
+   "position": "map"
+  },
+  {
+   "id": "masjid-mts",
+   "name": "Masjid Dadar Rejo",
+   "inspiredBy": "Mosque and state Islamic school on the village street",
+   "lon": 112.57863,
+   "lat": -7.9115,
+   "road": "Jalan Pronoyudo (village street of Dadaprejo)",
+   "side": "right",
+   "importance": 2,
+   "ground": [
+    60,
+    60
+   ],
+   "front": "west",
+   "seenFrom": "Minaret from 250 m",
+   "shape": "White hall with a blue dome and one minaret 16 m, school blocks behind",
+   "colours": "white, blue",
+   "hours": "Prayer times; school 06.45 and 14.00",
+   "joke": "None. Quiet and respected",
+   "play": "Nothing",
+   "sure": "sure (map)",
+   "route": "Pronoyudo",
+   "routeMetre": 1322,
+   "routeOffset": 26,
+   "position": "map"
+  }
+ ],
+ "roads": [
+  {
+   "road": "Jalan Ir. Soekarno",
+   "route": "Soekarno",
+   "fromMetre": 0,
+   "toMetre": 250,
+   "from": [
+    112.58151,
+    -7.91103
+   ],
+   "to": [
+    112.57971,
+    -7.90967
+   ],
+   "metres": 250,
+   "heading": 307,
+   "left": "small one-storey shops behind a gravel yard, village school at m 158",
+   "right": "two-storey houses, one lone cypress at the edge, estate wall",
+   "ahead": "one wide umbrella tree closes the road",
+   "trees": "old leaning trees with white feet, both sides, crowns touch",
+   "width": "two lanes with a middle lane, 10-11 m",
+   "median": "none",
+   "slope": "up 0% on average (-291 to -290 m against the square)",
+   "keep": "signature"
+  },
+  {
+   "road": "Jalan Ir. Soekarno",
+   "route": "Soekarno",
+   "fromMetre": 250,
+   "toMetre": 600,
+   "from": [
+    112.57971,
+    -7.90967
+   ],
+   "to": [
+    112.57837,
+    -7.90686
+   ],
+   "metres": 350,
+   "heading": 335,
+   "left": "houses and a wall, cemetery at m 518",
+   "right": "long campus wall, then the green gate",
+   "ahead": "dense trees, one coconut palm on the left; small dip with a culvert bridge at m 400",
+   "trees": "both sides, closed roof",
+   "width": "10-11 m",
+   "median": "none",
+   "slope": "up 0% on average (-290 to -290 m against the square)",
+   "keep": "signature"
+  },
+  {
+   "road": "Jalan Ir. Soekarno",
+   "route": "Soekarno",
+   "fromMetre": 600,
+   "toMetre": 1000,
+   "from": [
+    112.57837,
+    -7.90686
+   ],
+   "to": [
+    112.57513,
+    -7.90531
+   ],
+   "metres": 400,
+   "heading": 296,
+   "left": "large trees in a row, orchard behind them, road bends 32 degrees left at m 600 and climbs",
+   "right": "wall, small hotel at m 843, high-voltage pylon at m 972",
+   "ahead": "roof of leaves with light at the end",
+   "trees": "both sides, denser on the left",
+   "width": "10-11 m",
+   "median": "none",
+   "slope": "up 5% on average (-290 to -269 m against the square)",
+   "keep": "filler"
+  },
+  {
+   "road": "Jalan Ir. Soekarno",
+   "route": "Soekarno",
+   "fromMetre": 1000,
+   "toMetre": 1178,
+   "from": [
+    112.57513,
+    -7.90531
+   ],
+   "to": [
+    112.57354,
+    -7.90506
+   ],
+   "metres": 178,
+   "heading": 279,
+   "left": "open workshops and stores of building sand",
+   "right": "substation behind a fence, turquoise two-storey shop",
+   "ahead": "traffic lights",
+   "trees": "few",
+   "width": "11-14 m, widening",
+   "median": "none",
+   "slope": "up 4% on average (-269 to -262 m against the square)",
+   "keep": "signature"
+  },
+  {
+   "road": "Jalan Ir. Soekarno",
+   "route": "Soekarno",
+   "fromMetre": 1178,
+   "toMetre": 1660,
+   "from": [
+    112.57354,
+    -7.90506
+   ],
+   "to": [
+    112.56918,
+    -7.90503
+   ],
+   "metres": 482,
+   "heading": 270,
+   "left": "big billboard, petrol station at m 1316, low wall, first estate gate, left turn to the back road at m 1629",
+   "right": "bank, then the big mosque with the green dome at m 1367, stacks of timber",
+   "ahead": "Mount Panderman exactly above the asphalt (heading 270)",
+   "trees": "open, single trees only: keep the axis free",
+   "width": "three lanes, 11 m",
+   "median": "none",
+   "slope": "up 3% on average (-262 to -245 m against the square)",
+   "keep": "signature"
+  },
+  {
+   "road": "Jalan Ir. Soekarno",
+   "route": "Soekarno",
+   "fromMetre": 1660,
+   "toMetre": 2280,
+   "from": [
+    112.56918,
+    -7.90503
+   ],
+   "to": [
+    112.5638,
+    -7.90345
+   ],
+   "metres": 620,
+   "heading": 286,
+   "left": "estate gates at m 1758 and 1934, two fat cypresses, white fences",
+   "right": "row of shops with gravel in front, tall poles with layers of black cables on both sides",
+   "ahead": "umbrella tree across the road at m 2000; the mountain moves to the left",
+   "trees": "single large trees every 60-90 m",
+   "width": "11 m",
+   "median": "none",
+   "slope": "up 5% on average (-245 to -216 m against the square)",
+   "keep": "filler"
+  },
+  {
+   "road": "Jalan Ir. Soekarno",
+   "route": "Soekarno",
+   "fromMetre": 2280,
+   "toMetre": 2500,
+   "from": [
+    112.5638,
+    -7.90345
+   ],
+   "to": [
+    112.56197,
+    -7.90266
+   ],
+   "metres": 220,
+   "heading": 294,
+   "left": "hotel set back, minimarket, wide parking",
+   "right": "bus restaurant, village hall of Mojorejo with an open square",
+   "ahead": "tunnel of trees",
+   "trees": "both sides",
+   "width": "11 m",
+   "median": "none",
+   "slope": "up 5% on average (-216 to -204 m against the square)",
+   "keep": "signature"
+  },
+  {
+   "road": "Jalan Ir. Soekarno",
+   "route": "Soekarno",
+   "fromMetre": 2500,
+   "toMetre": 2900,
+   "from": [
+    112.56197,
+    -7.90266
+   ],
+   "to": [
+    112.55878,
+    -7.90095
+   ],
+   "metres": 400,
+   "heading": 298,
+   "left": "lane to the monastery, buildings behind yards, one old tree leaning over the road",
+   "right": "green ground, row of poles, low red building",
+   "ahead": "leaves, then from m 2700 open and glaring",
+   "trees": "leaning giants on the left",
+   "width": "11 m",
+   "median": "none",
+   "slope": "up 6% on average (-204 to -181 m against the square)",
+   "keep": "signature"
+  },
+  {
+   "road": "Jalan Ir. Soekarno",
+   "route": "Soekarno",
+   "fromMetre": 2900,
+   "toMetre": 3050,
+   "from": [
+    112.55878,
+    -7.90095
+   ],
+   "to": [
+    112.55794,
+    -7.89994
+   ],
+   "metres": 150,
+   "heading": 321,
+   "left": "two-storey shophouses",
+   "right": "small shops, bridge at m 2975",
+   "ahead": "bend of 27 degrees to the right",
+   "trees": "bamboo at the bridge",
+   "width": "11 m",
+   "median": "none",
+   "slope": "up 2% on average (-181 to -178 m against the square)",
+   "keep": "signature"
+  },
+  {
+   "road": "Jalan Ir. Soekarno",
+   "route": "Soekarno",
+   "fromMetre": 3050,
+   "toMetre": 3300,
+   "from": [
+    112.55794,
+    -7.89994
+   ],
+   "to": [
+    112.55688,
+    -7.89794
+   ],
+   "metres": 250,
+   "heading": 332,
+   "left": "shophouses, large leaning tree at the edge",
+   "right": "souvenir hall behind a coach park at m 3150, village street at m 3190",
+   "ahead": "Mount Arjuno right ahead (heading 332)",
+   "trees": "single giants",
+   "width": "11-12 m",
+   "median": "none",
+   "slope": "up 5% on average (-178 to -166 m against the square)",
+   "keep": "signature"
+  },
+  {
+   "road": "Jalan Ir. Soekarno",
+   "route": "Soekarno",
+   "fromMetre": 3300,
+   "toMetre": 3480,
+   "from": [
+    112.55688,
+    -7.89794
+   ],
+   "to": [
+    112.55566,
+    -7.89688
+   ],
+   "metres": 180,
+   "heading": 311,
+   "left": "open vegetable field, the whole of Panderman on the left, petrol station at m 3474",
+   "right": "large trees, shops",
+   "ahead": "tunnel of trees",
+   "trees": "right side only",
+   "width": "11 m",
+   "median": "none",
+   "slope": "up 5% on average (-166 to -156 m against the square)",
+   "keep": "signature"
+  },
+  {
+   "road": "Jalan Ir. Soekarno",
+   "route": "Soekarno",
+   "fromMetre": 3480,
+   "toMetre": 3690,
+   "from": [
+    112.55566,
+    -7.89688
+   ],
+   "to": [
+    112.55407,
+    -7.89584
+   ],
+   "metres": 210,
+   "heading": 303,
+   "left": "gate of the park of yesterday, car park, tall buildings behind",
+   "right": "white jar tower, long wall",
+   "ahead": "dark footbridge across the road",
+   "trees": "trimmed row",
+   "width": "12 m",
+   "median": "none",
+   "slope": "up 5% on average (-156 to -146 m against the square)",
+   "keep": "signature"
+  },
+  {
+   "road": "Jalan Ir. Soekarno",
+   "route": "Soekarno",
+   "fromMetre": 3690,
+   "toMetre": 3800,
+   "from": [
+    112.55407,
+    -7.89584
+   ],
+   "to": [
+    112.55327,
+    -7.89525
+   ],
+   "metres": 110,
+   "heading": 307,
+   "left": "open ground",
+   "right": "pavement",
+   "ahead": "short median with pots",
+   "trees": "none",
+   "width": "two lanes each side",
+   "median": "short median, black and yellow kerb, 110 m",
+   "slope": "up 7% on average (-146 to -138 m against the square)",
+   "keep": "signature"
+  },
+  {
+   "road": "Jalan Ir. Soekarno",
+   "route": "Soekarno",
+   "fromMetre": 3800,
+   "toMetre": 4100,
+   "from": [
+    112.55327,
+    -7.89525
+   ],
+   "to": [
+    112.55111,
+    -7.8936
+   ],
+   "metres": 300,
+   "heading": 307,
+   "left": "bushes, ground falls away behind the pavement, minimarket at m 4085",
+   "right": "petrol station at m 3920, big warung with parking at m 3960",
+   "ahead": "large trees in a row",
+   "trees": "both sides",
+   "width": "11 m",
+   "median": "none",
+   "slope": "up 5% on average (-138 to -122 m against the square)",
+   "keep": "filler"
+  },
+  {
+   "road": "Jalan Ir. Soekarno",
+   "route": "Soekarno",
+   "fromMetre": 4100,
+   "toMetre": 4450,
+   "from": [
+    112.55111,
+    -7.8936
+   ],
+   "to": [
+    112.54865,
+    -7.89159
+   ],
+   "metres": 350,
+   "heading": 309,
+   "left": "one giant tree at m 4250 whose branches reach across",
+   "right": "dense two-storey shophouses, village hall of Beji at m 4430",
+   "ahead": "the road feels narrow because of parked cars",
+   "trees": "one giant",
+   "width": "10-11 m",
+   "median": "none",
+   "slope": "up 5% on average (-122 to -106 m against the square)",
+   "keep": "signature"
+  },
+  {
+   "road": "Jalan Ir. Soekarno",
+   "route": "Soekarno",
+   "fromMetre": 4450,
+   "toMetre": 4800,
+   "from": [
+    112.54865,
+    -7.89159
+   ],
+   "to": [
+    112.54627,
+    -7.88951
+   ],
+   "metres": 350,
+   "heading": 311,
+   "left": "houses with yards, trees",
+   "right": "dense shops with chips, thick cables, three lanes to the cemetery at m 4656-4748",
+   "ahead": "steeper climb, a minaret far ahead",
+   "trees": "few",
+   "width": "10-11 m",
+   "median": "none",
+   "slope": "up 3% on average (-106 to -97 m against the square)",
+   "keep": "signature"
+  },
+  {
+   "road": "Jalan Ir. Soekarno",
+   "route": "Soekarno",
+   "fromMetre": 4800,
+   "toMetre": 5158,
+   "from": [
+    112.54627,
+    -7.88951
+   ],
+   "to": [
+    112.54373,
+    -7.88748
+   ],
+   "metres": 358,
+   "heading": 309,
+   "left": "yellow and black railing, school with a blue roof below the road at m 5044, clinic at m 5141",
+   "right": "tall trees, bamboo stall",
+   "ahead": "dense trees, the stone gate of the town at the end",
+   "trees": "both sides, tall",
+   "width": "10-11 m",
+   "median": "none",
+   "slope": "up 6% on average (-97 to -76 m against the square)",
+   "keep": "signature"
+  },
+  {
+   "road": "Jalan Drs. Mohammad Hatta (barracks road, Pendem)",
+   "route": "Pendem-barak",
+   "fromMetre": 0,
+   "toMetre": 850,
+   "from": [
+    112.59126,
+    -7.89709
+   ],
+   "to": [
+    112.58517,
+    -7.90171
+   ],
+   "metres": 850,
+   "heading": 233,
+   "left": "single houses with yards and hedges, rice fields behind them",
+   "right": "long green fence of the barracks with a black and white kerb, pale green halls with dark green roofs, big rain trees",
+   "ahead": "dead straight, heading 229; Mount Panderman 37 degrees to the right, Mount Arjuno behind",
+   "trees": "row of rain trees on the right",
+   "width": "two lanes, 9-10 m",
+   "median": "none",
+   "slope": "down 0% on average (-277 to -278 m against the square)",
+   "keep": "signature"
+  },
+  {
+   "road": "Jalan Drs. Mohammad Hatta (barracks road, Pendem)",
+   "route": "Pendem-barak",
+   "fromMetre": 850,
+   "toMetre": 1290,
+   "from": [
+    112.58517,
+    -7.90171
+   ],
+   "to": [
+    112.5812,
+    -7.90204
+   ],
+   "metres": 440,
+   "heading": 265,
+   "left": "shops, minimarket at m 1212",
+   "right": "village hall of Pendem at m 1203, minimarket on the corner",
+   "ahead": "bends right to the west (268), traffic lights",
+   "trees": "few",
+   "width": "10 m, 12 m at the lights",
+   "median": "none",
+   "slope": "up 1% on average (-278 to -272 m against the square)",
+   "keep": "signature"
+  },
+  {
+   "road": "Jalan Drs. Mohammad Hatta (barracks road, Pendem)",
+   "route": "Pendem-barak",
+   "fromMetre": 1290,
+   "toMetre": 1900,
+   "from": [
+    112.5812,
+    -7.90204
+   ],
+   "to": [
+    112.57581,
+    -7.90243
+   ],
+   "metres": 610,
+   "heading": 266,
+   "left": "shops, houses, rice behind them",
+   "right": "shops, stores, rice behind them",
+   "ahead": "straight to the west (268), Mount Panderman exactly above the asphalt, 9 degrees high",
+   "trees": "few",
+   "width": "9-10 m",
+   "median": "none",
+   "slope": "down 1% on average (-272 to -280 m against the square)",
+   "keep": "filler"
+  },
+  {
+   "road": "Jalan Drs. Mohammad Hatta (barracks road, Pendem)",
+   "route": "Pendem-barak",
+   "fromMetre": 1900,
+   "toMetre": 2285,
+   "from": [
+    112.57581,
+    -7.90243
+   ],
+   "to": [
+    112.57354,
+    -7.90506
+   ],
+   "metres": 385,
+   "heading": 221,
+   "left": "river bank with bamboo, substation",
+   "right": "river bank, houses",
+   "ahead": "drops 9 m to the river bridge at m 1963, bends left and climbs to the lights",
+   "trees": "bamboo on both banks",
+   "width": "9 m, bridge 9 m",
+   "median": "none",
+   "slope": "up 5% on average (-280 to -262 m against the square)",
+   "keep": "signature"
+  },
+  {
+   "road": "Jalan Diponegoro (back way, Junrejo)",
+   "route": "Krematorium-Tlekung-OroOroOmbo",
+   "fromMetre": 0,
+   "toMetre": 350,
+   "from": [
+    112.56946,
+    -7.90506
+   ],
+   "to": [
+    112.56698,
+    -7.90671
+   ],
+   "metres": 350,
+   "heading": 236,
+   "left": "houses, workshops",
+   "right": "estate walls",
+   "ahead": "winding climb away from the main road (204 to 268)",
+   "trees": "garden trees",
+   "width": "two lanes, 6-7 m",
+   "median": "none",
+   "slope": "up 3% on average (-246 to -237 m against the square)",
+   "keep": "signature"
+  },
+  {
+   "road": "Jalan Diponegoro (back way, Junrejo)",
+   "route": "Krematorium-Tlekung-OroOroOmbo",
+   "fromMetre": 350,
+   "toMetre": 1250,
+   "from": [
+    112.56698,
+    -7.90671
+   ],
+   "to": [
+    112.55982,
+    -7.90968
+   ],
+   "metres": 900,
+   "heading": 247,
+   "left": "workshops with stone mortars and wood, houses",
+   "right": "houses, estate at m 700",
+   "ahead": "steady climb of 5 percent, bends",
+   "trees": "few, bamboo",
+   "width": "6-7 m",
+   "median": "none",
+   "slope": "up 5% on average (-237 to -194 m against the square)",
+   "keep": "signature"
+  },
+  {
+   "road": "Jalan Hasanuddin",
+   "route": "Krematorium-Tlekung-OroOroOmbo",
+   "fromMetre": 1250,
+   "toMetre": 1950,
+   "from": [
+    112.55982,
+    -7.90968
+   ],
+   "to": [
+    112.55363,
+    -7.90883
+   ],
+   "metres": 700,
+   "heading": 278,
+   "left": "mosque lane, houses, stalls",
+   "right": "mosque of the junction at m 1307, houses",
+   "ahead": "five-road junction, then heading 271 to 282: Mount Panderman within 8 degrees of the road, 11 degrees high",
+   "trees": "few",
+   "width": "7 m",
+   "median": "none",
+   "slope": "up 5% on average (-194 to -157 m against the square)",
+   "keep": "signature"
+  },
+  {
+   "road": "Jalan Hasanuddin",
+   "route": "Krematorium-Tlekung-OroOroOmbo",
+   "fromMetre": 1950,
+   "toMetre": 2200,
+   "from": [
+    112.55363,
+    -7.90883
+   ],
+   "to": [
+    112.55144,
+    -7.90831
+   ],
+   "metres": 250,
+   "heading": 284,
+   "left": "small vihara in a lane at m 2164",
+   "right": "school and field, then the primary school at m 2061; office street to police and council to the right",
+   "ahead": "climb 6 percent",
+   "trees": "row of shade trees at the field",
+   "width": "7 m",
+   "median": "none",
+   "slope": "up 6% on average (-157 to -142 m against the square)",
+   "keep": "signature"
+  },
+  {
+   "road": "Jalan Hasanuddin",
+   "route": "Krematorium-Tlekung-OroOroOmbo",
+   "fromMetre": 2200,
+   "toMetre": 3700,
+   "from": [
+    112.55144,
+    -7.90831
+   ],
+   "to": [
+    112.53842,
+    -7.90814
+   ],
+   "metres": 1500,
+   "heading": 271,
+   "left": "houses, dry fields, estate",
+   "right": "houses, small church at m 2965, corn and vegetable fields",
+   "ahead": "climb of 7 to 10 percent straight at Mount Panderman (3 to 9 degrees off the road, 13 degrees high): the best mountain road of the district",
+   "trees": "teak and jackfruit in gardens",
+   "width": "6-7 m",
+   "median": "none",
+   "slope": "up 8% on average (-142 to -17 m against the square)",
+   "keep": "signature"
+  },
+  {
+   "road": "Jalan Raya Tlekung",
+   "route": "Krematorium-Tlekung-OroOroOmbo",
+   "fromMetre": 3700,
+   "toMetre": 4360,
+   "from": [
+    112.53842,
+    -7.90814
+   ],
+   "to": [
+    112.53644,
+    -7.90307
+   ],
+   "metres": 660,
+   "heading": 339,
+   "left": "minimarket at the junction, fields",
+   "right": "water tower, hospital on a green slope behind pines",
+   "ahead": "sharp right to the north (330); Panderman now left and 15 degrees high, Arjuno ahead on the right",
+   "trees": "pines at the hospital",
+   "width": "7 m",
+   "median": "none",
+   "slope": "up 4% on average (-17 to 8 m against the square)",
+   "keep": "signature"
+  },
+  {
+   "road": "Jalan Raya Junrejo",
+   "route": "Raya Junrejo",
+   "fromMetre": 0,
+   "toMetre": 1100,
+   "from": [
+    112.55966,
+    -7.91061
+   ],
+   "to": [
+    112.55012,
+    -7.91272
+   ],
+   "metres": 1100,
+   "heading": 257,
+   "left": "village houses, lane to the old spring",
+   "right": "village houses, sub-district office at m 260, police post at m 1097",
+   "ahead": "steady climb of 7 percent, heading 250",
+   "trees": "garden trees, bamboo",
+   "width": "6-7 m",
+   "median": "none",
+   "slope": "up 5% on average (-197 to -140 m against the square)",
+   "keep": "filler"
+  },
+  {
+   "road": "Jalan Raya Junrejo",
+   "route": "Raya Junrejo",
+   "fromMetre": 1100,
+   "toMetre": 1500,
+   "from": [
+    112.55012,
+    -7.91272
+   ],
+   "to": [
+    112.54681,
+    -7.91408
+   ],
+   "metres": 400,
+   "heading": 248,
+   "left": "petrol station at m 1174",
+   "right": "bite park at m 1270 with a wall and parking",
+   "ahead": "giant jaws at the road",
+   "trees": "few",
+   "width": "7-8 m",
+   "median": "none",
+   "slope": "up 7% on average (-140 to -110 m against the square)",
+   "keep": "signature"
+  },
+  {
+   "road": "Jalan Raya Junrejo",
+   "route": "Raya Junrejo",
+   "fromMetre": 1500,
+   "toMetre": 2450,
+   "from": [
+    112.54681,
+    -7.91408
+   ],
+   "to": [
+    112.53884,
+    -7.91591
+   ],
+   "metres": 950,
+   "heading": 257,
+   "left": "dry fields, corn, houses; the rubbish hill 600 m to the left",
+   "right": "radio masts at m 1610, church at m 1797, cemetery at m 2286",
+   "ahead": "climb 9 percent, heading 250, forest edge above",
+   "trees": "teak, bamboo",
+   "width": "6 m",
+   "median": "none",
+   "slope": "up 7% on average (-110 to -45 m against the square)",
+   "keep": "filler"
+  },
+  {
+   "road": "Jalan Raya Junrejo",
+   "route": "Raya Junrejo",
+   "fromMetre": 2450,
+   "toMetre": 3522,
+   "from": [
+    112.53884,
+    -7.91591
+   ],
+   "to": [
+    112.53834,
+    -7.90966
+   ],
+   "metres": 1072,
+   "heading": 355,
+   "left": "forest side of the mountain, ring road junction at m 2990, village hall and schools at m 3290",
+   "right": "houses, corn",
+   "ahead": "winds north along the foot of the mountain in tight bends, Panderman 14 degrees high",
+   "trees": "pines on the left",
+   "width": "6-7 m",
+   "median": "none",
+   "slope": "up 2% on average (-45 to -19 m against the square)",
+   "keep": "signature"
+  },
+  {
+   "road": "Jalan Diponegoro south (Sumbersekar to Proliman)",
+   "route": "Sumbersekar-Proliman",
+   "fromMetre": 620,
+   "toMetre": 1160,
+   "from": [
+    112.56711,
+    -7.91646
+   ],
+   "to": [
+    112.56293,
+    -7.91438
+   ],
+   "metres": 540,
+   "heading": 297,
+   "left": "estates",
+   "right": "houses",
+   "ahead": "village gate over the road at m 661, winding",
+   "trees": "bamboo",
+   "width": "6-7 m",
+   "median": "none",
+   "slope": "up 1% on average (-219 to -212 m against the square)",
+   "keep": "filler"
+  },
+  {
+   "road": "Jalan Diponegoro south (Sumbersekar to Proliman)",
+   "route": "Sumbersekar-Proliman",
+   "fromMetre": 1160,
+   "toMetre": 1922,
+   "from": [
+    112.56293,
+    -7.91438
+   ],
+   "to": [
+    112.55982,
+    -7.90969
+   ],
+   "metres": 762,
+   "heading": 327,
+   "left": "houses, small mosque at m 1550",
+   "right": "clinic, village offices at m 1690-1770, church at m 1881",
+   "ahead": "small border bridge at m 1163, climbs to the five-road junction; Mount Arjuno straight ahead from m 1600",
+   "trees": "garden trees",
+   "width": "6-7 m",
+   "median": "none",
+   "slope": "up 2% on average (-212 to -194 m against the square)",
+   "keep": "signature"
+  },
+  {
+   "road": "Jalan Alternatif Torongrejo, then Jalan Wukir",
+   "route": "Torongrejo",
+   "fromMetre": 0,
+   "toMetre": 460,
+   "from": [
+    112.5713,
+    -7.90185
+   ],
+   "to": [
+    112.57255,
+    -7.89798
+   ],
+   "metres": 460,
+   "heading": 18,
+   "left": "rice fields",
+   "right": "rice fields, houses",
+   "ahead": "heads north (15), drops 15 m to the narrow bridge at m 452; Mount Arjuno straight ahead",
+   "trees": "bamboo at the stream",
+   "width": "5-6 m",
+   "median": "none",
+   "slope": "down 4% on average (-254 to -270 m against the square)",
+   "keep": "signature"
+  },
+  {
+   "road": "Jalan Alternatif Torongrejo, then Jalan Wukir",
+   "route": "Torongrejo",
+   "fromMetre": 460,
+   "toMetre": 1500,
+   "from": [
+    112.57255,
+    -7.89798
+   ],
+   "to": [
+    112.56819,
+    -7.89304
+   ],
+   "metres": 1040,
+   "heading": 319,
+   "left": "rice, few houses",
+   "right": "rice",
+   "ahead": "climbs in bends, the round hill straight ahead at m 1000, 13 degrees high",
+   "trees": "coconut palms",
+   "width": "5-6 m",
+   "median": "none",
+   "slope": "up 7% on average (-270 to -196 m against the square)",
+   "keep": "filler"
+  },
+  {
+   "road": "Jalan Alternatif Torongrejo, then Jalan Wukir",
+   "route": "Torongrejo",
+   "fromMetre": 1500,
+   "toMetre": 2100,
+   "from": [
+    112.56819,
+    -7.89304
+   ],
+   "to": [
+    112.56589,
+    -7.88875
+   ],
+   "metres": 600,
+   "heading": 332,
+   "left": "foot of the round hill, wooded slope",
+   "right": "shallot beds",
+   "ahead": "turns around the hill; at m 1600 it stands 23 degrees high on the left",
+   "trees": "kapok and bamboo on the hill",
+   "width": "5-6 m",
+   "median": "none",
+   "slope": "up 8% on average (-196 to -146 m against the square)",
+   "keep": "signature"
+  },
+  {
+   "road": "Jalan Alternatif Torongrejo, then Jalan Wukir",
+   "route": "Torongrejo",
+   "fromMetre": 2100,
+   "toMetre": 3000,
+   "from": [
+    112.56589,
+    -7.88875
+   ],
+   "to": [
+    112.55823,
+    -7.88726
+   ],
+   "metres": 900,
+   "heading": 281,
+   "left": "shallot and vegetable beds, village",
+   "right": "village hall at m 2914, houses with drying racks",
+   "ahead": "flat, heading 280-300, open sky",
+   "trees": "few",
+   "width": "5-6 m",
+   "median": "none",
+   "slope": "down 0% on average (-146 to -150 m against the square)",
+   "keep": "signature"
+  },
+  {
+   "road": "Jalan Alternatif Torongrejo, then Jalan Wukir",
+   "route": "Torongrejo",
+   "fromMetre": 3000,
+   "toMetre": 4500,
+   "from": [
+    112.55823,
+    -7.88726
+   ],
+   "to": [
+    112.55033,
+    -7.87823
+   ],
+   "metres": 1500,
+   "heading": 319,
+   "left": "shallot beds, stores",
+   "right": "shallot beds down to the river Brantas",
+   "ahead": "flat then climbing north-west, both mountains in view",
+   "trees": "few",
+   "width": "5-6 m",
+   "median": "none",
+   "slope": "up 3% on average (-150 to -101 m against the square)",
+   "keep": "signature"
+  },
+  {
+   "road": "Jalan Alternatif Torongrejo, then Jalan Wukir",
+   "route": "Torongrejo",
+   "fromMetre": 4500,
+   "toMetre": 6320,
+   "from": [
+    112.55033,
+    -7.87823
+   ],
+   "to": [
+    112.53476,
+    -7.87934
+   ],
+   "metres": 1820,
+   "heading": 266,
+   "left": "houses of Temas, slope",
+   "right": "river valley below, rice terraces",
+   "ahead": "west (260-290), climbing to the Pattimura gate junction",
+   "trees": "bamboo, garden trees",
+   "width": "5-6 m",
+   "median": "none",
+   "slope": "up 4% on average (-101 to -23 m against the square)",
+   "keep": "filler"
+  },
+  {
+   "road": "Jalan Pronoyudo (village street of Dadaprejo)",
+   "route": "Pronoyudo",
+   "fromMetre": 0,
+   "toMetre": 1120,
+   "from": [
+    112.5759,
+    -7.92276
+   ],
+   "to": [
+    112.57789,
+    -7.91319
+   ],
+   "metres": 1120,
+   "heading": 12,
+   "left": "boarding school at m 512, mosque at m 532",
+   "right": "rice, teaching farm at m 727",
+   "ahead": "flat, two small stream bridges at m 621 and m 1118",
+   "trees": "few",
+   "width": "6 m",
+   "median": "none",
+   "slope": "down 0% on average (-271 to -276 m against the square)",
+   "keep": "filler"
+  },
+  {
+   "road": "Jalan Pronoyudo (village street of Dadaprejo)",
+   "route": "Pronoyudo",
+   "fromMetre": 1120,
+   "toMetre": 1599,
+   "from": [
+    112.57789,
+    -7.91319
+   ],
+   "to": [
+    112.5792,
+    -7.90907
+   ],
+   "metres": 479,
+   "heading": 18,
+   "left": "orchid nets, houses",
+   "right": "clinic at m 1207, village office at m 1262, mosque at m 1322",
+   "ahead": "dense village street down to the main road, Mount Arjuno 13 degrees left of the road",
+   "trees": "garden trees",
+   "width": "6 m",
+   "median": "none",
+   "slope": "down 3% on average (-276 to -291 m against the square)",
+   "keep": "signature"
+  },
+  {
+   "road": "Jalan Mojowarno (village street of Mojorejo)",
+   "route": "Mojowarno",
+   "fromMetre": 0,
+   "toMetre": 1861,
+   "from": [
+    112.5713,
+    -7.90185
+   ],
+   "to": [
+    112.55719,
+    -7.89843
+   ],
+   "metres": 1861,
+   "heading": 284,
+   "left": "dense village houses",
+   "right": "dense village houses, clinic and field at m 700, school at m 1436",
+   "ahead": "the old village street of Mojorejo parallel to the main road, 300 m north of it",
+   "trees": "garden trees, mango",
+   "width": "4.5-5.5 m",
+   "median": "none",
+   "slope": "up 5% on average (-254 to -169 m against the square)",
+   "keep": "filler"
+  },
+  {
+   "road": "office street (real one is named after a person: use Jalan Kantoran)",
+   "route": null,
+   "fromMetre": 0,
+   "toMetre": 868,
+   "from": [
+    112.55289,
+    -7.90854
+   ],
+   "to": [
+    112.55534,
+    -7.90111
+   ],
+   "metres": 868,
+   "heading": 18,
+   "left": "rice and corn, new houses",
+   "right": "sports field and high school at m 201-237, police headquarters at m 365, council at m 478",
+   "ahead": "Mount Arjuno 10 degrees to the right",
+   "trees": "young trees in a row",
+   "width": "7-8 m (guess)",
+   "median": "none known",
+   "slope": "almost flat",
+   "keep": "signature"
+  }
+ ],
+ "senses": [
+  {
+   "kind": "smell",
+   "what": "boiled soybeans and wood smoke",
+   "route": "Soekarno",
+   "fromMetre": 4300,
+   "toMetre": 4800,
+   "when": "00.00-12.00, strongest before dawn",
+   "sure": "smoke since the morning reported in newspapers; the rest inferred"
+  },
+  {
+   "kind": "sound",
+   "what": "hum of the substation",
+   "route": "Soekarno",
+   "fromMetre": 950,
+   "toMetre": 1178,
+   "when": "always, louder in rain",
+   "sure": "inferred from the site"
+  },
+  {
+   "kind": "sound",
+   "what": "running in step and counting, bugle",
+   "route": "Pendem-barak",
+   "fromMetre": 200,
+   "toMetre": 1300,
+   "when": "05.30, 06.00, 21.00",
+   "sure": "inferred from the site"
+  },
+  {
+   "kind": "sound",
+   "what": "frogs and water in ditches",
+   "route": "Pendem-barak",
+   "fromMetre": 0,
+   "toMetre": 900,
+   "when": "from 18.00",
+   "sure": "inferred"
+  },
+  {
+   "kind": "smell",
+   "what": "cut shallots and wet earth",
+   "route": "Torongrejo",
+   "fromMetre": 2100,
+   "toMetre": 4300,
+   "when": "harvest weeks, 07.00-16.00",
+   "sure": "crop sure, smell inferred"
+  },
+  {
+   "kind": "sound",
+   "what": "hammer on stone, wood lathes",
+   "route": "Krematorium-Tlekung-OroOroOmbo",
+   "fromMetre": 450,
+   "toMetre": 900,
+   "when": "07.30-16.00",
+   "sure": "trade sure, sound inferred"
+  },
+  {
+   "kind": "smell",
+   "what": "rubbish hill when the wind is from the south",
+   "route": "Raya Junrejo",
+   "fromMetre": 1500,
+   "toMetre": 2700,
+   "when": "strongest 11.00-15.00",
+   "sure": "reported by residents"
+  },
+  {
+   "kind": "sound",
+   "what": "thousands of birds in the giant tree",
+   "route": "Soekarno",
+   "fromMetre": 4200,
+   "toMetre": 4300,
+   "when": "17.15-18.00",
+   "sure": "inferred"
+  },
+  {
+   "kind": "sound",
+   "what": "coach brakes and parking whistles",
+   "route": "Soekarno",
+   "fromMetre": 3100,
+   "toMetre": 3750,
+   "when": "10.00-13.00, 16.00-19.00",
+   "sure": "inferred"
+  },
+  {
+   "kind": "feel",
+   "what": "air gets cooler: the road climbs 215 m from the border to the stone gate",
+   "route": "Soekarno",
+   "fromMetre": 1200,
+   "toMetre": 5158,
+   "when": "always",
+   "sure": "height data"
+  }
+ ]
+}

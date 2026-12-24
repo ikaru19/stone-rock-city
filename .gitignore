@@ -1,0 +1,8 @@
+node_modules
+dist
+.DS_Store
+data/raw/*.png
+data/raw/osm.json
+data/asli/*.json
+public/peta-templat/
+.vite-sendiri

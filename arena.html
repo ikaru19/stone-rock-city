@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Arena mekanik</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#9cc7dc;font:600 14px/1.35 "Trebuchet MS",Verdana,sans-serif;color:#fffaf0}
+#app canvas{display:block}
+#tl{position:fixed;left:18px;top:16px;pointer-events:none}#plate{display:inline-block;padding:7px 15px 8px;background:#14604a;border-radius:5px;box-shadow:inset 0 0 0 2px #14604a,inset 0 0 0 3.5px #f4f1e6,0 2px 7px #0006;font-size:19px;line-height:1.15}#plate small{display:block;font-size:11px;font-weight:400;opacity:.85}
+#clock{margin:7px 0 0 3px;font-size:16px;text-shadow:0 1px 3px #000a}#fps{position:fixed;right:18px;bottom:2px;opacity:.65;font-size:11px;text-shadow:0 1px 3px #000}
+#bar{position:fixed;left:18px;right:18px;bottom:16px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#bar button{font:inherit;font-size:13px;color:#fffaf0;background:#1f3a33cc;border:0;border-radius:6px;padding:7px 11px;cursor:pointer}#bar button:hover{background:#a8482c}#bar button:focus-visible{outline:2px solid #ffd27a}#bar span{font-size:12px;margin-left:8px;text-shadow:0 1px 3px #000}
+#intro{position:fixed;inset:0;z-index:5;display:grid;align-content:center;padding:24px clamp(20px,7vw,110px);background:linear-gradient(100deg,#123f33f2 0,#123f33c4 46%,#123f3300 80%);transition:opacity .5s}
+#intro h1{margin:0 0 .35em;font:900 clamp(38px,6.4vw,82px)/.9 "Arial Black","Trebuchet MS",sans-serif;letter-spacing:-.04em;color:#fff6df}
+#intro ul{list-style:none;margin:0 0 22px;padding:0;max-width:560px}#intro li{padding:7px 0 8px;font-size:clamp(14px,1.35vw,17px);font-weight:400;border-top:1px solid #fff6df33}#intro li b{color:#ffd25e;font-weight:700}
+#intro button{justify-self:start;font:inherit;font-size:18px;color:#3a2a08;background:#ffd25e;border:0;border-radius:7px;padding:11px 26px 12px;cursor:pointer}#intro button:disabled{background:#fff6df55;color:#fff6df;cursor:default}#intro button:focus-visible{outline:3px solid #fff6df;outline-offset:3px}
+.play #intro{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .4s,visibility 0s .4s}body:not(.play) #tl,body:not(.play) #bar{visibility:hidden}.clean #tl,.clean #bar,.clean #fps{display:none}
+@media (max-width:640px){#bar span{display:none}#intro{background:#123f33e0}}
+@media (prefers-reduced-motion:reduce){#intro,.play #intro{transition:none}}
+</style></head><body>
+<div id="app"></div>
+<div id="tl"><div id="plate">Arena<small>Lapangan coba, bukan kota</small></div><div id="clock"></div></div><div id="fps"></div>
+<div id="bar"><button data-k="Digit1">1 Pagi</button><button data-k="Digit2">2 Siang</button><button data-k="Digit3">3 Sore</button><button data-k="Digit4">4 Malam</button><button data-k="KeyR">R Hujan</button><button data-k="KeyM">M Suara</button><span>WASD jalan, Shift lari, Spasi lompat atau rem tangan, E pakai, Q menu lain, F klakson, Esc batal</span></div>
+<main id="intro"><h1>Coba dulu</h1><ul>
+<li><b>Pinjam motor parkir:</b> dekati, E, lalu tekan pas jarumnya di hijau.</li>
+<li><b>Rebut mobil lewat:</b> cegat dari depan, E, tarik sampai orangnya keluar.</li>
+<li><b>Jajan:</b> E di depan warung atau gerobak. Bangkunya boleh diduduki.</li>
+<li><b>Ketahuan warga:</b> jangan berhenti. Muter terus sampai mereka capek.</li>
+<li><b>Motor kuning di dekatmu</b> itu motormu sendiri. Bebas dosa.</li>
+</ul><button id="go" disabled>Menata lapangan</button></main>
+<script type="module" src="/src/game/arena.ts"></script>
+</body></html>

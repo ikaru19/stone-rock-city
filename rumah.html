@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Contoh rumah, Steenberg</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#cfdfe6;font:600 14px/1.35 "Trebuchet MS",Verdana,sans-serif;color:#fffaf0}
+canvas{display:block;touch-action:none}#wait{position:fixed;inset:0;display:grid;place-content:center;background:#2d4a42;font-size:18px}.ready #wait{display:none}
+#bar{position:fixed;left:14px;right:14px;bottom:14px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}#bar div{display:flex;flex-wrap:wrap;gap:6px}
+button{font:inherit;color:#fffaf0;background:#1f3a33e6;border:0;border-radius:6px;padding:8px 12px;cursor:pointer}button:hover{background:#2f5a4e}button[aria-pressed=true]{background:#a8482c}button:focus-visible{outline:2px solid #ffd27a;outline-offset:2px}
+#note{position:fixed;left:14px;top:12px;max-width:80ch;text-shadow:0 1px 3px #000a;white-space:pre-line}#note:empty{display:none}
+</style></head><body>
+<div id="app"></div><div id="note" role="status"></div>
+<div id="bar"><div id="what" role="group" aria-label="Isi"></div><div id="light" role="group" aria-label="Cahaya"></div><div id="look" role="group" aria-label="Pandangan"></div></div>
+<div id="wait">Membangun kampung</div>
+<script type="module" src="/src/region/rumah.ts"></script></body></html>

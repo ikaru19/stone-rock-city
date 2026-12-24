@@ -1,0 +1,4471 @@
+{
+ "about": "Kecamatan Batu. Metres: x east, z south from the square (lon 112.5258, lat -7.8712). side = left or right for a driver who goes in the direction drivingTowardsSquareHeading (compass degrees). Real names stand here only to point at the place, never in the game. askUser = not proven, ask the user.",
+ "version": "5, 24 Dec 2026",
+ "places": [
+  {
+   "id": "bianglala",
+   "name": "Bianglala Alun-Alun (exists)",
+   "inspiredBy": "Ferris wheel on the town square",
+   "lon": 112.526652,
+   "lat": -7.871354,
+   "road": "Jalan Munif",
+   "side": "left",
+   "drivingTowardsSquareHeading": 88,
+   "importance": 5,
+   "ground": [
+    24,
+    14
+   ],
+   "front": "south side (178 degrees) faces Jalan Munif, road centre 26 m from the middle of the plot",
+   "seenFrom": "every street of the ring, 200 m; as a round thing over the roofs from Brantas and Agus Salim",
+   "shape": "wheel of about 30 m on steel legs at the south-west corner of the square, small gondolas",
+   "colours": "white spokes, gondolas in red, yellow, green",
+   "hours": "square is full 16.00 to 23.00, worst on Saturday",
+   "joke": "lit and standing still",
+   "play": "as built: meeting point, view once it turns",
+   "sure": "sure",
+   "metresFromSquare": [
+    94,
+    17
+   ],
+   "heightAboveSquare": -2,
+   "nearestStreet": "south, 26 m",
+   "source": "open map"
+  },
+  {
+   "id": "masjid-agung",
+   "name": "Masjid Agung",
+   "inspiredBy": "the great mosque beside the square",
+   "lon": 112.526435,
+   "lat": -7.870178,
+   "road": "Jalan Gajah Mada",
+   "side": "right",
+   "drivingTowardsSquareHeading": 273,
+   "importance": 5,
+   "ground": [
+    57,
+    64
+   ],
+   "front": "south side (183 degrees) faces Jalan Gajah Mada, road centre 60 m from the middle of the plot",
+   "seenFrom": "whole square; minaret over the roofs from 400 m",
+   "shape": "two-storey prayer hall on a raised plinth, wide steps, one large dome with a crescent, one tall slim minaret at the street side",
+   "colours": "white and cream, green dome, dark window bands",
+   "hours": "calls five times a day; Friday noon the street is full of parked motorbikes",
+   "joke": "none, quiet place",
+   "play": "quiet place; the call to prayer tells the time and the direction",
+   "sure": "sure",
+   "metresFromSquare": [
+    70,
+    -113
+   ],
+   "heightAboveSquare": -2,
+   "nearestStreet": "west, 27 m",
+   "source": "open map"
+  },
+  {
+   "id": "bank-arga",
+   "name": "Bank Arga (exists), people say \"prapatan bank\"",
+   "inspiredBy": "the bank that gives the main crossing its spoken name",
+   "lon": 112.52376,
+   "lat": -7.870133,
+   "road": "Jalan Panglima Sudirman",
+   "side": "right",
+   "drivingTowardsSquareHeading": 107,
+   "importance": 5,
+   "ground": [
+    34,
+    30
+   ],
+   "front": "north side (17 degrees) faces Jalan Panglima Sudirman, road centre 16 m from the middle of the plot",
+   "seenFrom": "all four arms of the crossing, 250 m; the tower stands right ahead when you climb Ahmad Yani",
+   "shape": "three-storey block with a curved blue-glass corner, sloping lawn, two tall palms, a steel antenna mast behind it",
+   "colours": "blue glass, white bands",
+   "hours": "queue at the cash machine all evening, traffic light all day",
+   "joke": "red numbers of the traffic light count down from 90 and nobody trusts the last three",
+   "play": "corner for directions; withdraw, watch, rob",
+   "sure": "sure",
+   "metresFromSquare": [
+    -225,
+    -118
+   ],
+   "heightAboveSquare": 6,
+   "nearestStreet": "north, 16 m",
+   "source": "open map; docs/peta-besar/kenal/rute-utama.md",
+   "topTen": 6
+  },
+  {
+   "id": "simpang-patih",
+   "name": "Simpang Kates (junction Patih)",
+   "inspiredBy": "the big crossing at the west end, short for its four roads, dug up in 2026",
+   "lon": 112.510474,
+   "lat": -7.866316,
+   "road": "Jalan Panglima Besar Sudirman",
+   "side": "on the road",
+   "drivingTowardsSquareHeading": 107,
+   "importance": 5,
+   "ground": [
+    60,
+    60
+   ],
+   "front": "open crossing, four arms",
+   "seenFrom": "all four arms; Gunung Banyak stands over it",
+   "shape": "wide crossing with police box, barriers, a round hole in the middle with a papaya tree",
+   "colours": "red and white barriers, orange cones",
+   "hours": "jam every weekend 10.00 to 20.00",
+   "joke": "the papaya carries fruit, so nobody dares finish the road",
+   "play": "choose the arm to lose pursuers; talk to the volunteers",
+   "sure": "sure",
+   "metresFromSquare": [
+    -1690,
+    -540
+   ],
+   "heightAboveSquare": 43,
+   "nearestStreet": "south, 2 m",
+   "source": "open map; docs/peta-besar/riset.json",
+   "topTen": 10
+  },
+  {
+   "id": "vila-pak",
+   "name": "Gerbang Vila-Pak-Vila",
+   "inspiredBy": "the mouth of Songgoriti, where people wave boards and offer rooms to every car",
+   "lon": 112.50467,
+   "lat": -7.8643,
+   "road": "Jalan Trunojoyo",
+   "side": "left",
+   "drivingTowardsSquareHeading": 97,
+   "importance": 5,
+   "ground": [
+    40,
+    20
+   ],
+   "front": "mouth of the one-way lane Jalan Arumdalu on the north side of Trunojoyo",
+   "seenFrom": "150 m; one enormous old tree over Trunojoyo marks the place, then men on parked scooters at every corner",
+   "shape": "mouth of a one-way lane beside a very large tree, small roof with a bench, painted boards for rooms of every size; men in knitted caps on scooters",
+   "colours": "blue and yellow boards, dark green tree, knitted caps in club colours of our own",
+   "hours": "14.00 to midnight, crowd on Saturday",
+   "joke": "they greet you first, ask where you come from, and then: \"vila, Pak?\" If you live here they still offer you your own house",
+   "play": "job: bring guests to a villa for a share; hide a week in a villa; rumours about who sleeps where",
+   "sure": "sure (several reports), tree sure (photo)",
+   "metresFromSquare": [
+    -2330,
+    -763
+   ],
+   "heightAboveSquare": 74,
+   "nearestStreet": "north, 1 m",
+   "source": "open map; docs/peta-besar/riset.json",
+   "topTen": 7
+  },
+  {
+   "id": "mantol-loro",
+   "name": "Mantol Loro",
+   "inspiredBy": "stall row on concrete legs over the drop, best evening view of the town",
+   "lon": 112.49513,
+   "lat": -7.868288,
+   "road": "Jalan Raya Payung",
+   "side": "left",
+   "drivingTowardsSquareHeading": 45,
+   "importance": 5,
+   "ground": [
+    200,
+    9
+   ],
+   "front": "south-east side (135 degrees) faces Jalan Raya Payung, road centre 14 m from the middle of the plot",
+   "seenFrom": "their lamps from the whole valley at night, 2 km; from the road only roofs and smoke",
+   "shape": "one long row of low dark wooden stalls on the valley side in an outward bend, roofs of zinc and tile that touch each other, thin tall pines on the slope behind, black and white steel rail before and after; inside mats, plastic sheets against wind, corn on charcoal, rabbit satay",
+   "colours": "dark brown wood, rusty zinc, blue and orange sheets, yellow lamps",
+   "hours": "08.00 to 03.00, cold wind from 21.00",
+   "joke": "two are lit, the rest are \"just out buying cigarettes\"",
+   "play": "view, cool the brakes, watch the bends, sleep until the fog lifts",
+   "sure": "sure",
+   "metresFromSquare": [
+    -3382,
+    -322
+   ],
+   "heightAboveSquare": 172,
+   "nearestStreet": "south-east, 14 m",
+   "source": "open map; docs/peta-besar/kenal/jalan-lain.md",
+   "topTen": 2
+  },
+  {
+   "id": "bukit-ngalamun",
+   "name": "Bukit Ngalamun",
+   "inspiredBy": "the hill where paragliders start, white letters on the slope",
+   "lon": 112.4965,
+   "lat": -7.855346,
+   "road": "Jalan Rajek Wesi",
+   "side": "left",
+   "drivingTowardsSquareHeading": 166,
+   "importance": 5,
+   "ground": [
+    120,
+    80
+   ],
+   "front": "west side (256 degrees) faces Jalan Rajek Wesi, road centre 311 m from the middle of the plot",
+   "seenFrom": "all of the west and centre: coloured wings by day, one lamp at night. From Trunojoyo 12 to 14 degrees high, front right",
+   "shape": "grass ramp, small stalls, pine edge, wooden houses in the trees beside it, letters NGALAMU",
+   "colours": "grass green, white letters, wings in red, yellow, blue",
+   "hours": "06.00 to 17.00 wings, all night people with coffee",
+   "joke": "the last N lies in the bushes",
+   "play": "see the whole map, one glide in the story",
+   "sure": "sure",
+   "metresFromSquare": [
+    -3231,
+    -1753
+   ],
+   "heightAboveSquare": 372,
+   "nearestStreet": "north-west, 6 m",
+   "source": "open map; docs/peta-besar/rencana.json"
+  },
+  {
+   "id": "tugu-jempol",
+   "name": "Tugu Jempol (exists)",
+   "inspiredBy": "the giant green apple and other statues where the twin road starts",
+   "lon": 112.528793,
+   "lat": -7.88056,
+   "road": "Jalan Sultan Agung",
+   "side": "on the road",
+   "drivingTowardsSquareHeading": 286,
+   "importance": 5,
+   "ground": [
+    22,
+    22
+   ],
+   "front": "on the grass island where the twin road starts",
+   "seenFrom": "400 m from both ends of the twin road and from the market road",
+   "shape": "green thumb, 18 m on a 6 m base, round flower bed; behind it the big blue letters of the town name (ours: STEENBERG, one letter leaning)",
+   "colours": "green, peeling to white; blue letters",
+   "hours": "lit from 18.00",
+   "joke": "the nail is a screen that stopped at 99 percent PUAS",
+   "play": "\"left at the thumb\"; climb inside",
+   "sure": "sure position (10 m)",
+   "metresFromSquare": [
+    330,
+    1035
+   ],
+   "heightAboveSquare": 21,
+   "nearestStreet": "north, 3 m",
+   "source": "open map; docs/peta-besar/kenal/rute-utama.md"
+  },
+  {
+   "id": "menara-taman",
+   "name": "Dua Menara Setrum",
+   "inspiredBy": "two high power pylons that stand in the flower bed of the twin road",
+   "lon": 112.527405,
+   "lat": -7.880162,
+   "road": "Jalan Sultan Agung",
+   "side": "middle strip",
+   "drivingTowardsSquareHeading": 283,
+   "importance": 5,
+   "ground": [
+    9,
+    9
+   ],
+   "front": "stands in the middle strip of the twin road",
+   "seenFrom": "600 m, straight above the median; hums in the rain",
+   "shape": "lattice pylon of 35 m on four feet, benches between the feet; the second one at (-336, 864)",
+   "colours": "grey steel, red and white top",
+   "hours": "hums all day",
+   "joke": "bench plate: \"DUDUK DI SINI BIKIN SEGAR\"",
+   "play": "climb it for the best view of the centre, risky in the rain",
+   "sure": "sure",
+   "metresFromSquare": [
+    177,
+    991
+   ],
+   "heightAboveSquare": 30,
+   "nearestStreet": "south, 3 m",
+   "source": "open map",
+   "secondLonLat": [
+    112.522753,
+    -7.879014
+   ],
+   "topTen": 1
+  },
+  {
+   "id": "lapak-kelip",
+   "name": "Lapak Kelip",
+   "inspiredBy": "evening stalls with the town lights below, north side of the twin road",
+   "lon": 112.522807,
+   "lat": -7.878598,
+   "road": "Jalan Sultan Agung",
+   "side": "right",
+   "drivingTowardsSquareHeading": 283,
+   "importance": 5,
+   "ground": [
+    120,
+    30
+   ],
+   "front": "south side (193 degrees) faces Jalan Sultan Agung, road centre 32 m from the middle of the plot",
+   "seenFrom": "string of coloured bulbs, 300 m; also from Brantas and the flower road as a line of dots",
+   "shape": "fourteen wooden decks stepping down the slope, low tables, mats",
+   "colours": "each deck one bulb colour",
+   "hours": "17.00 to 24.00",
+   "joke": "the best view belongs to the parking man",
+   "play": "eat, get warm, take someone out, look for your street",
+   "sure": "sure",
+   "metresFromSquare": [
+    -330,
+    818
+   ],
+   "heightAboveSquare": 51,
+   "nearestStreet": "south, 32 m",
+   "source": "open map; https://www.detik.com/jatim/wisata/d-7357678/pesona-bukit-bintang-kota-batu-ini-rute-harga-fasilitas-dan-tips-berkunjung"
+  },
+  {
+   "id": "museum-ngetem",
+   "name": "Museum Ngetem",
+   "inspiredBy": "transport museum with a rocket at the end of the twin road",
+   "lon": 112.519298,
+   "lat": -7.878987,
+   "road": "Jalan Sultan Agung",
+   "side": "left",
+   "drivingTowardsSquareHeading": 285,
+   "importance": 5,
+   "ground": [
+    280,
+    195
+   ],
+   "front": "east side (74 degrees) faces Jalan Sultan Agung, road centre 170 m from the middle of the plot",
+   "seenFrom": "the rocket right ahead for the last 500 m of the twin road and from half of the town",
+   "shape": "white rocket on a ramp with a becak on top, red ring, long hall with an aircraft nose in the wall, wide coach park",
+   "colours": "white, red ring, grey hall",
+   "hours": "12.00 to 20.00, coaches from 11.00",
+   "joke": "vehicles that never left; the countdown stopped at 3",
+   "play": "steal an exhibit and drive it off, night guard",
+   "sure": "sure",
+   "metresFromSquare": [
+    -717,
+    861
+   ],
+   "heightAboveSquare": 67,
+   "nearestStreet": "north-east, 14 m",
+   "source": "open map",
+   "topTen": 8
+  },
+  {
+   "id": "gapura-sewa",
+   "name": "Gapura Sewa",
+   "inspiredBy": "stone gate over the road at the start of Pattimura, full of advertising",
+   "lon": 112.543683,
+   "lat": -7.887424,
+   "road": "Jalan Pattimura",
+   "side": "on the road",
+   "drivingTowardsSquareHeading": 314,
+   "importance": 5,
+   "ground": [
+    16,
+    3
+   ],
+   "front": "spans or stands on the road",
+   "seenFrom": "150 m, right after the last steep part of the souvenir road; a big tree behind it",
+   "shape": "two grey stone posts and a beam across the road, banners in three layers",
+   "colours": "grey stone, banners in all colours",
+   "hours": "always",
+   "joke": "what is left of the welcome reads \"SELAMAT ... BAYAR DI SINI\"",
+   "play": "border of the town: police checks, hang a banner",
+   "sure": "sure",
+   "metresFromSquare": [
+    1972,
+    1794
+   ],
+   "heightAboveSquare": -76,
+   "nearestStreet": "south-west, 1 m",
+   "source": "docs/peta-besar/kenal/rute-utama.md"
+  },
+  {
+   "id": "pasar-wetan",
+   "name": "Pasar Wetan",
+   "inspiredBy": "the big market with three folded triangle roofs",
+   "lon": 112.533046,
+   "lat": -7.883192,
+   "road": "Jalan Dewi Sartika",
+   "side": "left",
+   "drivingTowardsSquareHeading": 256,
+   "importance": 5,
+   "ground": [
+    150,
+    130
+   ],
+   "front": "north side (346 degrees) faces Jalan Dewi Sartika, road centre 74 m from the middle of the plot",
+   "seenFrom": "over the top of the steepest street of the town, 250 m; from the twin road and Lapak Kelip",
+   "shape": "three-storey block with three folded triangle roofs, painted wall to the road, two ramps",
+   "colours": "dark red and white roofs, ochre brick",
+   "hours": "night market 22.00 to 07.00 on the south yard, shops 07.00 to 16.00, food hall 10.00 to 16.00",
+   "joke": "the clock is one hour early on purpose",
+   "play": "shop, load, carry and steal at night, roof food hall",
+   "sure": "sure",
+   "metresFromSquare": [
+    799,
+    1326
+   ],
+   "heightAboveSquare": -6,
+   "nearestStreet": "south, 48 m",
+   "source": "open map",
+   "topTen": 3
+  },
+  {
+   "id": "jagad-antri",
+   "name": "Jagad Antri",
+   "inspiredBy": "the great zoo and animal museum park with columns and statues",
+   "lon": 112.529654,
+   "lat": -7.889559,
+   "road": "Jalan Raya Oro-Oro Ombo",
+   "side": "left",
+   "drivingTowardsSquareHeading": 356,
+   "importance": 5,
+   "ground": [
+    180,
+    120
+   ],
+   "front": "east side (84 degrees) faces Jalan Raya Oro-Oro Ombo, road centre 185 m from the middle of the plot",
+   "seenFrom": "white temple front above the road, 500 m; coaches and jam 1 km before",
+   "shape": "at the road first 200 m of garden: clipped balls, big yellow letters, coloured flags on poles, two metal birds with crossed necks of 9 m (ours: two giraffes that share one ticket), orange footpath; behind it a white front with high columns, big stairs and a covered queue",
+   "colours": "yellow letters, orange path, clipped green, white columns",
+   "hours": "10.00 to 18.00, jam 09.00 to 13.00 and 15.00 to 18.00",
+   "joke": "now serving 9,412",
+   "play": "stand in line for others, lose a pursuer in the queue",
+   "sure": "sure",
+   "metresFromSquare": [
+    425,
+    2030
+   ],
+   "heightAboveSquare": 37,
+   "nearestStreet": "south-east, 25 m",
+   "source": "open map",
+   "secondLonLat": [
+    112.530153,
+    -7.888157
+   ],
+   "note": "secondLonLat is the middle of the garden strip along the road, about 120 x 50 m; the road runs round it in two halves",
+   "build": "garden front, letters, stairs and queue in full; the zoo behind only as wall and trees",
+   "topTen": 9
+  },
+  {
+   "id": "ora-prei",
+   "name": "Pasar Malam Ora Prei",
+   "inspiredBy": "night fair with lamps, open every evening",
+   "lon": 112.53485,
+   "lat": -7.896522,
+   "road": "Jalan Raya Oro-Oro Ombo",
+   "side": "right",
+   "drivingTowardsSquareHeading": 339,
+   "importance": 5,
+   "ground": [
+    230,
+    200
+   ],
+   "front": "west side (249 degrees) faces Jalan Raya Oro-Oro Ombo, road centre 70 m from the middle of the plot",
+   "seenFrom": "light over the ridge from the town and the twin road at night, 3 km; sound 500 m",
+   "shape": "fair on the valley side of the road: spinning mushroom of 38 m, lantern garden, haunted house, stalls",
+   "colours": "everything at once, warm yellow under the mushroom cap",
+   "hours": "15.00 to 23.00",
+   "joke": "has not taken a day off, not even on Nyepi. The lamps ask for it",
+   "play": "rides, shooting booth, pickpockets, chase between stalls",
+   "sure": "sure",
+   "metresFromSquare": [
+    998,
+    2800
+   ],
+   "heightAboveSquare": 14,
+   "nearestStreet": "east, 13 m",
+   "source": "open map"
+  },
+  {
+   "id": "gapura-oyot",
+   "name": "Gapura Oyot",
+   "inspiredBy": "gate with roots over the road before the flower road",
+   "lon": 112.526879,
+   "lat": -7.863802,
+   "road": "Jalan Brantas",
+   "side": "on the road",
+   "drivingTowardsSquareHeading": 186,
+   "importance": 5,
+   "ground": [
+    16,
+    4
+   ],
+   "front": "spans or stands on the road",
+   "seenFrom": "200 m in both directions",
+   "shape": "two giant roots that hold a wooden board across the road, stump feet",
+   "colours": "stone grey, white board, red letters",
+   "hours": "lit at night",
+   "joke": "the roots already took a bicycle that parked too long",
+   "play": "sign of the north; hang a rope",
+   "sure": "sure",
+   "metresFromSquare": [
+    119,
+    -818
+   ],
+   "heightAboveSquare": -29,
+   "nearestStreet": "east, 2 m",
+   "source": "docs/peta-besar/kenal/rute-utama.md",
+   "topTen": 5
+  },
+  {
+   "id": "kembang-sakdalan",
+   "name": "Kembang Sakdalan",
+   "inspiredBy": "one kilometre of plant kiosks under black netting",
+   "lon": 112.52687,
+   "lat": -7.858991,
+   "road": "Jalan Bukit Berbunga",
+   "side": "both",
+   "drivingTowardsSquareHeading": 179,
+   "importance": 5,
+   "ground": [
+    700,
+    26
+   ],
+   "front": "kiosks on both sides face the road, 6 m from the kerb; the plot is a strip 350 m each way from the given point",
+   "seenFrom": "both sides, from 100 m after the fork; colours of pots along the kerb, smell of wet earth",
+   "shape": "low zinc roofs, black netting, rows of pots down to the pavement, slim conifers in line",
+   "colours": "black net, then red, yellow, white, violet stretches; kerb black and white",
+   "hours": "07.00 to 17.00, water hoses 06.00",
+   "joke": "the grey kiosk sells plastic flowers and earns most",
+   "play": "plant delivery without tipping, hide behind vans",
+   "sure": "sure",
+   "metresFromSquare": [
+    118,
+    -1350
+   ],
+   "heightAboveSquare": -3,
+   "nearestStreet": "east, 1 m",
+   "source": "open map; docs/peta-besar/kenal/rute-utama.md",
+   "topTen": 4
+  },
+  {
+   "id": "ketan-antre",
+   "name": "Ketan Antre",
+   "inspiredBy": "sticky-rice stall on the corner of the square, known by the whole town",
+   "lon": 112.525963,
+   "lat": -7.871435,
+   "road": "Jalan RA. Kartini",
+   "side": "left",
+   "drivingTowardsSquareHeading": 263,
+   "importance": 4,
+   "ground": [
+    10,
+    14
+   ],
+   "front": "north side (353 degrees) faces Jalan RA. Kartini, road centre 38 m from the middle of the plot",
+   "seenFrom": "by the queue on the pavement, 60 m; you smell grated coconut and soybean powder",
+   "shape": "narrow open shopfront, steaming pots at the front, long wooden benches out to the kerb",
+   "colours": "dark green wood, white lamps",
+   "hours": "10.00 to midnight, longest queue after Maghrib",
+   "joke": "the queue is older than the shop. Menu has 27 toppings, \"original\" is always sold out",
+   "play": "eat cheap at night, hear rumours, stand in line for someone else for money",
+   "sure": "sure place (Jalan Kartini 6), position to 20 m",
+   "metresFromSquare": [
+    18,
+    26
+   ],
+   "heightAboveSquare": 1,
+   "nearestStreet": "east, 38 m",
+   "source": "https://rri.co.id/voice-of-indonesia/culinary/2762950/pos-ketan-legenda-a-multigenerational-glutinous-rice-legacy"
+  },
+  {
+   "id": "klenteng",
+   "name": "Klenteng (exists)",
+   "inspiredBy": "the temple on the north-east corner of the bank crossing",
+   "lon": 112.524295,
+   "lat": -7.869816,
+   "road": "Jalan Brantas",
+   "side": "left",
+   "drivingTowardsSquareHeading": 200,
+   "importance": 4,
+   "ground": [
+    24,
+    51
+   ],
+   "front": "west side (290 degrees) faces Jalan Brantas, road centre 11 m from the middle of the plot",
+   "seenFrom": "crossing and first 150 m of Brantas",
+   "shape": "red gate with a double curved roof, small yard, hall behind it",
+   "colours": "red, gold, green tiles",
+   "hours": "incense morning and evening, lanterns before the new year",
+   "joke": "none, quiet place",
+   "play": "quiet place and corner for directions",
+   "sure": "sure",
+   "metresFromSquare": [
+    -166,
+    -153
+   ],
+   "heightAboveSquare": 1,
+   "nearestStreet": "west, 11 m",
+   "source": "open map"
+  },
+  {
+   "id": "gereja-pojok",
+   "name": "Gereja Pojok",
+   "inspiredBy": "old Javanese church on Supratman",
+   "lon": 112.524204,
+   "lat": -7.873208,
+   "road": "Jalan WR. Supratman",
+   "side": "right",
+   "drivingTowardsSquareHeading": 266,
+   "importance": 4,
+   "ground": [
+    41,
+    70
+   ],
+   "front": "south side (176 degrees) faces Jalan WR. Supratman, road centre 26 m from the middle of the plot",
+   "seenFrom": "Supratman, 150 m, by the small tower",
+   "shape": "small white church with a steep tile roof, a square bell tower with a weather vane, low wall and garden",
+   "colours": "white, dark red tiles",
+   "hours": "bell Sunday 06.00",
+   "joke": "none, quiet place",
+   "play": "quiet place, corner for directions; no nickname of the real one",
+   "sure": "sure position and age; building details likely",
+   "metresFromSquare": [
+    -176,
+    222
+   ],
+   "heightAboveSquare": 18,
+   "nearestStreet": "east, 24 m",
+   "source": "open map"
+  },
+  {
+   "id": "makam-pahlawan",
+   "name": "Makam Pahlawan",
+   "inspiredBy": "heroes' cemetery, the corner is called by its three letters",
+   "lon": 112.521057,
+   "lat": -7.874284,
+   "road": "Jalan Untung Suropati",
+   "side": "left",
+   "drivingTowardsSquareHeading": 91,
+   "importance": 4,
+   "ground": [
+    62,
+    87
+   ],
+   "front": "south side (181 degrees) faces Jalan Untung Suropati, road centre 47 m from the middle of the plot",
+   "seenFrom": "end of Abdul Gani Bawah, 200 m: a dark clump of trees",
+   "shape": "low white wall, one gate, rows of equal white stones, two very large trees, flagpole",
+   "colours": "white and dark green",
+   "hours": "open by day, quiet",
+   "joke": "none, quiet place",
+   "play": "corner for directions",
+   "sure": "sure",
+   "metresFromSquare": [
+    -523,
+    341
+   ],
+   "heightAboveSquare": 37,
+   "nearestStreet": "east, 33 m",
+   "source": "open map"
+  },
+  {
+   "id": "kompleks-biara",
+   "name": "Kompleks Biara dan Sekolah",
+   "inspiredBy": "convent, schools and a small triangular park of the mission quarter",
+   "lon": 112.51908,
+   "lat": -7.869066,
+   "road": "Jalan Panglima Sudirman",
+   "side": "right",
+   "drivingTowardsSquareHeading": 105,
+   "importance": 4,
+   "ground": [
+    76,
+    84
+   ],
+   "front": "north side (15 degrees) faces Jalan Panglima Sudirman, road centre 45 m from the middle of the plot",
+   "seenFrom": "150 m of wall and lawn on the south side of the straight road",
+   "shape": "long two-storey colonial house with a steep tile roof and dormers, lawn, araucaria trees, low wall",
+   "colours": "white plaster, dark brown wood, red tiles",
+   "hours": "school bell 06.45, singing at five",
+   "joke": "none, quiet place",
+   "play": "quiet place; pupils stay out of all crime",
+   "sure": "sure position, wall and trees; building details likely",
+   "metresFromSquare": [
+    -741,
+    -236
+   ],
+   "heightAboveSquare": 15,
+   "nearestStreet": "north, 29 m",
+   "source": "open map"
+  },
+  {
+   "id": "balai-kota",
+   "name": "Graha Paripurna, spoken \"Amplop\" (exists in the plan)",
+   "inspiredBy": "the big town hall complex with a smooth square and a small roundabout",
+   "lon": 112.513195,
+   "lat": -7.866126,
+   "road": "Jalan Panglima Besar Sudirman",
+   "side": "left",
+   "drivingTowardsSquareHeading": 104,
+   "importance": 4,
+   "ground": [
+    220,
+    180
+   ],
+   "front": "south side (194 degrees) faces Jalan Panglima Besar Sudirman, road centre 102 m from the middle of the plot",
+   "seenFrom": "100 m behind the road over the empty square; its roof from Bukit Ngalamun and Payung",
+   "shape": "five-storey block with two wings, very wide steps, roof folded like an open envelope, round fountain in front",
+   "colours": "cream, blue-grey glass, white light at night",
+   "hours": "Monday assembly 07.00, skateboards and joggers after 17.00, Sunday walkers",
+   "joke": "paving without one tree, named \"Taman Rindang\"",
+   "play": "letters, permits, rear parking theft, watch the assembly",
+   "sure": "sure",
+   "metresFromSquare": [
+    -1390,
+    -561
+   ],
+   "heightAboveSquare": 33,
+   "nearestStreet": "south, 34 m",
+   "source": "open map",
+   "build": "full; the empty square matters more than the inside"
+  },
+  {
+   "id": "hotel-sirep",
+   "name": "Hotel Sirep",
+   "inspiredBy": "hotel in a great old summer house of about 1890",
+   "lon": 112.511272,
+   "lat": -7.867148,
+   "road": "Jalan Panglima Besar Sudirman",
+   "side": "right",
+   "drivingTowardsSquareHeading": 106,
+   "importance": 4,
+   "ground": [
+    90,
+    110
+   ],
+   "front": "north side (16 degrees) faces Jalan Panglima Besar Sudirman, road centre 51 m from the middle of the plot",
+   "seenFrom": "behind lawn and high palms, 50 m from the road, 120 m before the Patih crossing",
+   "shape": "long white villa with a round domed corner tower, deep porch on columns, steep roof with iron ridge flowers, fountain on the lawn",
+   "colours": "white, grey-green roof, stained glass",
+   "hours": "lamps in the garden from 18.00",
+   "joke": "the peacock hates scooters",
+   "play": "politicians meet; listen, steal from the valet, work as a waiter",
+   "sure": "sure position, age and garden; roof and tower details likely",
+   "metresFromSquare": [
+    -1602,
+    -448
+   ],
+   "heightAboveSquare": 47,
+   "nearestStreet": "north, 5 m",
+   "source": "open map; docs/peta-besar/rencana.json"
+  },
+  {
+   "id": "anggrek-plastik",
+   "name": "Hotel Anggrek Plastik",
+   "inspiredBy": "tall hotel and flats at the Patih corner, second spoken name of the crossing",
+   "lon": 112.511236,
+   "lat": -7.864435,
+   "road": "Jalan Indragiri",
+   "side": "left",
+   "drivingTowardsSquareHeading": 187,
+   "importance": 4,
+   "ground": [
+    90,
+    80
+   ],
+   "front": "west side (277 degrees) faces Jalan Indragiri, road centre 71 m from the middle of the plot",
+   "seenFrom": "the only tall block of the west side: from Sudirman, Trunojoyo and Payung, 1 km",
+   "shape": "eight-storey slab with rows of balconies and a green pitched crown, pool behind",
+   "colours": "cream and faded purple",
+   "hours": "lobby all night",
+   "joke": "orchids in the lobby are dusted weekly",
+   "play": "roof as viewpoint, room as hiding place, valet",
+   "sure": "sure position, height likely",
+   "metresFromSquare": [
+    -1606,
+    -748
+   ],
+   "heightAboveSquare": 38,
+   "nearestStreet": "east, 28 m",
+   "source": "open map"
+  },
+  {
+   "id": "sawah-melati",
+   "name": "Sawah Ndak Didol",
+   "inspiredBy": "the rice fields on the south side of Trunojoyo, last open ground before the hills",
+   "lon": 112.506892,
+   "lat": -7.866796,
+   "road": "Jalan Trunojoyo",
+   "side": "right",
+   "drivingTowardsSquareHeading": 110,
+   "importance": 4,
+   "ground": [
+    170,
+    300
+   ],
+   "front": "north side (21 degrees) faces Jalan Trunojoyo, road centre 172 m from the middle of the plot",
+   "seenFrom": "300 m of open green on the south side, Panderman behind it",
+   "shape": "rice terraces with stone edges, one hut, white strips against birds",
+   "colours": "light green, brown at harvest",
+   "hours": "frogs at night, planting in the morning",
+   "joke": "a sign \"TANAH INI TIDAK DIJUAL\", with phone number",
+   "play": "cut through on foot, hide, help with the harvest",
+   "sure": "sure",
+   "metresFromSquare": [
+    -2085,
+    -487
+   ],
+   "heightAboveSquare": 71,
+   "nearestStreet": "east, 28 m",
+   "source": "open map",
+   "note": "the field reaches the road near metre (-2165, -640) from the square"
+  },
+  {
+   "id": "pemandian-sumuk",
+   "name": "Pemandian Sumuk",
+   "inspiredBy": "old spring bath with a pool, pedal boats and warm water",
+   "lon": 112.492364,
+   "lat": -7.866316,
+   "road": "Jalan Raya Songgoriti (no name on the open map)",
+   "side": "left",
+   "drivingTowardsSquareHeading": 119,
+   "importance": 4,
+   "ground": [
+    120,
+    110
+   ],
+   "front": "south-west side (209 degrees) faces Jalan Raya Songgoriti (no name on the open map), road centre 26 m from the middle of the plot",
+   "seenFrom": "from above on the Payung road as a blue rectangle; inside you smell sulphur",
+   "shape": "tiled bathhouse, big blue pool, pond with pedal boats shaped like ducks, stone figures of travellers from an old tale (ours: four commuters and a horse with a helmet)",
+   "colours": "turquoise tiles, white wall, green hill",
+   "hours": "07.00 to 17.00",
+   "joke": "price list of 1998, only the last digit was changed",
+   "play": "heal bruises, old toughs in towels, locker keys",
+   "sure": "sure",
+   "metresFromSquare": [
+    -3687,
+    -540
+   ],
+   "heightAboveSquare": 107,
+   "nearestStreet": "south-west, 26 m",
+   "source": "open map; https://timesindonesia.co.id/wisata/120935/kera-sakti-naik-penyu-berdiam-diri-di-kota-batu"
+  },
+  {
+   "id": "kebun-gelombang",
+   "name": "Agro Cap Wis Kepethik",
+   "inspiredBy": "large orchard estate with hotel, strawberry houses and a water park",
+   "lon": 112.513802,
+   "lat": -7.87896,
+   "road": "Jalan Gelombang Cinta",
+   "side": "right",
+   "drivingTowardsSquareHeading": 327,
+   "importance": 4,
+   "ground": [
+    320,
+    260
+   ],
+   "front": "south-west side (237 degrees) faces Jalan Gelombang Cinta, road centre 111 m from the middle of the plot",
+   "seenFrom": "gate with a giant fruit at the bend; rows of low apple trees on the slope",
+   "shape": "drive with two halves between hedges and tall cone-shaped cypresses, white lamps with three globes, ticket house, hotel in steps on the slope, long plastic greenhouses, apple rows with blue bags on the fruit",
+   "colours": "red apple gate, white plastic, dark green rows",
+   "hours": "07.30 to 16.00, coaches before noon",
+   "joke": "pick as much as you want of the three that are left",
+   "play": "pick for money, steal a crate, tractor train",
+   "sure": "sure position, drive and cypresses (photo); the rest likely",
+   "metresFromSquare": [
+    -1323,
+    858
+   ],
+   "heightAboveSquare": 97,
+   "nearestStreet": "south, 26 m",
+   "source": "open map",
+   "build": "drive, gate fruit, one greenhouse block and 12 apple rows; the rest as slope with rows"
+  },
+  {
+   "id": "stadion-embun",
+   "name": "Stadion Embun",
+   "inspiredBy": "the town stadium north of the twin road, with one roofed stand",
+   "lon": 112.526435,
+   "lat": -7.8782,
+   "road": "Jalan Sultan Agung",
+   "side": "right",
+   "drivingTowardsSquareHeading": 285,
+   "importance": 4,
+   "ground": [
+    110,
+    154
+   ],
+   "front": "south side (195 degrees) faces Jalan Sultan Agung, road centre 170 m from the middle of the plot",
+   "seenFrom": "four masts from 700 m; the stand 120 m down a short side street",
+   "shape": "one roofed stand in the west, three grass banks, four masts, sellers along the wall",
+   "colours": "concrete grey, blue seats, yellow gates",
+   "hours": "joggers 05.30, football 15.30, stalls on match days",
+   "joke": "two of four masts work, in turn",
+   "play": "match days, betting, start of the August parade",
+   "sure": "sure",
+   "metresFromSquare": [
+    70,
+    774
+   ],
+   "heightAboveSquare": 28,
+   "nearestStreet": "east, 73 m",
+   "source": "open map"
+  },
+  {
+   "id": "sma-lapangan",
+   "name": "SMA Negeri 2 Steenberg",
+   "inspiredBy": "the two best known state schools side by side at the stadium",
+   "lon": 112.527487,
+   "lat": -7.87896,
+   "road": "Jalan KH. Agus Salim",
+   "side": "left",
+   "drivingTowardsSquareHeading": 358,
+   "importance": 4,
+   "ground": [
+    97,
+    83
+   ],
+   "front": "east side (88 degrees) faces Jalan KH. Agus Salim, road centre 73 m from the middle of the plot",
+   "seenFrom": "yellow wall along Agus Salim, 120 m",
+   "shape": "two-storey classrooms around a yard, iron gate, flagpole, wall with painted slogans",
+   "colours": "yellow, blue doors",
+   "hours": "06.45 and 15.00 traffic knot, ice sellers at the gate",
+   "joke": "slogan about discipline, spelled wrong",
+   "play": "lunch-box and ojek jobs; pupils stay out of all crime",
+   "sure": "sure",
+   "metresFromSquare": [
+    186,
+    858
+   ],
+   "heightAboveSquare": 24,
+   "nearestStreet": "north, 51 m",
+   "source": "open map"
+  },
+  {
+   "id": "museum-kerokan",
+   "name": "Museum Masuk Angin",
+   "inspiredBy": "body museum shaped like a sitting giant, and the oldest theme park beside it",
+   "lon": 112.523814,
+   "lat": -7.883707,
+   "road": "Jalan Kartika",
+   "side": "right",
+   "drivingTowardsSquareHeading": 26,
+   "importance": 4,
+   "ground": [
+    70,
+    60
+   ],
+   "front": "north-west side (301 degrees) faces Jalan Kartika, road centre 25 m from the middle of the plot",
+   "seenFrom": "the giant back over the roofs from the twin road and from the lane, 500 m",
+   "shape": "sitting man of 24 m with bent back, head on his knees; red coin stripes down his back, door in the foot, balm jar as ticket box",
+   "colours": "skin brown, red stripes, green jar",
+   "hours": "08.30 to 16.30",
+   "joke": "he caught cold in 2001 and nobody finished the coin rub",
+   "play": "run up the stairs inside, climb out at the ear, chase on the back",
+   "sure": "sure position; the sitting giant outside is from memory, not checked",
+   "metresFromSquare": [
+    -219,
+    1383
+   ],
+   "heightAboveSquare": 69,
+   "nearestStreet": "west, 14 m",
+   "source": "open map"
+  },
+  {
+   "id": "makam-pattimura",
+   "name": "Makam Pinggir Kutha",
+   "inspiredBy": "old cemeteries along the first 400 m of Pattimura",
+   "lon": 112.541289,
+   "lat": -7.887976,
+   "road": "Jalan Pattimura",
+   "side": "left",
+   "drivingTowardsSquareHeading": 313,
+   "importance": 4,
+   "ground": [
+    420,
+    280
+   ],
+   "front": "north-east side (46 degrees) faces Jalan Pattimura, road centre 225 m from the middle of the plot",
+   "seenFrom": "open green on the left with frangipani trees, 300 m",
+   "shape": "stones on a gentle slope, frangipani, low wall",
+   "colours": "green, grey",
+   "hours": "day",
+   "joke": "none, quiet place",
+   "play": "quiet place; the free view to Panderman opens here",
+   "sure": "sure",
+   "metresFromSquare": [
+    1708,
+    1855
+   ],
+   "heightAboveSquare": -55,
+   "nearestStreet": "east, 76 m",
+   "source": "open map"
+  },
+  {
+   "id": "masjid-putih",
+   "name": "Masjid Putih",
+   "inspiredBy": "white mosque where the road splits",
+   "lon": 112.539811,
+   "lat": -7.88406,
+   "road": "Jalan Pattimura",
+   "side": "left",
+   "drivingTowardsSquareHeading": 312,
+   "importance": 4,
+   "ground": [
+    35,
+    35
+   ],
+   "front": "north-east side (42 degrees) faces Jalan Pattimura, road centre 26 m from the middle of the plot",
+   "seenFrom": "where Pattimura splits in two levels, 150 m",
+   "shape": "white cube hall, white dome with crescent, one minaret, right on the kerb",
+   "colours": "all white",
+   "hours": "five times a day",
+   "joke": "none, quiet place",
+   "play": "quiet place; \"the split at the white mosque\"",
+   "sure": "sure",
+   "metresFromSquare": [
+    1545,
+    1422
+   ],
+   "heightAboveSquare": -56,
+   "nearestStreet": "north-east, 26 m",
+   "source": "open map"
+  },
+  {
+   "id": "terminal-wetan",
+   "name": "Terminal Wetan, spoken \"Lapangan Bis\"",
+   "inspiredBy": "bus terminal opposite the market, too large for what is left",
+   "lon": 112.532946,
+   "lat": -7.882043,
+   "road": "Jalan Dewi Sartika",
+   "side": "right",
+   "drivingTowardsSquareHeading": 256,
+   "importance": 4,
+   "ground": [
+    107,
+    100
+   ],
+   "front": "south side (166 degrees) faces Jalan Dewi Sartika, road centre 44 m from the middle of the plot",
+   "seenFrom": "blue glass office and steel mast across from the market, 200 m",
+   "shape": "office of blue glass, slim lattice mast, canopy with eight lanes, row of shops",
+   "colours": "blue glass, grey concrete, orange minibuses in line",
+   "hours": "05.00 first bus, 20 minutes between buses, empty at night",
+   "joke": "two of eight lanes used; children fly kites from lane five",
+   "play": "minibus, informants, practise slides",
+   "sure": "sure",
+   "metresFromSquare": [
+    788,
+    1199
+   ],
+   "heightAboveSquare": -10,
+   "nearestStreet": "east, 19 m",
+   "source": "open map"
+  },
+  {
+   "id": "mal-lumayan",
+   "name": "Mal Lumayan",
+   "inspiredBy": "the only mall, at the traffic light where Diponegoro starts",
+   "lon": 112.53476,
+   "lat": -7.878715,
+   "road": "Jalan Diponegoro",
+   "side": "right",
+   "drivingTowardsSquareHeading": 315,
+   "importance": 4,
+   "ground": [
+    151,
+    120
+   ],
+   "front": "south-west side (225 degrees) faces Jalan Diponegoro, road centre 50 m from the middle of the plot",
+   "seenFrom": "the light at Imam Bonjol, 300 m; car ramp from behind",
+   "shape": "four floors, curved glass corner, parking deck and spiral ramp",
+   "colours": "blue-grey glass, orange band, three letters dark",
+   "hours": "10.00 to 21.30",
+   "joke": "escalators go up only",
+   "play": "phones, clothes, arcade, ramp chase",
+   "sure": "sure",
+   "metresFromSquare": [
+    988,
+    831
+   ],
+   "heightAboveSquare": -26,
+   "nearestStreet": "north-east, 33 m",
+   "source": "open map"
+  },
+  {
+   "id": "hotel-wit",
+   "name": "Hotel Wit Palsu",
+   "inspiredBy": "hotel built like a giant tree beside the zoo",
+   "lon": 112.529337,
+   "lat": -7.888663,
+   "road": "Jalan Raya Oro-Oro Ombo",
+   "side": "left",
+   "drivingTowardsSquareHeading": 320,
+   "importance": 4,
+   "ground": [
+    60,
+    50
+   ],
+   "front": "north-east side (50 degrees) faces Jalan Raya Oro-Oro Ombo, road centre 169 m from the middle of the plot",
+   "seenFrom": "the crown over the road, 600 m, first thing seen when you come from the town",
+   "shape": "six floors inside a stack of brown concrete trunks with a ragged top, round windows, roots at the entrance",
+   "colours": "brown bark, green crown",
+   "hours": "lamps in the crown from 18.00",
+   "joke": "a real tree was cut down for it. There is a plaque",
+   "play": "climb the roots, room as base",
+   "sure": "sure",
+   "metresFromSquare": [
+    390,
+    1931
+   ],
+   "heightAboveSquare": 39,
+   "nearestStreet": "south-east, 26 m",
+   "source": "open map"
+  },
+  {
+   "id": "pakan-oli-rujak",
+   "name": "Pakan Burung, Oli, dan Rujak",
+   "inspiredBy": "the long row of odd shops on the middle of Brantas",
+   "lon": 112.525936,
+   "lat": -7.866334,
+   "road": "Jalan Brantas",
+   "side": "left",
+   "drivingTowardsSquareHeading": 210,
+   "importance": 4,
+   "ground": [
+    14,
+    16
+   ],
+   "front": "north-west side (300 degrees) faces Jalan Brantas, road centre 14 m from the middle of the plot",
+   "seenFrom": "songbirds from 40 m, smell of oil and fried shallots",
+   "shape": "one of twenty narrow shops: cages hang outside, oil cans, mortar",
+   "colours": "turquoise wall, yellow cages",
+   "hours": "07.00 to 20.00",
+   "joke": "one cashier, one price list, never mix the bags",
+   "play": "sell stolen parts, buy bird feed, rawon next door",
+   "sure": "sure",
+   "metresFromSquare": [
+    15,
+    -538
+   ],
+   "heightAboveSquare": -21,
+   "nearestStreet": "north-west, 14 m",
+   "source": "open map"
+  },
+  {
+   "id": "jembatan-turu",
+   "name": "Jembatan Kali Turu",
+   "inspiredBy": "the bridge at the lowest point between the town and the north",
+   "lon": 112.526779,
+   "lat": -7.864553,
+   "road": "Jalan Brantas",
+   "side": "on the road",
+   "drivingTowardsSquareHeading": 192,
+   "importance": 4,
+   "ground": [
+    24,
+    12
+   ],
+   "front": "spans or stands on the road",
+   "seenFrom": "end of the drop between two walls, 100 m; the engine tells you: down, bridge, up",
+   "shape": "short bridge, railing in yellow and black, stone walls on both sides, plant nursery under it, bougainvillea",
+   "colours": "yellow and black, red flowers",
+   "hours": "cold air at night",
+   "joke": "\"PELAN, SUNGAINYA TIDUR\"",
+   "play": "jump to the stream path, hide below",
+   "sure": "sure",
+   "metresFromSquare": [
+    108,
+    -735
+   ],
+   "heightAboveSquare": -24,
+   "nearestStreet": "west, 3 m",
+   "source": "docs/peta-besar/kenal/rute-utama.md"
+  },
+  {
+   "id": "omah-krisan",
+   "name": "Omah Krisan Ora Turu",
+   "inspiredBy": "plastic greenhouses with chrysanthemums, lit at night so that they do not flower too early",
+   "lon": 112.524077,
+   "lat": -7.843345,
+   "road": "Jalan Bukit Berbunga",
+   "side": "right",
+   "drivingTowardsSquareHeading": 180,
+   "importance": 4,
+   "ground": [
+    120,
+    90
+   ],
+   "front": "east side (90 degrees) faces Jalan Bukit Berbunga, road centre 457 m from the middle of the plot",
+   "seenFrom": "at night a yellow glow behind the houses, 800 m, also from the twin road; by day white plastic roofs in steps",
+   "shape": "ten long arched plastic houses on terraces, rows of bulbs inside, wooden door, buckets",
+   "colours": "milky white, warm yellow at night, white and yellow flowers",
+   "hours": "lamps 22.00 to 02.00, cutting 05.00 to 08.00",
+   "joke": "sign at the door: \"SSST, KEMBANGNYA LEMBUR\"",
+   "play": "cut at dawn, hide inside, switch the lamps off and ruin a rival",
+   "sure": "sure for the crop and the greenhouses, the lamps are the usual way to grow it",
+   "metresFromSquare": [
+    -190,
+    -3080
+   ],
+   "heightAboveSquare": 57,
+   "nearestStreet": "west, 16 m",
+   "source": "open map; https://jim.unisma.ac.id/index.php/SEAGRI/article/download/2090/1993"
+  },
+  {
+   "id": "ladang-sawi",
+   "name": "Ladang Sawi Baris",
+   "inspiredBy": "vegetable terraces of Sumberejo above the Patih crossing",
+   "lon": 112.511653,
+   "lat": -7.861704,
+   "road": "Jalan Indragiri",
+   "side": "left",
+   "drivingTowardsSquareHeading": 189,
+   "importance": 4,
+   "ground": [
+    260,
+    220
+   ],
+   "front": "west side (279 degrees) faces Jalan Indragiri, road centre 67 m from the middle of the plot",
+   "seenFrom": "open on both sides once the houses stop, town below, Gunung Banyak on the side",
+   "shape": "rows of mustard greens, lettuce and spring onions, bamboo sprinkler pipes, huts",
+   "colours": "three greens in stripes",
+   "hours": "sprinklers 06.00 and 16.00, sellers load at 14.00",
+   "joke": "lettuce for Rp1.000 a kilo; the bag costs more, so buyers get lettuce with every bag",
+   "play": "sprinkler cover, load vegetables",
+   "sure": "sure crop (studies), exact field likely",
+   "metresFromSquare": [
+    -1560,
+    -1050
+   ],
+   "heightAboveSquare": 20,
+   "nearestStreet": "west, 30 m",
+   "source": "https://ejournal.uniska-kediri.ac.id/index.php/agribisnis/article/view/2963; https://jatimtimes.com/baca/353498/20260123/122100/privacy"
+  },
+  {
+   "id": "noni-cakruk",
+   "name": "Putri Tetep Senyum",
+   "inspiredBy": "statues of women in wide pink dresses on the small island where Oro-Oro Ombo begins",
+   "lon": 112.530334,
+   "lat": -7.886167,
+   "road": "Jalan Raya Oro-Oro Ombo",
+   "side": "island in the fork",
+   "drivingTowardsSquareHeading": 348,
+   "importance": 4,
+   "ground": [
+    12,
+    10
+   ],
+   "front": "statues look north, to the cars that come from the town",
+   "seenFrom": "100 m, in the bend, opposite a high wall with hanging plants",
+   "shape": "three concrete women with wide skirts and white caps around a tower of wire flowers, signpost with nine theme parks on it",
+   "colours": "pink, white, faded",
+   "hours": "always; children climb them",
+   "joke": "they have smiled since the opening and one has lost her hand waving",
+   "play": "corner for directions: \"right at the princess\"",
+   "sure": "sure (photo)",
+   "metresFromSquare": [
+    500,
+    1655
+   ],
+   "heightAboveSquare": 29,
+   "nearestStreet": "east, 0 m",
+   "source": "street photo, looked at only"
+  },
+  {
+   "id": "terowongan-trembesi",
+   "name": "Lorong Trembesi",
+   "inspiredBy": "tunnel of old rain trees in front of the night fair",
+   "lon": 112.53378,
+   "lat": -7.895528,
+   "road": "Jalan Raya Oro-Oro Ombo",
+   "side": "both, trunks on the left",
+   "drivingTowardsSquareHeading": 338,
+   "importance": 4,
+   "ground": [
+    380,
+    20
+   ],
+   "front": "trunks stand on the west kerb, crowns over both lanes",
+   "seenFrom": "you drive from sun into green dark, 380 m; lamps over the road at night",
+   "shape": "very thick trunks on the west side, crowns over both lanes, strings of lamps, blue and white kerb",
+   "colours": "dark green, warm lamps",
+   "hours": "always; lamps from 18.00",
+   "joke": "each trunk has a number and an owner who wants parking money",
+   "play": "race under the lamps, shade for followers",
+   "sure": "sure (photo)",
+   "metresFromSquare": [
+    880,
+    2690
+   ],
+   "heightAboveSquare": 26,
+   "nearestStreet": "east, 1 m",
+   "source": "street photo, looked at only"
+  },
+  {
+   "id": "masjid-kembar",
+   "name": "Masjid Menara Kembar",
+   "inspiredBy": "pale green mosque with two towers at the crossing of Sumberejo, straight ahead at the end of the lane",
+   "lon": 112.510674,
+   "lat": -7.860547,
+   "road": "Jalan Indragiri",
+   "side": "right",
+   "drivingTowardsSquareHeading": 186,
+   "importance": 4,
+   "ground": [
+    40,
+    40
+   ],
+   "front": "east side (96 degrees) faces Jalan Indragiri, road centre 54 m from the middle of the plot",
+   "seenFrom": "250 m, exactly in the axis of the lane, hills behind it",
+   "shape": "two storeys with a row of columns, green dome with crescent between two six-sided towers with pointed roofs",
+   "colours": "pale green and white, dark green dome",
+   "hours": "five times a day",
+   "joke": "none, quiet place",
+   "play": "quiet place; the crossing of the village",
+   "sure": "sure (photo), position to 20 m",
+   "metresFromSquare": [
+    -1668,
+    -1178
+   ],
+   "heightAboveSquare": 24,
+   "nearestStreet": "south, 23 m",
+   "source": "street photo, looked at only"
+  },
+  {
+   "id": "plaza-lawas",
+   "name": "Plaza Steenberg (exists)",
+   "inspiredBy": "first shopping centre of the town, half empty",
+   "lon": 112.527215,
+   "lat": -7.870015,
+   "road": "Jalan Semeru",
+   "side": "right",
+   "drivingTowardsSquareHeading": 192,
+   "importance": 3,
+   "ground": [
+    55,
+    30
+   ],
+   "front": "east side (102 degrees) faces Jalan Semeru, road centre 57 m from the middle of the plot",
+   "seenFrom": "north side of the square",
+   "shape": "three-storey box with rounded corner, blind upper windows, old escalator",
+   "colours": "faded cream and blue",
+   "hours": "ground floor 09.00 to 21.00",
+   "joke": "one escalator used as stairs",
+   "play": "as built",
+   "sure": "sure",
+   "metresFromSquare": [
+    156,
+    -131
+   ],
+   "heightAboveSquare": -3,
+   "nearestStreet": "west, 43 m",
+   "source": "open map"
+  },
+  {
+   "id": "serba-hampir",
+   "name": "Toko Serba Hampir (\"hampir ada\")",
+   "inspiredBy": "low old building with a curved front on the north-west corner of the bank crossing",
+   "lon": 112.523995,
+   "lat": -7.86988,
+   "road": "Jalan Panglima Sudirman",
+   "side": "left",
+   "drivingTowardsSquareHeading": 107,
+   "importance": 3,
+   "ground": [
+    23,
+    21
+   ],
+   "front": "south side (197 degrees) faces Jalan Panglima Sudirman, road centre 18 m from the middle of the plot",
+   "seenFrom": "the crossing, 80 m",
+   "shape": "one storey, front bent round the corner, hipped tile roof, wooden folding doors",
+   "colours": "cream wall, dark red tiles, brown doors",
+   "hours": "08.00 to 17.00",
+   "joke": "asks what you need, then says \"almost\"",
+   "play": "buy things that almost fit",
+   "sure": "sure shape, use unknown",
+   "metresFromSquare": [
+    -199,
+    -146
+   ],
+   "heightAboveSquare": 4,
+   "nearestStreet": "east, 18 m",
+   "source": "open map; docs/peta-besar/kenal/rute-utama.md"
+  },
+  {
+   "id": "griya-lapak",
+   "name": "Griya Lapak Tertata, spoken \"Gedung Kosong\"",
+   "inspiredBy": "hall built for the street sellers, never filled",
+   "lon": 112.524639,
+   "lat": -7.872041,
+   "road": "Jalan RA. Kartini",
+   "side": "right",
+   "drivingTowardsSquareHeading": 78,
+   "importance": 3,
+   "ground": [
+    68,
+    67
+   ],
+   "front": "north side (348 degrees) faces Jalan RA. Kartini, road centre 82 m from the middle of the plot",
+   "seenFrom": "Kartini and the hospital corner, 100 m",
+   "shape": "two storeys round an open yard, wide ramps, 80 numbered stalls",
+   "colours": "cream concrete, orange stair towers",
+   "hours": "dark after 17.00, while the street in front is full",
+   "joke": "opening hours for sellers who all stand 200 m away",
+   "play": "hide, first base, card games upstairs",
+   "sure": "sure",
+   "metresFromSquare": [
+    -128,
+    93
+   ],
+   "heightAboveSquare": 9,
+   "nearestStreet": "north, 37 m",
+   "source": "open map; docs/peta-besar/rencana.json"
+  },
+  {
+   "id": "pasar-sore",
+   "name": "Pasar Sore Telat",
+   "inspiredBy": "afternoon food market behind the police post",
+   "lon": 112.52405,
+   "lat": -7.871218,
+   "road": "Jalan Jendral Ahmad Yani",
+   "side": "right",
+   "drivingTowardsSquareHeading": 20,
+   "importance": 3,
+   "ground": [
+    30,
+    14
+   ],
+   "front": "west side (290 degrees) faces Jalan Jendral Ahmad Yani, road centre 38 m from the middle of the plot",
+   "seenFrom": "smell and smoke from the hospital corner, 60 m",
+   "shape": "row of carts under orange plastic sheets, charcoal smoke, low stools",
+   "colours": "orange and blue sheets",
+   "hours": "15.00 to 21.00",
+   "joke": "opens in the morning, so people know it is late",
+   "play": "cheap food, pickpocket, meet",
+   "sure": "sure",
+   "metresFromSquare": [
+    -193,
+    2
+   ],
+   "heightAboveSquare": 9,
+   "nearestStreet": "east, 18 m",
+   "source": "open map"
+  },
+  {
+   "id": "rs-sabar",
+   "name": "RS Sabar Waras",
+   "inspiredBy": "the old lung hospital, now the general hospital, in a garden",
+   "lon": 112.523025,
+   "lat": -7.871969,
+   "road": "Jalan Jendral Ahmad Yani",
+   "side": "left",
+   "drivingTowardsSquareHeading": 29,
+   "importance": 3,
+   "ground": [
+    120,
+    90
+   ],
+   "front": "south-east side (119 degrees) faces Jalan Jendral Ahmad Yani, road centre 30 m from the middle of the plot",
+   "seenFrom": "long white wall and high trees on the left for 120 m going up to the bank",
+   "shape": "long one-storey pavilions with deep verandas, a new four-storey block behind, ambulance gate, big old trees in front",
+   "colours": "white walls, green window frames, red-brown tiles",
+   "hours": "always; porridge carts 05.00 to 09.00",
+   "joke": "queue number 214, now serving 9. Porridge stall in front: Bubur Tunggu Giliran",
+   "play": "wake up here after fainting in the centre, hospital errands, visit",
+   "sure": "sure position and trees; building details likely",
+   "metresFromSquare": [
+    -306,
+    85
+   ],
+   "heightAboveSquare": 15,
+   "nearestStreet": "north, 9 m",
+   "source": "open map"
+  },
+  {
+   "id": "gereja-lereng",
+   "name": "Gereja Lereng",
+   "inspiredBy": "the catholic church 170 m south of the road, with its own lane and gate",
+   "lon": 112.51762,
+   "lat": -7.869834,
+   "road": "Jalan Ridwan",
+   "side": "left",
+   "drivingTowardsSquareHeading": 96,
+   "importance": 3,
+   "ground": [
+    159,
+    89
+   ],
+   "front": "south side (186 degrees) faces Jalan Ridwan, road centre 45 m from the middle of the plot",
+   "seenFrom": "the slim tower through the trees from the main road, 250 m",
+   "shape": "broad low church with a fan-shaped roof, slim open tower with a cross, tree avenue and stone gate",
+   "colours": "white, grey stone, brown roof",
+   "hours": "Sunday morning cars along both sides of the road",
+   "joke": "none, quiet place",
+   "play": "quiet place",
+   "sure": "sure position, lane and gate; building details likely",
+   "metresFromSquare": [
+    -902,
+    -151
+   ],
+   "heightAboveSquare": 27,
+   "nearestStreet": "east, 29 m",
+   "source": "open map"
+  },
+  {
+   "id": "pom-kali",
+   "name": "Pom Sisa Setengah",
+   "inspiredBy": "petrol station beside a small stream on the west road",
+   "lon": 112.518554,
+   "lat": -7.868188,
+   "road": "Jalan Panglima Sudirman",
+   "side": "left",
+   "drivingTowardsSquareHeading": 106,
+   "importance": 3,
+   "ground": [
+    45,
+    35
+   ],
+   "front": "south side (196 degrees) faces Jalan Panglima Sudirman, road centre 34 m from the middle of the plot",
+   "seenFrom": "canopy, 200 m; at night the brightest thing on the road",
+   "shape": "flat canopy on four posts, small shop, stream in a stone channel beside it",
+   "colours": "red and white of our own, grey floor",
+   "hours": "24 hours; queue at 07.00",
+   "joke": "\"MULAI DARI NOL, YA\" and the display starts at two",
+   "play": "fuel, air, toilet as meeting point",
+   "sure": "sure",
+   "metresFromSquare": [
+    -799,
+    -333
+   ],
+   "heightAboveSquare": 15,
+   "nearestStreet": "west, 1 m",
+   "source": "open map"
+  },
+  {
+   "id": "rumah-dinas",
+   "name": "Rumah Dinas Lampu Nyala",
+   "inspiredBy": "official home of the mayor in an old villa",
+   "lon": 112.516895,
+   "lat": -7.867637,
+   "road": "Jalan Panglima Sudirman",
+   "side": "left",
+   "drivingTowardsSquareHeading": 106,
+   "importance": 3,
+   "ground": [
+    60,
+    60
+   ],
+   "front": "south side (196 degrees) faces Jalan Panglima Sudirman, road centre 41 m from the middle of the plot",
+   "seenFrom": "where the road splits into two; white villa behind a lawn, 150 m",
+   "shape": "villa with a high hipped roof, round porch, circular drive, flagpole, guard box",
+   "colours": "white, dark green shutters, red tiles",
+   "hours": "guard always, black cars on Monday",
+   "joke": "every lamp burns, nobody has ever been seen inside",
+   "play": "follow a car home, night break-in, protest in front of the gate",
+   "sure": "sure position; building details likely",
+   "metresFromSquare": [
+    -982,
+    -394
+   ],
+   "heightAboveSquare": 25,
+   "nearestStreet": "south, 22 m",
+   "source": "open map"
+  },
+  {
+   "id": "kantor-pos",
+   "name": "Kantor Pos Nyusul",
+   "inspiredBy": "the old post office on the main road",
+   "lon": 112.51538,
+   "lat": -7.867809,
+   "road": "Jalan Panglima Besar Sudirman",
+   "side": "right",
+   "drivingTowardsSquareHeading": 104,
+   "importance": 3,
+   "ground": [
+    30,
+    30
+   ],
+   "front": "north side (14 degrees) faces Jalan Panglima Besar Sudirman, road centre 17 m from the middle of the plot",
+   "seenFrom": "orange box and flag, 100 m",
+   "shape": "one-storey old building with a small gable and a wide counter window, a tiny colonial transformer house used to stand in front",
+   "colours": "cream, orange band",
+   "hours": "08.00 to 15.00",
+   "joke": "letters arrive, only after you moved",
+   "play": "parcel jobs",
+   "sure": "sure",
+   "metresFromSquare": [
+    -1149,
+    -375
+   ],
+   "heightAboveSquare": 30,
+   "nearestStreet": "north, 17 m",
+   "source": "open map"
+  },
+  {
+   "id": "pasar-sumuk",
+   "name": "Pasar Sumuk",
+   "inspiredBy": "holiday market beside the bath, emptier since about 2015",
+   "lon": 112.493044,
+   "lat": -7.866497,
+   "road": "Jalan Raya Songgoriti (no name on the open map)",
+   "side": "right",
+   "drivingTowardsSquareHeading": 32,
+   "importance": 3,
+   "ground": [
+    90,
+    30
+   ],
+   "front": "north-west side (302 degrees) faces Jalan Raya Songgoriti (no name on the open map), road centre 9 m from the middle of the plot",
+   "seenFrom": "inside the valley, 100 m: one long low wall of closed shutters under the green slope",
+   "shape": "one long low building with a high concrete edge, thirty wooden shutters, broken awnings, stone gutter; two shops open with toys and sandals hanging out",
+   "colours": "brown and blue shutters, grey concrete with moss",
+   "hours": "05.00 to 17.00, more at weekends",
+   "joke": "a stall sells souvenirs of other towns, left over",
+   "play": "disguise, shutters to hide goods",
+   "sure": "sure (photo)",
+   "metresFromSquare": [
+    -3612,
+    -520
+   ],
+   "heightAboveSquare": 95,
+   "nearestStreet": "north-west, 9 m",
+   "source": "open map; https://www.detik.com/jatim/wisata/d-6529993/dulu-dijubeli-wisatawan-kini-pasar-wisata-songgoriti-sepi-pembeli/amp"
+  },
+  {
+   "id": "candi-lembah",
+   "name": "Candi Lembah",
+   "inspiredBy": "the small temple ruin of the 9th century between the hotel buildings",
+   "lon": 112.492609,
+   "lat": -7.865864,
+   "road": "Jalan Raya Songgoriti (no name on the open map)",
+   "side": "right",
+   "drivingTowardsSquareHeading": 101,
+   "importance": 3,
+   "ground": [
+    22,
+    22
+   ],
+   "front": "north side (11 degrees) faces Jalan Raya Songgoriti (no name on the open map), road centre 18 m from the middle of the plot",
+   "seenFrom": "only on foot, 30 m",
+   "shape": "square stack of dark andesite, broken top, low fence, a sign",
+   "colours": "dark grey stone with moss",
+   "hours": "day; people pray here on certain nights",
+   "joke": "none, quiet place",
+   "play": "quiet place, no loot",
+   "sure": "likely position (about 60 m)",
+   "metresFromSquare": [
+    -3660,
+    -590
+   ],
+   "heightAboveSquare": 105,
+   "nearestStreet": "north, 18 m",
+   "source": "https://www.lonelyplanet.com/indonesia/batu/attractions/songgoriti/a/poi-sig/1219618/1318626"
+  },
+  {
+   "id": "pom-tanjakan",
+   "name": "Pom Terakhir Katanya",
+   "inspiredBy": "the last petrol station before the climb",
+   "lon": 112.502068,
+   "lat": -7.864517,
+   "road": "Jalan Trunojoyo",
+   "side": "left",
+   "drivingTowardsSquareHeading": 100,
+   "importance": 3,
+   "ground": [
+    50,
+    35
+   ],
+   "front": "south side (190 degrees) faces Jalan Trunojoyo, road centre 25 m from the middle of the plot",
+   "seenFrom": "150 m, at the foot of the slope",
+   "shape": "small canopy, tyre pump, row of water jugs for boiling radiators",
+   "colours": "red and white of our own",
+   "hours": "05.00 to 22.00",
+   "joke": "\"POM TERAKHIR\". The next one is 6 km on and says the same",
+   "play": "fuel, water for hot brakes",
+   "sure": "sure",
+   "metresFromSquare": [
+    -2617,
+    -739
+   ],
+   "heightAboveSquare": 83,
+   "nearestStreet": "west, 3 m",
+   "source": "open map"
+  },
+  {
+   "id": "portal-penyok",
+   "name": "Portal Penyok",
+   "inspiredBy": "steep short cut to the pass, closed to cars",
+   "lon": 112.495874,
+   "lat": -7.861795,
+   "road": "Jalan Rajek Wesi",
+   "side": "left",
+   "drivingTowardsSquareHeading": 123,
+   "importance": 3,
+   "ground": [
+    12,
+    6
+   ],
+   "front": "south-west side (213 degrees) faces Jalan Rajek Wesi, road centre 5 m from the middle of the plot",
+   "seenFrom": "80 m, by the bent bar",
+   "shape": "height bar bent like a smile, three concrete blocks, one gap for a scooter",
+   "colours": "yellow and black",
+   "hours": "volunteers in a hut at weekends",
+   "joke": "\"DITUTUP SEMENTARA\" with three generations of paint",
+   "play": "forbidden road, one slope of 20 percent, police stop here",
+   "sure": "sure road, gate position to 200 m",
+   "metresFromSquare": [
+    -3300,
+    -1040
+   ],
+   "heightAboveSquare": 110,
+   "nearestStreet": "south-west, 5 m",
+   "source": "open map; docs/peta-besar/rencana.json"
+  },
+  {
+   "id": "biara-hasanuddin",
+   "name": "Jalan Sepi Ayam Jantan",
+   "inspiredBy": "row of convents and prayer houses along Hasanuddin",
+   "lon": 112.509939,
+   "lat": -7.870513,
+   "road": "Jalan Hasanuddin",
+   "side": "left",
+   "drivingTowardsSquareHeading": 356,
+   "importance": 3,
+   "ground": [
+    90,
+    90
+   ],
+   "front": "east side (86 degrees) faces Jalan Hasanuddin, road centre 43 m from the middle of the plot",
+   "seenFrom": "200 m of hedge and wall, very quiet",
+   "shape": "long low houses with steep tile roofs in large gardens, one small chapel",
+   "colours": "white, dark wood, clipped hedges",
+   "hours": "bell at five, morning and evening",
+   "joke": "none, quiet place",
+   "play": "quiet stretch: sound goes down, horn feels rude",
+   "sure": "sure",
+   "metresFromSquare": [
+    -1749,
+    -76
+   ],
+   "heightAboveSquare": 61,
+   "nearestStreet": "north, 13 m",
+   "source": "open map"
+  },
+  {
+   "id": "menara-susu",
+   "name": "Menara Susu",
+   "inspiredBy": "milk depot of the dairy hamlet on the way to Panderman",
+   "lon": 112.500934,
+   "lat": -7.886032,
+   "road": "Jalan Cempaka",
+   "side": "right",
+   "drivingTowardsSquareHeading": 38,
+   "importance": 3,
+   "ground": [
+    30,
+    30
+   ],
+   "front": "north-west side (308 degrees) faces Jalan Cempaka, road centre 26 m from the middle of the plot",
+   "seenFrom": "white tank over the roofs, 400 m; the smell of cows 300 m before",
+   "shape": "steel tank on legs, weighing shed, cans on handcarts, cow sheds behind every second house",
+   "colours": "white tank with a crooked smile, blue drums",
+   "hours": "04.30 to 06.00 and 15.00 to 16.30",
+   "joke": "the milk is honest, the scale is on holiday",
+   "play": "milk run twice a day, density test",
+   "sure": "sure hamlet, tank is ours",
+   "metresFromSquare": [
+    -2742,
+    1640
+   ],
+   "heightAboveSquare": 361,
+   "nearestStreet": "west, 14 m",
+   "source": "open map; docs/peta-besar/rencana.json"
+  },
+  {
+   "id": "pos-caping",
+   "name": "Pos Caping",
+   "inspiredBy": "start of the walk to the top, motorbike parking and tickets",
+   "lon": 112.497071,
+   "lat": -7.889333,
+   "road": "Jalan Cempaka",
+   "side": "right",
+   "drivingTowardsSquareHeading": 99,
+   "importance": 3,
+   "ground": [
+    60,
+    40
+   ],
+   "front": "north-east side (23 degrees) faces Jalan Cempaka, road centre 273 m from the middle of the plot",
+   "seenFrom": "end of the road, lamps at 02.00",
+   "shape": "wooden gate, bamboo shelters, scooters under a roof of zinc, stalls with instant noodles",
+   "colours": "brown wood, green tarps",
+   "hours": "busy from Friday night to Sunday, 01.00 walkers for sunrise",
+   "joke": "a board lists what to bring; the first item is \"niat\"",
+   "play": "start of the climb on foot, torch job, lost walkers",
+   "sure": "sure",
+   "metresFromSquare": [
+    -3168,
+    2005
+   ],
+   "heightAboveSquare": 455,
+   "nearestStreet": "north, 112 m",
+   "source": "open map"
+  },
+  {
+   "id": "taman-hutan",
+   "name": "Alas Cilik",
+   "inspiredBy": "town wood between stadium and twin road, with a reading house",
+   "lon": 112.525065,
+   "lat": -7.878788,
+   "road": "Jalan Sultan Agung",
+   "side": "right",
+   "drivingTowardsSquareHeading": 283,
+   "importance": 3,
+   "ground": [
+    106,
+    135
+   ],
+   "front": "south side (193 degrees) faces Jalan Sultan Agung, road centre 69 m from the middle of the plot",
+   "seenFrom": "dark block of high trees on the north side, 200 m",
+   "shape": "tall pines and rain trees, paths, small library house, exercise bars",
+   "colours": "dark green, brown",
+   "hours": "06.00 to 21.00",
+   "joke": "the only place where shade is planned",
+   "play": "hide, meet, sleep on a bench",
+   "sure": "sure",
+   "metresFromSquare": [
+    -81,
+    839
+   ],
+   "heightAboveSquare": 34,
+   "nearestStreet": "west, 44 m",
+   "source": "open map"
+  },
+  {
+   "id": "taman-pinter",
+   "name": "Taman Ngilmu Banter",
+   "inspiredBy": "the first theme park on the slope south of the twin road",
+   "lon": 112.52492,
+   "lat": -7.884187,
+   "road": "Jalan Kartika",
+   "side": "right",
+   "drivingTowardsSquareHeading": 4,
+   "importance": 3,
+   "ground": [
+    328,
+    309
+   ],
+   "front": "west side (283 degrees) faces Jalan Kartika, road centre 158 m from the middle of the plot",
+   "seenFrom": "coaster loop and coloured roofs over the trees, 600 m; screams until 16.30",
+   "shape": "covered queue on the slope, swing ride, small coaster, pool, blue entrance hall with columns",
+   "colours": "blue, yellow, red",
+   "hours": "08.30 to 16.30",
+   "joke": "rides stop for a multiplication test",
+   "play": "staff gate, lost child search, parking scams",
+   "sure": "sure",
+   "metresFromSquare": [
+    -97,
+    1436
+   ],
+   "heightAboveSquare": 59,
+   "nearestStreet": "north, 95 m",
+   "source": "open map",
+   "build": "gate, car park, loop and pointed blue roof in full; the rest as trees and wall"
+  },
+  {
+   "id": "hotel-atas",
+   "name": "Hotel Bintang Setengah",
+   "inspiredBy": "tall hotel on the slope above the parks, seen from all over the town",
+   "lon": 112.520005,
+   "lat": -7.882667,
+   "road": "Jalan Abdul Gani Atas",
+   "side": "left",
+   "drivingTowardsSquareHeading": 7,
+   "importance": 3,
+   "ground": [
+    70,
+    45
+   ],
+   "front": "east side (97 degrees) faces Jalan Abdul Gani Atas, road centre 32 m from the middle of the plot",
+   "seenFrom": "from the square, Brantas and the flower road as the white block under Panderman, 2 km",
+   "shape": "slab with a stepped top and lit sign (height is a guess, ten floors in ours), row of slim cypresses on the opposite kerb, neighbours with high walls of rough stone",
+   "colours": "white, orange night light",
+   "hours": "always",
+   "joke": "half a star, the other half is under repair",
+   "play": "roof viewpoint, luggage job, rooftop chase",
+   "sure": "sure position, height likely",
+   "metresFromSquare": [
+    -639,
+    1268
+   ],
+   "heightAboveSquare": 96,
+   "nearestStreet": "east, 13 m",
+   "source": "open map"
+  },
+  {
+   "id": "pasar-sayur",
+   "name": "Pasar Sayur Lawas",
+   "inspiredBy": "wholesale vegetable yard behind the market whose trucks left",
+   "lon": 112.534007,
+   "lat": -7.883364,
+   "road": "Jalan Dewi Sartika",
+   "side": "right",
+   "drivingTowardsSquareHeading": 169,
+   "importance": 3,
+   "ground": [
+    90,
+    70
+   ],
+   "front": "east side (78 degrees) faces Jalan Dewi Sartika, road centre 101 m from the middle of the plot",
+   "seenFrom": "from the back road, 100 m; smell of cabbage",
+   "shape": "three long tile roofs over truck bays",
+   "colours": "brown tiles, faded town names on posts",
+   "hours": "23.00 to 04.00 one lit corner",
+   "joke": "board with prices of last year",
+   "play": "fights after midnight, hide a truck",
+   "sure": "likely position",
+   "metresFromSquare": [
+    905,
+    1345
+   ],
+   "heightAboveSquare": -11,
+   "nearestStreet": "south, 4 m",
+   "source": "open map; docs/peta-besar/rencana.json",
+   "askUser": true
+  },
+  {
+   "id": "rem-tangan",
+   "name": "Warung Rem Tangan",
+   "inspiredBy": "stall at the top of the 14 percent slope of Dewi Sartika",
+   "lon": 112.534733,
+   "lat": -7.882016,
+   "road": "Jalan Dewi Sartika",
+   "side": "right",
+   "drivingTowardsSquareHeading": 268,
+   "importance": 3,
+   "ground": [
+    8,
+    6
+   ],
+   "front": "south side (178 degrees) faces Jalan Dewi Sartika, road centre 7 m from the middle of the plot",
+   "seenFrom": "stop line of every loaded truck, 80 m",
+   "shape": "bamboo stall with stones for wheels piled in front",
+   "colours": "yellow boards",
+   "hours": "05.00 to 22.00",
+   "joke": "rents out stones by the hour",
+   "play": "push cars for coins, wedge a truck",
+   "sure": "likely, stall is ours",
+   "metresFromSquare": [
+    985,
+    1196
+   ],
+   "heightAboveSquare": -15,
+   "nearestStreet": "south, 2 m",
+   "source": "docs/peta-besar/kenal/rute-utama.md"
+  },
+  {
+   "id": "sawah-wukir",
+   "name": "Sawah Undak Ukir",
+   "inspiredBy": "rice and vegetable terraces of Temas on the lane that locals take around the main road",
+   "lon": 112.541217,
+   "lat": -7.878435,
+   "road": "Jalan Wukir",
+   "side": "both",
+   "drivingTowardsSquareHeading": 327,
+   "importance": 3,
+   "ground": [
+    400,
+    250
+   ],
+   "front": "terraces on both sides of the lane",
+   "seenFrom": "both sides of the lane, Arjuno in front",
+   "shape": "terraces, stream, footpaths, a few new houses",
+   "colours": "light green, brown water",
+   "hours": "ducks at 16.00",
+   "joke": "\"JALAN ALTERNATIF\" sign, which made it the main jam",
+   "play": "short cut, run on dikes",
+   "sure": "likely, crop unknown",
+   "metresFromSquare": [
+    1700,
+    800
+   ],
+   "heightAboveSquare": -69,
+   "nearestStreet": "north-east, 4 m",
+   "source": "open map",
+   "askUser": true
+  },
+  {
+   "id": "oleh-borongan",
+   "name": "Oleh-Oleh Sak Kampung",
+   "inspiredBy": "large souvenir hall for coaches on Diponegoro",
+   "lon": 112.532221,
+   "lat": -7.875876,
+   "road": "Jalan Diponegoro",
+   "side": "right",
+   "drivingTowardsSquareHeading": 315,
+   "importance": 3,
+   "ground": [
+    80,
+    70
+   ],
+   "front": "south-west side (225 degrees) faces Jalan Diponegoro, road centre 67 m from the middle of the plot",
+   "seenFrom": "coaches with hazard lights, 200 m",
+   "shape": "deep hall behind a paved yard, giant tempeh chip bag on the roof",
+   "colours": "yellow and red",
+   "hours": "07.00 to 21.00, coaches 15.00 to 19.00",
+   "joke": "forty flavours, one taste",
+   "play": "shoplift, carry boxes to coaches, guide earns a share",
+   "sure": "sure position; look likely",
+   "metresFromSquare": [
+    708,
+    517
+   ],
+   "heightAboveSquare": -19,
+   "nearestStreet": "south, 15 m",
+   "source": "open map"
+  },
+  {
+   "id": "kastil-basah",
+   "name": "Hotel Kastil Basah",
+   "inspiredBy": "water park hotel with fairy castle towers on Imam Bonjol",
+   "lon": 112.533091,
+   "lat": -7.880316,
+   "road": "Jalan Imam Bonjol Bawah",
+   "side": "right",
+   "drivingTowardsSquareHeading": 75,
+   "importance": 3,
+   "ground": [
+    95,
+    90
+   ],
+   "front": "north side (345 degrees) faces Jalan Imam Bonjol Bawah, road centre 79 m from the middle of the plot",
+   "seenFrom": "coloured towers over the shops on the right going down, 200 m",
+   "shape": "six-storey hotel with four pointed towers, slide tubes from the third floor",
+   "colours": "pink, blue, yellow points",
+   "hours": "09.00 to 17.00 pool",
+   "joke": "the king is the cashier",
+   "play": "slide as escape way",
+   "sure": "sure position, shape likely",
+   "metresFromSquare": [
+    804,
+    1008
+   ],
+   "heightAboveSquare": -13,
+   "nearestStreet": "north, 22 m",
+   "source": "open map"
+  },
+  {
+   "id": "susu-koperasi",
+   "name": "Koperasi Susu Seger",
+   "inspiredBy": "the dairy cooperative that everybody delivered to",
+   "lon": 112.530878,
+   "lat": -7.875179,
+   "road": "Jalan Diponegoro",
+   "side": "right",
+   "drivingTowardsSquareHeading": 319,
+   "importance": 3,
+   "ground": [
+    60,
+    50
+   ],
+   "front": "south-west side (229 degrees) faces Jalan Diponegoro, road centre 8 m from the middle of the plot",
+   "seenFrom": "steel tank wagons at the gate, 80 m",
+   "shape": "two-storey office of the seventies, milk tanks, small shop with cold milk",
+   "colours": "white and blue",
+   "hours": "05.00 to 07.00 wagons",
+   "joke": "the cow on the sign has filed a complaint",
+   "play": "milk run ends here",
+   "sure": "likely, position not on the map",
+   "metresFromSquare": [
+    560,
+    440
+   ],
+   "heightAboveSquare": -12,
+   "nearestStreet": "south-west, 8 m",
+   "source": "own knowledge, ask the user",
+   "askUser": true
+  },
+  {
+   "id": "balai-jembar",
+   "name": "Balai Desa Jembar",
+   "inspiredBy": "village hall of Oro-Oro Ombo",
+   "lon": 112.533554,
+   "lat": -7.894225,
+   "road": "Jalan Raya Oro-Oro Ombo",
+   "side": "right",
+   "drivingTowardsSquareHeading": 339,
+   "importance": 3,
+   "ground": [
+    60,
+    50
+   ],
+   "front": "west side (249 degrees) faces Jalan Raya Oro-Oro Ombo, road centre 29 m from the middle of the plot",
+   "seenFrom": "100 m, wide porch",
+   "shape": "joglo porch, flagpole, garbage cart yard next to it",
+   "colours": "cream, green",
+   "hours": "08.00 to 14.00",
+   "joke": "suggestion box with a padlock and no slot",
+   "play": "village errands",
+   "sure": "sure",
+   "metresFromSquare": [
+    855,
+    2546
+   ],
+   "heightAboveSquare": 24,
+   "nearestStreet": "north, 11 m",
+   "source": "open map"
+  },
+  {
+   "id": "lingkar-angin",
+   "name": "Rest Area Angin dan Trek Blethok",
+   "inspiredBy": "wide and empty western ring road at the foot of Panderman, with view and weekend stalls",
+   "lon": 112.520359,
+   "lat": -7.892769,
+   "road": "Jalan Lingkar Barat (Jalibar)",
+   "side": "left",
+   "drivingTowardsSquareHeading": 73,
+   "importance": 3,
+   "ground": [
+    90,
+    40
+   ],
+   "front": "south side (163 degrees) faces the ring road, road centre 7 m from the middle of the plot",
+   "seenFrom": "1.8 km of dual road with nobody on it; the whole town below on the north side",
+   "shape": "twelve kiosks chained to the ground, gravel lay-by, red earth loop of 750 m with three jumps on the other side",
+   "colours": "red earth, blue sheets, dark forest",
+   "hours": "sunset 16.30 to 18.00, races Saturday 15.00, night races",
+   "joke": "one kiosk has its roof on the next one. Road sign: \"HATI-HATI SEPI\"",
+   "play": "night races, speed trial, sell a hot car, see the town as a whole",
+   "sure": "sure road and view, stalls likely",
+   "metresFromSquare": [
+    -600,
+    2385
+   ],
+   "heightAboveSquare": 158,
+   "nearestStreet": "south, 7 m",
+   "source": "open map; https://jatimtimes.com/baca/257299/20211230/134500/privacy"
+  },
+  {
+   "id": "balai-sidomulyo",
+   "name": "Balai Desa Kembang",
+   "inspiredBy": "village hall of the flower village with red pavement",
+   "lon": 112.528167,
+   "lat": -7.850399,
+   "road": "Jalan Bukit Berbunga",
+   "side": "left",
+   "drivingTowardsSquareHeading": 193,
+   "importance": 3,
+   "ground": [
+    50,
+    45
+   ],
+   "front": "west side (283 degrees) faces Jalan Bukit Berbunga, road centre 29 m from the middle of the plot",
+   "seenFrom": "red pavement on 80 m, 150 m",
+   "shape": "joglo porch, flower tower of pots in front",
+   "colours": "red paving, cream, green",
+   "hours": "08.00 to 14.00, flower parade once a year",
+   "joke": "the hall plants plastic flowers in the dry season",
+   "play": "parade cart, village errands",
+   "sure": "sure",
+   "metresFromSquare": [
+    261,
+    -2300
+   ],
+   "heightAboveSquare": 39,
+   "nearestStreet": "west, 29 m",
+   "source": "open map"
+  },
+  {
+   "id": "pasar-cilik",
+   "name": "Pasar Cilik",
+   "inspiredBy": "tiny morning market in a street of Pesanggrahan where two cars just pass",
+   "lon": 112.510792,
+   "lat": -7.868514,
+   "road": "Jalan Sajid",
+   "side": "on the road",
+   "drivingTowardsSquareHeading": 265,
+   "importance": 3,
+   "ground": [
+    110,
+    14
+   ],
+   "front": "spans or stands on the road",
+   "seenFrom": "smell of coconut pancakes and jamu, 60 m",
+   "shape": "wooden stalls on the north side, shophouses with tables on the south side, pancake man at the east end",
+   "colours": "brown wood, blue tarps",
+   "hours": "05.00 to 10.00, fullest on Sunday",
+   "joke": "the market is small, the gossip is wholesale",
+   "play": "strength food, rumours, chase with fruit in the air",
+   "sure": "sure (western third of Jalan Sajid)",
+   "metresFromSquare": [
+    -1655,
+    -297
+   ],
+   "heightAboveSquare": 52,
+   "nearestStreet": "north, 0 m",
+   "source": "https://mojok.co/terminal/pasar-cilik-pesanggrahan-pasar-kecil-yang-hangat-di-tengah-dinginnya-kota-batu/"
+  },
+  {
+   "id": "cemara-natal",
+   "name": "Cemara Peng-pengan",
+   "inspiredBy": "tall araucaria beside the main road just before it splits in two",
+   "lon": 112.51782,
+   "lat": -7.868487,
+   "road": "Jalan Panglima Sudirman",
+   "side": "right",
+   "drivingTowardsSquareHeading": 106,
+   "importance": 3,
+   "ground": [
+    8,
+    8
+   ],
+   "front": "north side (16 degrees) faces Jalan Panglima Sudirman, road centre 20 m from the middle of the plot",
+   "seenFrom": "600 m along the straight road, the only pointed tree",
+   "shape": "one araucaria of 20 m, branches in flat rings, low kiosk at its foot",
+   "colours": "dark green",
+   "hours": "always",
+   "joke": "the village head hangs lamps in it, every faith takes the credit",
+   "play": "direction: \"after the pointed tree the road splits\"",
+   "sure": "sure (photo)",
+   "metresFromSquare": [
+    -880,
+    -300
+   ],
+   "heightAboveSquare": 19,
+   "nearestStreet": "north, 20 m",
+   "source": "street photo, looked at only"
+  },
+  {
+   "id": "warung-sidak",
+   "name": "Warung Sidak",
+   "inspiredBy": "old eating house on the way up from the market, famous for its black beef soup",
+   "lon": 112.5297002,
+   "lat": -7.8818524,
+   "road": "Jalan KH. Agus Salim",
+   "side": "right",
+   "importance": 5,
+   "ground": [
+    30,
+    26
+   ],
+   "front": "west side faces the one-way road (north), 134 m north of the crossing with Jalan Dewi Sartika",
+   "seenFrom": "driving up from the market, on the right: first the painted side wall, then the black edge with steel letters",
+   "shape": "low white front with a tall edge of black tiles and steel letters, dark timber windows, light blue banner on the roof, red floor inside; the family's two-storey house with layered eaves on the left, snack corner and yellow shop on the right. A surprise inspection every lunch time, always at the same table",
+   "colours": "white, black tiles, steel letters, dark brown wood, oxblood floor",
+   "hours": "07.00 to 17.00, full at lunch and at the weekend",
+   "joke": "sidak = surprise inspection: the officials who check the prices eat here every day",
+   "play": "eat: stamina for a long time; hear what the council is up to",
+   "sure": "sure place, seen in pictures of October 2026",
+   "metresFromSquare": [
+    431,
+    1178
+   ],
+   "source": "Google Maps; Radar Malang; Radar Batu"
+  }
+ ],
+ "small": [
+  {
+   "id": "masjid-supratman",
+   "name": "Masjid Ngarep Sekolah",
+   "inspiredBy": "mosque and school group on the bend of Supratman",
+   "lon": 112.529518,
+   "lat": -7.873461,
+   "road": "Jalan WR. Supratman",
+   "side": "left",
+   "drivingTowardsSquareHeading": 265,
+   "importance": 2,
+   "ground": [
+    106,
+    56
+   ],
+   "front": "north-west side (299 degrees) faces Jalan WR. Supratman, road centre 87 m from the middle of the plot",
+   "seenFrom": "where Diponegoro is pushed left into Supratman, 120 m",
+   "shape": "mosque with a square roof in steps, school yard beside it",
+   "colours": "white and green",
+   "hours": "school traffic knot 06.45 and 13.00",
+   "joke": "none for the mosque",
+   "play": "school traffic job at 06.45",
+   "sure": "sure",
+   "metresFromSquare": [
+    410,
+    250
+   ],
+   "heightAboveSquare": -11,
+   "nearestStreet": "north, 23 m",
+   "source": "open map"
+  },
+  {
+   "id": "rujak-judes",
+   "name": "Rujak Judes",
+   "inspiredBy": "fruit salad seller everyone knows, beside the petrol station",
+   "lon": 112.518699,
+   "lat": -7.868442,
+   "road": "Jalan Panglima Sudirman",
+   "side": "left",
+   "drivingTowardsSquareHeading": 105,
+   "importance": 2,
+   "ground": [
+    8,
+    8
+   ],
+   "front": "south side (195 degrees) faces Jalan Panglima Sudirman, road centre 11 m from the middle of the plot",
+   "seenFrom": "umbrella and parked motorbikes, 50 m",
+   "shape": "cart under a tree, stone mortar, two benches",
+   "colours": "green cart, yellow umbrella",
+   "hours": "10.00 to 16.00, sold out earlier",
+   "joke": "the more politely you order, the spicier it gets",
+   "play": "strength food, gossip",
+   "sure": "sure place, detail likely",
+   "metresFromSquare": [
+    -783,
+    -305
+   ],
+   "heightAboveSquare": 14,
+   "nearestStreet": "south, 11 m",
+   "source": "open map"
+  },
+  {
+   "id": "masjid-balaikota",
+   "name": "Masjid Halaman Kota",
+   "inspiredBy": "mosque on the corner of the town hall",
+   "lon": 112.512161,
+   "lat": -7.866416,
+   "road": "Jalan Panglima Besar Sudirman",
+   "side": "left",
+   "drivingTowardsSquareHeading": 104,
+   "importance": 2,
+   "ground": [
+    45,
+    45
+   ],
+   "front": "south side (194 degrees) faces Jalan Panglima Besar Sudirman, road centre 44 m from the middle of the plot",
+   "seenFrom": "road side, 150 m",
+   "shape": "square hall with a pyramid roof in three layers and one minaret",
+   "colours": "white, dark grey roof",
+   "hours": "Friday noon",
+   "joke": "none, quiet place",
+   "play": "quiet place",
+   "sure": "sure",
+   "metresFromSquare": [
+    -1504,
+    -529
+   ],
+   "heightAboveSquare": 40,
+   "nearestStreet": "north-east, 25 m",
+   "source": "open map"
+  },
+  {
+   "id": "sekolah-ijo",
+   "name": "Madrasah Ngarep Pasar",
+   "inspiredBy": "religious state school just before the market bend",
+   "lon": 112.537925,
+   "lat": -7.882984,
+   "road": "Jalan Pattimura",
+   "side": "left",
+   "drivingTowardsSquareHeading": 311,
+   "importance": 2,
+   "ground": [
+    90,
+    70
+   ],
+   "front": "north-east side (41 degrees) faces Jalan Pattimura, road centre 79 m from the middle of the plot",
+   "seenFrom": "green wall, 80 m",
+   "shape": "three-storey classrooms round a yard",
+   "colours": "green and cream",
+   "hours": "06.30 and 15.00",
+   "joke": "none",
+   "play": "school traffic",
+   "sure": "sure",
+   "metresFromSquare": [
+    1337,
+    1303
+   ],
+   "heightAboveSquare": -41,
+   "nearestStreet": "north, 30 m",
+   "source": "open map"
+  },
+  {
+   "id": "burung-hantu",
+   "name": "Kebun Manuk Melek",
+   "inspiredBy": "bird and eco park below the zoo",
+   "lon": 112.52677,
+   "lat": -7.88766,
+   "road": "Jalan Raya Oro-Oro Ombo",
+   "side": "left",
+   "drivingTowardsSquareHeading": 351,
+   "importance": 2,
+   "ground": [
+    230,
+    220
+   ],
+   "front": "east side (82 degrees) faces Jalan Raya Oro-Oro Ombo, road centre 382 m from the middle of the plot",
+   "seenFrom": "from the slope road only, 300 m",
+   "shape": "entrance like a giant owl, aviary nets on poles",
+   "colours": "brown owl, green nets",
+   "hours": "09.00 to 17.00",
+   "joke": "the owl is awake by day, by contract",
+   "play": "free the birds, feed job",
+   "sure": "sure position, shape likely",
+   "metresFromSquare": [
+    107,
+    1820
+   ],
+   "heightAboveSquare": 61,
+   "nearestStreet": "east, 27 m",
+   "source": "open map"
+  },
+  {
+   "id": "gedung-seni",
+   "name": "Gedung Seni Kosong Tengah",
+   "inspiredBy": "the town art centre",
+   "lon": 112.532502,
+   "lat": -7.890291,
+   "road": "Jalan Raya Oro-Oro Ombo",
+   "side": "right",
+   "drivingTowardsSquareHeading": 315,
+   "importance": 2,
+   "ground": [
+    60,
+    50
+   ],
+   "front": "south-west side (225 degrees) faces Jalan Raya Oro-Oro Ombo, road centre 41 m from the middle of the plot",
+   "seenFrom": "100 m",
+   "shape": "hall with a joglo roof, open stage, empty lawn",
+   "colours": "dark wood, white",
+   "hours": "evening practice of dancers",
+   "joke": "posters of last year",
+   "play": "quiet meeting, dance practice",
+   "sure": "sure",
+   "metresFromSquare": [
+    739,
+    2111
+   ],
+   "heightAboveSquare": 21,
+   "nearestStreet": "south, 30 m",
+   "source": "open map"
+  },
+  {
+   "id": "mal-kembang",
+   "name": "Pasar Kembang Pindahan",
+   "inspiredBy": "new covered flower market away from the road",
+   "lon": 112.519724,
+   "lat": -7.849378,
+   "road": "lane west of Jalan Bukit Berbunga (no name on the open map)",
+   "side": "left",
+   "drivingTowardsSquareHeading": 93,
+   "importance": 2,
+   "ground": [
+    90,
+    70
+   ],
+   "front": "south side (183 degrees) faces lane west of Jalan Bukit Berbunga (no name on the open map), road centre 15 m from the middle of the plot",
+   "seenFrom": "only when you go there",
+   "shape": "three long roofs, coloured fronts, empty parking",
+   "colours": "light green steel",
+   "hours": "08.00 to 16.00",
+   "joke": "moved here for the crowd, the crowd stayed there",
+   "play": "quiet handover place",
+   "sure": "sure position; note: real name of our own fair street in another town is not used",
+   "metresFromSquare": [
+    -670,
+    -2413
+   ],
+   "heightAboveSquare": 25,
+   "nearestStreet": "south, 15 m",
+   "source": "open map"
+  },
+  {
+   "id": "balai-sumberejo",
+   "name": "Balai Desa Sumber Rejeki",
+   "inspiredBy": "village hall and field of Sumberejo",
+   "lon": 112.511916,
+   "lat": -7.858421,
+   "road": "Jalan Indragiri",
+   "side": "left",
+   "drivingTowardsSquareHeading": 105,
+   "importance": 2,
+   "ground": [
+    50,
+    50
+   ],
+   "front": "south side (195 degrees) faces Jalan Indragiri, road centre 49 m from the middle of the plot",
+   "seenFrom": "100 m",
+   "shape": "hall with porch beside a football field",
+   "colours": "cream, blue",
+   "hours": "football 16.00",
+   "joke": "the field slopes, so teams swap at half time and at quarter time",
+   "play": "match, errands",
+   "sure": "sure",
+   "metresFromSquare": [
+    -1531,
+    -1413
+   ],
+   "heightAboveSquare": 27,
+   "nearestStreet": "north-west, 14 m",
+   "source": "open map"
+  },
+  {
+   "id": "pesantren-lereng",
+   "name": "Pondok Lereng",
+   "inspiredBy": "large boarding school on the slope",
+   "lon": 112.508334,
+   "lat": -7.857879,
+   "road": "Jalan Indragiri",
+   "side": "right",
+   "drivingTowardsSquareHeading": 195,
+   "importance": 2,
+   "ground": [
+    200,
+    150
+   ],
+   "front": "south-east side (114 degrees) faces Jalan Indragiri, road centre 200 m from the middle of the plot",
+   "seenFrom": "white rows on the slope from Payung and Trunojoyo, 1 km",
+   "shape": "white four-storey blocks, dome with crescent, gate with guard",
+   "colours": "white, dark green",
+   "hours": "quiet; Sunday visits",
+   "joke": "none",
+   "play": "none, seen from far only",
+   "sure": "sure",
+   "metresFromSquare": [
+    -1926,
+    -1473
+   ],
+   "heightAboveSquare": 41,
+   "nearestStreet": "west, 39 m",
+   "source": "open map"
+  },
+  {
+   "id": "gajah-lembah",
+   "name": "Omah Panorama",
+   "inspiredBy": "hillside villas and pool in the valley north of the west road",
+   "lon": 112.515534,
+   "lat": -7.863151,
+   "road": "Batu Panorama",
+   "side": "right",
+   "drivingTowardsSquareHeading": 255,
+   "importance": 2,
+   "ground": [
+    97,
+    131
+   ],
+   "front": "south side (183 degrees) faces Batu Panorama, road centre 203 m from the middle of the plot",
+   "seenFrom": "from Bukit Ngalamun",
+   "shape": "gate with palms, winding lane, practice golf lawn",
+   "colours": "white villas, green lawn",
+   "hours": "weekend",
+   "joke": "golf course with one hole, taken in turns",
+   "play": "break-ins, parties",
+   "sure": "sure",
+   "metresFromSquare": [
+    -1132,
+    -890
+   ],
+   "heightAboveSquare": 15,
+   "nearestStreet": "south-west, 54 m",
+   "source": "open map"
+  }
+ ],
+ "roads": [
+  {
+   "road": "Jalan Pattimura",
+   "from": [
+    112.543733,
+    -7.887483
+   ],
+   "to": [
+    112.543338,
+    -7.887109
+   ],
+   "fromMetre": 0,
+   "toMetre": 60,
+   "metres": 60,
+   "heading": 313,
+   "left": "grey stone post of the gate, wide old tree",
+   "right": "grey stone post, high billboard",
+   "ahead": "GATE across the road full of banners",
+   "trees": "one very wide old tree just behind the gate",
+   "width": "9 m, footpath 1.5 m",
+   "median": "no",
+   "slope": "flat 0 m (0 percent, steepest 1)",
+   "keep": "signature",
+   "scale": 1,
+   "sure": "sure (photo and map)"
+  },
+  {
+   "road": "Jalan Pattimura",
+   "from": [
+    112.543338,
+    -7.887109
+   ],
+   "to": [
+    112.541143,
+    -7.884952
+   ],
+   "fromMetre": 60,
+   "toMetre": 400,
+   "metres": 340,
+   "heading": 317,
+   "left": "open cemetery slope, green, no houses; Panderman free in the left front",
+   "right": "walls and iron gates of large houses, parked cars",
+   "ahead": "straight, sky ahead",
+   "trees": "row of shade trees with white feet on the left only",
+   "width": "9 m",
+   "median": "no",
+   "slope": "up 15 m (4 percent, steepest 8)",
+   "keep": "signature",
+   "scale": 0.8,
+   "sure": "sure (photo and map)"
+  },
+  {
+   "road": "Jalan Pattimura",
+   "from": [
+    112.541143,
+    -7.884952
+   ],
+   "to": [
+    112.539488,
+    -7.883416
+   ],
+   "fromMetre": 400,
+   "toMetre": 650,
+   "metres": 250,
+   "heading": 315,
+   "left": "red pavement, two-storey shops, WHITE MOSQUE at 576 m",
+   "right": "the other half of the road, lower down, behind a row of black pots with round bushes",
+   "ahead": "road splits in two levels, one lane feels narrow",
+   "trees": "none, only pots",
+   "width": "5 m each half",
+   "median": "yes: 200 m, stepped, with numbered black pots",
+   "slope": "up 4 m (1 percent, steepest 5)",
+   "keep": "signature",
+   "scale": 1,
+   "sure": "sure (photo and map)"
+  },
+  {
+   "road": "Jalan Pattimura",
+   "from": [
+    112.539488,
+    -7.883416
+   ],
+   "to": [
+    112.537247,
+    -7.88151
+   ],
+   "fromMetre": 650,
+   "toMetre": 975,
+   "metres": 325,
+   "heading": 311,
+   "left": "big trees, trucks waiting for the market, school",
+   "right": "blue shop, food stalls, houses",
+   "ahead": "steepest part, small bridge at 692 m, then a zebra crossing and barriers: everybody turns left",
+   "trees": "large shade trees on the left",
+   "width": "8 m",
+   "median": "no",
+   "slope": "up 20 m (6 percent, steepest 10)",
+   "keep": "signature",
+   "scale": 0.7,
+   "sure": "sure (photo and map)"
+  },
+  {
+   "road": "Jalan Dewi Sartika",
+   "from": [
+    112.537245,
+    -7.881508
+   ],
+   "to": [
+    112.535926,
+    -7.881826
+   ],
+   "fromMetre": 0,
+   "toMetre": 150,
+   "metres": 150,
+   "heading": 255,
+   "left": "shophouses in pink and yellow",
+   "right": "wall of flower pots on the corner, billboard frame",
+   "ahead": "straight climb, Panderman large in the left front (17 degrees left, 14 high)",
+   "trees": "none",
+   "width": "9 m, all three lanes go west",
+   "median": "no",
+   "slope": "up 6 m (4 percent, steepest 6)",
+   "keep": "signature",
+   "scale": 0.8,
+   "sure": "sure (photo and map)"
+  },
+  {
+   "road": "Jalan Dewi Sartika",
+   "from": [
+    112.535926,
+    -7.881826
+   ],
+   "to": [
+    112.534822,
+    -7.882074
+   ],
+   "fromMetre": 150,
+   "toMetre": 275,
+   "metres": 125,
+   "heading": 258,
+   "left": "red-brick store, workshops with zinc roofs",
+   "right": "shop with a paved yard",
+   "ahead": "the steepest street of the town, 14 percent; you do not see the market until the top",
+   "trees": "none",
+   "width": "9 m",
+   "median": "no",
+   "slope": "up 16 m (13 percent, steepest 13)",
+   "keep": "signature",
+   "scale": 1,
+   "sure": "sure (photo and map)"
+  },
+  {
+   "road": "Jalan Dewi Sartika",
+   "from": [
+    112.534822,
+    -7.882074
+   ],
+   "to": [
+    112.53219,
+    -7.882688
+   ],
+   "fromMetre": 275,
+   "toMetre": 574,
+   "metres": 299,
+   "heading": 256,
+   "left": "MARKET: three folded triangle roofs, painted wall, carts, porters",
+   "right": "planted middle strip, behind it the TERMINAL with blue glass and a slim mast",
+   "ahead": "straight, people crossing everywhere",
+   "trees": "trees in the middle strip and on both edges",
+   "width": "6 m each half",
+   "median": "yes: 300 m, flowers, black and white kerb",
+   "slope": "up 16 m (5 percent, steepest 10)",
+   "keep": "signature",
+   "scale": 1,
+   "sure": "sure (photo and map)"
+  },
+  {
+   "road": "Jalan Dewi Sartika",
+   "from": [
+    112.53219,
+    -7.882688
+   ],
+   "to": [
+    112.529571,
+    -7.883066
+   ],
+   "fromMetre": 574,
+   "toMetre": 867,
+   "metres": 293,
+   "heading": 263,
+   "left": "tent stalls, a field, lane to Oro-Oro Ombo at the end",
+   "right": "shade trees, wooden stalls, minibuses that stop anywhere",
+   "ahead": "two-storey corner shop: everybody turns right",
+   "trees": "large shade trees right",
+   "width": "8 m",
+   "median": "no",
+   "slope": "up 22 m (7 percent, steepest 10)",
+   "keep": "filler",
+   "scale": 0.5,
+   "sure": "sure (photo and map)"
+  },
+  {
+   "road": "Jalan KH. Agus Salim",
+   "part": "Jalan KH. Agus Salim (lower)",
+   "from": [
+    112.529571,
+    -7.883066
+   ],
+   "to": [
+    112.529282,
+    -7.880827
+   ],
+   "fromMetre": 0,
+   "toMetre": 256,
+   "metres": 256,
+   "heading": 2,
+   "left": "retaining wall, open higher ground, old house with scribbled wall",
+   "right": "low fence and free view north to Arjuno; one big tree",
+   "ahead": "bends left; the giant fruit statue appears in the bend",
+   "trees": "one large tree right",
+   "width": "8 m, one way north",
+   "median": "no",
+   "slope": "down 5 m (2 percent, steepest 8)",
+   "keep": "signature",
+   "scale": 0.9,
+   "sure": "sure (photo and map)"
+  },
+  {
+   "road": "Jalan Sultan Agung",
+   "from": [
+    112.529282,
+    -7.880827
+   ],
+   "to": [
+    112.528305,
+    -7.880403
+   ],
+   "fromMetre": 0,
+   "toMetre": 120,
+   "metres": 120,
+   "heading": 288,
+   "left": "flags, cable posts, army post",
+   "right": "GREEN APPLE STATUE on a grass island, big blue letters, triangles like mountains",
+   "ahead": "the twin road starts, dead straight; Panderman 55 degrees left",
+   "trees": "low clipped bushes only",
+   "width": "8 m each way",
+   "median": "yes: 10 m wide",
+   "slope": "up 7 m (6 percent, steepest 6)",
+   "keep": "signature",
+   "scale": 1,
+   "sure": "sure (photo and map)"
+  },
+  {
+   "road": "Jalan Sultan Agung",
+   "from": [
+    112.528305,
+    -7.880403
+   ],
+   "to": [
+    112.526276,
+    -7.879924
+   ],
+   "fromMetre": 120,
+   "toMetre": 350,
+   "metres": 230,
+   "heading": 283,
+   "left": "white villas far back, neat pavement",
+   "right": "POWER PYLON in the middle strip at 223 m, then trees of the town wood",
+   "ahead": "straight, power lines above the head",
+   "trees": "clipped bushes, small round trees (kept low under the wires)",
+   "width": "8 m each way",
+   "median": "yes: 10 m, lawn, lamps, benches",
+   "slope": "up 12 m (5 percent, steepest 10)",
+   "keep": "signature",
+   "scale": 0.9,
+   "sure": "sure (photo and map)"
+  },
+  {
+   "road": "Jalan Sultan Agung",
+   "from": [
+    112.526276,
+    -7.879924
+   ],
+   "to": [
+    112.524077,
+    -7.879376
+   ],
+   "fromMetre": 350,
+   "toMetre": 600,
+   "metres": 250,
+   "heading": 284,
+   "left": "restaurants, hotels, tyre shop",
+   "right": "middle strip; behind it stadium masts, small park, reading house",
+   "ahead": "straight, rocket small in the distance",
+   "trees": "tall trees north side",
+   "width": "8 m each way",
+   "median": "yes",
+   "slope": "up 8 m (3 percent, steepest 8)",
+   "keep": "filler",
+   "scale": 0.6,
+   "sure": "sure (photo and map)"
+  },
+  {
+   "road": "Jalan Sultan Agung",
+   "from": [
+    112.524077,
+    -7.879376
+   ],
+   "to": [
+    112.522316,
+    -7.878945
+   ],
+   "fromMetre": 600,
+   "toMetre": 800,
+   "metres": 200,
+   "heading": 282,
+   "left": "paved hotel gate with coconut palms, high billboard",
+   "right": "second PYLON at 751 m; EVENING STALLS with town lights at 758 m, open sky to the north",
+   "ahead": "rocket and red ring grow in front",
+   "trees": "palms left",
+   "width": "8 m each way",
+   "median": "yes",
+   "slope": "up 14 m (7 percent, steepest 9)",
+   "keep": "signature",
+   "scale": 1,
+   "sure": "sure (photo and map)"
+  },
+  {
+   "road": "Jalan Sultan Agung",
+   "from": [
+    112.522316,
+    -7.878945
+   ],
+   "to": [
+    112.520786,
+    -7.87856
+   ],
+   "fromMetre": 800,
+   "toMetre": 974,
+   "metres": 174,
+   "heading": 284,
+   "left": "tent stalls under shade trees",
+   "right": "low buildings",
+   "ahead": "WHITE ROCKET and red ring; wide fork with a grass island: right and down",
+   "trees": "rain trees left",
+   "width": "8 m",
+   "median": "yes, ends in an island",
+   "slope": "up 2 m (1 percent, steepest 4)",
+   "keep": "signature",
+   "scale": 1,
+   "sure": "sure (photo and map)"
+  },
+  {
+   "road": "Jalan Abdul Gani Bawah",
+   "from": [
+    112.520669,
+    -7.878391
+   ],
+   "to": [
+    112.520829,
+    -7.876773
+   ],
+   "fromMetre": 0,
+   "toMetre": 180,
+   "metres": 180,
+   "heading": 8,
+   "left": "wide gravel car park, low shops",
+   "right": "empty ground behind a fence",
+   "ahead": "straight down, Arjuno right front",
+   "trees": "few",
+   "width": "8 m",
+   "median": "no",
+   "slope": "down 11 m (6 percent, steepest 7)",
+   "keep": "filler",
+   "scale": 0.6,
+   "sure": "sure (photo and map)"
+  },
+  {
+   "road": "Jalan Abdul Gani Bawah",
+   "from": [
+    112.520829,
+    -7.876773
+   ],
+   "to": [
+    112.521049,
+    -7.874714
+   ],
+   "fromMetre": 180,
+   "toMetre": 409,
+   "metres": 229,
+   "heading": 6,
+   "left": "old shophouses, bundles of cable",
+   "right": "two-storey shops with coloured sunshades",
+   "ahead": "dark clump of trees at the end: heroes' cemetery",
+   "trees": "clump at the end",
+   "width": "8 m",
+   "median": "no",
+   "slope": "down 9 m (4 percent, steepest 5)",
+   "keep": "filler",
+   "scale": 0.6,
+   "sure": "sure (photo and map)"
+  },
+  {
+   "road": "Jalan Untung Suropati",
+   "part": "Jalan Untung Suropati (east)",
+   "from": [
+    112.521049,
+    -7.874711
+   ],
+   "to": [
+    112.522958,
+    -7.87353
+   ],
+   "fromMetre": 0,
+   "toMetre": 294,
+   "metres": 294,
+   "heading": 60,
+   "left": "open workshop, houses",
+   "right": "wall and trees, houses",
+   "ahead": "two left bends; after the second one Arjuno stands nearly in front",
+   "trees": "shade over the first 100 m",
+   "width": "6 m",
+   "median": "no",
+   "slope": "down 17 m (6 percent, steepest 9)",
+   "keep": "signature",
+   "scale": 0.8,
+   "sure": "sure (photo and map)"
+  },
+  {
+   "road": "Jalan Jendral Ahmad Yani",
+   "from": [
+    112.522958,
+    -7.873527
+   ],
+   "to": [
+    112.52321,
+    -7.872207
+   ],
+   "fromMetre": 0,
+   "toMetre": 150,
+   "metres": 150,
+   "heading": 4,
+   "left": "notice board, high fence",
+   "right": "green fence, red tile roofs",
+   "ahead": "trees close the road from both sides, downhill",
+   "trees": "old trees both sides, crowns touch",
+   "width": "8 m, one way north",
+   "median": "no",
+   "slope": "down 6 m (4 percent, steepest 8)",
+   "keep": "signature",
+   "scale": 0.9,
+   "sure": "sure (photo and map)"
+  },
+  {
+   "road": "Jalan Jendral Ahmad Yani",
+   "from": [
+    112.52321,
+    -7.872207
+   ],
+   "to": [
+    112.524092,
+    -7.870081
+   ],
+   "fromMetre": 150,
+   "toMetre": 405,
+   "metres": 255,
+   "heading": 20,
+   "left": "OLD HOSPITAL behind trees, police post, then the BANK with curved blue glass and palms",
+   "right": "old low white buildings, blood bank",
+   "ahead": "steel mast straight ahead, traffic light, low corner house and temple behind the crossing",
+   "trees": "palms at the bank",
+   "width": "8 m, one way north",
+   "median": "no",
+   "slope": "down 11 m (4 percent, steepest 6)",
+   "keep": "signature",
+   "scale": 1,
+   "sure": "sure (photo and map)"
+  },
+  {
+   "road": "Jalan Brantas",
+   "from": [
+    112.524093,
+    -7.870078
+   ],
+   "to": [
+    112.525128,
+    -7.867573
+   ],
+   "fromMetre": 0,
+   "toMetre": 300,
+   "metres": 300,
+   "heading": 24,
+   "left": "low shophouses, painted wall, land drops behind them",
+   "right": "tight row of two-storey shops, TEMPLE at the corner",
+   "ahead": "down 6 to 8 percent, the north side of the town lies below",
+   "trees": "none (user: always without trees)",
+   "width": "8 m, one way north to 303 m",
+   "median": "no",
+   "slope": "down 20 m (7 percent, steepest 8)",
+   "keep": "signature",
+   "scale": 0.9,
+   "sure": "sure (photo and map)"
+  },
+  {
+   "road": "Jalan Brantas",
+   "from": [
+    112.525128,
+    -7.867573
+   ],
+   "to": [
+    112.526248,
+    -7.86561
+   ],
+   "fromMetre": 300,
+   "toMetre": 550,
+   "metres": 250,
+   "heading": 30,
+   "left": "ojek stand, welding shop, shops",
+   "right": "long row: furniture, glass, songbirds, fruit, oil, tyres, black soup, computers",
+   "ahead": "Arjuno exactly over the road at 500 m",
+   "trees": "none",
+   "width": "8 m",
+   "median": "no",
+   "slope": "down 3 m (1 percent, steepest 8)",
+   "keep": "signature",
+   "scale": 0.8,
+   "sure": "sure (photo and map)"
+  },
+  {
+   "road": "Jalan Brantas",
+   "from": [
+    112.526248,
+    -7.86561
+   ],
+   "to": [
+    112.52681,
+    -7.864278
+   ],
+   "fromMetre": 550,
+   "toMetre": 711,
+   "metres": 161,
+   "heading": 25,
+   "left": "stone wall with bushes on top",
+   "right": "high stone wall, houses above",
+   "ahead": "sunken road that bends left, still falling",
+   "trees": "bushes on the walls only",
+   "width": "8 m",
+   "median": "no",
+   "slope": "down 8 m (5 percent, steepest 12)",
+   "keep": "signature",
+   "scale": 1,
+   "sure": "sure (photo and map)"
+  },
+  {
+   "road": "Jalan Brantas",
+   "from": [
+    112.52681,
+    -7.864278
+   ],
+   "to": [
+    112.5269,
+    -7.862967
+   ],
+   "fromMetre": 711,
+   "toMetre": 857,
+   "metres": 146,
+   "heading": 0,
+   "left": "BRIDGE with yellow and black railing, plant nursery below; direction board",
+   "right": "bougainvillea, then lane to Pandanrejo",
+   "ahead": "lowest point, then the ROOT GATE and a wide fork, uphill",
+   "trees": "bougainvillea",
+   "width": "9 m",
+   "median": "no",
+   "slope": "up 4 m (3 percent, steepest 6)",
+   "keep": "signature",
+   "scale": 1,
+   "sure": "sure (photo and map)"
+  },
+  {
+   "road": "Jalan Bukit Berbunga",
+   "from": [
+    112.5269,
+    -7.862966
+   ],
+   "to": [
+    112.526919,
+    -7.856645
+   ],
+   "fromMetre": 0,
+   "toMetre": 700,
+   "metres": 700,
+   "heading": 8,
+   "left": "PLANT KIOSKS: low zinc roofs, black netting at chest height, pots on the pavement; big gates and hedge after 300 m",
+   "right": "the same kiosks, hotel, bamboo stalls, painted wall",
+   "ahead": "two lanes straight up, Welirang nearly ahead, Arjuno right front",
+   "trees": "slim conifers in line, one leaning tree",
+   "width": "7 m",
+   "median": "no; black and white kerbs",
+   "slope": "up 30 m (4 percent, steepest 12)",
+   "keep": "signature",
+   "scale": 1,
+   "sure": "sure (photo and map)"
+  },
+  {
+   "road": "Jalan Bukit Berbunga",
+   "from": [
+    112.526919,
+    -7.856645
+   ],
+   "to": [
+    112.527474,
+    -7.852619
+   ],
+   "fromMetre": 700,
+   "toMetre": 1150,
+   "metres": 450,
+   "heading": 8,
+   "left": "kiosks and coloured pots",
+   "right": "row of tall thin conifers, netting, now and then an open field",
+   "ahead": "slow bend right and back",
+   "trees": "conifers right",
+   "width": "7 m",
+   "median": "no",
+   "slope": "up 20 m (4 percent, steepest 7)",
+   "keep": "signature",
+   "scale": 0.6,
+   "sure": "sure (photo and map)"
+  },
+  {
+   "road": "Jalan Bukit Berbunga",
+   "from": [
+    112.527474,
+    -7.852619
+   ],
+   "to": [
+    112.528333,
+    -7.847731
+   ],
+   "fromMetre": 1150,
+   "toMetre": 1700,
+   "metres": 550,
+   "heading": 11,
+   "left": "dense village, two-storey shops",
+   "right": "the same, VILLAGE HALL with red pavement at 1408 m",
+   "ahead": "feels narrow",
+   "trees": "few",
+   "width": "7 m",
+   "median": "no",
+   "slope": "up 27 m (5 percent, steepest 9)",
+   "keep": "filler",
+   "scale": 0.5,
+   "sure": "sure (photo and map)"
+  },
+  {
+   "road": "Jalan Bukit Berbunga",
+   "from": [
+    112.528333,
+    -7.847731
+   ],
+   "to": [
+    112.528224,
+    -7.843651
+   ],
+   "fromMetre": 1700,
+   "toMetre": 2152,
+   "metres": 452,
+   "heading": 358,
+   "left": "houses with front gardens, palms, stalls",
+   "right": "old houses, one large house with many floors",
+   "ahead": "flat 200 m like a terrace, wide sky to the north",
+   "trees": "palms",
+   "width": "7 m",
+   "median": "no",
+   "slope": "up 16 m (3 percent, steepest 8)",
+   "keep": "filler",
+   "scale": 0.35,
+   "sure": "sure (photo and map)"
+  },
+  {
+   "road": "Jalan Panglima Sudirman",
+   "from": [
+    112.524093,
+    -7.870078
+   ],
+   "to": [
+    112.520177,
+    -7.868934
+   ],
+   "fromMetre": 0,
+   "toMetre": 450,
+   "metres": 450,
+   "heading": 286,
+   "left": "bank, old houses behind stone walls with black fences, tent stalls",
+   "right": "chemist, shops, cars parked on the kerb",
+   "ahead": "dead straight and flat; Gunung Banyak right front, 7 to 10 degrees",
+   "trees": "tree every 10 m on both pavements, white feet, crowns nearly meet",
+   "width": "11 m, pavement 3 m with a yellow line",
+   "median": "no",
+   "slope": "up 6 m (1 percent, steepest 4)",
+   "keep": "filler",
+   "scale": 0.5,
+   "sure": "sure (photo and map)"
+  },
+  {
+   "road": "Jalan Panglima Sudirman",
+   "from": [
+    112.520177,
+    -7.868934
+   ],
+   "to": [
+    112.517466,
+    -7.868193
+   ],
+   "fromMetre": 450,
+   "toMetre": 760,
+   "metres": 310,
+   "heading": 285,
+   "left": "CONVENT AND SCHOOLS behind lawn and wall, araucaria over the roofs",
+   "right": "row of shops, PETROL STATION at 630 m beside a stream",
+   "ahead": "straight, avenue",
+   "trees": "avenue of shade trees with white feet",
+   "width": "11 m",
+   "median": "no",
+   "slope": "up 12 m (4 percent, steepest 6)",
+   "keep": "signature",
+   "scale": 0.8,
+   "sure": "sure (photo and map)"
+  },
+  {
+   "road": "Jalan Panglima Sudirman",
+   "from": [
+    112.517466,
+    -7.868193
+   ],
+   "to": [
+    112.516002,
+    -7.867742
+   ],
+   "fromMetre": 760,
+   "toMetre": 930,
+   "metres": 170,
+   "heading": 303,
+   "left": "stalls, tall ARAUCARIA like a Christmas tree",
+   "right": "small bridge with orange-black posts, OFFICIAL HOME behind its lawn",
+   "ahead": "the road splits in two",
+   "trees": "avenue, one araucaria 20 m",
+   "width": "11 m",
+   "median": "begins here",
+   "slope": "up 7 m (4 percent, steepest 5)",
+   "keep": "signature",
+   "scale": 1,
+   "sure": "sure (photo and map)"
+  },
+  {
+   "road": "Jalan Panglima Sudirman",
+   "from": [
+    112.516002,
+    -7.867742
+   ],
+   "to": [
+    112.513357,
+    -7.867107
+   ],
+   "fromMetre": 930,
+   "toMetre": 1230,
+   "metres": 300,
+   "heading": 283,
+   "left": "bank, hotels, POST OFFICE, old villas far back",
+   "right": "open ground, pavement with coloured pattern, forecourt opens at 1140 m",
+   "ahead": "two halves, hills in front",
+   "trees": "young trees",
+   "width": "7 m each half",
+   "median": "yes: 1 m wide, red-leaved shrubs, black and white kerb",
+   "slope": "up 6 m (2 percent, steepest 6)",
+   "keep": "filler",
+   "scale": 0.7,
+   "sure": "sure (photo and map)"
+  },
+  {
+   "road": "Jalan Panglima Sudirman",
+   "from": [
+    112.513357,
+    -7.867107
+   ],
+   "to": [
+    112.511422,
+    -7.866627
+   ],
+   "fromMetre": 1230,
+   "toMetre": 1450,
+   "metres": 220,
+   "heading": 283,
+   "left": "hedge, high trees and palms: OLD SUMMER HOUSE HOTEL 50 m back at 1450 m",
+   "right": "TOWN HALL across an empty paved square, small mosque",
+   "ahead": "straight, Panderman through gaps on the left (81 degrees)",
+   "trees": "big rain trees over both halves",
+   "width": "7 m each half",
+   "median": "yes, red-leaved shrubs",
+   "slope": "up 11 m (5 percent, steepest 7)",
+   "keep": "signature",
+   "scale": 1,
+   "sure": "sure (photo and map)"
+  },
+  {
+   "road": "Jalan Panglima Sudirman",
+   "from": [
+    112.511422,
+    -7.866627
+   ],
+   "to": [
+    112.510384,
+    -7.866308
+   ],
+   "fromMetre": 1450,
+   "toMetre": 1570,
+   "metres": 120,
+   "heading": 287,
+   "left": "stone wall, waiting motorbikes",
+   "right": "roasted-bread shop, souvenir hall, TALL HOTEL behind",
+   "ahead": "PATIH CROSSING with lights; the hill with wings stands behind it",
+   "trees": "few",
+   "width": "7 m each half",
+   "median": "yes, yellow flowers",
+   "slope": "flat 1 m (1 percent, steepest 3)",
+   "keep": "signature",
+   "scale": 1,
+   "sure": "sure (photo and map)"
+  },
+  {
+   "road": "Jalan Trunojoyo",
+   "from": [
+    112.510275,
+    -7.866244
+   ],
+   "to": [
+    112.507067,
+    -7.865199
+   ],
+   "fromMetre": 0,
+   "toMetre": 400,
+   "metres": 400,
+   "heading": 288,
+   "left": "high wall of river stone with small trees in front, hotel drive",
+   "right": "clinic, mosque, phone mast, low shops with tile pattern pavement",
+   "ahead": "Gunung Banyak at its largest: 12 to 14 degrees, right front, wings in the air",
+   "trees": "small trees with white feet left",
+   "width": "10 m",
+   "median": "no",
+   "slope": "up 20 m (5 percent, steepest 8)",
+   "keep": "signature",
+   "scale": 0.8,
+   "sure": "sure (photo Oct 2026)"
+  },
+  {
+   "road": "Jalan Trunojoyo",
+   "from": [
+    112.507067,
+    -7.865199
+   ],
+   "to": [
+    112.504518,
+    -7.864294
+   ],
+   "fromMetre": 400,
+   "toMetre": 700,
+   "metres": 300,
+   "heading": 294,
+   "left": "RICE TERRACES on the left, Panderman behind; lanes named after flowers",
+   "right": "shops, houses, coach parking",
+   "ahead": "slow climb 4 percent",
+   "trees": "few",
+   "width": "9 m",
+   "median": "no",
+   "slope": "up 10 m (3 percent, steepest 5)",
+   "keep": "signature",
+   "scale": 0.9,
+   "sure": "map; look likely"
+  },
+  {
+   "road": "Jalan Trunojoyo",
+   "from": [
+    112.504518,
+    -7.864294
+   ],
+   "to": [
+    112.501925,
+    -7.864727
+   ],
+   "fromMetre": 700,
+   "toMetre": 1000,
+   "metres": 300,
+   "heading": 243,
+   "left": "two-storey houses, blue and yellow boards, gravel edge",
+   "right": "one-way EXIT of Songgoriti at 600 m, ENTRY at about 800 m with men who offer villas",
+   "ahead": "one enormous old tree closes the road, hills behind",
+   "trees": "one giant tree left, slim cypresses right",
+   "width": "8 m",
+   "median": "no",
+   "slope": "up 13 m (4 percent, steepest 9)",
+   "keep": "signature",
+   "scale": 1,
+   "sure": "sure for the tree and the lanes (photo), men from reports"
+  },
+  {
+   "road": "Jalan Trunojoyo",
+   "from": [
+    112.501925,
+    -7.864727
+   ],
+   "to": [
+    112.498483,
+    -7.866702
+   ],
+   "fromMetre": 1000,
+   "toMetre": 1470,
+   "metres": 470,
+   "heading": 224,
+   "left": "slope begins, wall",
+   "right": "last PETROL STATION, then the ground falls away right",
+   "ahead": "bends left and gets steep (7 percent), first cool air",
+   "trees": "trees both sides",
+   "width": "8 m",
+   "median": "no",
+   "slope": "up 29 m (6 percent, steepest 15)",
+   "keep": "signature",
+   "scale": 0.8,
+   "sure": "sure (photo and map)"
+  },
+  {
+   "road": "Jalan Raya Payung",
+   "from": [
+    112.498486,
+    -7.866705
+   ],
+   "to": [
+    112.495958,
+    -7.866929
+   ],
+   "fromMetre": 0,
+   "toMetre": 480,
+   "metres": 480,
+   "heading": 348,
+   "left": "rock and earth bank, 13 to 45 m high",
+   "right": "drop with trees in between, valley of Songgoriti below",
+   "ahead": "first hairpin: right, then hard left",
+   "trees": "leaning trees with white feet at the outer edge",
+   "width": "7 m, gravel shoulder, no pavement",
+   "median": "no",
+   "slope": "up 34 m (7 percent)",
+   "keep": "signature",
+   "scale": 1,
+   "sure": "sure (photo, heights)"
+  },
+  {
+   "road": "Jalan Raya Payung",
+   "from": [
+    112.495958,
+    -7.866929
+   ],
+   "to": [
+    112.491749,
+    -7.87134
+   ],
+   "fromMetre": 480,
+   "toMetre": 1250,
+   "metres": 770,
+   "heading": 150,
+   "left": "steep bank with stone wall and bushes",
+   "right": "ROW OF DARK WOODEN STALLS over the drop, low zinc and tile roofs that touch; black and white steel rail before and after",
+   "ahead": "bends every 100 m; lamps of the town behind the right shoulder",
+   "trees": "thin tall pines on the slope, dark trees over the road",
+   "width": "7 m",
+   "median": "no",
+   "slope": "up 64 m (8 percent)",
+   "keep": "signature",
+   "scale": 1,
+   "sure": "sure (photo, heights)"
+  },
+  {
+   "road": "Jalan Raya Payung",
+   "from": [
+    112.491749,
+    -7.87134
+   ],
+   "to": [
+    112.488417,
+    -7.865726
+   ],
+   "fromMetre": 1250,
+   "toMetre": 2160,
+   "metres": 910,
+   "heading": 16,
+   "left": "bank",
+   "right": "drop, single stalls, then forest",
+   "ahead": "climb goes on, no houses",
+   "trees": "forest",
+   "width": "7 m",
+   "median": "no",
+   "slope": "up 37 m (4 percent)",
+   "keep": "filler",
+   "scale": 0.4,
+   "sure": "sure (heights)"
+  },
+  {
+   "road": "Jalan Diponegoro",
+   "from": [
+    112.534606,
+    -7.879204
+   ],
+   "to": [
+    112.532532,
+    -7.877061
+   ],
+   "fromMetre": 0,
+   "toMetre": 330,
+   "metres": 330,
+   "heading": 315,
+   "left": "food court at the corner, mouth of Imam Bonjol, white wall with murals, shops",
+   "right": "MALL at the light with car park, phone shops",
+   "ahead": "straight as a ruler for 900 m, gentle climb",
+   "trees": "few street trees",
+   "width": "11 m, three lanes, pavement with yellow line",
+   "median": "no",
+   "slope": "up 10 m (3 percent, steepest 6)",
+   "keep": "signature",
+   "scale": 0.8,
+   "sure": "sure (photo and map)"
+  },
+  {
+   "road": "Jalan Diponegoro",
+   "from": [
+    112.532532,
+    -7.877061
+   ],
+   "to": [
+    112.530254,
+    -7.874607
+   ],
+   "fromMetre": 330,
+   "toMetre": 700,
+   "metres": 370,
+   "heading": 318,
+   "left": "petrol pumps at 480 m, shops, boards on poles",
+   "right": "SOUVENIR HALL with coaches, bank, long green fence, apple garden behind houses",
+   "ahead": "straight, trees far ahead",
+   "trees": "shade trees from 500 m",
+   "width": "11 m",
+   "median": "no",
+   "slope": "flat 1 m (0 percent, steepest 2)",
+   "keep": "filler",
+   "scale": 0.5,
+   "sure": "sure (photo and map)"
+  },
+  {
+   "road": "Jalan Diponegoro",
+   "from": [
+    112.530254,
+    -7.874607
+   ],
+   "to": [
+    112.529265,
+    -7.873549
+   ],
+   "fromMetre": 700,
+   "toMetre": 860,
+   "metres": 160,
+   "heading": 317,
+   "left": "tight shops, lane mouths",
+   "right": "mosque and school at the bend",
+   "ahead": "you may not go on to the square: everybody is pushed LEFT into Supratman",
+   "trees": "few",
+   "width": "9 m",
+   "median": "no",
+   "slope": "up 2 m (2 percent, steepest 3)",
+   "keep": "signature",
+   "scale": 0.8,
+   "sure": "sure (photo and map)"
+  },
+  {
+   "road": "Jalan Imam Bonjol Bawah",
+   "from": [
+    112.529282,
+    -7.880827
+   ],
+   "to": [
+    112.532639,
+    -7.879718
+   ],
+   "fromMetre": 0,
+   "toMetre": 390,
+   "metres": 390,
+   "heading": 71,
+   "left": "shops, bakery, rice stalls",
+   "right": "walls, small shops",
+   "ahead": "one way down, 6 to 8 percent; Arjuno hides behind roofs on the left",
+   "trees": "none",
+   "width": "8 m, one way east",
+   "median": "no",
+   "slope": "down 28 m (7 percent, steepest 9)",
+   "keep": "filler",
+   "scale": 0.5,
+   "sure": "sure (photo and map)"
+  },
+  {
+   "road": "Jalan Imam Bonjol Bawah",
+   "from": [
+    112.532639,
+    -7.879718
+   ],
+   "to": [
+    112.53461,
+    -7.879202
+   ],
+   "fromMetre": 390,
+   "toMetre": 615,
+   "metres": 225,
+   "heading": 77,
+   "left": "phone and bakery shops, two storeys",
+   "right": "blue board and grey wall, HOTEL WITH POOL TOWERS, two more hotels",
+   "ahead": "traffic light, mall in the left front, tower blocks",
+   "trees": "none",
+   "width": "8 m, one way east",
+   "median": "no",
+   "slope": "down 12 m (5 percent, steepest 7)",
+   "keep": "signature",
+   "scale": 0.8,
+   "sure": "sure (photo and map)"
+  },
+  {
+   "road": "Jalan Raya Oro-Oro Ombo",
+   "from": [
+    112.529573,
+    -7.883065
+   ],
+   "to": [
+    112.530346,
+    -7.886245
+   ],
+   "fromMetre": 0,
+   "toMetre": 440,
+   "metres": 440,
+   "heading": 128,
+   "left": "houses, small hotels",
+   "right": "retaining wall with plants hanging over",
+   "ahead": "winds: right, hard left, right again; islands with statues of women in pink dresses where the lane forks",
+   "trees": "large rain trees, hanging green",
+   "width": "8 m",
+   "median": "no",
+   "slope": "up 7 m (1 percent, steepest 8)",
+   "keep": "signature",
+   "scale": 0.8,
+   "sure": "sure (photo and map)"
+  },
+  {
+   "road": "Jalan Raya Oro-Oro Ombo",
+   "from": [
+    112.530346,
+    -7.886245
+   ],
+   "to": [
+    112.531338,
+    -7.889462
+   ],
+   "fromMetre": 440,
+   "toMetre": 840,
+   "metres": 400,
+   "heading": 135,
+   "left": "shops for visitors, coaches with hazard lights, second half of the road lower down",
+   "right": "PARK FRONT: wide gardens with clipped balls, yellow letters, pink birds, coloured flags; HOTEL LIKE A TREE and white columns behind; Panderman 15 degrees high",
+   "ahead": "two halves far apart, jam",
+   "trees": "clipped bushes and rows of trees in the park",
+   "width": "6 m each half",
+   "median": "yes: 10 to 60 m of garden",
+   "slope": "down 8 m (2 percent, steepest 5)",
+   "keep": "signature",
+   "scale": 1,
+   "sure": "sure (photo and map)"
+  },
+  {
+   "road": "Jalan Raya Oro-Oro Ombo",
+   "from": [
+    112.531338,
+    -7.889462
+   ],
+   "to": [
+    112.532985,
+    -7.893142
+   ],
+   "fromMetre": 840,
+   "toMetre": 1300,
+   "metres": 460,
+   "heading": 166,
+   "left": "art centre, valley view between houses",
+   "right": "houses, MOUTH OF THE WIDE EMPTY RING ROAD at 900 m",
+   "ahead": "flat, winding along the slope",
+   "trees": "few",
+   "width": "8 m",
+   "median": "no",
+   "slope": "up 8 m (2 percent, steepest 7)",
+   "keep": "filler",
+   "scale": 0.6,
+   "sure": "sure (photo and map)"
+  },
+  {
+   "road": "Jalan Raya Oro-Oro Ombo",
+   "from": [
+    112.532985,
+    -7.893142
+   ],
+   "to": [
+    112.533726,
+    -7.895369
+   ],
+   "fromMetre": 1300,
+   "toMetre": 1560,
+   "metres": 260,
+   "heading": 159,
+   "left": "VILLAGE HALL with porch at 1460 m, mosque",
+   "right": "dense village, small shops",
+   "ahead": "flat",
+   "trees": "few",
+   "width": "8 m",
+   "median": "no",
+   "slope": "down 3 m (1 percent, steepest 5)",
+   "keep": "filler",
+   "scale": 0.6,
+   "sure": "sure (photo and map)"
+  },
+  {
+   "road": "Jalan Raya Oro-Oro Ombo",
+   "from": [
+    112.533726,
+    -7.895369
+   ],
+   "to": [
+    112.534955,
+    -7.898675
+   ],
+   "fromMetre": 1560,
+   "toMetre": 1950,
+   "metres": 390,
+   "heading": 159,
+   "left": "NIGHT FAIR: fence, wire trees with lamps, blue boards, car park with barrier, valley and lights behind",
+   "right": "old forest trees, hedges, entrance of small hotels",
+   "ahead": "tunnel of OLD RAIN TREES; at night strings of lamps over the road",
+   "trees": "very large old trees right, crowns over the road",
+   "width": "8 m, blue and white kerb",
+   "median": "no",
+   "slope": "down 9 m (2 percent, steepest 7)",
+   "keep": "signature",
+   "scale": 1,
+   "sure": "sure (photo and map)"
+  },
+  {
+   "road": "Jalan Raya Oro-Oro Ombo",
+   "from": [
+    112.534955,
+    -7.898675
+   ],
+   "to": [
+    112.536446,
+    -7.903022
+   ],
+   "fromMetre": 1950,
+   "toMetre": 2650,
+   "metres": 700,
+   "heading": 100,
+   "left": "fields and valley, hotel, church",
+   "right": "houses, TV lane, slope",
+   "ahead": "S-bend, then down 5 percent to Tlekung; Semeru small in the left front on a clear morning",
+   "trees": "bamboo and shade trees",
+   "width": "7 m",
+   "median": "no",
+   "slope": "down 9 m (1 percent, steepest 12)",
+   "keep": "filler",
+   "scale": 0.35,
+   "sure": "map and heights"
+  },
+  {
+   "road": "Jalan Hasanuddin",
+   "from": [
+    112.510376,
+    -7.86638
+   ],
+   "to": [
+    112.510281,
+    -7.869538
+   ],
+   "fromMetre": 0,
+   "toMetre": 350,
+   "metres": 350,
+   "heading": 185,
+   "left": "black fences, long gardens of convents, trees",
+   "right": "old house behind a rough wall, one dense round tree",
+   "ahead": "straight, slow climb, Panderman exactly in front",
+   "trees": "dense shade trees both sides",
+   "width": "8 m",
+   "median": "no (concrete of 2026)",
+   "slope": "up 12 m (3 percent, steepest 6)",
+   "keep": "signature",
+   "scale": 0.8,
+   "sure": "sure (photo)"
+  },
+  {
+   "road": "Jalan Hasanuddin",
+   "from": [
+    112.510281,
+    -7.869538
+   ],
+   "to": [
+    112.510118,
+    -7.87311
+   ],
+   "fromMetre": 350,
+   "toMetre": 747,
+   "metres": 397,
+   "heading": 189,
+   "left": "houses, small chapel lane",
+   "right": "convents, shops, minimarket at the end",
+   "ahead": "fork at the end: right to the cow hamlet",
+   "trees": "fewer",
+   "width": "8 m",
+   "median": "no",
+   "slope": "up 13 m (3 percent, steepest 5)",
+   "keep": "filler",
+   "scale": 0.5,
+   "sure": "map"
+  },
+  {
+   "road": "Jalan Indragiri",
+   "from": [
+    112.510384,
+    -7.866308
+   ],
+   "to": [
+    112.510634,
+    -7.864061
+   ],
+   "fromMetre": 0,
+   "toMetre": 250,
+   "metres": 250,
+   "heading": 5,
+   "left": "shops",
+   "right": "TALL HOTEL, small houses",
+   "ahead": "goes down from the crossing",
+   "trees": "few",
+   "width": "6 m",
+   "median": "no",
+   "slope": "down 8 m (3 percent, steepest 5)",
+   "keep": "filler",
+   "scale": 0.6,
+   "sure": "map"
+  },
+  {
+   "road": "Jalan Indragiri",
+   "from": [
+    112.510634,
+    -7.864061
+   ],
+   "to": [
+    112.5111,
+    -7.861297
+   ],
+   "fromMetre": 250,
+   "toMetre": 560,
+   "metres": 310,
+   "heading": 10,
+   "left": "green gully, vegetables, bamboo fence",
+   "right": "long rough wall, villas behind",
+   "ahead": "dips to a stream (24 m lower), tunnel of trees, then up again",
+   "trees": "trees and bushes over the lane",
+   "width": "5 m, no pavement",
+   "median": "no",
+   "slope": "down 17 m (6 percent, steepest 7)",
+   "keep": "signature",
+   "scale": 0.9,
+   "sure": "sure (photo)"
+  },
+  {
+   "road": "Jalan Indragiri",
+   "from": [
+    112.5111,
+    -7.861297
+   ],
+   "to": [
+    112.51134,
+    -7.859427
+   ],
+   "fromMetre": 560,
+   "toMetre": 769,
+   "metres": 209,
+   "heading": 5,
+   "left": "VEGETABLE TERRACES behind the first houses",
+   "right": "houses, open plots",
+   "ahead": "PALE GREEN MOSQUE WITH TWO TOWERS right in the axis, hills behind it",
+   "trees": "few",
+   "width": "5 m",
+   "median": "no",
+   "slope": "up 8 m (4 percent, steepest 8)",
+   "keep": "signature",
+   "scale": 0.8,
+   "sure": "sure (photo), crop from studies"
+  },
+  {
+   "road": "Jalan Arumdalu (Songgoriti)",
+   "part": "Jalan Arumdalu (Songgoriti)",
+   "from": [
+    112.504619,
+    -7.864285
+   ],
+   "to": [
+    112.502021,
+    -7.863496
+   ],
+   "fromMetre": 0,
+   "toMetre": 300,
+   "metres": 300,
+   "heading": 281,
+   "left": "dense hedge and trees with red signs, white kerb",
+   "right": "two-storey villas with balconies, boards with prices, shops",
+   "ahead": "quiet one-way lane into the green hollow, men in knitted caps greet you",
+   "trees": "shade trees left",
+   "width": "5 m, one way west",
+   "median": "no",
+   "slope": "flat 0 m (0 percent, steepest 3)",
+   "keep": "signature",
+   "scale": 1,
+   "sure": "sure (photo), men from reports"
+  },
+  {
+   "road": "Jalan Arumdalu (Songgoriti)",
+   "part": "Jalan Arumdalu (Songgoriti)",
+   "from": [
+    112.502021,
+    -7.863496
+   ],
+   "to": [
+    112.496543,
+    -7.862206
+   ],
+   "fromMetre": 300,
+   "toMetre": 925,
+   "metres": 625,
+   "heading": 289,
+   "left": "villas, small hotels",
+   "right": "villas; further on the long row of closed market shutters and the pool wall",
+   "ahead": "hills on three sides, smell of sulphur near the bath",
+   "trees": "palms, conifers",
+   "width": "5 m",
+   "median": "no",
+   "slope": "up 24 m (4 percent, steepest 13)",
+   "keep": "signature",
+   "scale": 0.7,
+   "sure": "map"
+  },
+  {
+   "road": "Jalan Cempaka",
+   "from": [
+    112.510118,
+    -7.873113
+   ],
+   "to": [
+    112.503558,
+    -7.874848
+   ],
+   "fromMetre": 0,
+   "toMetre": 900,
+   "metres": 900,
+   "heading": 262,
+   "left": "houses, then vegetable plots",
+   "right": "houses, view back over the town",
+   "ahead": "steady climb",
+   "trees": "few",
+   "width": "5 m",
+   "median": "no",
+   "slope": "up 73 m (8 percent)",
+   "keep": "filler",
+   "scale": 0.4,
+   "sure": "map"
+  },
+  {
+   "road": "Jalan Cempaka",
+   "from": [
+    112.503558,
+    -7.874848
+   ],
+   "to": [
+    112.498035,
+    -7.887053
+   ],
+   "fromMetre": 900,
+   "toMetre": 2578,
+   "metres": 1678,
+   "heading": 187,
+   "left": "cow sheds beside houses, milk depot",
+   "right": "grass bundles, drop with view of the whole town",
+   "ahead": "steepest lane near the town, 18 percent in the last kilometre; ends at the forest",
+   "trees": "bamboo, pine at the end",
+   "width": "4 m",
+   "median": "no",
+   "slope": "up 262 m (16 percent)",
+   "keep": "signature",
+   "scale": 0.5,
+   "sure": "map, heights"
+  },
+  {
+   "road": "Jalan Abdul Gani Atas",
+   "from": [
+    112.520782,
+    -7.878559
+   ],
+   "to": [
+    112.52049,
+    -7.880824
+   ],
+   "fromMetre": 0,
+   "toMetre": 300,
+   "metres": 300,
+   "heading": 187,
+   "left": "warungs, parking boys",
+   "right": "TRANSPORT MUSEUM wall, coach park, rocket",
+   "ahead": "climb begins",
+   "trees": "rain trees",
+   "width": "8 m, two halves at the start",
+   "median": "short",
+   "slope": "up 20 m (7 percent, steepest 12)",
+   "keep": "signature",
+   "scale": 0.8,
+   "sure": "map"
+  },
+  {
+   "road": "Jalan Abdul Gani Atas",
+   "from": [
+    112.52049,
+    -7.880824
+   ],
+   "to": [
+    112.515881,
+    -7.883743
+   ],
+   "fromMetre": 300,
+   "toMetre": 1179,
+   "metres": 879,
+   "heading": 280,
+   "left": "club hotel gate, villas",
+   "right": "high walls of rough black stone with villas on top, TALL HOTEL at about 450 m, orchards",
+   "ahead": "climbs in long bends to the ring road, whole town in the mirror",
+   "trees": "row of slim cypresses on the left, large rain trees",
+   "width": "7 m",
+   "median": "no",
+   "slope": "up 57 m (6 percent, steepest 11)",
+   "keep": "filler",
+   "scale": 0.45,
+   "sure": "map"
+  },
+  {
+   "road": "Jalan Gelombang Cinta",
+   "from": [
+    112.508778,
+    -7.873244
+   ],
+   "to": [
+    112.514936,
+    -7.882405
+   ],
+   "fromMetre": 0,
+   "toMetre": 1221,
+   "metres": 1221,
+   "heading": 142,
+   "left": "apple rows, plastic greenhouses",
+   "right": "houses, then the estate gate with the giant fruit",
+   "ahead": "long climb through orchards",
+   "trees": "low apple trees in rows",
+   "width": "5 m",
+   "median": "no",
+   "slope": "up 53 m (4 percent, steepest 13)",
+   "keep": "signature",
+   "scale": 0.5,
+   "sure": "map"
+  },
+  {
+   "road": "Jalan WR. Supratman",
+   "from": [
+    112.52883,
+    -7.873082
+   ],
+   "to": [
+    112.522962,
+    -7.873527
+   ],
+   "fromMetre": 0,
+   "toMetre": 649,
+   "metres": 649,
+   "heading": 266,
+   "left": "religious school and mosque, market lane, shops",
+   "right": "OLD CHURCH with small tower, hall for street sellers",
+   "ahead": "one way west, up 5 percent",
+   "trees": "few",
+   "width": "8 m, one way west",
+   "median": "no",
+   "slope": "up 30 m (5 percent, steepest 11)",
+   "keep": "signature",
+   "scale": 0.9,
+   "sure": "map"
+  },
+  {
+   "road": "Jalan Kartika",
+   "from": [
+    112.524099,
+    -7.879382
+   ],
+   "to": [
+    112.521911,
+    -7.884786
+   ],
+   "fromMetre": 0,
+   "toMetre": 863,
+   "metres": 863,
+   "heading": 186,
+   "left": "high fence of a coach car park, then the old theme park (purple and blue fronts, pointed blue roof)",
+   "right": "grass bank with palms, small hotels, BODY MUSEUM",
+   "ahead": "climb to the park, Panderman behind the roofs",
+   "trees": "umbrella-shaped trees at the car park",
+   "width": "7 m",
+   "median": "no",
+   "slope": "up 49 m (6 percent, steepest 13)",
+   "keep": "signature",
+   "scale": 0.6,
+   "sure": "map, partly photo"
+  },
+  {
+   "road": "Jalan Wukir",
+   "from": [
+    112.534756,
+    -7.879337
+   ],
+   "to": [
+    112.550349,
+    -7.878232
+   ],
+   "fromMetre": 0,
+   "toMetre": 1822,
+   "metres": 1822,
+   "heading": 92,
+   "left": "terraces falling to the river, new houses",
+   "right": "lanes of Temas, each with its own painted name",
+   "ahead": "the lane locals use instead of the main road; down 5 percent",
+   "trees": "bamboo",
+   "width": "5 m",
+   "median": "no",
+   "slope": "down 79 m (4 percent, steepest 12)",
+   "keep": "signature",
+   "scale": 0.45,
+   "sure": "map"
+  },
+  {
+   "road": "Jalan Lingkar Barat (Jalibar, no name on the map)",
+   "part": "Jalan Lingkar Barat (Jalibar, no name on the map)",
+   "from": [
+    112.531924,
+    -7.890241
+   ],
+   "to": [
+    112.524511,
+    -7.891637
+   ],
+   "fromMetre": 0,
+   "toMetre": 900,
+   "metres": 900,
+   "heading": 254,
+   "left": "slope with grass, view over the whole town",
+   "right": "drain and cut bank, forest",
+   "ahead": "wide, empty, wind; Panderman very near",
+   "trees": "young pines",
+   "width": "7 m each half",
+   "median": "yes: grass strip",
+   "slope": "up 76 m (8 percent, steepest 16)",
+   "keep": "signature",
+   "scale": 0.6,
+   "sure": "map, look from reports"
+  },
+  {
+   "road": "Jalan Lingkar Barat (Jalibar, no name on the map)",
+   "part": "Jalan Lingkar Barat (Jalibar, no name on the map)",
+   "from": [
+    112.524511,
+    -7.891637
+   ],
+   "to": [
+    112.514444,
+    -7.886407
+   ],
+   "fromMetre": 900,
+   "toMetre": 2900,
+   "metres": 2000,
+   "heading": 292,
+   "left": "grass, few kiosks",
+   "right": "forest edge",
+   "ahead": "long bend round the foot of Panderman, then down to the tall hotels",
+   "trees": "pines",
+   "width": "7 m each half, one road at the end",
+   "median": "yes for the first 1.8 km",
+   "slope": "up 80 m (4 percent, steepest 18)",
+   "keep": "filler",
+   "scale": 0.35,
+   "sure": "map, look from reports"
+  }
+ ],
+ "senses": [
+  {
+   "kind": "sound",
+   "what": "call to prayer from the great mosque, answered by ten smaller ones a second later",
+   "lon": 112.526435,
+   "lat": -7.870178,
+   "radius": 900,
+   "hours": "five times a day",
+   "sure": "sure"
+  },
+  {
+   "kind": "smell",
+   "what": "grated coconut, warm sticky rice, soybean powder",
+   "lon": 112.526,
+   "lat": -7.871327,
+   "radius": 40,
+   "hours": "10.00 to 24.00",
+   "sure": "sure"
+  },
+  {
+   "kind": "sound",
+   "what": "small bells and hoofs of the horse carts round the square",
+   "lon": 112.526652,
+   "lat": -7.871354,
+   "radius": 120,
+   "hours": "16.00 to 22.00, most at weekends",
+   "sure": "sure"
+  },
+  {
+   "kind": "sound",
+   "what": "songbirds in cages in front of the feed shop",
+   "lon": 112.525718,
+   "lat": -7.866642,
+   "radius": 40,
+   "hours": "06.00 to 17.00",
+   "sure": "likely"
+  },
+  {
+   "kind": "smell",
+   "what": "engine oil, sawn iron and fried shallots in one breath",
+   "lon": 112.525936,
+   "lat": -7.866334,
+   "radius": 60,
+   "hours": "08.00 to 18.00",
+   "sure": "likely"
+  },
+  {
+   "kind": "smell",
+   "what": "wet soil and leaves after watering",
+   "lon": 112.52687,
+   "lat": -7.860348,
+   "radius": 120,
+   "hours": "06.00 to 09.00 and 16.00",
+   "sure": "likely"
+  },
+  {
+   "kind": "sight",
+   "what": "yellow glow of the chrysanthemum houses at night",
+   "lon": 112.524077,
+   "lat": -7.843345,
+   "radius": 800,
+   "hours": "22.00 to 02.00",
+   "sure": "likely"
+  },
+  {
+   "kind": "smell",
+   "what": "cabbage leaves, fish water, coffee",
+   "lon": 112.533236,
+   "lat": -7.883499,
+   "radius": 160,
+   "hours": "22.00 to 09.00",
+   "sure": "likely"
+  },
+  {
+   "kind": "sound",
+   "what": "porters calling \"air panas, air panas\" to get through (there is no hot water)",
+   "lon": 112.533046,
+   "lat": -7.883192,
+   "radius": 80,
+   "hours": "02.00 to 07.00",
+   "sure": "likely"
+  },
+  {
+   "kind": "sound",
+   "what": "humming of the power lines over the twin road, louder in drizzle",
+   "lon": 112.527405,
+   "lat": -7.880162,
+   "radius": 60,
+   "hours": "always",
+   "sure": "likely"
+  },
+  {
+   "kind": "smell",
+   "what": "grilled corn with butter and chilli",
+   "lon": 112.522807,
+   "lat": -7.878598,
+   "radius": 90,
+   "hours": "17.00 to 24.00",
+   "sure": "sure"
+  },
+  {
+   "kind": "smell",
+   "what": "charcoal, rabbit satay, clutch and brake lining",
+   "lon": 112.49513,
+   "lat": -7.868288,
+   "radius": 140,
+   "hours": "16.00 to 03.00",
+   "sure": "likely"
+  },
+  {
+   "kind": "sound",
+   "what": "trucks in first gear on the cliff road, then the hiss of brakes",
+   "lon": 112.49406,
+   "lat": -7.868487,
+   "radius": 300,
+   "hours": "day and night",
+   "sure": "likely"
+  },
+  {
+   "kind": "smell",
+   "what": "sulphur near the bath",
+   "lon": 112.492364,
+   "lat": -7.866316,
+   "radius": 90,
+   "hours": "always",
+   "sure": "likely"
+  },
+  {
+   "kind": "sound",
+   "what": "frogs in the rice terraces",
+   "lon": 112.506892,
+   "lat": -7.866796,
+   "radius": 150,
+   "hours": "18.00 to 05.00",
+   "sure": "likely"
+  },
+  {
+   "kind": "smell",
+   "what": "cows and fresh grass from 300 m before the hamlet",
+   "lon": 112.500698,
+   "lat": -7.885887,
+   "radius": 300,
+   "hours": "always, strongest 05.00 and 15.30",
+   "sure": "likely"
+  },
+  {
+   "kind": "sound",
+   "what": "screams from the rides on the slope, carried over the twin road",
+   "lon": 112.52492,
+   "lat": -7.884187,
+   "radius": 500,
+   "hours": "09.00 to 16.30",
+   "sure": "likely"
+  },
+  {
+   "kind": "sound",
+   "what": "the same three songs from the night fair, mixed",
+   "lon": 112.53485,
+   "lat": -7.896522,
+   "radius": 500,
+   "hours": "15.00 to 23.00",
+   "sure": "likely"
+  },
+  {
+   "kind": "feel",
+   "what": "fog that leaves 7 to 10 m of sight on the Oro-Oro Ombo road",
+   "lon": 112.533599,
+   "lat": -7.895166,
+   "radius": 900,
+   "hours": "some afternoons in the rainy season",
+   "sure": "sure (newspaper 2022)"
+  },
+  {
+   "kind": "feel",
+   "what": "cold air in the dip at the bridge, warm again 200 m further",
+   "lon": 112.526779,
+   "lat": -7.864553,
+   "radius": 80,
+   "hours": "after 21.00",
+   "sure": "likely"
+  },
+  {
+   "kind": "sound",
+   "what": "convent bell",
+   "lon": 112.509939,
+   "lat": -7.870513,
+   "radius": 200,
+   "hours": "05.00 and 17.00",
+   "sure": "likely"
+  }
+ ],
+ "life": {
+  "minibuses": "three colours by direction: orange to the north (Selecta), green to the centre and the west (Songgoriti), light purple down towards the east. They wait at the market bend, the great mosque and the crossing of the bank. Own number system in the game",
+  "bus": "one new bus from 05.00 to 19.20, about every 20 minutes, from the terminal; five minutes of life each time",
+  "horseCarts": "horse carts and hire bicycles go round the square; behind them everybody drives at walking speed",
+  "kerbs": "black and white kerbs almost everywhere; blue and white near the parks; orange and black posts on small bridges; yellow line for blind people on the pavement of the big roads",
+  "trees": "trunks painted white up to 1 m on every main road",
+  "cables": "three to six layers of black cable on both sides; only the twin road has them high up on pylons",
+  "fronts": "houses and shops stand 4 to 8 m back behind paving or gravel, hardly any building touches the road; stone walls of black river stone on every slope",
+  "weekend": "Saturday 14.00 to Sunday 20.00: queue from the market bend to the parks and from the Patih crossing to the square; on weekdays after 21.00 the roads are empty",
+  "parade": "once a year men under wooden bull heads dance down from Songgoriti to the town with drums and incense; main roads closed from 09.00. Respectful, live music only",
+  "weather": "clear until 09.00, clouds on Arjuno from 11.00, drizzle at 15.00 in the rainy season, cold evenings with jackets"
+ },
+ "askUser": [
+  "Is the milk cooperative still on Diponegoro in your memory, and on which side?",
+  "Where exactly did the wholesale vegetable market stand: behind the big market or beside it?",
+  "Do people still wait with offers for a villa at the entry lane beside the very large tree on Trunojoyo?",
+  "Which is the corner of the west crossing for you: Patih, Orchid, or another word?",
+  "Which crop did you see from Jalan Wukir as a child: rice or vegetables?",
+  "Which places on this list would you never name when you tell the way?"
+ ]
+}

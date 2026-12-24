@@ -1,0 +1,888 @@
+{
+"kelompok": [
+"Batu",
+"Bumiaji",
+"Junrejo"
+],
+"tempat": {
+"Kebon Apel Tumpuk": {
+"penting": 5,
+"mirip": "lereng apel di atas Junggo"
+},
+"Balai Nduwur": {
+"penting": 5,
+"mirip": "balai desa Tulungrejo"
+},
+"Bank Arga": {
+"penting": 5,
+"mirip": "bank pojok"
+},
+"Banyu Umeb": {
+"penting": 5,
+"mirip": "pemandian Cangar"
+},
+"Bianglala Alun-Alun": {
+"penting": 5,
+"mirip": "alun-alun"
+},
+"Ladang Brambang": {
+"penting": 5,
+"mirip": "ladang brambang Torongrejo"
+},
+"Bukit Ngalamun": {
+"penting": 5,
+"mirip": "paralayang Gunung Banyak"
+},
+"Cerobong Dele": {
+"penting": 5,
+"mirip": "kampung tempe Beji"
+},
+"Gapura Oyot": {
+"penting": 5,
+"mirip": "gapura akar"
+},
+"Gapura Separo": {
+"penting": 5,
+"mirip": "batas kota Dadaprejo"
+},
+"Gapura Sewa": {
+"penting": 5,
+"mirip": "gapura Pattimura"
+},
+"Gudang Pucuk": {
+"penting": 5,
+"mirip": "gudang sayur Sumber Brantas"
+},
+"Gumuk Endhog": {
+"penting": 5,
+"mirip": "Gunung Wukir"
+},
+"Halte Nangka": {
+"penting": 5,
+"mirip": "halte bentuk buah"
+},
+"Hotel Palem Baris": {
+"penting": 5,
+"mirip": "hotel tua berpalem Punten"
+},
+"Jagad Antri": {
+"penting": 5,
+"mirip": "kebun binatang besar Oro-Oro Ombo"
+},
+"Jembatan Kembar Beda Umur": {
+"penting": 5,
+"mirip": "jembatan Cangar"
+},
+"Jembatan Krayon": {
+"penting": 5,
+"mirip": "jembatan pelangi Pandanrejo"
+},
+"Jembatan Muter": {
+"penting": 5,
+"mirip": "jembatan penyeberangan"
+},
+"Taman Kala Wingi": {
+"penting": 5,
+"mirip": "taman dinosaurus"
+},
+"Lapak Kantong Kuning": {
+"penting": 5,
+"mirip": "lapak apel Tulungrejo"
+},
+"Kembang Sakdalan": {
+"penting": 5,
+"mirip": "kios bunga Sidomulyo"
+},
+"Kripik Sak Gudang": {
+"penting": 5,
+"mirip": "toko oleh-oleh paling besar"
+},
+"Masjid di Cabang Jalan": {
+"penting": 5,
+"mirip": "masjid pertigaan Selecta"
+},
+"Lampu Kesepian": {
+"penting": 5,
+"mirip": "lampu merah Punten"
+},
+"Lapak Kelip": {
+"penting": 5,
+"mirip": "lapak malam lihat lampu kota"
+},
+"Limo Dalan": {
+"penting": 5,
+"mirip": "Proliman Junrejo"
+},
+"Lorong Seragam": {
+"penting": 5,
+"mirip": "pohon besar Junggo"
+},
+"Lorong Wit": {
+"penting": 5,
+"mirip": "lorong pohon Dadaprejo"
+},
+"Jurang Mak Tratap": {
+"penting": 5,
+"mirip": "jurang Giripurno"
+},
+"Mantol Loro": {
+"penting": 5,
+"mirip": "Payung 2"
+},
+"Mantol Siji": {
+"penting": 5,
+"mirip": "Payung 1"
+},
+"Mantol Telu": {
+"penting": 5,
+"mirip": "Payung 3"
+},
+"Masjid Agung": {
+"penting": 5,
+"mirip": "masjid besar alun-alun"
+},
+"Masjid Kubah Ijo": {
+"penting": 5,
+"mirip": "masjid kubah hijau Pendem"
+},
+"Mawar Sewu": {
+"penting": 5,
+"mirip": "kebun mawar Gunungsari"
+},
+"Dua Menara Setrum": {
+"penting": 5,
+"mirip": "menara listrik Sultan Agung"
+},
+"Menara Setrum Nomor Loro": {
+"penting": 5,
+"mirip": "menara listrik kedua"
+},
+"Museum Ngetem": {
+"penting": 5,
+"mirip": "museum mobil tua"
+},
+"Pasar Malam Ora Prei": {
+"penting": 5,
+"mirip": "pasar malam Oro-Oro Ombo"
+},
+"Papan 'Pemandangan Ini Disponsori'": {
+"penting": 5,
+"mirip": "Panderman di ujung jalan"
+},
+"Pasar Wetan": {
+"penting": 5,
+"mirip": "Pasar Besar"
+},
+"Pertelon Mlipir": {
+"penting": 5,
+"mirip": "pertigaan krematorium"
+},
+"Pertelon Trabasan": {
+"penting": 5,
+"mirip": "ujung atas Klemuk"
+},
+"Plataran Cemara": {
+"penting": 5,
+"mirip": "halaman depan Selecta"
+},
+"Ladang Miring": {
+"penting": 5,
+"mirip": "ladang Sumber Brantas"
+},
+"Simpang Kates": {
+"penting": 5,
+"mirip": "Simpang Patih"
+},
+"Simpang Telu": {
+"penting": 5,
+"mirip": "pertigaan Pendem"
+},
+"Vihara Stupa Emas": {
+"penting": 5,
+"mirip": "vihara Ngandat"
+},
+"Taman Patungan": {
+"penting": 5,
+"mirip": "Selecta"
+},
+"Tikungan Mudhun": {
+"penting": 5,
+"mirip": "belokan ke Selecta"
+},
+"Tikungan Pitu": {
+"penting": 5,
+"mirip": "tikungan di atas Junggo"
+},
+"Tugu Jempol": {
+"penting": 5,
+"mirip": "apel raksasa"
+},
+"Tugu Wortel": {
+"penting": 5,
+"mirip": "gerbang Sumber Brantas"
+},
+"Tuk Kricik": {
+"penting": 5,
+"mirip": "sumber Kali Brantas"
+},
+"Gerbang Vila-Pak-Vila": {
+"penting": 5,
+"mirip": "mulut Songgoriti"
+},
+"Watu Ngadeg": {
+"penting": 5,
+"mirip": "tebing batu jalan Selecta"
+},
+"Wit Gedhe Mbejo": {
+"penting": 5,
+"mirip": "pohon besar Beji"
+},
+"Alas Mantol": {
+"penting": 4
+},
+"Hotel Anggrek Plastik": {
+"penting": 4
+},
+"Deretan 'Asli'": {
+"penting": 4
+},
+"Balai Desa Ijo Rejo": {
+"penting": 4
+},
+"Graha Paripurna": {
+"penting": 4
+},
+"Balkon Kulon": {
+"penting": 4
+},
+"Barak Hadap Kanan": {
+"penting": 4
+},
+"Bukit Ora Spesial": {
+"penting": 4
+},
+"Grojogan Nguping": {
+"penting": 4
+},
+"Empok Isuk": {
+"penting": 4
+},
+"Gapura Kok Balik": {
+"penting": 4
+},
+"Gapura Mlebu Alon-Alon": {
+"penting": 4,
+"mirip": "gapura desa di atas jalan, sebelum tikungan Junrejo"
+},
+"Gardu Angin Gratis": {
+"penting": 4
+},
+"Gardu Sabar": {
+"penting": 4
+},
+"Gedung Setuju": {
+"penting": 4
+},
+"Gereja Pojok": {
+"penting": 4
+},
+"Gunung Resik": {
+"penting": 4
+},
+"Halte Wortel": {
+"penting": 4
+},
+"Hotel Jangkung Kurus": {
+"penting": 4
+},
+"Hotel Sirep": {
+"penting": 4
+},
+"Hotel Wit Palsu": {
+"penting": 4
+},
+"Huruf Gede": {
+"penting": 4
+},
+"Ladang Jagung Nanjak": {
+"penting": 4,
+"mirip": "ladang jagung dan sayur di tanjakan Tlekung"
+},
+"Jembatan Pamit": {
+"penting": 4
+},
+"Jembatan Gentenan": {
+"penting": 4
+},
+"Jembatan Goyang": {
+"penting": 4
+},
+"Jembatan Buk Dowo": {
+"penting": 4
+},
+"Jembatan Kali Turu": {
+"penting": 4
+},
+"Garasi Jip Ijo": {
+"penting": 4
+},
+"Simpang Rukun": {
+"penting": 4
+},
+"Juragan Kol": {
+"penting": 4
+},
+"Kampung Ulek": {
+"penting": 4
+},
+"Sekolah Tinggi Ilmu Antre": {
+"penting": 4
+},
+"Agro Cap Wis Kepethik": {
+"penting": 4
+},
+"Kelok Kabut": {
+"penting": 4
+},
+"Kelokan Kethek": {
+"penting": 4
+},
+"Kendi Gedhe": {
+"penting": 4
+},
+"Ketan Antre": {
+"penting": 4
+},
+"Klenteng": {
+"penting": 4
+},
+"Kompleks Biara dan Sekolah": {
+"penting": 4
+},
+"Ladang Lanjaran": {
+"penting": 4
+},
+"Ladang Sawi Baris": {
+"penting": 4
+},
+"Loket Payung Loreng": {
+"penting": 4
+},
+"Makam Pahlawan": {
+"penting": 4
+},
+"Makam Pinggir Kutha": {
+"penting": 4
+},
+"Mal Lumayan": {
+"penting": 4
+},
+"Masjid Menara Kembar": {
+"penting": 4
+},
+"Masjid Limo Dalan": {
+"penting": 4
+},
+"Masjid Putih": {
+"penting": 4
+},
+"Menara Putih": {
+"penting": 4
+},
+"Masjid Menara Loro": {
+"penting": 4
+},
+"Mi Suwe": {
+"penting": 4
+},
+"Museum Masuk Angin": {
+"penting": 4
+},
+"Rumah Makan Nambah Maneh": {
+"penting": 4
+},
+"Negeri Turu": {
+"penting": 4
+},
+"Putri Tetep Senyum": {
+"penting": 4
+},
+"Omah Krisan Ora Turu": {
+"penting": 4
+},
+"Pagar Barak Ijo": {
+"penting": 4,
+"mirip": "pagar hijau panjang tentara dengan trembesi"
+},
+"Pakan Burung": {
+"penting": 4
+},
+"Pakan Burung, Oli, dan Rujak": {
+"penting": 4
+},
+"Papan Dalan Kantor": {
+"penting": 4,
+"mirip": "mulut jalan ke kantor polisi dan DPRD"
+},
+"Pemandian Sumuk": {
+"penting": 4
+},
+"Petik Apel Wis Dipetik": {
+"penting": 4
+},
+"Kantor Polres Steenberg": {
+"penting": 4
+},
+"Pos Jambu": {
+"penting": 4
+},
+"Pangkalan Prau Oren": {
+"penting": 4
+},
+"Punggung Dingin": {
+"penting": 4
+},
+"Punthuk Kabut": {
+"penting": 4
+},
+"Puskesmas Dele": {
+"penting": 4
+},
+"Rumah Sakit Lereng": {
+"penting": 4
+},
+"Kafe Sapi Ngelamun": {
+"penting": 4
+},
+"Sawah Ndak Didol": {
+"penting": 4
+},
+"Sawah Jembar": {
+"penting": 4
+},
+"Sekolah Ngarep Lapangan": {
+"penting": 4,
+"mirip": "sekolah di belakang lapangan desa Junrejo"
+},
+"Simpang Hadap Kanan": {
+"penting": 4
+},
+"SMA Negeri 2 Steenberg": {
+"penting": 4
+},
+"SMP Ngisor Dalan": {
+"penting": 4
+},
+"Stadion Embun": {
+"penting": 4
+},
+"Stroberi Sak Kebon": {
+"penting": 4
+},
+"Taman Gigit": {
+"penting": 4
+},
+"Tanjakan Kopling": {
+"penting": 4
+},
+"Terminal Wetan": {
+"penting": 4
+},
+"Lorong Trembesi": {
+"penting": 4
+},
+"Umbul Wening": {
+"penting": 4
+},
+"Warung Lawuh Gunung": {
+"penting": 4
+},
+"Gapura Tapel Wates Wetan": {
+"penting": 4
+},
+"Wit Ndoyong": {
+"penting": 4
+},
+"Wit Papan Pengumuman": {
+"penting": 4
+},
+"Apel Terakhir": {
+"penting": 3
+},
+"Balai Desa Dele": {
+"penting": 3
+},
+"Balai Desa Bumi Adem": {
+"penting": 3
+},
+"Balai Desa Jembar": {
+"penting": 3
+},
+"Balai Desa Rukun": {
+"penting": 3
+},
+"Balai Pandan": {
+"penting": 3
+},
+"Balai Desa Nuwun Sewu": {
+"penting": 3
+},
+"Balai Desa Kembang": {
+"penting": 3
+},
+"Balai Sumber Berantas": {
+"penting": 3
+},
+"Balai Desa Sumber": {
+"penting": 3
+},
+"Balai Desa Brambang": {
+"penting": 3
+},
+"Balkon Adu Dhuwur": {
+"penting": 3
+},
+"Bengkel Melek Bengi": {
+"penting": 3
+},
+"Jalan Sepi Ayam Jantan": {
+"penting": 3
+},
+"Buk Tapel Wates": {
+"penting": 3,
+"mirip": "jembatan kecil di batas desa"
+},
+"Candi Lembah": {
+"penting": 3
+},
+"Cemara Peng-pengan": {
+"penting": 3
+},
+"Dalan Ciut": {
+"penting": 3
+},
+"Deret Nuwun Sewu": {
+"penting": 3
+},
+"Gang Warna Temu Mas": {
+"penting": 3
+},
+"Gapura Mawar": {
+"penting": 3
+},
+"Gardu Ronda Mlaku-Mlaku": {
+"penting": 3
+},
+"Gereja Lereng": {
+"penting": 3
+},
+"Gereja Pojok Limo Dalan": {
+"penting": 3
+},
+"Gereja Kecil Nanjak": {
+"penting": 3,
+"mirip": "gereja kecil di tanjakan Junrejo"
+},
+"Griya Lapak Tertata": {
+"penting": 3
+},
+"Grojogan Kembar Siji": {
+"penting": 3,
+"mirip": "air terjun kembar di kaki Panderman"
+},
+"Hotel Bintang Setengah": {
+"penting": 3
+},
+"Hotel Ijo Royo": {
+"penting": 3
+},
+"Hotel Kipas Angin": {
+"penting": 3
+},
+"Hotel Transit Sebentar": {
+"penting": 3,
+"mirip": "hotel lama sebelum pertigaan, dengan satu cemara tinggi"
+},
+"Kolam Iwak Antri": {
+"penting": 3
+},
+"Omah Jagung Gantung": {
+"penting": 3
+},
+"Toko Jas Hujan Sak Dunya": {
+"penting": 3
+},
+"Kali Karet": {
+"penting": 3
+},
+"Kampung Anggrek Manja": {
+"penting": 3
+},
+"Kantor Pos Nyusul": {
+"penting": 3
+},
+"Hotel Kastil Basah": {
+"penting": 3
+},
+"Kebon Biru": {
+"penting": 3
+},
+"Kios Siji-Sijine": {
+"penting": 3
+},
+"Rest Area Angin dan Trek Blethok": {
+"penting": 3
+},
+"Makam Dadar Rejo": {
+"penting": 3,
+"mirip": "makam desa di pinggir jalan raya Dadaprejo"
+},
+"Mantol Ijen": {
+"penting": 3
+},
+"Median Cekak": {
+"penting": 3
+},
+"Menara Susu": {
+"penting": 3
+},
+"Musala Mudhun": {
+"penting": 3,
+"mirip": "musala kecil di jalan berkelok"
+},
+"Oleh-Oleh Sak Kampung": {
+"penting": 3
+},
+"Omah Rosok": {
+"penting": 3
+},
+"Pagar Belang": {
+"penting": 3
+},
+"Papan Gigi Siji": {
+"penting": 3
+},
+"Papan Puncak Sementara": {
+"penting": 3
+},
+"Pasar Cilik": {
+"penting": 3
+},
+"Pasar Kembang Anyar": {
+"penting": 3
+},
+"Pasar Sayur Lawas": {
+"penting": 3
+},
+"Pasar Sore Telat": {
+"penting": 3
+},
+"Pasar Sumuk": {
+"penting": 3
+},
+"Taman Nyicil Permai": {
+"penting": 3,
+"mirip": "deretan perumahan dengan gerbang besar di Mojorejo"
+},
+"Plaza Steenberg": {
+"penting": 3
+},
+"Pom Sisa Setengah": {
+"penting": 3
+},
+"Pom Kurang Sithik": {
+"penting": 3
+},
+"Pom Ngos Ngisor": {
+"penting": 3
+},
+"Pom Ngos": {
+"penting": 3
+},
+"Pom Terakhir Katanya": {
+"penting": 3
+},
+"Portal Penyok": {
+"penting": 3
+},
+"Pos Caping": {
+"penting": 3
+},
+"Punden Wit Gede": {
+"penting": 3
+},
+"Puri Prasasti Anyar": {
+"penting": 3,
+"mirip": "resor besar beratap keraton di lereng"
+},
+"Puskesmas Ngisor": {
+"penting": 3
+},
+"Rangka Iklan Kosong": {
+"penting": 3
+},
+"Pos Rem Adem": {
+"penting": 3
+},
+"Warung Rem Tangan": {
+"penting": 3
+},
+"RS Sabar Waras": {
+"penting": 3
+},
+"Rumah Dinas Lampu Nyala": {
+"penting": 3
+},
+"Kandang Sapi Pinggir Dalan": {
+"penting": 3
+},
+"Sawah Undak Ukir": {
+"penting": 3
+},
+"Toko Serba Hampir": {
+"penting": 3
+},
+"Simpang Papat Mlengkung": {
+"penting": 3,
+"mirip": "perempatan Tlekung"
+},
+"SMA Gelora": {
+"penting": 3,
+"mirip": "SMA negeri dan lapangan lari di bawah balai kota"
+},
+"Sumber Jeding": {
+"penting": 3,
+"mirip": "pemandian kuno berundak di Jeding"
+},
+"Koperasi Susu Seger": {
+"penting": 3
+},
+"Taman Kembang Aksara": {
+"penting": 3
+},
+"Alas Cilik": {
+"penting": 3
+},
+"Taman Ngilmu Banter": {
+"penting": 3
+},
+"Vihara Ujung Gang": {
+"penting": 3,
+"mirip": "vihara kecil di dalam gang"
+},
+"Warung Ngadem": {
+"penting": 3
+},
+"Warung Ngisor Nongko": {
+"penting": 3,
+"mirip": "pekarangan nangka dan jati di tanjakan"
+},
+"Warung Pemanasan": {
+"penting": 3,
+"mirip": "warung-warung sebelum tanjakan"
+},
+"Warung Tutup Sak Deret": {
+"penting": 3
+},
+"Warung Undak-Undakan": {
+"penting": 3
+},
+"Watu Lungguh": {
+"penting": 3,
+"mirip": "arca batu di sawah Klerek"
+},
+"Wit Kaos Kaki": {
+"penting": 3
+},
+"Balai Desa Sumber Wangi": {
+"penting": 2
+},
+"Balai Mawar": {
+"penting": 2
+},
+"Balai Desa Gabah": {
+"penting": 2
+},
+"Balai Desa Sumber Kabar": {
+"penting": 2
+},
+"Balai Desa Pilah": {
+"penting": 2
+},
+"Gedung Seni Kosong Tengah": {
+"penting": 2
+},
+"Gua Tentara": {
+"penting": 2
+},
+"Lapangan Wetan": {
+"penting": 2,
+"mirip": "lapangan bola di timur Dadaprejo"
+},
+"Makam Dele": {
+"penting": 2,
+"mirip": "makam desa Beji"
+},
+"Pasar Kembang Pindahan": {
+"penting": 2
+},
+"Masjid Halaman Kota": {
+"penting": 2
+},
+"Masjid Dadar Rejo": {
+"penting": 2,
+"mirip": "masjid dan madrasah di Dadaprejo"
+},
+"Masjid Ngarep Sekolah": {
+"penting": 2
+},
+"Omah Waca": {
+"penting": 2
+},
+"Pondok Lereng": {
+"penting": 2
+},
+"Polsek Ndeso": {
+"penting": 2,
+"mirip": "polsek di jalan desa Junrejo"
+},
+"Pom Ngampir Gigit": {
+"penting": 2
+},
+"Pom Turah Sithik": {
+"penting": 2
+},
+"Rujak Judes": {
+"penting": 2
+},
+"Madrasah Ngarep Pasar": {
+"penting": 2
+},
+"Simpang Sumber Wangi": {
+"penting": 2
+},
+"Grojogan Ondo": {
+"penting": 2
+},
+"Warung Sidak": {
+"penting": 5,
+"mirip": "Warung Sidik, Jalan Agus Salim"
+},
+"Pagar Barak Ijo Gerbang": {
+"penting": 4,
+"mirip": "gerbang di pagar hijau tentara"
+},
+"Ladang Jagung Nanjak Terus": {
+"penting": 4,
+"mirip": "sambungan ladang jagung di tanjakan"
+},
+"Simpang Papat Mlengkung Toko": {
+"penting": 3,
+"mirip": "minimarket di perempatan Tlekung"
+},
+"Buk Tapel Wates Seberang": {
+"penting": 3,
+"mirip": "jembatan kecil di batas desa"
+}
+}
+}

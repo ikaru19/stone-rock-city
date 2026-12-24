@@ -1,0 +1,3903 @@
+{
+ "district": "Bumiaji",
+ "written": "2026-12-24",
+ "read": [
+  "left/right in \"roads\" are seen when driving from \"from\" to \"to\", that is away from the town. \"side\" in \"places\" is seen when driving TOWARDS the square, \"sideUp\" when driving away from it.",
+  "line + metresFromStart: position along a road line (see \"lines\"). xz is metres from the real square, x east, z south, same as scripts/peta/asli/muat.py. height is metres above the square.",
+  "keep and shrink are proposals. shrink = length in the game / real length. What a stretch must keep is written in capital letters. The game map ends 5 km north of the square, so the north line (18.8 km) is proposed at about 6 km of road; fillers up there go down to 0.1.",
+  "The height data ignores bridges: the coloured bridge (timur 2470 to 2655) and the two forest bridges (utara 18500 to 18870) are level.",
+  "Line barat ends at the fork of the old garden. Its last 600 m are normally driven the other way, down from the fork: then left and right swap, the rock wall is on the RIGHT and the valley on the LEFT.",
+  "sure in places = the place exists and stands there. evidence photo = we looked at the street in photos of 2023 to 2026; without it the shape comes from the map, texts and our own design. sure in roads = photo of that stretch, or only map and height data.",
+  "strip / strips = the thing is a stretch of road: [line, from metre, to metre]. gate = lon, lat of the entrance when it is not at the plot itself. quiet = no joke, no crime. care = a real event that must not be repeated. \"extra\" holds the less important ones.",
+  "lead = batu.json: the Batu team owns that place, use their numbers when they differ.",
+  "care: a school and dormitory campus south of the Pandanrejo road near 112.5332,-7.8638 is known for a real court case with child victims. Leave a plain green walled plot, no joke, no reference.",
+  "care: no landslide, flood, broken ride, runaway truck or jump from a bridge anywhere in this district. All of these really happened here, with victims."
+ ],
+ "lines": {
+  "utara": "from the bridge at Jalan Brantas (112.52674,-7.86462) north to the border at Cangar; metresFromStart counts from there",
+  "timur": "same start, east through Pandanrejo and Giripurno",
+  "barat": "from Jalan Bukit Berbunga (112.52821,-7.84415) west and north through Gunungsari, Kungkuk to the old garden"
+ },
+ "places": [
+  {
+   "id": "gapura-oyot",
+   "name": "Gapura Oyot",
+   "inspiredBy": "The root arch across the road at the bridge: here the climb to the north begins",
+   "lon": 112.526879,
+   "lat": -7.863802,
+   "road": "Jalan Brantas",
+   "side": "across the road",
+   "sideUp": "across the road",
+   "importance": 5,
+   "ground": [
+    14,
+    3
+   ],
+   "front": "across the road",
+   "seenFrom": "the bridge, 60 m before it; 200 m from above",
+   "shape": "Two tree stumps wrapped in stone roots, 6 m high, a flat white arch with a board across the road",
+   "colours": "grey stone roots, white arch, red letters",
+   "hours": "lamps from 18.00",
+   "joke": "The roots have swallowed a bicycle that was parked \"sebentar\"",
+   "play": "Ride through it and the air, the radio and the light change",
+   "sure": "sure",
+   "lead": "batu.json",
+   "evidence": "map and texts",
+   "line": "utara",
+   "metresFromStart": 92,
+   "fromRoad": 2,
+   "height": -29,
+   "xz": [
+    119,
+    -818
+   ]
+  },
+  {
+   "id": "kembang-sakdalan",
+   "name": "Kembang Sakdalan",
+   "inspiredBy": "About 1.1 km of plant kiosks on both sides of the road north, under black shade net",
+   "lon": 112.52687,
+   "lat": -7.858991,
+   "road": "Jalan Bukit Berbunga",
+   "side": "both sides",
+   "sideUp": "both sides",
+   "importance": 5,
+   "ground": [
+    8,
+    1100
+   ],
+   "front": "along the road",
+   "seenFrom": "you ride inside it",
+   "shape": "Kiosks 4 x 6 m behind bamboo or wire fences, roof 2.4 m of old zinc and roof tiles, black net, pots on a black and white kerb, big round trees that shade the left half of the road",
+   "colours": "black net, wet dark soil, one flower colour for each kiosk",
+   "hours": "07.00 to 17.00, pick-ups load at 04.00, jam on Saturday and Sunday",
+   "joke": "The grey kiosk sells plastic flowers and earns the most",
+   "play": "Slalom between buyers who stop without looking; hide between ferns; load plants before dawn",
+   "sure": "sure",
+   "strip": [
+    "utara",
+    185,
+    1335
+   ],
+   "lead": "batu.json",
+   "evidence": "photo",
+   "line": "utara",
+   "metresFromStart": 625,
+   "fromRoad": 1,
+   "height": -3,
+   "xz": [
+    118,
+    -1350
+   ]
+  },
+  {
+   "id": "hotel-palem",
+   "name": "Hotel Palem Baris",
+   "inspiredBy": "The big old hotel on the left before the village, behind a row of tall palms on a grass strip",
+   "lon": 112.527717,
+   "lat": -7.840793,
+   "road": "Jalan Bukit Berbunga",
+   "side": "right",
+   "sideUp": "left",
+   "importance": 5,
+   "ground": [
+    110,
+    70
+   ],
+   "front": "east",
+   "seenFrom": "250 m from below: the palms stand higher than every house",
+   "shape": "Three stepped blocks of four floors with long balconies, a grass strip 8 m wide, twelve royal palms 14 m high in one line, paved footpath",
+   "colours": "red and cream bands, palms with a white and a black ring on the trunk, black and white kerb",
+   "hours": "coaches at 13.00 and 08.00, wedding noise on Saturday",
+   "joke": "The palms have room numbers, number 7 is always occupied",
+   "play": "Climb over the balconies to the roof; a coach that needs directing out of the gate",
+   "sure": "sure",
+   "evidence": "photo",
+   "line": "utara",
+   "metresFromStart": 2656,
+   "fromRoad": 41,
+   "height": 82,
+   "xz": [
+    211,
+    -3362
+   ]
+  },
+  {
+   "id": "umbul-wening",
+   "name": "Umbul Wening",
+   "inspiredBy": "The great spring that four villages drink from, a stone throw from the main road",
+   "lon": 112.52866,
+   "lat": -7.84061,
+   "road": "Jalan Bukit Berbunga",
+   "side": "left",
+   "sideUp": "right",
+   "importance": 4,
+   "ground": [
+    50,
+    40
+   ],
+   "front": "west",
+   "seenFrom": "only the dark tree crowns from the road, 80 m; the water is heard at night",
+   "shape": "Clear pool with a stone edge under six huge trees, forty blue pipes leaving in all directions, each with a name tag",
+   "colours": "clear water, blue pipes, dark green",
+   "hours": "05.00 to 18.00, clean-up on Sunday morning",
+   "joke": "One pipe has a tag with only a question mark",
+   "play": "Somebody closed the tap of your street: follow the pipe",
+   "sure": "sure",
+   "idea": "rencana.json: Umbul Wening",
+   "evidence": "map and texts",
+   "line": "utara",
+   "metresFromStart": 2670,
+   "fromRoad": 64,
+   "height": 82,
+   "xz": [
+    315,
+    -3382
+   ]
+  },
+  {
+   "id": "lampu-kesepian",
+   "name": "Lampu Kesepian",
+   "inspiredBy": "The only traffic light above the town, in the village of Punten",
+   "lon": 112.52823,
+   "lat": -7.8379,
+   "road": "Jalan Bukit Berbunga",
+   "side": "across the road",
+   "sideUp": "across the road",
+   "importance": 5,
+   "ground": [
+    14,
+    14
+   ],
+   "front": "across the road",
+   "seenFrom": "150 m: the arm hangs over the road, there is no other one up here",
+   "shape": "Two arms with lights over a dense village street, black and white kerb, clipped hedge and a tall weeping tree on the left",
+   "colours": "grey arms, black and white kerb",
+   "hours": "day and night",
+   "joke": "The only light in the north. People stop out of pity",
+   "play": "Ride through it: the men on the bench write your number down and tell your mother",
+   "sure": "sure",
+   "evidence": "photo",
+   "line": "utara",
+   "metresFromStart": 2974,
+   "fromRoad": 8,
+   "height": 102,
+   "xz": [
+    268,
+    -3682
+   ]
+  },
+  {
+   "id": "balai-punten",
+   "name": "Balai Desa Nuwun Sewu",
+   "inspiredBy": "Village hall of Punten beside the traffic light",
+   "lon": 112.52811,
+   "lat": -7.837737,
+   "road": "Jalan Bukit Berbunga",
+   "side": "right",
+   "sideUp": "left",
+   "importance": 3,
+   "ground": [
+    30,
+    35
+   ],
+   "front": "east",
+   "seenFrom": "50 m",
+   "shape": "Joglo roof on open pillars behind a paved yard, flag pole, notice board",
+   "colours": "cream, dark brown tiles",
+   "hours": "08.00 to 15.00, gamelan practice on Thursday night",
+   "joke": "Notice board: \"PENGUMUMAN: PAPAN INI RUSAK\"",
+   "play": "Ask for a letter, take three numbers",
+   "sure": "sure",
+   "evidence": "map and texts",
+   "line": "utara",
+   "metresFromStart": 2990,
+   "fromRoad": 24,
+   "height": 103,
+   "xz": [
+    255,
+    -3700
+   ]
+  },
+  {
+   "id": "deret-punten",
+   "name": "Deret Nuwun Sewu",
+   "inspiredBy": "The dense shop street of Punten: three-storey shop houses side by side for 250 m",
+   "lon": 112.528457,
+   "lat": -7.836613,
+   "road": "Jalan Bukit Berbunga",
+   "side": "right",
+   "sideUp": "left",
+   "importance": 3,
+   "ground": [
+    10,
+    250
+   ],
+   "front": "east",
+   "seenFrom": "the only place in the north that feels like a small town",
+   "shape": "Shop houses of 2 and 3 floors, 5 m wide, iron balconies, roller doors, wide concrete strip in front for scooters",
+   "colours": "orange, sea green, red panels",
+   "hours": "06.00 to 21.00, dark after 22.00",
+   "joke": "After ten only one shop is lit, and everybody knows what you bought there",
+   "play": "Last shops before the climb; food, repairs, gossip",
+   "sure": "sure",
+   "strip": [
+    "utara",
+    3020,
+    3270
+   ],
+   "evidence": "photo",
+   "line": "utara",
+   "metresFromStart": 3117,
+   "fromRoad": 10,
+   "height": 110,
+   "xz": [
+    293,
+    -3824
+   ]
+  },
+  {
+   "id": "pom-ngos",
+   "name": "Pom Ngos",
+   "inspiredBy": "Small petrol point on the open side of the road below the steep part",
+   "lon": 112.528424,
+   "lat": -7.833797,
+   "road": "Jalan Raya Punten",
+   "side": "right",
+   "sideUp": "left",
+   "importance": 3,
+   "ground": [
+    18,
+    20
+   ],
+   "front": "east",
+   "seenFrom": "from the bend below, 100 m, with the whole valley behind it",
+   "shape": "One roof on two posts, one pump, behind it a red factory roof far below and blue hills",
+   "colours": "red and grey, no brand",
+   "hours": "06.00 to 21.00",
+   "joke": "Sells petrol, air and oxygen",
+   "play": "Last fuel before the climb; downhill you roll home for free",
+   "sure": "sure",
+   "evidence": "photo",
+   "line": "utara",
+   "metresFromStart": 3442,
+   "fromRoad": 16,
+   "height": 129,
+   "xz": [
+    289,
+    -4136
+   ]
+  },
+  {
+   "id": "balkon-kulon",
+   "name": "Balkon Kulon",
+   "inspiredBy": "The open stretch of road at Punten with the view over the west valley",
+   "lon": 112.528594,
+   "lat": -7.834365,
+   "road": "Jalan Raya Punten",
+   "side": "right",
+   "sideUp": "left",
+   "importance": 4,
+   "ground": [
+    6,
+    200
+   ],
+   "front": "east",
+   "seenFrom": "the houses on the left stop and the sky opens",
+   "shape": "White edge line, low rail, then 14 m of drop, roofs below, hills in blue layers; on the right a bank with big trees",
+   "colours": "blue hills, red roofs below",
+   "hours": "best at 17.00",
+   "joke": "A bench with a coin slot: \"PEMANDANGAN 2.000, KABUT GRATIS\"",
+   "play": "Spot police and your own house from here",
+   "sure": "sure",
+   "strip": [
+    "utara",
+    3260,
+    3470
+   ],
+   "evidence": "photo",
+   "line": "utara",
+   "metresFromStart": 3381,
+   "fromRoad": 8,
+   "height": 123,
+   "xz": [
+    308,
+    -4073
+   ]
+  },
+  {
+   "id": "hotel-ijo",
+   "name": "Hotel Ijo Royo",
+   "inspiredBy": "The tall green hotel on the right above the bend",
+   "lon": 112.528997,
+   "lat": -7.833293,
+   "road": "Jalan Raya Punten",
+   "side": "left",
+   "sideUp": "right",
+   "importance": 3,
+   "ground": [
+    45,
+    60
+   ],
+   "front": "west",
+   "seenFrom": "from the bend below, 150 m",
+   "shape": "Five floors stepped into the slope, long retaining wall with stairs",
+   "colours": "pale green, white rails",
+   "hours": "always",
+   "joke": "Every room has a mountain view. The mountain has the invoice",
+   "play": "Outside stairs to the roof: view over the whole town",
+   "sure": "sure",
+   "evidence": "map and texts",
+   "line": "utara",
+   "metresFromStart": 3508,
+   "fromRoad": 36,
+   "height": 132,
+   "xz": [
+    353,
+    -4192
+   ]
+  },
+  {
+   "id": "petik-wis",
+   "name": "Petik Apel Wis Dipetik",
+   "inspiredBy": "Pick-your-own apple garden on the left when climbing",
+   "lon": 112.528839,
+   "lat": -7.831166,
+   "road": "Jalan Raya Punten",
+   "side": "right",
+   "sideUp": "left",
+   "importance": 4,
+   "ground": [
+    70,
+    90
+   ],
+   "front": "east",
+   "seenFrom": "80 m: a board at the road, trees behind the wall",
+   "shape": "Old trees cut like cups, 2 m high, rows 3 m apart, a ticket hut like half an apple",
+   "colours": "grey green leaves, white trunks, red and green fruit",
+   "hours": "08.00 to 16.00; smell of spray before 08.00",
+   "joke": "The ticket is for looking at the trees: everything has been picked",
+   "play": "Find the one real apple; run between the rows, low branches knock your helmet",
+   "sure": "sure",
+   "evidence": "map and texts",
+   "line": "utara",
+   "metresFromStart": 3730,
+   "fromRoad": 51,
+   "height": 152,
+   "xz": [
+    335,
+    -4427
+   ]
+  },
+  {
+   "id": "kantong-kuning",
+   "name": "Lapak Kantong Kuning",
+   "inspiredBy": "The fruit stalls along the Tulungrejo road: apples in yellow nets hanging in a row, red crates below",
+   "lon": 112.52978,
+   "lat": -7.826301,
+   "road": "Jalan Raya Tulungrejo",
+   "side": "left",
+   "sideUp": "right",
+   "importance": 5,
+   "ground": [
+    6,
+    120
+   ],
+   "front": "west",
+   "seenFrom": "100 m: a yellow chain on the right side, again and again up to the fork",
+   "shape": "Open shop fronts with a cloth roof, yellow nets on hooks at eye height, red crates in steps, a green board with a price",
+   "colours": "yellow nets, red crates, green board",
+   "hours": "07.00 to 19.00",
+   "joke": "All of them \"APEL ASLI SINI\". The boxes come from three towns away",
+   "play": "Hang on to a net while riding past; sell the apples that fell off a truck",
+   "sure": "sure",
+   "strip": [
+    "utara",
+    4260,
+    4440
+   ],
+   "evidence": "photo",
+   "line": "utara",
+   "metresFromStart": 4288,
+   "fromRoad": 8,
+   "height": 204,
+   "xz": [
+    439,
+    -4965
+   ]
+  },
+  {
+   "id": "balai-nduwur",
+   "name": "Balai Nduwur",
+   "inspiredBy": "The old village hall of Tulungrejo of 1909, 13 m from the road",
+   "lon": 112.529947,
+   "lat": -7.825926,
+   "road": "Jalan Raya Tulungrejo",
+   "side": "left",
+   "sideUp": "right",
+   "importance": 5,
+   "ground": [
+    30,
+    40
+   ],
+   "front": "west",
+   "seenFrom": "100 m from below, the road runs straight up to it",
+   "shape": "Long low hall, very deep porch on wooden posts, steep tiled roof, twenty different rocking chairs",
+   "colours": "white wall, black wood, old red tiles",
+   "hours": "always open, meetings on Tuesday night",
+   "joke": "Every chair belongs to a family. Sit in the wrong one and there is a meeting about you",
+   "play": "Listen to village politics, hide in the back row",
+   "sure": "sure",
+   "idea": "rencana.json: Balai Nduwur",
+   "evidence": "map and texts",
+   "line": "utara",
+   "metresFromStart": 4331,
+   "fromRoad": 26,
+   "height": 207,
+   "xz": [
+    457,
+    -5006
+   ]
+  },
+  {
+   "id": "kubah-kembar-papat",
+   "name": "Masjid di Cabang Jalan",
+   "inspiredBy": "The mosque with cream onion domes in the fork where the road to the old garden leaves",
+   "lon": 112.52966,
+   "lat": -7.824892,
+   "road": "Jalan Raya Selecta",
+   "side": "right",
+   "sideUp": "left",
+   "importance": 5,
+   "ground": [
+    28,
+    30
+   ],
+   "front": "south",
+   "seenFrom": "200 m ahead on the left when climbing: it closes the view",
+   "shape": "Two-storey mosque with one large and several small onion domes, each with a crescent, arcade, stair to the street",
+   "colours": "cream and pale gold domes, white and grey wall",
+   "hours": "five prayer times, full on Friday",
+   "joke": "none: quiet and respectful",
+   "play": "No play inside. Traffic stops for people crossing",
+   "sure": "sure",
+   "quiet": true,
+   "evidence": "photo",
+   "line": "utara",
+   "metresFromStart": 4454,
+   "fromRoad": 21,
+   "height": 211,
+   "xz": [
+    426,
+    -5120
+   ]
+  },
+  {
+   "id": "tikungan-mudhun",
+   "name": "Tikungan Mudhun",
+   "inspiredBy": "The turn to the old garden: left when climbing, and the road goes DOWN",
+   "lon": 112.52979,
+   "lat": -7.82496,
+   "road": "Jalan Raya Tulungrejo",
+   "side": "across the road",
+   "sideUp": "across the road",
+   "importance": 5,
+   "ground": [
+    20,
+    20
+   ],
+   "front": "across the road",
+   "seenFrom": "150 m",
+   "shape": "Three arms, two zebra crossings, a yellow bent pole with one blinking lamp over the road, an old low house with a bamboo fence on the left corner",
+   "colours": "yellow pole, black and yellow posts, bamboo",
+   "hours": "always; knot of buses on Sunday 09.00 and 15.00",
+   "joke": "Sign: \"KE ATAS LEWAT BAWAH\"",
+   "play": "A bus that cannot turn blocks everything: push, direct the traffic, or ride through the yard of the neighbour",
+   "sure": "sure",
+   "evidence": "photo",
+   "line": "utara",
+   "metresFromStart": 4437,
+   "fromRoad": 1,
+   "height": 212,
+   "xz": [
+    440,
+    -5113
+   ]
+  },
+  {
+   "id": "watu-ngadeg",
+   "name": "Watu Ngadeg",
+   "inspiredBy": "The black rock face with the stone wall right beside the road to the garden",
+   "lon": 112.527747,
+   "lat": -7.822833,
+   "road": "Jalan Raya Selecta",
+   "side": "right",
+   "sideUp": "left",
+   "importance": 5,
+   "ground": [
+    12,
+    90
+   ],
+   "front": "south",
+   "seenFrom": "as soon as you turn down: 15 m high on the right, valley on the left",
+   "shape": "A cliff of natural black rock grown into a mosaic wall of river stones, ferns and flowers in the cracks, cactus-like plants on the valley side",
+   "colours": "black rock, grey stones, blue and white kerb",
+   "hours": "always, wet and shiny in the morning",
+   "joke": "The wall is older than the ticket. Now the wall has a ticket",
+   "play": "Climb it: a secret way in without paying",
+   "sure": "sure",
+   "evidence": "photo",
+   "line": "barat",
+   "metresFromStart": 4288,
+   "fromRoad": 11,
+   "height": 198,
+   "xz": [
+    215,
+    -5348
+   ]
+  },
+  {
+   "id": "loket-payung",
+   "name": "Loket Payung Loreng",
+   "inspiredBy": "The toll gate on the road to the garden",
+   "lon": 112.5273,
+   "lat": -7.82283,
+   "road": "Jalan Kungkuk-Selecta (no name on the open map)",
+   "side": "across the road",
+   "sideUp": "across the road",
+   "importance": 4,
+   "ground": [
+    14,
+    8
+   ],
+   "front": "across the road",
+   "seenFrom": "100 m, straight ahead at the end of the rock wall",
+   "shape": "Four lanes under one flat roof with bright stripes, barriers, blue and white kerb",
+   "colours": "yellow, red and blue stripes",
+   "hours": "07.00 to 17.00, after that the barrier stays up",
+   "joke": "The machine says thank you before you pay",
+   "play": "Barrier just high enough for a scooter lying flat",
+   "sure": "sure",
+   "evidence": "photo",
+   "line": "barat",
+   "metresFromStart": 4236,
+   "fromRoad": 2,
+   "height": 198,
+   "xz": [
+    165,
+    -5348
+   ]
+  },
+  {
+   "id": "plataran-cemara",
+   "name": "Plataran Cemara",
+   "inspiredBy": "The wide asphalt square before the garden with the tall thin cypresses",
+   "lon": 112.52665,
+   "lat": -7.82225,
+   "road": "Jalan Kungkuk-Selecta (no name on the open map)",
+   "side": "right",
+   "sideUp": "left",
+   "importance": 5,
+   "ground": [
+    90,
+    70
+   ],
+   "front": "west",
+   "seenFrom": "from the gate, and from the main road above as a row of dark needles",
+   "shape": "A row of about twenty cypresses, 15 m high and 2 m wide, on the edge of the valley; a round tree island with a blue arrow; food carts",
+   "colours": "almost black green against pale hills",
+   "hours": "buses 09.00 to 15.00, empty and windy at night",
+   "joke": "The trees stand closer together than the parked cars",
+   "play": "Best place to learn drifting; stalls; at night a scooter school",
+   "sure": "sure",
+   "evidence": "photo",
+   "line": "barat",
+   "metresFromStart": 4133,
+   "fromRoad": 0,
+   "height": 197,
+   "xz": [
+    94,
+    -5413
+   ]
+  },
+  {
+   "id": "taman-patungan",
+   "name": "Taman Patungan",
+   "inspiredBy": "The old hillside flower garden and swimming pool that villagers bought together",
+   "lon": 112.52589,
+   "lat": -7.81858,
+   "road": "village lane, 197 m from Jalan Kungkuk-Selecta (no name on the open map)",
+   "side": "right when driving towards the square, not on the main road",
+   "sideUp": "left",
+   "importance": 5,
+   "ground": [
+    260,
+    260
+   ],
+   "front": "north-east",
+   "seenFrom": "from the main road above as coloured stripes 45 m below; close by only the gate",
+   "shape": "Terraces with flower stripes, a round white villa with a red roof, cold blue pool with a slide, long flat hotel with a glass front on a stone wall, a white monument with names",
+   "colours": "red, yellow and violet stripes, white villa, dark cypress",
+   "hours": "07.00 to 17.00, monument lit at night",
+   "joke": "Everybody owns one share, so everybody is the boss. One name is on the wall twice and they still argue about it",
+   "play": "Shareholders meeting; swim in \"the fridge\"; jump down the terraces",
+   "sure": "sure",
+   "idea": "rencana.json: Taman Patungan",
+   "gate": [
+    112.52657,
+    -7.82023
+   ],
+   "evidence": "map and texts",
+   "line": "barat",
+   "metresFromStart": 3890,
+   "fromRoad": 197,
+   "height": 220,
+   "xz": [
+    10,
+    -5818
+   ]
+  },
+  {
+   "id": "mi-suwe",
+   "name": "Mi Suwe",
+   "inspiredBy": "The noodle tent on the road to the garden, where the wait is part of it",
+   "lon": 112.52691,
+   "lat": -7.82302,
+   "road": "Jalan Kungkuk-Selecta (no name on the open map)",
+   "side": "left",
+   "sideUp": "right",
+   "importance": 4,
+   "ground": [
+    8,
+    8
+   ],
+   "front": "north-east",
+   "seenFrom": "the only light at night, 200 m",
+   "shape": "Tarpaulin, two gas flames, five benches, steam, a slate with the queue",
+   "colours": "blue tarpaulin, yellow bulb",
+   "hours": "18.00 to 01.00",
+   "joke": "Order now, eat in chapter two of your life",
+   "play": "Heals. The talk on the bench changes with the length of your wait",
+   "sure": "sure",
+   "evidence": "map and texts",
+   "line": "barat",
+   "metresFromStart": 4208,
+   "fromRoad": 33,
+   "height": 195,
+   "xz": [
+    122,
+    -5327
+   ]
+  },
+  {
+   "id": "dalan-ciut",
+   "name": "Dalan Ciut",
+   "inspiredBy": "The narrow road down from the garden to the young river: garden wall on one side, open valley on the other",
+   "lon": 112.5253,
+   "lat": -7.8205,
+   "road": "Jalan Kungkuk-Selecta (no name on the open map)",
+   "side": "both sides",
+   "sideUp": "both sides",
+   "importance": 3,
+   "ground": [
+    5,
+    350
+   ],
+   "front": "along the road",
+   "seenFrom": "you ride inside it",
+   "shape": "Road 4.5 m wide, stone wall with concrete on top, a shed of black stone, bamboo; vegetable terraces below",
+   "colours": "grey, dark brown, green",
+   "hours": "quiet, buses by mistake",
+   "joke": "Sign for buses: \"SUDAH TERLANJUR\"",
+   "play": "Short cut to the rose village",
+   "sure": "sure",
+   "strip": [
+    "barat",
+    3700,
+    4150
+   ],
+   "evidence": "photo",
+   "line": "barat",
+   "metresFromStart": 3831,
+   "fromRoad": 8,
+   "height": 162,
+   "xz": [
+    -55,
+    -5606
+   ]
+  },
+  {
+   "id": "juragan-kol",
+   "name": "Juragan Kol",
+   "inspiredBy": "Vegetable traders at Gerdu: pick-ups full of cabbage, pumpkin and chayote parked nose to the road",
+   "lon": 112.529459,
+   "lat": -7.813498,
+   "road": "Jalan Raya Tulungrejo",
+   "side": "left",
+   "sideUp": "right",
+   "importance": 4,
+   "ground": [
+    12,
+    80
+   ],
+   "front": "west",
+   "seenFrom": "150 m, green and orange heaps on the right when climbing",
+   "shape": "Open fronts with a painted cloth sign, black pick-ups with rails, heaps on the pavement, a pair of power poles with a transformer",
+   "colours": "pale green, orange, black",
+   "hours": "05.00 to 18.00",
+   "joke": "Two brothers trade side by side and have not spoken since the pumpkin of 2016",
+   "play": "Load, weigh, drive a pick-up down without brakes smoking",
+   "sure": "sure",
+   "strip": [
+    "utara",
+    5680,
+    5900
+   ],
+   "evidence": "photo",
+   "line": "utara",
+   "metresFromStart": 5747,
+   "fromRoad": 11,
+   "height": 313,
+   "xz": [
+    403,
+    -6380
+   ]
+  },
+  {
+   "id": "lorong-seragam",
+   "name": "Lorong Seragam",
+   "inspiredBy": "The long rows of big trees with a white and a black ring painted on the trunk: near Gerdu and again above Junggo",
+   "lon": 112.528136,
+   "lat": -7.809485,
+   "road": "Jalan Raya Bumiaji - Cangar",
+   "side": "left",
+   "sideUp": "right",
+   "importance": 5,
+   "ground": [
+    10,
+    600
+   ],
+   "front": "west",
+   "seenFrom": "you ride inside it, the leaves meet over the road",
+   "shape": "Trees 12 to 15 m, trunk 40 cm, planted every 8 m at the edge of the asphalt, small boards nailed to them, grass verge",
+   "colours": "white ring 1 m high with a black band, light green leaves",
+   "hours": "flickering light all day",
+   "joke": "They all wear the same school socks. One came in the wrong colour and had to stand at the back",
+   "play": "Hide from the helicopter; every board on a tree is a small advertisement and some are jobs",
+   "sure": "sure",
+   "strips": [
+    [
+     "utara",
+     5500,
+     6330
+    ],
+    [
+     "utara",
+     8480,
+     9100
+    ],
+    [
+     "utara",
+     9900,
+     12000
+    ]
+   ],
+   "evidence": "photo",
+   "line": "utara",
+   "metresFromStart": 6252,
+   "fromRoad": 10,
+   "height": 354,
+   "xz": [
+    258,
+    -6824
+   ]
+  },
+  {
+   "id": "negeri-turu",
+   "name": "Negeri Turu",
+   "inspiredBy": "The new theme park of 2026 behind the first row of houses",
+   "lon": 112.53087,
+   "lat": -7.80967,
+   "road": "village lane, 309 m from Jalan Raya Bumiaji - Cangar",
+   "side": "left when driving towards the square, not on the main road",
+   "sideUp": "right",
+   "importance": 4,
+   "ground": [
+    280,
+    250
+   ],
+   "front": "south-east",
+   "seenFrom": "over the roofs on the right from the main road; from Junggo from above",
+   "shape": "A sleeping cat 28 m long that breathes, three neon Z, round toadstool houses 8 m high around it",
+   "colours": "white cat, pink and mint roofs",
+   "hours": "08.00 to 18.00",
+   "joke": "A park about sleeping, beside people who cannot sleep because of it",
+   "play": "Turn the loudspeakers down at night; the queue as a parkour course",
+   "sure": "sure",
+   "idea": "rencana.json: Negeri Turu",
+   "gate": [
+    112.53047,
+    -7.81213
+   ],
+   "care": "A real ride broke here in 2026: no broken ride in our version",
+   "evidence": "map and texts",
+   "line": "utara",
+   "metresFromStart": 6223,
+   "fromRoad": 309,
+   "height": 339,
+   "xz": [
+    559,
+    -6804
+   ]
+  },
+  {
+   "id": "tanjakan-kopling",
+   "name": "Tanjakan Kopling",
+   "inspiredBy": "The steepest piece before the village of Junggo, 11 to 15 percent",
+   "lon": 112.52797,
+   "lat": -7.8092,
+   "road": "Jalan Raya Bumiaji - Cangar",
+   "side": "both sides",
+   "sideUp": "both sides",
+   "importance": 4,
+   "ground": [
+    10,
+    350
+   ],
+   "front": "along the road",
+   "seenFrom": "300 m: the road stands up in front of you between the trees",
+   "shape": "Straight ramp, mossy bank on the left, tyre marks, wooden blocks lying ready",
+   "colours": "moss green, black stripes",
+   "hours": "trucks 02.00 to 05.00",
+   "joke": "A boy rents out blocks for behind your wheel, 2.000 each. The hill is his office",
+   "play": "Climb onto a slow truck; a full pillion needs a run-up",
+   "sure": "sure",
+   "strip": [
+    "utara",
+    6050,
+    6500
+   ],
+   "evidence": "map and texts",
+   "line": "utara",
+   "metresFromStart": 6286,
+   "fromRoad": 5,
+   "height": 358,
+   "xz": [
+    239,
+    -6856
+   ]
+  },
+  {
+   "id": "halte-wortel",
+   "name": "Halte Wortel",
+   "inspiredBy": "The vegetable-shaped bus shelter on the road through Junggo",
+   "lon": 112.527399,
+   "lat": -7.80559,
+   "road": "Jalan Raya Bumiaji - Cangar",
+   "side": "right",
+   "sideUp": "left",
+   "importance": 4,
+   "ground": [
+    6,
+    4
+   ],
+   "front": "east",
+   "seenFrom": "100 m",
+   "shape": "Leaning carrot 5 m high with a door cut in it, bench inside",
+   "colours": "orange with peeling paint, green tuft",
+   "hours": "always, a man sleeps there at noon",
+   "joke": "No bus has stopped since 2014. The carrot still waits",
+   "play": "Shelter from rain; stash behind the bench",
+   "sure": "likely",
+   "idea": "rencana.json: Halte Nangka is the large one",
+   "evidence": "map and texts",
+   "line": "utara",
+   "metresFromStart": 6691,
+   "fromRoad": 8,
+   "height": 393,
+   "xz": [
+    176,
+    -7255
+   ]
+  },
+  {
+   "id": "junggo-rukun",
+   "name": "Simpang Rukun",
+   "inspiredBy": "Junggo: church, temple and mosque within a few hundred metres",
+   "lon": 112.526831,
+   "lat": -7.802696,
+   "road": "Jalan Raya Bumiaji - Cangar",
+   "side": "right",
+   "sideUp": "left",
+   "importance": 4,
+   "ground": [
+    60,
+    120
+   ],
+   "front": "east",
+   "seenFrom": "the village street, 400 m long and dense",
+   "shape": "Small church gable, a split gate of black stone in a side lane, tiled houses with front gardens, shops with gas bottles outside",
+   "colours": "black stone, white gable, brown tiles",
+   "hours": "processions on temple days, bells on Sunday",
+   "joke": "none about houses of prayer. The shop beside them sells one shirt for all feasts",
+   "play": "A quiet meeting point; on feast days one lane is closed",
+   "sure": "sure",
+   "quiet": true,
+   "evidence": "map and texts",
+   "line": "utara",
+   "metresFromStart": 7017,
+   "fromRoad": 51,
+   "height": 408,
+   "xz": [
+    114,
+    -7575
+   ]
+  },
+  {
+   "id": "menara-junggo",
+   "name": "Menara Putih",
+   "inspiredBy": "The white minaret with a golden top at the bend after Junggo",
+   "lon": 112.525771,
+   "lat": -7.800194,
+   "road": "Jalan Raya Bumiaji - Cangar",
+   "side": "left",
+   "sideUp": "right",
+   "importance": 4,
+   "ground": [
+    25,
+    30
+   ],
+   "front": "south-west",
+   "seenFrom": "300 m straight ahead when climbing",
+   "shape": "Slim round minaret 22 m with two balconies, low prayer hall, red-leafed tree at the wall",
+   "colours": "white, gold top with a crescent",
+   "hours": "five prayer times",
+   "joke": "none: quiet and respectful",
+   "play": "You see it from the whole valley: how to find Junggo again",
+   "sure": "sure",
+   "quiet": true,
+   "evidence": "photo",
+   "line": "utara",
+   "metresFromStart": 7360,
+   "fromRoad": 21,
+   "height": 424,
+   "xz": [
+    -3,
+    -7851
+   ]
+  },
+  {
+   "id": "coban-nguping",
+   "name": "Grojogan Nguping",
+   "inspiredBy": "Coban Talun: pine forest gate, pointed tents, a big waterfall in a round rock bowl",
+   "lon": 112.51705,
+   "lat": -7.80204,
+   "road": "village lane, 899 m from Jalan Raya Bumiaji - Cangar",
+   "side": "right when driving towards the square, not on the main road",
+   "sideUp": "left",
+   "importance": 4,
+   "ground": [
+    200,
+    200
+   ],
+   "front": "south-east",
+   "seenFrom": "not from the main road: only the pine wall. The fall is heard from 300 m",
+   "shape": "A 40 m fall into a round bowl of black rock, pine trunks like pillars, eight pointed tents, stalls at the gate",
+   "colours": "black rock, white water, brown needles",
+   "hours": "07.00 to 17.00, camp fires at night",
+   "joke": "The bowl carries every whisper to the other side, so the whole village knows",
+   "play": "Eavesdrop on two people at the other side; jump into the pool",
+   "sure": "sure",
+   "idea": "rencana.json: Grojogan Nguping",
+   "gate": [
+    112.51635,
+    -7.80169
+   ],
+   "evidence": "map and texts",
+   "line": "utara",
+   "metresFromStart": 7485,
+   "fromRoad": 899,
+   "height": 417,
+   "xz": [
+    -965,
+    -7647
+   ]
+  },
+  {
+   "id": "kelok-kabut",
+   "name": "Kelok Kabut",
+   "inspiredBy": "The bends above Junggo: trees over the road, the valley 25 m below on the left, first fog",
+   "lon": 112.52188,
+   "lat": -7.79153,
+   "road": "Jalan Raya Bumiaji - Cangar",
+   "side": "both sides",
+   "sideUp": "both sides",
+   "importance": 4,
+   "ground": [
+    12,
+    700
+   ],
+   "front": "along the road",
+   "seenFrom": "you ride inside it",
+   "shape": "Outer bends with yellow and black posts, bamboo and trees, now and then a hole with a view, a stall on poles with plastic sheets",
+   "colours": "yellow and black posts, grey fog",
+   "hours": "fog 15.00 to 09.00",
+   "joke": "The stall sells \"KABUT ASLI\" in jars",
+   "play": "Lights on or you lose the road; shake somebody off in the fog",
+   "sure": "sure",
+   "strip": [
+    "utara",
+    8480,
+    9700
+   ],
+   "evidence": "photo",
+   "line": "utara",
+   "metresFromStart": 8901,
+   "fromRoad": 0,
+   "height": 509,
+   "xz": [
+    -432,
+    -8809
+   ]
+  },
+  {
+   "id": "apel-tumpuk",
+   "name": "Kebon Apel Tumpuk",
+   "inspiredBy": "The last big apple slope: terraces along the road, more and more of them already vegetables",
+   "lon": 112.52808,
+   "lat": -7.78177,
+   "road": "Jalan Raya Bumiaji - Cangar",
+   "side": "both sides",
+   "sideUp": "both sides",
+   "importance": 5,
+   "ground": [
+    600,
+    900
+   ],
+   "front": "along the road",
+   "seenFrom": "left and right for 1.5 km",
+   "shape": "Terraces with stone edges, low cup-shaped trees, spray drums at the corner, hoses across the road, one field in three already bare soil with cabbage",
+   "colours": "grey green, white trunks, blue drums, brown soil",
+   "hours": "spraying 05.00 to 08.00, harvest January to March",
+   "joke": "Every tree carries a loan number",
+   "play": "Ride down the terraces from one bend to the next: the real short cut",
+   "sure": "sure",
+   "strip": [
+    "utara",
+    10300,
+    12100
+   ],
+   "evidence": "map and texts",
+   "line": "utara",
+   "metresFromStart": 10865,
+   "fromRoad": 13,
+   "height": 615,
+   "xz": [
+    251,
+    -9889
+   ]
+  },
+  {
+   "id": "tikungan-pitu",
+   "name": "Tikungan Pitu",
+   "inspiredBy": "The stack of tight bends through the orchards: right, left, right, hard left within 1.2 km",
+   "lon": 112.5288,
+   "lat": -7.7803,
+   "road": "Jalan Raya Bumiaji - Cangar",
+   "side": "both sides",
+   "sideUp": "both sides",
+   "importance": 5,
+   "ground": [
+    60,
+    250
+   ],
+   "front": "along the road",
+   "seenFrom": "you see the next two pieces of road above you",
+   "shape": "Stacked bends with stone walls 2 m, trees with painted rings, tyres in the outer edge",
+   "colours": "grey stone, white and black rings, red and white tyres",
+   "hours": "truck convoy downhill 21.00 to 04.00",
+   "joke": "Locals count six, visitors count nine",
+   "play": "The best road to ride of the whole map",
+   "sure": "sure",
+   "strip": [
+    "utara",
+    10500,
+    11750
+   ],
+   "evidence": "photo",
+   "line": "utara",
+   "metresFromStart": 11179,
+   "fromRoad": 30,
+   "height": 637,
+   "xz": [
+    331,
+    -10051
+   ]
+  },
+  {
+   "id": "tugu-wortel",
+   "name": "Tugu Wortel",
+   "inspiredBy": "The monument and entrance of the highest village at the hairpin",
+   "lon": 112.52815,
+   "lat": -7.77425,
+   "road": "Jalan Raya Bumiaji - Cangar",
+   "side": "right",
+   "sideUp": "left",
+   "importance": 5,
+   "ground": [
+    14,
+    10
+   ],
+   "front": "south-east",
+   "seenFrom": "150 m, after the last bend; the whole Sumber valley opens behind it",
+   "shape": "Hairpin with a stand of three carrots 5 m high, a row of shops with green roller doors, a long food stall with a low zinc roof, a wooden stall on stilts over the slope",
+   "colours": "orange, green doors, grey zinc",
+   "hours": "always",
+   "joke": "The board says \"1.5XX METER, KIRA-KIRA\" and grows a little after every village meeting",
+   "play": "The temperature falls, breath becomes visible",
+   "sure": "sure",
+   "note": "A monument with this name is on the online map at this spot; its real form was not seen, the carrots are ours",
+   "evidence": "map and texts",
+   "line": "utara",
+   "metresFromStart": 12432,
+   "fromRoad": 7,
+   "height": 696,
+   "xz": [
+    259,
+    -10720
+   ]
+  },
+  {
+   "id": "gudang-pucuk",
+   "name": "Gudang Pucuk",
+   "inspiredBy": "Vegetable sheds and parked trucks along the street of the highest village",
+   "lon": 112.531694,
+   "lat": -7.769616,
+   "road": "Jalan Raya Bumiaji - Cangar",
+   "side": "right",
+   "sideUp": "left",
+   "importance": 5,
+   "ground": [
+    25,
+    40
+   ],
+   "front": "east",
+   "seenFrom": "red and yellow trucks on the left, at night an orange heap under a floodlight",
+   "shape": "Open concrete shed as long as three trucks, washing drum, heaps of carrots, wet road, big new houses with walls of black stone opposite",
+   "colours": "orange heap, red and yellow trucks, black and white stone walls",
+   "hours": "20.00 to 04.00, washing at 15.00",
+   "joke": "Radios playing three songs at once. Nobody wants to change first",
+   "play": "Night loading job; stow away to town between the cabbages",
+   "sure": "sure",
+   "idea": "rencana.json: Gudang Pucuk",
+   "evidence": "photo",
+   "line": "utara",
+   "metresFromStart": 13267,
+   "fromRoad": 26,
+   "height": 740,
+   "xz": [
+    650,
+    -11233
+   ]
+  },
+  {
+   "id": "jip-ijo",
+   "name": "Garasi Jip Ijo",
+   "inspiredBy": "The old green jeeps that carry vegetables down from the slopes; every second house in the highest village has one",
+   "lon": 112.527053,
+   "lat": -7.763194,
+   "road": "Jalan Raya Bumiaji - Cangar",
+   "side": "right",
+   "sideUp": "left",
+   "importance": 4,
+   "ground": [
+    14,
+    16
+   ],
+   "front": "east",
+   "seenFrom": "80 m, parked half on the road",
+   "shape": "Grey concrete garage with rusty folding doors, a square green jeep with a wooden box, stacks of building blocks",
+   "colours": "bottle green jeep, grey concrete, rust",
+   "hours": "05.00 to 17.00",
+   "joke": "Built in 1978, repaired since 1979",
+   "play": "Own vehicle: slow, climbs anything, carries 40 sacks or one piano",
+   "sure": "sure",
+   "evidence": "photo",
+   "line": "utara",
+   "metresFromStart": 14461,
+   "fromRoad": 14,
+   "height": 726,
+   "xz": [
+    138,
+    -11943
+   ]
+  },
+  {
+   "id": "balai-sumber",
+   "name": "Balai Desa Sumber",
+   "inspiredBy": "Village hall of the highest village at the bend",
+   "lon": 112.529824,
+   "lat": -7.765212,
+   "road": "Jalan Raya Bumiaji - Cangar",
+   "side": "left",
+   "sideUp": "right",
+   "importance": 3,
+   "ground": [
+    25,
+    30
+   ],
+   "front": "south-west",
+   "seenFrom": "80 m",
+   "shape": "Low hall with a thick roof, a thermometer 4 m high beside the flag",
+   "colours": "white and orange",
+   "hours": "08.00 to 14.00, fire drum in the yard",
+   "joke": "The thermometer has only cold numbers",
+   "play": "Warm your hands at the drum",
+   "sure": "sure",
+   "evidence": "map and texts",
+   "line": "utara",
+   "metresFromStart": 13919,
+   "fromRoad": 21,
+   "height": 736,
+   "xz": [
+    444,
+    -11720
+   ]
+  },
+  {
+   "id": "kembang-biru",
+   "name": "Kebon Biru",
+   "inspiredBy": "The hydrangea garden above the highest village",
+   "lon": 112.53475,
+   "lat": -7.76635,
+   "road": "village lane, 430 m from Jalan Raya Bumiaji - Cangar",
+   "side": "left when driving towards the square, not on the main road",
+   "sideUp": "right",
+   "importance": 3,
+   "ground": [
+    120,
+    100
+   ],
+   "front": "north-west",
+   "seenFrom": "a blue patch on the slope, 500 m from the village street",
+   "shape": "Blue flower field between vegetable terraces, one narrow concrete track, wooden frames for photos",
+   "colours": "blue and violet, brown soil",
+   "hours": "06.00 to 17.00",
+   "joke": "Photo spots 1 to 14. Number 7 is just the owner",
+   "play": "Very steep concrete track; hide in the flowers",
+   "sure": "sure",
+   "evidence": "map and texts",
+   "line": "utara",
+   "metresFromStart": 13367,
+   "fromRoad": 430,
+   "height": 807,
+   "xz": [
+    987,
+    -11594
+   ]
+  },
+  {
+   "id": "tuk-kricik",
+   "name": "Tuk Kricik",
+   "inspiredBy": "The small wood with the first spring of the big river",
+   "lon": 112.527,
+   "lat": -7.7576,
+   "road": "village lane, 206 m from Jalan Raya Bumiaji - Cangar",
+   "side": "right when driving towards the square, not on the main road",
+   "sideUp": "left",
+   "importance": 5,
+   "ground": [
+    180,
+    250
+   ],
+   "front": "east",
+   "seenFrom": "a wall of tall trees left of the road after the last houses, 300 m",
+   "shape": "Old trees, a stone basin like a table, water as thin as an arm, a mossy stone with a zero; a pale green hall with flower pots at the road",
+   "colours": "deep green, black water, grey stone",
+   "hours": "07.00 to 16.00",
+   "joke": "A guard counts visitors with pebbles. The river counts nobody",
+   "play": "Follow the river from here down to the town: the longest foot route of the game",
+   "sure": "sure",
+   "idea": "rencana.json: Tuk Kricik",
+   "gate": [
+    112.52769,
+    -7.75908
+   ],
+   "evidence": "map and texts",
+   "line": "utara",
+   "metresFromStart": 15022,
+   "fromRoad": 206,
+   "height": 744,
+   "xz": [
+    132,
+    -12561
+   ]
+  },
+  {
+   "id": "sayur-miring",
+   "name": "Ladang Miring",
+   "inspiredBy": "Vegetable slopes: potatoes, carrots, cabbage and leek right up to the forest edge",
+   "lon": 112.531,
+   "lat": -7.7625,
+   "road": "village lane, 340 m from Jalan Raya Bumiaji - Cangar",
+   "side": "left when driving towards the square, not on the main road",
+   "sideUp": "right",
+   "importance": 5,
+   "ground": [
+    900,
+    700
+   ],
+   "front": "south-west",
+   "seenFrom": "the valley opens for 1 km; the big mountain stands very close on the right",
+   "shape": "Beds running straight down the slope like combed hair, silver plastic, turning sprinklers, tool huts, single thin tall trees",
+   "colours": "brown black soil, bright green stripes, silver",
+   "hours": "work 05.00 to 11.00, sprinklers 06.00 and 15.00",
+   "joke": "One field has a sign \"DILARANG CURAM\"",
+   "play": "Slide down the wet beds; cabbage bowling",
+   "sure": "sure",
+   "evidence": "map and texts",
+   "line": "utara",
+   "metresFromStart": 13958,
+   "fromRoad": 340,
+   "height": 757,
+   "xz": [
+    573,
+    -12019
+   ]
+  },
+  {
+   "id": "punthuk-kabut",
+   "name": "Punthuk Kabut",
+   "inspiredBy": "Brakseng: grassy shoulder on the slope with tables, fog below your feet",
+   "lon": 112.54054,
+   "lat": -7.75528,
+   "road": "village lane, 908 m from Jalan Raya Sumberbrantas",
+   "side": "left when driving towards the square, not on the main road",
+   "sideUp": "right",
+   "importance": 4,
+   "ground": [
+    80,
+    60
+   ],
+   "front": "north-west",
+   "seenFrom": "from the vegetable slopes as the last green edge below the forest",
+   "shape": "Flat grass shelf, ten black wooden tables with benches, rows of plant pots, no fence",
+   "colours": "wet green, black wood, white fog",
+   "hours": "05.00 to 17.00, clear only before 08.00",
+   "joke": "Menu: coffee, noodles, \"view, if available\"",
+   "play": "Sunrise point; very steep way up",
+   "sure": "sure",
+   "evidence": "photo",
+   "line": "utara",
+   "metresFromStart": 16352,
+   "fromRoad": 908,
+   "height": 980,
+   "xz": [
+    1625,
+    -12818
+   ]
+  },
+  {
+   "id": "warung-tutup",
+   "name": "Warung Tutup Sak Deret",
+   "inspiredBy": "The row of wooden stalls under giant trees at the start of the forest",
+   "lon": 112.530915,
+   "lat": -7.756268,
+   "road": "Jalan Raya Bumiaji - Cangar",
+   "side": "left",
+   "sideUp": "right",
+   "importance": 3,
+   "ground": [
+    5,
+    80
+   ],
+   "front": "north-west",
+   "seenFrom": "around the bend: the road becomes dark and the stalls begin on the right",
+   "shape": "Twelve boarded stalls with one long zinc roof, across the road a mossy stone wall with ferns and a water pipe",
+   "colours": "grey wood, moss, rust",
+   "hours": "open only on holidays",
+   "joke": "All twelve say \"TUTUP SEBENTAR\". One of them means it",
+   "play": "Break into the wrong one: a card game, all the owners inside",
+   "sure": "sure",
+   "evidence": "photo",
+   "line": "utara",
+   "metresFromStart": 15404,
+   "fromRoad": 8,
+   "height": 781,
+   "xz": [
+    564,
+    -12709
+   ]
+  },
+  {
+   "id": "punggung-dingin",
+   "name": "Punggung Dingin",
+   "inspiredBy": "The highest point of the road, about 860 m above the square, with a rest stop",
+   "lon": 112.534631,
+   "lat": -7.749956,
+   "road": "Jalan Raya Sumberbrantas",
+   "side": "left",
+   "sideUp": "right",
+   "importance": 4,
+   "ground": [
+    40,
+    60
+   ],
+   "front": "north-west",
+   "seenFrom": "from both sides the road ends in the sky",
+   "shape": "Bare saddle, an orange building with a wide yard and blue tarpaulins on the west side, a steel roof frame that was never finished on the east side",
+   "colours": "orange, blue, grey sky",
+   "hours": "corn over charcoal 08.00 to 21.00",
+   "joke": "Sign \"ISTIRAHAT MAKSIMAL SEUMUR HIDUP\"",
+   "play": "Warm up at the charcoal; engine off and you roll 2 km",
+   "sure": "sure",
+   "evidence": "photo",
+   "line": "utara",
+   "metresFromStart": 16311,
+   "fromRoad": 36,
+   "height": 853,
+   "xz": [
+    974,
+    -13406
+   ]
+  },
+  {
+   "id": "kelokan-kethek",
+   "name": "Kelokan Kethek",
+   "inspiredBy": "The outer bend at the forest edge with stalls under a big tree and monkeys on the rail",
+   "lon": 112.5304,
+   "lat": -7.7431,
+   "road": "Jalan Raya Sumberbrantas",
+   "side": "both sides",
+   "sideUp": "both sides",
+   "importance": 4,
+   "ground": [
+    25,
+    60
+   ],
+   "front": "along the road",
+   "seenFrom": "100 m",
+   "shape": "Wide left-right bend with short black and white posts, casuarina trees like feathers, stalls on a wooden deck",
+   "colours": "black and white posts, blue green trees",
+   "hours": "08.00 to 17.00",
+   "joke": "The monkeys work in shifts, the stalls do not",
+   "play": "They take your snack or your helmet. A banana thrown back stops the person behind you",
+   "sure": "likely",
+   "evidence": "photo",
+   "line": "utara",
+   "metresFromStart": 17318,
+   "fromRoad": 1,
+   "height": 788,
+   "xz": [
+    507,
+    -14165
+   ]
+  },
+  {
+   "id": "banyu-umeb",
+   "name": "Banyu Umeb",
+   "inspiredBy": "The hot spring in the forest park of Cangar, gate and parking beside the road",
+   "lon": 112.53419,
+   "lat": -7.74166,
+   "road": "inside, 154 m from Jalan Raya Sumberbrantas",
+   "side": "left when driving towards the square, not on the main road",
+   "sideUp": "right",
+   "importance": 5,
+   "ground": [
+    90,
+    80
+   ],
+   "front": "south-west",
+   "seenFrom": "the gate from 100 m, steam above the trees",
+   "shape": "Gate with a tiled roof, white letters 1.5 m high in the flower bed, a small lamp temple of black stone, a split pillar of dark stone; inside three stone pools stepping down between tree ferns",
+   "colours": "red tiles, white letters, black stone, turquoise water",
+   "hours": "06.00 to 17.00, best at 06.00",
+   "joke": "A row of wet sandals that all look the same",
+   "play": "Heals completely. You may come out with the wrong sandals",
+   "sure": "sure",
+   "idea": "rencana.json: Banyu Umeb",
+   "gate": [
+    112.53271,
+    -7.73916
+   ],
+   "evidence": "photo",
+   "line": "utara",
+   "metresFromStart": 17814,
+   "fromRoad": 154,
+   "height": 723,
+   "xz": [
+    925,
+    -14324
+   ]
+  },
+  {
+   "id": "jembatan-kembar",
+   "name": "Jembatan Kembar Beda Umur",
+   "inspiredBy": "The two steel bridges in the forest at the northern border",
+   "lon": 112.52945,
+   "lat": -7.73574,
+   "road": "Jalan Raya Pacet-Bumiaji",
+   "side": "across the road",
+   "sideUp": "across the road",
+   "importance": 5,
+   "ground": [
+    6,
+    70
+   ],
+   "front": "across the road",
+   "seenFrom": "the road turns and you are inside the first one, 60 m",
+   "shape": "Two short steel truss bridges with a bend between them, one lane, posts like a tent, mesh fence 2 m, yellow zigzag on the asphalt",
+   "colours": "grey green steel, red pipe, yellow zigzag",
+   "hours": "always, one direction at a time",
+   "joke": "Twins, but one was born nine metres longer",
+   "play": "The northern end: behind it stands the car that hit the UFO, and nobody explains it",
+   "sure": "sure",
+   "care": "No jump, fall or landslide story here, real ones happened",
+   "evidence": "photo",
+   "line": "utara",
+   "metresFromStart": 18792,
+   "fromRoad": 1,
+   "height": 656,
+   "xz": [
+    402,
+    -14978
+   ]
+  },
+  {
+   "id": "kali-karet",
+   "name": "Kali Karet",
+   "inspiredBy": "Rafting base on the river below the road to Pandanrejo",
+   "lon": 112.535212,
+   "lat": -7.864008,
+   "road": "Jalan Raya Pandanrejo",
+   "side": "left",
+   "sideUp": "right",
+   "importance": 3,
+   "ground": [
+    50,
+    60
+   ],
+   "front": "north",
+   "seenFrom": "80 m: boats on a rack at the road",
+   "shape": "Rack with orange boats, bamboo changing huts, stairs to the river",
+   "colours": "orange boats, bamboo",
+   "hours": "08.00 to 15.00",
+   "joke": "The boats have seat belts, the river does not",
+   "play": "Ride the river down to the town edge",
+   "sure": "sure",
+   "evidence": "map and texts",
+   "line": "timur",
+   "metresFromStart": 1117,
+   "fromRoad": 36,
+   "height": -20,
+   "xz": [
+    1038,
+    -795
+   ]
+  },
+  {
+   "id": "jembatan-goyang",
+   "name": "Jembatan Goyang",
+   "inspiredBy": "The small valley bridge that residents take when the main road is full",
+   "lon": 112.53836,
+   "lat": -7.86824,
+   "road": "village lane, 410 m from Jalan Raya Pandanrejo",
+   "side": "left when driving towards the square, not on the main road",
+   "sideUp": "left when driving towards the square, not on the main road",
+   "importance": 4,
+   "ground": [
+    4,
+    60
+   ],
+   "front": "across the road",
+   "seenFrom": "from the river path; from above the lanes of Pandanrejo",
+   "shape": "Narrow bridge between two steep lanes, a mirror on each side",
+   "colours": "yellow rails",
+   "hours": "full of scooters 06.30 and 16.00",
+   "joke": "One scooter at a time, and three are always on it",
+   "play": "The real back door into the town",
+   "sure": "sure",
+   "idea": "rencana.json: Jembatan Goyang",
+   "evidence": "map and texts",
+   "line": "timur",
+   "metresFromStart": 1529,
+   "fromRoad": 410,
+   "height": -59,
+   "xz": [
+    1385,
+    -327
+   ]
+  },
+  {
+   "id": "stroberi",
+   "name": "Stroberi Sak Kebon",
+   "inspiredBy": "Strawberry fields of Pandanrejo by the river",
+   "lon": 112.54183,
+   "lat": -7.86889,
+   "road": "Jalan Nurulkamil, 459 m from Jalan Raya Pandanrejo",
+   "side": "left when driving towards the square, not on the main road",
+   "sideUp": "right",
+   "importance": 4,
+   "ground": [
+    100,
+    120
+   ],
+   "front": "north-east",
+   "seenFrom": "red boards on the main road, the fields are 450 m down the lane",
+   "shape": "Beds under silver plastic, bamboo racks with pots at breast height, a stall like a strawberry",
+   "colours": "silver, red dots, bamboo",
+   "hours": "07.00 to 17.00",
+   "joke": "A scale that also weighs your thumb",
+   "play": "Pick against the clock; juice heals",
+   "sure": "sure",
+   "evidence": "map and texts",
+   "line": "timur",
+   "metresFromStart": 1832,
+   "fromRoad": 459,
+   "height": -47,
+   "xz": [
+    1768,
+    -255
+   ]
+  },
+  {
+   "id": "balai-pandan",
+   "name": "Balai Pandan",
+   "inspiredBy": "Village hall and health centre of Pandanrejo side by side",
+   "lon": 112.540402,
+   "lat": -7.864478,
+   "road": "Jalan Raya Pandanrejo",
+   "side": "right",
+   "sideUp": "left",
+   "importance": 3,
+   "ground": [
+    60,
+    40
+   ],
+   "front": "south",
+   "seenFrom": "100 m, at the zebra crossing",
+   "shape": "Hall with a gate of carved pandanus leaves, mint clinic with a ramp; opposite a row of old trees along a field",
+   "colours": "cream, mint",
+   "hours": "08.00 to 14.00",
+   "joke": "Queue numbers start at 40 \"supaya semangat\"",
+   "play": "Clinic heals; the hall has odd jobs",
+   "sure": "sure",
+   "evidence": "map and texts",
+   "line": "timur",
+   "metresFromStart": 1690,
+   "fromRoad": 26,
+   "height": -31,
+   "xz": [
+    1610,
+    -743
+   ]
+  },
+  {
+   "id": "taman-aksara",
+   "name": "Taman Kembang Aksara",
+   "inspiredBy": "The flower theme park on the left of the east road",
+   "lon": 112.54286,
+   "lat": -7.86386,
+   "road": "Jalan Raya Pandanrejo",
+   "side": "right",
+   "sideUp": "left",
+   "importance": 3,
+   "ground": [
+    150,
+    120
+   ],
+   "front": "south",
+   "seenFrom": "coloured roofs over the hedge, 150 m",
+   "shape": "Flower beds in the form of letters that nobody can read from the ground, a glass house",
+   "colours": "pink, yellow, white glass",
+   "hours": "08.30 to 17.00",
+   "joke": "Only birds can read it: \"BAYAR DULU\"",
+   "play": "Read it from the hill: a clue",
+   "sure": "sure",
+   "evidence": "map and texts",
+   "line": "timur",
+   "metresFromStart": 1967,
+   "fromRoad": 92,
+   "height": -37,
+   "xz": [
+    1881,
+    -812
+   ]
+  },
+  {
+   "id": "huruf-gede",
+   "name": "Huruf Gede",
+   "inspiredBy": "The giant coloured letters with a red apple before the bridge",
+   "lon": 112.547101,
+   "lat": -7.86442,
+   "road": "Jalan Raya Pandanrejo",
+   "side": "right",
+   "sideUp": "left",
+   "importance": 4,
+   "ground": [
+    24,
+    5
+   ],
+   "front": "south",
+   "seenFrom": "200 m, on the left when leaving town",
+   "shape": "Five letters 4 m high in mixed colours, a sixth lies in the grass, behind them a row of blue white panels",
+   "colours": "all colours, red apple",
+   "hours": "lit from 18.00, families on Sunday",
+   "joke": "The name of the town was too long for the budget. It says STEEN, the rest is planned for next year",
+   "play": "Stand on the E: view over the bridge",
+   "sure": "sure",
+   "evidence": "photo",
+   "line": "timur",
+   "metresFromStart": 2433,
+   "fromRoad": 8,
+   "height": -75,
+   "xz": [
+    2349,
+    -750
+   ]
+  },
+  {
+   "id": "jembatan-krayon",
+   "name": "Jembatan Krayon",
+   "inspiredBy": "The high steel bridge of Pandanrejo, every beam painted in another colour, 178 m long",
+   "lon": 112.5483,
+   "lat": -7.86446,
+   "road": "Jalan Raya Pandanrejo",
+   "side": "across the road",
+   "sideUp": "across the road",
+   "importance": 5,
+   "ground": [
+    9,
+    178
+   ],
+   "front": "across the road",
+   "seenFrom": "300 m from both sides; from the fields below it stands over everything",
+   "shape": "Steel truss with a roof of beams, footpaths on both sides, yellow and black kerb, terraced fields 20 m below",
+   "colours": "red, blue, green and yellow beams",
+   "hours": "always; kites from it at 16.00",
+   "joke": "Four contractors won the same tender. Each brought his own paint",
+   "play": "Climb over the top beams; race under the coloured shadows; the fields below are a way out",
+   "sure": "sure",
+   "note": "The height data shows a deep dip here because it ignores the bridge. The road is level.",
+   "evidence": "photo",
+   "line": "timur",
+   "metresFromStart": 2565,
+   "fromRoad": 2,
+   "height": -97,
+   "xz": [
+    2481,
+    -745
+   ]
+  },
+  {
+   "id": "menara-loro",
+   "name": "Masjid Menara Loro",
+   "inspiredBy": "The mosque of Giripurno with two slim minarets in the dense village street",
+   "lon": 112.55882,
+   "lat": -7.865166,
+   "road": "Jalan Raya Giripurno",
+   "side": "left",
+   "sideUp": "right",
+   "importance": 4,
+   "ground": [
+    30,
+    40
+   ],
+   "front": "north-east",
+   "seenFrom": "150 m from both sides over the shop roofs",
+   "shape": "Two thin round minarets 18 m, prayer hall behind shop houses",
+   "colours": "sand and white, small golden tops with a crescent",
+   "hours": "five prayer times",
+   "joke": "none: quiet and respectful",
+   "play": "Meeting point only. In the east people count the way from here",
+   "sure": "sure",
+   "quiet": true,
+   "evidence": "photo",
+   "line": "timur",
+   "metresFromStart": 3793,
+   "fromRoad": 26,
+   "height": -77,
+   "xz": [
+    3641,
+    -667
+   ]
+  },
+  {
+   "id": "empok-isuk",
+   "name": "Empok Isuk",
+   "inspiredBy": "The corn-rice kitchen of Giripurno, full of farmers at seven",
+   "lon": 112.54938,
+   "lat": -7.85988,
+   "road": "village lane, 495 m from Jalan Raya Giripurno",
+   "side": "right when driving towards the square, not on the main road",
+   "sideUp": "left",
+   "importance": 4,
+   "ground": [
+    10,
+    14
+   ],
+   "front": "west",
+   "seenFrom": "smoke and twenty scooters in the lane",
+   "shape": "Wood-fired kitchen with an open front, one long table, black pots",
+   "colours": "smoke black, yellow corn rice",
+   "hours": "06.00 until it is finished, warmest at 07.00",
+   "joke": "Closed when the rice is gone, and that is before you wake up",
+   "play": "Cheap full meal; farmers give jobs",
+   "sure": "sure",
+   "evidence": "map and texts",
+   "line": "timur",
+   "metresFromStart": 2732,
+   "fromRoad": 495,
+   "height": -40,
+   "xz": [
+    2600,
+    -1252
+   ]
+  },
+  {
+   "id": "mak-tratap",
+   "name": "Jurang Mak Tratap",
+   "inspiredBy": "The dip on the east road: steep down, over the stream, at once steep up",
+   "lon": 112.5654,
+   "lat": -7.86905,
+   "road": "Jalan Raya Giripurno",
+   "side": "both sides",
+   "sideUp": "both sides",
+   "importance": 5,
+   "ground": [
+    20,
+    700
+   ],
+   "front": "along the road",
+   "seenFrom": "from the top you see the whole road go down and stand up again, trucks like toys on it",
+   "shape": "Straight fall of 10 percent between steel rails and concrete stumps, banana trees and wild green below, slow trucks with blue covers climbing",
+   "colours": "silver rail, wild green, blue covers",
+   "hours": "trucks 04.00 to 08.00 and 16.00",
+   "joke": "Sign at the bottom: \"SUDAH SETENGAH, MASIH NIAT?\"",
+   "play": "The chalk line shows where wheels leave the ground; overtake five trucks at once",
+   "sure": "sure",
+   "idea": "rencana.json: Jurang Mak Tratap",
+   "strip": [
+    "timur",
+    4180,
+    4900
+   ],
+   "care": "No truck that rolls back: that happened here",
+   "evidence": "photo",
+   "line": "timur",
+   "metresFromStart": 4636,
+   "fromRoad": 11,
+   "height": -137,
+   "xz": [
+    4367,
+    -238
+   ]
+  },
+  {
+   "id": "gapura-balik",
+   "name": "Gapura Kok Balik",
+   "inspiredBy": "The welcome gate of the town on the way down into the dip",
+   "lon": 112.564161,
+   "lat": -7.86846,
+   "road": "Jalan Raya Giripurno",
+   "side": "left",
+   "sideUp": "right",
+   "importance": 4,
+   "ground": [
+    10,
+    3
+   ],
+   "front": "north",
+   "seenFrom": "200 m when coming from outside",
+   "shape": "Two brick posts, a steel frame without a board",
+   "colours": "brick, rust",
+   "hours": "always",
+   "joke": "Outside: \"SELAMAT DATANG\". Inside: \"KOK BALIK?\"",
+   "play": "From here the truck jam of the eastern border begins",
+   "sure": "likely",
+   "evidence": "map and texts",
+   "line": "timur",
+   "metresFromStart": 4483,
+   "fromRoad": 8,
+   "height": -133,
+   "xz": [
+    4230,
+    -303
+   ]
+  },
+  {
+   "id": "punden-wit-gede",
+   "name": "Punden Wit Gede",
+   "inspiredBy": "The graves of the founders in the hamlet Banaran, under very old trees",
+   "lon": 112.53523,
+   "lat": -7.85634,
+   "road": "village lane, 791 m from Jalan Raya Pandanrejo",
+   "side": "right when driving towards the square, not on the main road",
+   "sideUp": "left",
+   "importance": 3,
+   "ground": [
+    40,
+    50
+   ],
+   "front": "north",
+   "seenFrom": "the tree crown is visible from the east road",
+   "shape": "A 35 m tree with buttress roots, low white wall, swept ground, a roofed gate",
+   "colours": "dark green, white wall",
+   "hours": "visitors on Thursday night and Friday",
+   "joke": "none: quiet, no name given",
+   "play": "Quiet. The caretaker tells how the old roads ran",
+   "sure": "sure",
+   "quiet": true,
+   "idea": "rencana.json: Punden Wit Gede",
+   "evidence": "map and texts",
+   "line": "timur",
+   "metresFromStart": 984,
+   "fromRoad": 791,
+   "height": 10,
+   "xz": [
+    1040,
+    -1643
+   ]
+  },
+  {
+   "id": "omah-rosok",
+   "name": "Omah Rosok",
+   "inspiredBy": "The coffee house in Bumiaji village built from old doors, windows and scrap",
+   "lon": 112.53764,
+   "lat": -7.85832,
+   "road": "village lane, 641 m from Jalan Raya Pandanrejo",
+   "side": "right when driving towards the square, not on the main road",
+   "sideUp": "left",
+   "importance": 3,
+   "ground": [
+    25,
+    30
+   ],
+   "front": "east",
+   "seenFrom": "60 m, a wall of thirty different windows",
+   "shape": "Two floors, a wall only of old window frames, chairs from drums, plants in helmets",
+   "colours": "rust, faded blue, brown wood",
+   "hours": "09.00 to 23.00",
+   "joke": "Every chair is for sale, also the one you sit on",
+   "play": "Sell scrap, buy parts; one of the doors is from your old house",
+   "sure": "sure",
+   "evidence": "map and texts",
+   "line": "timur",
+   "metresFromStart": 1201,
+   "fromRoad": 641,
+   "height": -6,
+   "xz": [
+    1306,
+    -1424
+   ]
+  },
+  {
+   "id": "balai-bumiaji",
+   "name": "Balai Desa Bumi Adem",
+   "inspiredBy": "Village hall of the village that gave the district its name",
+   "lon": 112.53851,
+   "lat": -7.85758,
+   "road": "village lane, 746 m from Jalan Raya Pandanrejo",
+   "side": "right when driving towards the square, not on the main road",
+   "sideUp": "left",
+   "importance": 3,
+   "ground": [
+    30,
+    35
+   ],
+   "front": "south",
+   "seenFrom": "80 m",
+   "shape": "Joglo with a cart full of concrete apples in front",
+   "colours": "cream, green, red apples",
+   "hours": "08.00 to 15.00",
+   "joke": "The concrete apples are painted as oranges in years without apples",
+   "play": "Start of the jeep tour",
+   "sure": "sure",
+   "evidence": "map and texts",
+   "line": "timur",
+   "metresFromStart": 1287,
+   "fromRoad": 746,
+   "height": -9,
+   "xz": [
+    1402,
+    -1506
+   ]
+  },
+  {
+   "id": "bukit-ora-spesial",
+   "name": "Bukit Ora Spesial",
+   "inspiredBy": "Bukit Jengkoang: vegetable hill with a free view, only the parking is paid",
+   "lon": 112.55777,
+   "lat": -7.82638,
+   "road": "field track above Bulukerto",
+   "side": "left when driving towards the square, not on the main road",
+   "sideUp": "right",
+   "importance": 4,
+   "ground": [
+    100,
+    80
+   ],
+   "front": "south-east",
+   "seenFrom": "a bare green shoulder in front of the mountain, 2 km",
+   "shape": "Terraced hill, three bamboo shelters, a scooter park with a rope",
+   "colours": "green stripes, bamboo",
+   "hours": "always open, best 05.00 to 07.00",
+   "joke": "Review painted on a board: \"BAGUS. TAPI YA KAYAK BELAKANG RUMAH.\"",
+   "play": "Highest free look-out: police, roads and weather of the whole north",
+   "sure": "sure",
+   "evidence": "map and texts",
+   "line": "utara",
+   "metresFromStart": 4651,
+   "fromRoad": 3076,
+   "height": 325,
+   "xz": [
+    3525,
+    -4956
+   ]
+  },
+  {
+   "id": "apel-terakhir",
+   "name": "Apel Terakhir",
+   "inspiredBy": "The last old apple tree between oranges on the Sumbergondo slope",
+   "lon": 112.5345,
+   "lat": -7.8275,
+   "road": "village lane, 529 m from Jalan Raya Tulungrejo",
+   "side": "left when driving towards the square, not on the main road",
+   "sideUp": "right",
+   "importance": 3,
+   "ground": [
+    40,
+    40
+   ],
+   "front": "west",
+   "seenFrom": "one crooked tree on poles, 100 m",
+   "shape": "Old tree with a trunk like an elbow, six poles, a fence of spray hoses",
+   "colours": "grey bark, green apples",
+   "hours": "always",
+   "joke": "The tree has its own guard and its own birthday",
+   "play": "Water it for a week: one apple with a special effect",
+   "sure": "likely",
+   "idea": "rencana.json small anchor: Apel Terakhir",
+   "evidence": "map and texts",
+   "line": "utara",
+   "metresFromStart": 4184,
+   "fromRoad": 529,
+   "height": 195,
+   "xz": [
+    959,
+    -4832
+   ]
+  },
+  {
+   "id": "iwak-punten",
+   "name": "Kolam Iwak Antri",
+   "inspiredBy": "The fish hatchery on the west road: rows of square ponds beside the young river",
+   "lon": 112.52521,
+   "lat": -7.84407,
+   "road": "Jalan Barat Sidomulyo-Gunungsari (no name on the open map)",
+   "side": "right",
+   "sideUp": "left",
+   "importance": 3,
+   "ground": [
+    90,
+    70
+   ],
+   "front": "north",
+   "seenFrom": "80 m, water mirrors behind a low wall",
+   "shape": "Twenty square ponds with concrete edges, small sluices, a pump hut",
+   "colours": "green water, grey edges, orange fish",
+   "hours": "feeding 07.00 and 16.00",
+   "joke": "The fish queue. The people do not",
+   "play": "Fish at night, the guard is deaf on one side",
+   "sure": "sure",
+   "evidence": "map and texts",
+   "line": "barat",
+   "metresFromStart": 347,
+   "fromRoad": 43,
+   "height": 60,
+   "xz": [
+    -65,
+    -3000
+   ]
+  },
+  {
+   "id": "pasar-kembang-anyar",
+   "name": "Pasar Kembang Anyar",
+   "inspiredBy": "The new flower market of Sidomulyo on village land",
+   "lon": 112.51942,
+   "lat": -7.84954,
+   "road": "village lane, 879 m from Jalan Barat Sidomulyo-Gunungsari (no name on the open map)",
+   "side": "right when driving towards the square, not on the main road",
+   "sideUp": "left",
+   "importance": 3,
+   "ground": [
+    90,
+    120
+   ],
+   "front": "north",
+   "seenFrom": "white arches over the fields, 200 m",
+   "shape": "Six rows of steel arches with white film, 114 stalls, wide parking",
+   "colours": "white film, all flower colours",
+   "hours": "07.00 to 17.00",
+   "joke": "Built to end the jam on the flower road. Now there are two jams",
+   "play": "Chase through the rows under the film",
+   "sure": "sure",
+   "evidence": "map and texts",
+   "line": "barat",
+   "metresFromStart": 442,
+   "fromRoad": 879,
+   "height": 24,
+   "xz": [
+    -704,
+    -2395
+   ]
+  },
+  {
+   "id": "gapura-mawar",
+   "name": "Gapura Mawar",
+   "inspiredBy": "The gate of the rose village",
+   "lon": 112.51508,
+   "lat": -7.84616,
+   "road": "village lane, 954 m from Jalan Barat Sidomulyo-Gunungsari (no name on the open map)",
+   "side": "right when driving towards the square, not on the main road",
+   "sideUp": "right when driving towards the square, not on the main road",
+   "importance": 3,
+   "ground": [
+    8,
+    3
+   ],
+   "front": "across the road",
+   "seenFrom": "100 m, after the bend with the hardware shop",
+   "shape": "Metal arch full of real roses",
+   "colours": "red roses, white posts",
+   "hours": "always",
+   "joke": "Real roses, plastic thorns",
+   "play": "Ride through and petals stay on your seat",
+   "sure": "sure",
+   "evidence": "map and texts",
+   "line": "barat",
+   "metresFromStart": 758,
+   "fromRoad": 954,
+   "height": 63,
+   "xz": [
+    -1182,
+    -2769
+   ]
+  },
+  {
+   "id": "mawar-sewu",
+   "name": "Mawar Sewu",
+   "inspiredBy": "Rose fields of Gunungsari, tens of hectares",
+   "lon": 112.519,
+   "lat": -7.83826,
+   "road": "village lane, 391 m from Jalan Gunungsari-Prambatan (no name on the open map)",
+   "side": "right when driving towards the square, not on the main road",
+   "sideUp": "left",
+   "importance": 5,
+   "ground": [
+    300,
+    300
+   ],
+   "front": "east",
+   "seenFrom": "from the Gunungsari lane: long half-round tunnels and red dots on terraces, forest hills behind; from the west road 400 m away as pale stripes",
+   "shape": "Knee-high rows in black pots and on terraces, half-round tunnels 6 x 40 m of yellowed film with black net below, bundles in newspaper on a porch",
+   "colours": "yellowed film, black net, red, white and pink dots",
+   "hours": "cut 04.00 to 07.00, truck twice a week",
+   "joke": "Price of a rose fixed: seribu. Price of fertiliser: not fixed",
+   "play": "Cut against the clock; send a rose to anybody on the map",
+   "sure": "sure",
+   "evidence": "photo",
+   "line": "barat",
+   "metresFromStart": 1046,
+   "fromRoad": 391,
+   "height": 68,
+   "xz": [
+    -750,
+    -3642
+   ]
+  },
+  {
+   "id": "susu-brau",
+   "name": "Menara Susu",
+   "inspiredBy": "The milk hamlet Brau high on the west slope",
+   "lon": 112.49812,
+   "lat": -7.84862,
+   "road": "village lane, 2789 m from Jalan Barat Sidomulyo-Gunungsari (no name on the open map)",
+   "side": "right when driving towards the square, not on the main road",
+   "sideUp": "left",
+   "importance": 3,
+   "ground": [
+    30,
+    30
+   ],
+   "front": "south",
+   "seenFrom": "a steel tank above the roofs, 1 km from the west road",
+   "shape": "Tank on legs 14 m, painted like a milk can with a crooked smile, cow sheds around it",
+   "colours": "white, blue, black smile",
+   "hours": "milk cans 05.30 and 16.00",
+   "joke": "761 cows, one of them sits on the village board",
+   "play": "Ride with 40 litres on the back without spilling",
+   "sure": "sure",
+   "idea": "rencana.json: Menara Susu",
+   "evidence": "map and texts",
+   "line": "barat",
+   "metresFromStart": 776,
+   "fromRoad": 2789,
+   "height": 263,
+   "xz": [
+    -3052,
+    -2497
+   ]
+  }
+ ],
+ "roads": [
+  {
+   "road": "Jalan Brantas",
+   "line": "utara",
+   "fromMetre": 60,
+   "from": [
+    112.52685,
+    -7.864091
+   ],
+   "to": [
+    112.5269,
+    -7.862966
+   ],
+   "metres": 125,
+   "left": "plant garden below the bridge, then a root pillar",
+   "right": "small post, then a root pillar",
+   "ahead": "white arch with red letters over the road",
+   "trees": "none on the road, bougainvillea on the rail",
+   "width": "8, bridge rail yellow and black",
+   "median": "no",
+   "slope": "+5% average, steepest +7%; -30 to -24 m above the square",
+   "keep": "signature",
+   "shrink": 0.9,
+   "sure": "map and height data only",
+   "gameMetres": 112
+  },
+  {
+   "road": "Jalan Bukit Berbunga",
+   "line": "utara",
+   "fromMetre": 185,
+   "from": [
+    112.5269,
+    -7.862966
+   ],
+   "to": [
+    112.527474,
+    -7.852619
+   ],
+   "metres": 1150,
+   "left": "PLANT KIOSKS: fences of bamboo and wire, zinc and tile roofs, black net, pots on a black and white kerb",
+   "right": "the same, lower and more open, now and then bare soil or a hedge, one hotel gate at 250 m",
+   "ahead": "straight and rising; big mountain ahead and at one o clock when clear",
+   "trees": "big round trees on the left that shade half the road, single feathery trees on the right",
+   "width": "7, white edge lines, dashed middle, paved strip 2 to 3 m",
+   "median": "no",
+   "slope": "+4% average, steepest +12%; -24 to 26 m above the square",
+   "keep": "signature",
+   "shrink": 0.35,
+   "sure": "photo and map",
+   "gameMetres": 402
+  },
+  {
+   "road": "Jalan Bukit Berbunga",
+   "line": "utara",
+   "fromMetre": 1335,
+   "from": [
+    112.527474,
+    -7.852619
+   ],
+   "to": [
+    112.528343,
+    -7.847595
+   ],
+   "metres": 565,
+   "left": "dense village, two-storey shop houses, plant shops thinning out",
+   "right": "the same; village hall of Sidomulyo with red pavement at 1590 m",
+   "ahead": "road feels narrow",
+   "trees": "few, in front yards",
+   "width": "7",
+   "median": "no",
+   "slope": "+5% average, steepest +9%; 26 to 54 m above the square",
+   "keep": "filler",
+   "shrink": 0.2,
+   "sure": "map and height data only",
+   "gameMetres": 113
+  },
+  {
+   "road": "Jalan Bukit Berbunga",
+   "line": "utara",
+   "fromMetre": 1900,
+   "from": [
+    112.528343,
+    -7.847595
+   ],
+   "to": [
+    112.528223,
+    -7.843533
+   ],
+   "metres": 450,
+   "left": "houses with front gardens; at 2190 m the turn down to the rose villages",
+   "right": "old house museum at 2095 m, houses on a low bank",
+   "ahead": "open sky to the north",
+   "trees": "palms, frangipani",
+   "width": "7",
+   "median": "no",
+   "slope": "+3% average, steepest +8%; 54 to 68 m above the square",
+   "keep": "filler",
+   "shrink": 0.2,
+   "sure": "map and height data only",
+   "gameMetres": 90
+  },
+  {
+   "road": "Jalan Bukit Berbunga",
+   "line": "utara",
+   "fromMetre": 2350,
+   "from": [
+    112.528223,
+    -7.843533
+   ],
+   "to": [
+    112.528197,
+    -7.842358
+   ],
+   "metres": 130,
+   "left": "food tents, wall",
+   "right": "land 8 to 10 m higher, storeyed houses",
+   "ahead": "flat, like a terrace",
+   "trees": "few",
+   "width": "7",
+   "median": "no",
+   "slope": "-0% average, steepest -1%; 68 to 68 m above the square",
+   "keep": "filler",
+   "shrink": 0.3,
+   "sure": "map and height data only",
+   "gameMetres": 39
+  },
+  {
+   "road": "Jalan Bukit Berbunga",
+   "line": "utara",
+   "fromMetre": 2480,
+   "from": [
+    112.528197,
+    -7.842358
+   ],
+   "to": [
+    112.528077,
+    -7.840193
+   ],
+   "metres": 240,
+   "left": "HOTEL WITH THE ROW OF PALMS on a grass strip, black and white kerb, hedge",
+   "right": "low stalls and trees; behind them the great spring",
+   "ahead": "palms first, houses later",
+   "trees": "twelve royal palms with white and black rings, dark conifers behind",
+   "width": "7, footpath left",
+   "median": "no",
+   "slope": "+6% average, steepest +9%; 68 to 84 m above the square",
+   "keep": "signature",
+   "shrink": 0.9,
+   "sure": "photo and map",
+   "gameMetres": 216
+  },
+  {
+   "road": "Jalan Bukit Berbunga",
+   "line": "utara",
+   "fromMetre": 2720,
+   "from": [
+    112.528077,
+    -7.840193
+   ],
+   "to": [
+    112.528782,
+    -7.835728
+   ],
+   "metres": 501,
+   "left": "hedge and weeping tree, traffic light at 2960 m, village hall, then shop houses of 3 floors",
+   "right": "clipped round tree, red shop, bank, mini market, shop houses",
+   "ahead": "the only traffic light, then a street like a small town, climb 7 percent",
+   "trees": "a few at the hall, none in the shop street",
+   "width": "7, concrete strip 3 to 4 m on both sides",
+   "median": "no",
+   "slope": "+6% average, steepest +9%; 84 to 115 m above the square",
+   "keep": "signature",
+   "shrink": 0.6,
+   "sure": "photo and map",
+   "gameMetres": 301
+  },
+  {
+   "road": "Jalan Raya Punten",
+   "line": "utara",
+   "fromMetre": 3221,
+   "from": [
+    112.528782,
+    -7.835728
+   ],
+   "to": [
+    112.52862,
+    -7.833461
+   ],
+   "metres": 259,
+   "left": "OPEN VIEW: land falls 14 m, red roofs below, blue hills; petrol point at 3440 m",
+   "right": "coffee house in concrete, hedge, big tree on a bank, sheds",
+   "ahead": "bend left 27 then right 22 degrees, tall palms and the hotel behind",
+   "trees": "one very large tree on the right, conifers left",
+   "width": "7, gravel edge",
+   "median": "no",
+   "slope": "+6% average, steepest +13%; 115 to 132 m above the square",
+   "keep": "signature",
+   "shrink": 0.9,
+   "sure": "photo and map",
+   "gameMetres": 233
+  },
+  {
+   "road": "Jalan Raya Punten",
+   "line": "utara",
+   "fromMetre": 3480,
+   "from": [
+    112.52862,
+    -7.833461
+   ],
+   "to": [
+    112.52961,
+    -7.828164
+   ],
+   "metres": 601,
+   "left": "apple and orange gardens behind a wall, houses on terraces below the road",
+   "right": "large green hotel, food stalls, fork to Sumbergondo at 3650 m",
+   "ahead": "8 to 10 percent, the engine has to work; big mountain high at two o clock",
+   "trees": "conifers and pine in gardens",
+   "width": "7",
+   "median": "no",
+   "slope": "+9% average, steepest +12%; 132 to 185 m above the square",
+   "keep": "filler",
+   "shrink": 0.25,
+   "sure": "photo and map",
+   "gameMetres": 150
+  },
+  {
+   "road": "Jalan Raya Tulungrejo",
+   "line": "utara",
+   "fromMetre": 4081,
+   "from": [
+    112.52961,
+    -7.828164
+   ],
+   "to": [
+    112.529798,
+    -7.824957
+   ],
+   "metres": 356,
+   "left": "houses with stairs, land falls 22 m behind them",
+   "right": "FRUIT STALLS with yellow nets and red crates, village hall of 1909 at 4331 m, storeyed houses",
+   "ahead": "cream domes close the view",
+   "trees": "few",
+   "width": "7, pavement left",
+   "median": "no",
+   "slope": "+8% average, steepest +14%; 185 to 212 m above the square",
+   "keep": "signature",
+   "shrink": 0.8,
+   "sure": "photo and map",
+   "gameMetres": 285
+  },
+  {
+   "road": "Jalan Raya Tulungrejo",
+   "line": "utara",
+   "fromMetre": 4437,
+   "from": [
+    112.529798,
+    -7.824957
+   ],
+   "to": [
+    112.529932,
+    -7.824162
+   ],
+   "metres": 123,
+   "left": "turn DOWN to the old garden under a yellow bent pole; mosque with cream domes in the fork",
+   "right": "shops, zebra crossing",
+   "ahead": "three arms",
+   "trees": "few",
+   "width": "8",
+   "median": "no",
+   "slope": "+5% average, steepest +6%; 212 to 218 m above the square",
+   "keep": "signature",
+   "shrink": 1,
+   "sure": "photo and map",
+   "gameMetres": 123
+  },
+  {
+   "road": "Jalan Raya Tulungrejo",
+   "line": "utara",
+   "fromMetre": 4560,
+   "from": [
+    112.529932,
+    -7.824162
+   ],
+   "to": [
+    112.529683,
+    -7.815908
+   ],
+   "metres": 920,
+   "left": "villas and houses on the edge, valley 13 to 15 m below",
+   "right": "school with fence, houses, plant nurseries with black net",
+   "ahead": "straight climb 8 percent; looking back the south mountain stands over the town",
+   "trees": "conifers at the garden side, mango in yards",
+   "width": "7",
+   "median": "no",
+   "slope": "+8% average, steepest +13%; 218 to 292 m above the square",
+   "keep": "filler",
+   "shrink": 0.15,
+   "sure": "photo and map",
+   "gameMetres": 138
+  },
+  {
+   "road": "Jalan Raya Tulungrejo",
+   "line": "utara",
+   "fromMetre": 5480,
+   "from": [
+    112.529683,
+    -7.815908
+   ],
+   "to": [
+    112.528089,
+    -7.810983
+   ],
+   "metres": 604,
+   "left": "houses, then a row of big trees with painted rings, open field",
+   "right": "VEGETABLE TRADERS at 5700 to 5900 m with loaded pick-ups, nurseries, lane to the theme park at 5880 m",
+   "ahead": "leaves over the road, left bend at 5900 m",
+   "trees": "trees every 8 m with white and black rings",
+   "width": "6.5, grass verge",
+   "median": "no",
+   "slope": "+7% average, steepest +13%; 292 to 332 m above the square",
+   "keep": "signature",
+   "shrink": 0.33,
+   "sure": "photo and map",
+   "gameMetres": 199
+  },
+  {
+   "road": "Jalan Raya Bumiaji - Cangar",
+   "line": "utara",
+   "fromMetre": 6084,
+   "from": [
+    112.528089,
+    -7.810983
+   ],
+   "to": [
+    112.527785,
+    -7.807271
+   ],
+   "metres": 416,
+   "left": "mossy bank, single houses with front gardens",
+   "right": "row of big trees with boards nailed to them, gardens",
+   "ahead": "the wall: 11 to 15 percent",
+   "trees": "the same painted trees on the right",
+   "width": "6.5",
+   "median": "no",
+   "slope": "+12% average, steepest +18%; 332 to 381 m above the square",
+   "keep": "signature",
+   "shrink": 0.5,
+   "sure": "photo and map",
+   "gameMetres": 208
+  },
+  {
+   "road": "Jalan Raya Bumiaji - Cangar",
+   "line": "utara",
+   "fromMetre": 6500,
+   "from": [
+    112.527785,
+    -7.807271
+   ],
+   "to": [
+    112.527075,
+    -7.801461
+   ],
+   "metres": 650,
+   "left": "dense village Junggo: tiled houses, front gardens, carrot shelter, shops with gas bottles",
+   "right": "the same, field edge at 6650 m, church and temple in side lanes",
+   "ahead": "slow village street, cables on both sides",
+   "trees": "few",
+   "width": "6.5, concrete strip 2 m",
+   "median": "no",
+   "slope": "+6% average, steepest +10%; 381 to 419 m above the square",
+   "keep": "signature",
+   "shrink": 0.35,
+   "sure": "photo and map",
+   "gameMetres": 227
+  },
+  {
+   "road": "Jalan Raya Bumiaji - Cangar",
+   "line": "utara",
+   "fromMetre": 7150,
+   "from": [
+    112.527075,
+    -7.801461
+   ],
+   "to": [
+    112.523924,
+    -7.796385
+   ],
+   "metres": 750,
+   "left": "food stalls, sign to the waterfall forest, land falls 10 to 17 m, view to the west hills",
+   "right": "WHITE MINARET with golden top at 7330 m, houses on a bank, school at 7730 m",
+   "ahead": "bends left, almost flat",
+   "trees": "one flat umbrella tree on the left, a red-leafed one on the right, palms",
+   "width": "6.5",
+   "median": "no",
+   "slope": "+4% average, steepest +11%; 419 to 448 m above the square",
+   "keep": "signature",
+   "shrink": 0.25,
+   "sure": "photo and map",
+   "gameMetres": 188
+  },
+  {
+   "road": "Jalan Raya Bumiaji - Cangar",
+   "line": "utara",
+   "fromMetre": 7900,
+   "from": [
+    112.523924,
+    -7.796385
+   ],
+   "to": [
+    112.520961,
+    -7.793752
+   ],
+   "metres": 580,
+   "left": "open valley 8 to 12 m below, few houses",
+   "right": "orange and apple gardens on the slope",
+   "ahead": "right-left bends, 6 to 7 percent",
+   "trees": "orchard rows",
+   "width": "6",
+   "median": "no",
+   "slope": "+6% average, steepest +12%; 448 to 481 m above the square",
+   "keep": "filler",
+   "shrink": 0.1,
+   "sure": "map and height data only",
+   "gameMetres": 58
+  },
+  {
+   "road": "Jalan Raya Bumiaji - Cangar",
+   "line": "utara",
+   "fromMetre": 8480,
+   "from": [
+    112.520961,
+    -7.793752
+   ],
+   "to": [
+    112.524636,
+    -7.785945
+   ],
+   "metres": 1220,
+   "left": "EDGE ROAD: valley 22 to 29 m below behind bushes and zinc fences",
+   "right": "bank with bamboo and trees, YELLOW AND BLACK POSTS in the bends",
+   "ahead": "tunnel of leaves with holes of light; fog sits here",
+   "trees": "bamboo and tall trees on both sides",
+   "width": "6, grass verge",
+   "median": "no",
+   "slope": "+6% average, steepest +18%; 481 to 555 m above the square",
+   "keep": "signature",
+   "shrink": 0.16,
+   "sure": "photo and map",
+   "gameMetres": 195
+  },
+  {
+   "road": "Jalan Raya Bumiaji - Cangar",
+   "line": "utara",
+   "fromMetre": 9700,
+   "from": [
+    112.524636,
+    -7.785945
+   ],
+   "to": [
+    112.524451,
+    -7.782279
+   ],
+   "metres": 600,
+   "left": "land falls 9 to 22 m, single tool huts",
+   "right": "terraces 13 to 15 m higher",
+   "ahead": "up to 10 percent, bends right",
+   "trees": "trees with painted rings",
+   "width": "6",
+   "median": "no",
+   "slope": "+5% average, steepest +13%; 555 to 587 m above the square",
+   "keep": "filler",
+   "shrink": 0.08,
+   "sure": "map and height data only",
+   "gameMetres": 48
+  },
+  {
+   "road": "Jalan Raya Bumiaji - Cangar",
+   "line": "utara",
+   "fromMetre": 10300,
+   "from": [
+    112.524451,
+    -7.782279
+   ],
+   "to": [
+    112.526964,
+    -7.776416
+   ],
+   "metres": 1800,
+   "left": "field terraces behind a hedge, more vegetables than apples now",
+   "right": "row of tall trees with white and black rings, land lower",
+   "ahead": "S-BENDS: headings 112, 52, 4, 85, 313, 305 degrees: right, left, right, hard left; the next piece of road is visible above",
+   "trees": "painted trees on both sides, apple trees 2 m behind them; no houses at all",
+   "width": "6",
+   "median": "no",
+   "slope": "+5% average, steepest +18%; 587 to 682 m above the square",
+   "keep": "signature",
+   "shrink": 0.33,
+   "sure": "photo and map",
+   "gameMetres": 594
+  },
+  {
+   "road": "Jalan Raya Bumiaji - Cangar",
+   "line": "utara",
+   "fromMetre": 12100,
+   "from": [
+    112.526964,
+    -7.776416
+   ],
+   "to": [
+    112.528014,
+    -7.774636
+   ],
+   "metres": 280,
+   "left": "land falls 16 to 55 m, the deepest view of the road",
+   "right": "orchards, then vegetable beds",
+   "ahead": "bends right, 5 to 9 percent",
+   "trees": "last apple trees",
+   "width": "6",
+   "median": "no",
+   "slope": "+4% average, steepest +6%; 682 to 694 m above the square",
+   "keep": "filler",
+   "shrink": 0.15,
+   "sure": "map and height data only",
+   "gameMetres": 42
+  },
+  {
+   "road": "Jalan Raya Bumiaji - Cangar",
+   "line": "utara",
+   "fromMetre": 12380,
+   "from": [
+    112.528014,
+    -7.774636
+   ],
+   "to": [
+    112.529393,
+    -7.773304
+   ],
+   "metres": 340,
+   "left": "shops with green roller doors, then a WOODEN STALL ON STILTS over the slope, valley with houses below",
+   "right": "long food stall with a low zinc roof, field above, trees with rings; MONUMENT of the highest village in the bend",
+   "ahead": "hairpin to the right, the high valley opens, mountains on three sides",
+   "trees": "two round trees",
+   "width": "6.5, concrete shoulder",
+   "median": "no",
+   "slope": "+5% average, steepest +15%; 694 to 713 m above the square",
+   "keep": "signature",
+   "shrink": 0.8,
+   "sure": "photo and map",
+   "gameMetres": 272
+  },
+  {
+   "road": "Jalan Raya Bumiaji - Cangar",
+   "line": "utara",
+   "fromMetre": 12720,
+   "from": [
+    112.529393,
+    -7.773304
+   ],
+   "to": [
+    112.529608,
+    -7.767021
+   ],
+   "metres": 980,
+   "left": "concrete sheds, parked red and yellow trucks, houses with palms",
+   "right": "big new houses with walls of black stone, two schools; vegetable slope up to 22 m higher",
+   "ahead": "almost flat, 1600 to 1635 m above the sea, green slope closes the view",
+   "trees": "none",
+   "width": "6.5, wide concrete shoulders, grey bent lamp posts",
+   "median": "no",
+   "slope": "+2% average, steepest +12%; 713 to 732 m above the square",
+   "keep": "signature",
+   "shrink": 0.3,
+   "sure": "photo and map",
+   "gameMetres": 294
+  },
+  {
+   "road": "Jalan Raya Bumiaji - Cangar",
+   "line": "utara",
+   "fromMetre": 13700,
+   "from": [
+    112.529608,
+    -7.767021
+   ],
+   "to": [
+    112.527061,
+    -7.760608
+   ],
+   "metres": 1050,
+   "left": "village hall side street, mosque, garages with green jeeps, drain in front",
+   "right": "houses in one row, plant pots, field behind",
+   "ahead": "slightly down, long bend at 13900 m, dark forest hills ahead",
+   "trees": "tree ferns in gardens",
+   "width": "6.5",
+   "median": "no",
+   "slope": "-0% average, steepest -7%; 732 to 732 m above the square",
+   "keep": "filler",
+   "shrink": 0.12,
+   "sure": "photo and map",
+   "gameMetres": 126
+  },
+  {
+   "road": "Jalan Raya Bumiaji - Cangar",
+   "line": "utara",
+   "fromMetre": 14750,
+   "from": [
+    112.527061,
+    -7.760608
+   ],
+   "to": [
+    112.529492,
+    -7.757398
+   ],
+   "metres": 450,
+   "left": "pale green hall with flowers, wood with the first SPRING of the big river",
+   "right": "old houses with walls of woven bamboo, blue house",
+   "ahead": "rises 7 percent towards a dark forest",
+   "trees": "forest begins left",
+   "width": "6.5",
+   "median": "no",
+   "slope": "+6% average, steepest +9%; 732 to 757 m above the square",
+   "keep": "signature",
+   "shrink": 0.6,
+   "sure": "photo and map",
+   "gameMetres": 270
+  },
+  {
+   "road": "Jalan Raya Bumiaji - Cangar",
+   "line": "utara",
+   "fromMetre": 15200,
+   "from": [
+    112.529492,
+    -7.757398
+   ],
+   "to": [
+    112.531754,
+    -7.753379
+   ],
+   "metres": 560,
+   "left": "mossy stone wall 1.5 m with ferns, forest above",
+   "right": "row of boarded WOODEN STALLS under giant trees",
+   "ahead": "bends right, 8 to 15 percent, dark",
+   "trees": "giant forest trees over the road",
+   "width": "6",
+   "median": "no",
+   "slope": "+8% average, steepest +18%; 757 to 802 m above the square",
+   "keep": "signature",
+   "shrink": 0.3,
+   "sure": "photo and map",
+   "gameMetres": 168
+  },
+  {
+   "road": "Jalan Raya Sumberbrantas",
+   "line": "utara",
+   "fromMetre": 15760,
+   "from": [
+    112.531754,
+    -7.753379
+   ],
+   "to": [
+    112.534418,
+    -7.748293
+   ],
+   "metres": 740,
+   "left": "bare vegetable slope rising 12 to 25 m, terraces like stairs",
+   "right": "long green shed with zinc roof, slope level or falling",
+   "ahead": "road climbs to the saddle, 1745 m above the sea, sky at the end",
+   "trees": "single thin tall trees",
+   "width": "6.5",
+   "median": "no",
+   "slope": "+5% average, steepest +16%; 802 to 842 m above the square",
+   "keep": "signature",
+   "shrink": 0.3,
+   "sure": "photo and map",
+   "gameMetres": 222
+  },
+  {
+   "road": "Jalan Raya Sumberbrantas",
+   "line": "utara",
+   "fromMetre": 16500,
+   "from": [
+    112.534418,
+    -7.748293
+   ],
+   "to": [
+    112.53028,
+    -7.744588
+   ],
+   "metres": 650,
+   "left": "vegetable slope 14 to 25 m higher",
+   "right": "land falls 20 to 24 m",
+   "ahead": "down 6 to 9 percent",
+   "trees": "feathery casuarina",
+   "width": "6",
+   "median": "no",
+   "slope": "-5% average, steepest -18%; 842 to 807 m above the square",
+   "keep": "filler",
+   "shrink": 0.12,
+   "sure": "map and height data only",
+   "gameMetres": 78
+  },
+  {
+   "road": "Jalan Raya Sumberbrantas",
+   "line": "utara",
+   "fromMetre": 17150,
+   "from": [
+    112.53028,
+    -7.744588
+   ],
+   "to": [
+    112.532512,
+    -7.741073
+   ],
+   "metres": 800,
+   "left": "big tree with stalls on a wooden deck, forest wall",
+   "right": "grass field behind a wire fence, casuarina, food stalls and parking",
+   "ahead": "OUTER BEND with black and white posts and monkeys, then down 10 percent",
+   "trees": "casuarina, bare white tree",
+   "width": "6.5",
+   "median": "no",
+   "slope": "-10% average, steepest -18%; 807 to 730 m above the square",
+   "keep": "signature",
+   "shrink": 0.3,
+   "sure": "photo and map",
+   "gameMetres": 240
+  },
+  {
+   "road": "Jalan Raya Sumberbrantas",
+   "line": "utara",
+   "fromMetre": 17950,
+   "from": [
+    112.532512,
+    -7.741073
+   ],
+   "to": [
+    112.531008,
+    -7.737421
+   ],
+   "metres": 550,
+   "left": "forest slope",
+   "right": "HOT SPRING gate at 18010 m: tiled roof, white letters, black stone lamp, paved yard",
+   "ahead": "down about 10 percent, bends",
+   "trees": "tall pine and palms",
+   "width": "6.5",
+   "median": "no",
+   "slope": "-6% average, steepest -12%; 730 to 696 m above the square",
+   "keep": "signature",
+   "shrink": 0.45,
+   "sure": "photo and map",
+   "gameMetres": 248
+  },
+  {
+   "road": "Jalan Raya Sumberbrantas",
+   "line": "utara",
+   "fromMetre": 18500,
+   "from": [
+    112.531008,
+    -7.737421
+   ],
+   "to": [
+    112.528823,
+    -7.735735
+   ],
+   "metres": 370,
+   "left": "forest slope rising steeply",
+   "right": "gorge with a waterfall",
+   "ahead": "two STEEL BRIDGES, one lane, level; the border",
+   "trees": "high forest",
+   "width": "6, bridges 4.5",
+   "median": "no",
+   "slope": "down about 10%, the two bridges are level",
+   "keep": "signature",
+   "shrink": 0.6,
+   "sure": "photo and map",
+   "gameMetres": 222
+  },
+  {
+   "road": "Jalan Raya Pandanrejo",
+   "line": "timur",
+   "fromMetre": 185,
+   "from": [
+    112.526901,
+    -7.862966
+   ],
+   "to": [
+    112.533365,
+    -7.86337
+   ],
+   "metres": 715,
+   "left": "houses with front gardens, wall, eating place at 400 m",
+   "right": "land 6 to 11 m lower, gardens to the river",
+   "ahead": "level, straight east",
+   "trees": "coconut, bamboo at the river",
+   "width": "6.5",
+   "median": "no",
+   "slope": "-1% average, steepest -8%; -24 to -29 m above the square",
+   "keep": "filler",
+   "shrink": 0.4,
+   "sure": "map and height data only",
+   "gameMetres": 286
+  },
+  {
+   "road": "Jalan Raya Pandanrejo",
+   "line": "timur",
+   "fromMetre": 900,
+   "from": [
+    112.533365,
+    -7.86337
+   ],
+   "to": [
+    112.537777,
+    -7.864345
+   ],
+   "metres": 500,
+   "left": "houses on a low bank",
+   "right": "green walled campus, rafting base with orange boats; river 14 to 15 m lower",
+   "ahead": "slight rise, bends right",
+   "trees": "large trees at the river",
+   "width": "6.5",
+   "median": "no",
+   "slope": "+0% average, steepest +9%; -29 to -28 m above the square",
+   "keep": "filler",
+   "shrink": 0.4,
+   "sure": "map and height data only",
+   "gameMetres": 200
+  },
+  {
+   "road": "Jalan Raya Pandanrejo",
+   "line": "timur",
+   "fromMetre": 1400,
+   "from": [
+    112.537777,
+    -7.864345
+   ],
+   "to": [
+    112.543637,
+    -7.864664
+   ],
+   "metres": 650,
+   "left": "dark shop halls with big boards, health centre and hall at 1600 m, flower park at 1970 m",
+   "right": "old trees along a field behind a hedge, petrol station at 1800 m",
+   "ahead": "zebra crossing, level village street",
+   "trees": "row of old leafy trees on the right",
+   "width": "7",
+   "median": "no",
+   "slope": "-2% average, steepest -7%; -28 to -41 m above the square",
+   "keep": "signature",
+   "shrink": 0.6,
+   "sure": "photo and map",
+   "gameMetres": 390
+  },
+  {
+   "road": "Jalan Raya Pandanrejo",
+   "line": "timur",
+   "fromMetre": 2050,
+   "from": [
+    112.543637,
+    -7.864664
+   ],
+   "to": [
+    112.547441,
+    -7.864495
+   ],
+   "metres": 420,
+   "left": "nursery, GIANT COLOURED LETTERS with a red apple, blue white panels",
+   "right": "steel guard rail, footpath, bushes and big trees, scooters parked at the view",
+   "ahead": "the coloured bridge at the end of a straight road",
+   "trees": "big trees both sides",
+   "width": "7",
+   "median": "no",
+   "slope": "-10% average, steepest -17%; -41 to -83 m above the square",
+   "keep": "signature",
+   "shrink": 0.8,
+   "sure": "photo and map",
+   "gameMetres": 336
+  },
+  {
+   "road": "Jalan Raya Pandanrejo",
+   "line": "timur",
+   "fromMetre": 2470,
+   "from": [
+    112.547441,
+    -7.864495
+   ],
+   "to": [
+    112.549113,
+    -7.864406
+   ],
+   "metres": 185,
+   "left": "coloured beams, fields 20 m below",
+   "right": "coloured beams, terraced fields and the river 20 m below",
+   "ahead": "THE COLOURED BRIDGE, 178 m, level",
+   "trees": "none",
+   "width": "7 and two footpaths, yellow and black kerb",
+   "median": "no",
+   "slope": "level: bridge over a valley about 15 to 20 m deep",
+   "keep": "signature",
+   "shrink": 1,
+   "sure": "photo and map",
+   "gameMetres": 185
+  },
+  {
+   "road": "Jalan Raya Giripurno",
+   "line": "timur",
+   "fromMetre": 2655,
+   "from": [
+    112.549113,
+    -7.864406
+   ],
+   "to": [
+    112.556671,
+    -7.863979
+   ],
+   "metres": 845,
+   "left": "houses, slope 10 m higher, a lane to the north every 100 m",
+   "right": "gardens falling to the river",
+   "ahead": "long level village street",
+   "trees": "few, banana and bamboo behind",
+   "width": "6.5",
+   "median": "no",
+   "slope": "+1% average, steepest +14%; -82 to -74 m above the square",
+   "keep": "filler",
+   "shrink": 0.3,
+   "sure": "map and height data only",
+   "gameMetres": 254
+  },
+  {
+   "road": "Jalan Raya Giripurno",
+   "line": "timur",
+   "fromMetre": 3500,
+   "from": [
+    112.556671,
+    -7.863979
+   ],
+   "to": [
+    112.561939,
+    -7.86683
+   ],
+   "metres": 680,
+   "left": "dense: houses of 2 and 3 floors with balconies, village hall of Giripurno at 3820 m",
+   "right": "MOSQUE WITH TWO SLIM MINARETS at 3850 m, shop houses",
+   "ahead": "bend right from 95 to 129 degrees",
+   "trees": "pots in front of houses",
+   "width": "6.5, brick strip 2 m",
+   "median": "no",
+   "slope": "-4% average, steepest -13%; -74 to -102 m above the square",
+   "keep": "signature",
+   "shrink": 0.6,
+   "sure": "photo and map",
+   "gameMetres": 408
+  },
+  {
+   "road": "Jalan Raya Giripurno",
+   "line": "timur",
+   "fromMetre": 4180,
+   "from": [
+    112.561939,
+    -7.86683
+   ],
+   "to": [
+    112.567205,
+    -7.870386
+   ],
+   "metres": 720,
+   "left": "food stalls, then rail, wild green",
+   "right": "stone wall with trees above, then rail, gap with bananas",
+   "ahead": "THE DIP: 10 percent down, over the stream, up again; whole road visible",
+   "trees": "bamboo, sengon",
+   "width": "6.5, steel rail on both sides at the bottom",
+   "median": "no",
+   "slope": "-3% average, steepest -28%; -102 to -120 m above the square",
+   "keep": "signature",
+   "shrink": 0.9,
+   "sure": "photo and map",
+   "gameMetres": 648
+  },
+  {
+   "road": "Jalan Raya Giripurno",
+   "line": "timur",
+   "fromMetre": 4900,
+   "from": [
+    112.567205,
+    -7.870386
+   ],
+   "to": [
+    112.57138,
+    -7.871292
+   ],
+   "metres": 480,
+   "left": "slope 8 to 17 m higher, empty steel frame of a big board",
+   "right": "edge road, land 10 to 23 m lower",
+   "ahead": "bends, border with the next town: the truck jam begins",
+   "trees": "bamboo",
+   "width": "6",
+   "median": "no",
+   "slope": "-2% average, steepest -12%; -120 to -128 m above the square",
+   "keep": "filler",
+   "shrink": 0.4,
+   "sure": "map and height data only",
+   "gameMetres": 192
+  },
+  {
+   "road": "Jalan Barat Sidomulyo-Gunungsari",
+   "line": "barat",
+   "fromMetre": 0,
+   "from": [
+    112.528206,
+    -7.844146
+   ],
+   "to": [
+    112.523799,
+    -7.842629
+   ],
+   "metres": 560,
+   "left": "houses with plant nurseries, fish ponds at 430 m",
+   "right": "nurseries with glass houses, land slightly higher",
+   "ahead": "level, bends to the south-west then north-west",
+   "trees": "hedges",
+   "width": "5",
+   "median": "no",
+   "slope": "-1% average, steepest -6%; 68 to 61 m above the square",
+   "keep": "filler",
+   "shrink": 0.4,
+   "sure": "map and height data only",
+   "gameMetres": 224
+  },
+  {
+   "road": "Jalan Barat Sidomulyo-Gunungsari",
+   "line": "barat",
+   "fromMetre": 560,
+   "from": [
+    112.523799,
+    -7.842629
+   ],
+   "to": [
+    112.522383,
+    -7.839444
+   ],
+   "metres": 440,
+   "left": "ROSE TUNNELS and vegetables on terraces, young river",
+   "right": "houses of Prambatan, small mosque",
+   "ahead": "level, bends to the north over a small bridge at 960 m",
+   "trees": "few",
+   "width": "5",
+   "median": "no",
+   "slope": "+1% average, steepest +4%; 61 to 67 m above the square",
+   "keep": "signature",
+   "shrink": 0.6,
+   "sure": "map and height data only",
+   "gameMetres": 264
+  },
+  {
+   "road": "Jalan Gunungsari-Prambatan",
+   "line": "barat",
+   "fromMetre": 1000,
+   "from": [
+    112.522383,
+    -7.839444
+   ],
+   "to": [
+    112.524737,
+    -7.834997
+   ],
+   "metres": 600,
+   "left": "slope rising up to 33 m: rose terraces",
+   "right": "river and gardens",
+   "ahead": "3 to 5 percent",
+   "trees": "banana, bamboo",
+   "width": "5",
+   "median": "no",
+   "slope": "+4% average, steepest +10%; 67 to 94 m above the square",
+   "keep": "signature",
+   "shrink": 0.6,
+   "sure": "map and height data only",
+   "gameMetres": 360
+  },
+  {
+   "road": "Jalan Kungkuk-Selecta",
+   "line": "barat",
+   "fromMetre": 1600,
+   "from": [
+    112.524737,
+    -7.834997
+   ],
+   "to": [
+    112.523956,
+    -7.829479
+   ],
+   "metres": 656,
+   "left": "steep garden slope 20 to 27 m",
+   "right": "orange gardens, hamlet Kungkuk, foot stairs up to Punten",
+   "ahead": "level then 7 to 16 percent",
+   "trees": "orange trees",
+   "width": "4 to 5",
+   "median": "no",
+   "slope": "+4% average, steepest +16%; 94 to 123 m above the square",
+   "keep": "filler",
+   "shrink": 0.35,
+   "sure": "map and height data only",
+   "gameMetres": 230
+  },
+  {
+   "road": "Jalan Kungkuk-Selecta",
+   "line": "barat",
+   "fromMetre": 2256,
+   "from": [
+    112.523956,
+    -7.829479
+   ],
+   "to": [
+    112.522143,
+    -7.820293
+   ],
+   "metres": 1184,
+   "left": "slope up to 40 m higher, forest edge",
+   "right": "gardens to the river",
+   "ahead": "level, then 13 percent",
+   "trees": "bamboo, pine above",
+   "width": "4 to 5",
+   "median": "no",
+   "slope": "+4% average, steepest +18%; 123 to 174 m above the square",
+   "keep": "filler",
+   "shrink": 0.3,
+   "sure": "map and height data only",
+   "gameMetres": 355
+  },
+  {
+   "road": "Jalan Kungkuk-Selecta",
+   "line": "barat",
+   "fromMetre": 3440,
+   "from": [
+    112.522143,
+    -7.820293
+   ],
+   "to": [
+    112.526476,
+    -7.821804
+   ],
+   "metres": 640,
+   "left": "wooden house with garages, garden wall of concrete on river stones, thin cypresses above",
+   "right": "open vegetable terraces, young river, a shed of black stone, far hills",
+   "ahead": "bridge over the young river, then 14 percent up",
+   "trees": "tall thin cypresses, one conifer",
+   "width": "4.5, bus and car can hardly pass",
+   "median": "no",
+   "slope": "+3% average, steepest +29%; 174 to 193 m above the square",
+   "keep": "signature",
+   "shrink": 0.7,
+   "sure": "photo and map",
+   "gameMetres": 448
+  },
+  {
+   "road": "Jalan Kungkuk-Selecta",
+   "line": "barat",
+   "fromMetre": 4080,
+   "from": [
+    112.526476,
+    -7.821804
+   ],
+   "to": [
+    112.528093,
+    -7.822987
+   ],
+   "metres": 270,
+   "left": "gate of the old garden, flat hotel with a glass front on a stone wall, toll gate, then the BLACK ROCK WALL",
+   "right": "wide asphalt yard with the ROW OF THIN CYPRESSES on the edge, grass with spiky silver plants, valley",
+   "ahead": "up to the fork with the main road",
+   "trees": "cypresses, conifers cut as cones",
+   "width": "7, blue and white kerb",
+   "median": "no",
+   "slope": "+4% average, steepest +13%; 193 to 203 m above the square",
+   "keep": "signature",
+   "shrink": 1,
+   "sure": "photo and map",
+   "gameMetres": 270
+  }
+ ],
+ "extra": [
+  {
+   "id": "omah-waca",
+   "name": "Omah Waca",
+   "inspiredBy": "An old house with a garden beside the road, today a small museum",
+   "lon": 112.528477,
+   "lat": -7.845819,
+   "road": "Jalan Bukit Berbunga",
+   "side": "left",
+   "sideUp": "right",
+   "importance": 2,
+   "ground": [
+    25,
+    30
+   ],
+   "front": "west",
+   "seenFrom": "60 m, over a low hedge",
+   "shape": "One storey, hip roof, deep veranda, clipped hedge, one frangipani",
+   "colours": "white wall, dark green doors, red tiles",
+   "hours": "08.00 to 16.00",
+   "joke": "none. Keep it a quiet reading house and refer to nobody",
+   "play": "Read old village newspapers while it rains",
+   "sure": "sure",
+   "quiet": true,
+   "evidence": "map and texts",
+   "line": "utara",
+   "metresFromStart": 2096,
+   "fromRoad": 21,
+   "height": 65,
+   "xz": [
+    295,
+    -2806
+   ]
+  },
+  {
+   "id": "simpang-gondo",
+   "name": "Simpang Gondo",
+   "inspiredBy": "Narrow fork to Sumbergondo on the right",
+   "lon": 112.529286,
+   "lat": -7.831646,
+   "road": "Jalan Raya Punten",
+   "side": "left",
+   "sideUp": "right",
+   "importance": 2,
+   "ground": [
+    12,
+    12
+   ],
+   "front": "west",
+   "seenFrom": "60 m",
+   "shape": "Two white gate posts, a scooter rank with a bench and a blue tarpaulin",
+   "colours": "white, blue",
+   "hours": "06.00 to 20.00",
+   "joke": "Sign \"GONDO 1 KM\", under it by hand \"RASANE 4\"",
+   "play": "Back way to the apple slopes",
+   "sure": "likely",
+   "evidence": "map and texts",
+   "line": "utara",
+   "metresFromStart": 3694,
+   "fromRoad": 12,
+   "height": 149,
+   "xz": [
+    384,
+    -4374
+   ]
+  },
+  {
+   "id": "watu-pura",
+   "name": "Pura Lereng",
+   "inspiredBy": "The large temple on the slope under the mountain, above the orchards of Junggo",
+   "lon": 112.54695,
+   "lat": -7.78531,
+   "road": "village lane, 1971 m from Jalan Raya Bumiaji - Cangar",
+   "side": "left when driving towards the square, not on the main road",
+   "sideUp": "right",
+   "importance": 2,
+   "ground": [
+    50,
+    60
+   ],
+   "front": "south",
+   "seenFrom": "as black roofs in the trees 2 km away, from the bends",
+   "shape": "Stepped black roofs, split gate, white and yellow cloth on feast days",
+   "colours": "black, brick red, white and yellow cloth",
+   "hours": "quiet; full on temple days",
+   "joke": "none: quiet and respectful",
+   "play": "No play. The start of the mountain path is beside it",
+   "sure": "sure",
+   "quiet": true,
+   "evidence": "map and texts",
+   "line": "utara",
+   "metresFromStart": 11291,
+   "fromRoad": 1971,
+   "height": 754,
+   "xz": [
+    2332,
+    -9497
+   ]
+  },
+  {
+   "id": "gua-gelap",
+   "name": "Gua Tentara",
+   "inspiredBy": "Caves dug in the war time beside the forest park",
+   "lon": 112.53383,
+   "lat": -7.74232,
+   "road": "Jalan Raya Sumberbrantas",
+   "side": "left",
+   "sideUp": "right",
+   "importance": 2,
+   "ground": [
+    20,
+    20
+   ],
+   "front": "west",
+   "seenFrom": "not from the road",
+   "shape": "Three low holes in a mossy cliff",
+   "colours": "black, moss green",
+   "hours": "daylight",
+   "joke": "none: dark, silent, a plain sign",
+   "play": "Hiding place with a second exit",
+   "sure": "sure",
+   "quiet": true,
+   "evidence": "map and texts",
+   "line": "utara",
+   "metresFromStart": 17814,
+   "fromRoad": 102,
+   "height": 731,
+   "xz": [
+    885,
+    -14251
+   ]
+  },
+  {
+   "id": "watu-ondo",
+   "name": "Grojogan Ondo",
+   "inspiredBy": "Waterfall beside the road at the last bends",
+   "lon": 112.52988,
+   "lat": -7.73471,
+   "road": "Jalan Raya Sumberbrantas",
+   "side": "left",
+   "sideUp": "right",
+   "importance": 2,
+   "ground": [
+    40,
+    50
+   ],
+   "front": "south",
+   "seenFrom": "heard first, then 80 m",
+   "shape": "A thin fall over rock like a ladder, wet stones, ferns",
+   "colours": "black rock, white thread",
+   "hours": "daylight",
+   "joke": "The ladder has one step too few",
+   "play": "Look behind the water",
+   "sure": "sure",
+   "evidence": "map and texts",
+   "line": "utara",
+   "metresFromStart": 18740,
+   "fromRoad": 100,
+   "height": 607,
+   "xz": [
+    450,
+    -15092
+   ]
+  },
+  {
+   "id": "gunung-pucung",
+   "name": "Gunung Sepeda",
+   "inspiredBy": "The pine hill Gunung Pucung with bicycle tracks above the apple gardens",
+   "lon": 112.54675,
+   "lat": -7.81749,
+   "road": "village lane, 1882 m from Jalan Raya Tulungrejo",
+   "side": "left when driving towards the square, not on the main road",
+   "sideUp": "right",
+   "importance": 2,
+   "ground": [
+    120,
+    120
+   ],
+   "front": "west",
+   "seenFrom": "a round dark hill, 2 km",
+   "shape": "Round hill with pine stripes, wooden jumps, one bench on top",
+   "colours": "dark green, red soil",
+   "hours": "06.00 to 17.00",
+   "joke": "The way up is called \"NANTI DULU\"",
+   "play": "Downhill race",
+   "sure": "sure",
+   "evidence": "map and texts",
+   "line": "utara",
+   "metresFromStart": 5365,
+   "fromRoad": 1882,
+   "height": 358,
+   "xz": [
+    2310,
+    -5939
+   ]
+  },
+  {
+   "id": "balai-gondo",
+   "name": "Balai Gondo",
+   "inspiredBy": "Village hall of Sumbergondo above the main road",
+   "lon": 112.53049,
+   "lat": -7.83185,
+   "road": "Jalan Raya Sumbergondo, 145 m from Jalan Raya Punten",
+   "side": "left when driving towards the square, not on the main road",
+   "sideUp": "right",
+   "importance": 2,
+   "ground": [
+    25,
+    30
+   ],
+   "front": "west",
+   "seenFrom": "60 m",
+   "shape": "Small hall, a stage, a garage with drums",
+   "colours": "white and blue",
+   "hours": "drums on Saturday night",
+   "joke": "The loudspeakers are bigger than the hall",
+   "play": "Carnival with giant loudspeakers starts here",
+   "sure": "sure",
+   "evidence": "map and texts",
+   "line": "utara",
+   "metresFromStart": 3712,
+   "fromRoad": 145,
+   "height": 156,
+   "xz": [
+    517,
+    -4351
+   ]
+  },
+  {
+   "id": "balai-mawar",
+   "name": "Balai Mawar",
+   "inspiredBy": "Village hall of Gunungsari",
+   "lon": 112.51511,
+   "lat": -7.8422,
+   "road": "village lane, 805 m from Jalan Barat Sidomulyo-Gunungsari (no name on the open map)",
+   "side": "right when driving towards the square, not on the main road",
+   "sideUp": "left",
+   "importance": 2,
+   "ground": [
+    30,
+    30
+   ],
+   "front": "east",
+   "seenFrom": "100 m",
+   "shape": "Hall with a stage for weddings",
+   "colours": "cream, red",
+   "hours": "08.00 to 14.00",
+   "joke": "Weddings on Saturday, divorce letters on Monday, same table",
+   "play": "Weddings: play the drum, eat, run",
+   "sure": "sure",
+   "evidence": "map and texts",
+   "line": "barat",
+   "metresFromStart": 791,
+   "fromRoad": 805,
+   "height": 48,
+   "xz": [
+    -1179,
+    -3207
+   ]
+  }
+ ],
+ "small": [
+  {
+   "what": "boards nailed to the painted trees: lost dog, water pump service, wedding band, and one that says only \"MAAF\"",
+   "line": "utara",
+   "from": 5480,
+   "to": 6500
+  },
+  {
+   "what": "nurseries under black net between the houses, plants in black bags in wooden steps",
+   "line": "utara",
+   "from": 4600,
+   "to": 6000
+  },
+  {
+   "what": "wooden stall on stilts, half over the slope, one plank missing",
+   "line": "utara",
+   "from": 12470,
+   "to": 12490
+  },
+  {
+   "what": "fence of old zinc sheets on the valley side",
+   "line": "utara",
+   "from": 8480,
+   "to": 9200
+  },
+  {
+   "what": "spiky silver plants in a row on the valley side of the garden road",
+   "line": "barat",
+   "from": 4180,
+   "to": 4330
+  },
+  {
+   "what": "crooked concrete stumps along the dip, painted white long ago",
+   "line": "timur",
+   "from": 4350,
+   "to": 4500
+  },
+  {
+   "what": "steel frame of a big board without a board",
+   "line": "timur",
+   "from": 4760,
+   "to": 4780
+  },
+  {
+   "what": "scooters parked at the rail before the coloured bridge, people eating noodles with the view",
+   "line": "timur",
+   "from": 2380,
+   "to": 2470
+  },
+  {
+   "what": "orange food cart on wheels in front of a three-storey house",
+   "line": "timur",
+   "from": 3780,
+   "to": 3800
+  },
+  {
+   "what": "waterfall Coban Lanang by the river below Giripurno, only from the river path",
+   "lon": 112.5515,
+   "lat": -7.87052
+  },
+  {
+   "what": "bamboo play field Taman Dolan at the river",
+   "lon": 112.55401,
+   "lat": -7.8641
+  },
+  {
+   "what": "pine cave above the milk hamlet",
+   "lon": 112.5016,
+   "lat": -7.85226
+  },
+  {
+   "what": "second spring with old Dutch water works, Binangun",
+   "lon": 112.54411,
+   "lat": -7.85741
+  }
+ ],
+ "senses": [
+  {
+   "sense": "smell",
+   "what": "wet soil and leaves, sweet flowers",
+   "line": "utara",
+   "from": 185,
+   "to": 1335,
+   "hours": "07.00 to 10.00, strongest after rain"
+  },
+  {
+   "sense": "smell",
+   "what": "spray for apple trees, sharp, sticks to the jacket",
+   "line": "utara",
+   "from": 10300,
+   "to": 12100,
+   "hours": "05.00 to 08.00"
+  },
+  {
+   "sense": "smell",
+   "what": "chicken manure on the fields, honest and strong",
+   "line": "utara",
+   "from": 12720,
+   "to": 16500,
+   "hours": "06.00 to 10.00"
+  },
+  {
+   "sense": "smell",
+   "what": "brakes of trucks",
+   "line": "utara",
+   "from": 5500,
+   "to": 6500,
+   "hours": "21.00 to 05.00"
+  },
+  {
+   "sense": "smell",
+   "what": "corn over charcoal",
+   "line": "utara",
+   "from": 16300,
+   "to": 17400,
+   "hours": "08.00 to 21.00"
+  },
+  {
+   "sense": "smell",
+   "what": "warm stone and sulphur, very light",
+   "line": "utara",
+   "from": 17900,
+   "to": 18200,
+   "hours": "always"
+  },
+  {
+   "sense": "smell",
+   "what": "wood smoke and corn rice",
+   "line": "timur",
+   "from": 2700,
+   "to": 3500,
+   "hours": "05.00 to 08.00"
+  },
+  {
+   "sense": "sound",
+   "what": "engine in second gear, the pillion leans forward",
+   "line": "utara",
+   "from": 3480,
+   "to": 4081,
+   "hours": "always"
+  },
+  {
+   "sense": "sound",
+   "what": "sprinklers ticking",
+   "line": "utara",
+   "from": 12720,
+   "to": 16500,
+   "hours": "06.00 and 15.00"
+  },
+  {
+   "sense": "sound",
+   "what": "the bridge hums under tyres, steel above echoes the horn",
+   "line": "timur",
+   "from": 2470,
+   "to": 2655,
+   "hours": "always"
+  },
+  {
+   "sense": "sound",
+   "what": "giant loudspeakers from a village far away, only the bass arrives",
+   "line": "timur",
+   "from": 2655,
+   "to": 4180,
+   "hours": "Saturday 19.00 to 23.00"
+  },
+  {
+   "sense": "cold",
+   "what": "breath visible, wet asphalt, hands stiff: 20 degrees at the flower road, 11 to 15 before dawn at the top",
+   "line": "utara",
+   "from": 12380,
+   "to": 18870,
+   "hours": "16.00 to 09.00"
+  },
+  {
+   "sense": "fog",
+   "what": "comes from the valley side, first in the bends above Junggo",
+   "line": "utara",
+   "from": 8480,
+   "to": 18870,
+   "hours": "15.00 to 09.00"
+  }
+ ],
+ "life": [
+  "Black and white pick-ups loaded with cabbage, pumpkin and carrots, downhill 18.00 to 05.00, uphill empty and fast.",
+  "Bottle green square jeeps with a wooden box, slow, only above metre 12000.",
+  "Red and yellow small trucks parked half on the shoulder at 12720 to 13700.",
+  "Orange minibus from the terminal to the old garden and the waterfall forest, the driver waits until it is full.",
+  "Scooters with a full raincoat, wool hat under the helmet, gloves, a sack of grass across the seat.",
+  "Weekend: coaches and family cars uphill 08.00 to 11.00, downhill 15.00 to 18.00, one knot at the garden fork, one at the theme park.",
+  "After 22.00 the shops are dark; one lit shop in Punten, one in Junggo, and the noodle tent.",
+  "Farmers walk on the road with a hoe on the shoulder at 05.30 and 11.00.",
+  "East road: trucks with blue covers and bags, slow in the dip; two of them always form a queue."
+ ],
+ "askUser": [
+  "Lampu merah di Punten: sejak kapan ada, dan orang sana menyebutnya apa?",
+  "Jembatan Pandanrejo yang besinya warna-warni: waktu kamu kecil warnanya apa? Atau belum ada?",
+  "Orang menyebut jurang di Giripurno itu apa? Jurang Susuh?",
+  "Di jalan ke Selecta, apa yang pertama bikin kamu merasa \"sudah sampai\": tebing batu hitam, loket, atau deretan cemara?",
+  "Halte bentuk wortel di Junggo berdiri di sebelah mana?",
+  "Kebun apel di atas Junggo: di ingatanmu masih penuh apel, atau sudah sayur?"
+ ],
+ "sources": [
+  "Open map (OpenStreetMap, ODbL), fetched 24 December 2026: roads, bridges, names, land use, buildings north of Tulungrejo. Height data data/raw/dem_*.",
+  "Online map search for the position of 45 places (24 December 2026). Street photos December 2023 to December 2026, looked at only, nothing kept in the project.",
+  "Theme park of 2026: https://www.detik.com/jatim/wisata/d-8401849/wisata-baru-mikutopia-negeri-jamur-di-kota-batu ; https://mojok.co/terminal/tinggal-dekat-tempat-wisata-baru-mikutopia-batu-itu-menderita/",
+  "Hill with the free view: https://mojok.co/terminal/bukit-jengkoang-di-kota-batu-memang-indah-tapi-nggak-spesial-spesial-amat/",
+  "Highest village: https://jatimtimes.com/amp/baca/3331344173/20260523/171300/privacy ; https://mojok.co/terminal/brakseng-batu-wisata-hidden-gem-yang-menawarkan-ketenangan/",
+  "Spring wood: https://www.inews.id/travel/destinasi/wisata-di-arboretum-sumber-brantas-malang-unik-ada-titik-nol-mata-air",
+  "Roses: https://jatimtimes.com/amp/baca/3331344917/20260605/054500/privacy ; https://timesindonesia.co.id/wisata/589586/tersembunyi-di-lereng-gunung-desa-gunungsari-punya-surga-wisata-alam-yang-belum-banyak-dijamah",
+  "Life in the district: https://mojok.co/terminal/bumiaji-kota-batu-punya-sisi-gelap-yang-patut-diwaspadai/",
+  "Village hall of 1909, garden shares, noodle tent, corn-rice kitchen, fruit shelters, dip in the east, small valley bridge: sources in docs/peta-besar/riset.json"
+ ]
+}

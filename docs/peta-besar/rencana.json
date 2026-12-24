@@ -1,0 +1,4223 @@
+{
+ "districts": [
+  {
+   "name": "1. Alun-Alun (present town, stays as it is)",
+   "mood": "Warm light in cold air. Full and loud beside a plaza that is going dark.",
+   "size": "0.52 km2. Outline: (-420,-385) (560,-385) (560,130) (-380,150) (-420,150)",
+   "density": "Town. Shop rows and kampung, roofs 7 to 12 m so the mountains stay visible.",
+   "contents": [
+    "Everything in layout.ts stays in place: the square, eight sites, thirteen roads, both gates and the open view to the wheel. New roads start at the old road ends.",
+    "East side, x 176 to 560: Kampung Juwet (was 'Kampung Rambutan', which is the name of one of Jakarta's biggest bus terminals). It also takes the ground of the test yard (x 198 to 330, z 4 to 96) once that is removed: about 60 homes, one futsal court, alleys Gang Doro and Gang Rambut.",
+    "Riding: slow, between walkers, horse carts and parking men. The square is a knot to go around in the evening, as residents do (https://mojok.co/terminal/alun-alun-kota-batu-dan-masalah-parkir-yang-rumit/).",
+    "Stealing: many vehicles, many eyes. Every theft has a witness within 15 m. Best at 03.00, worst on Saturday evening.",
+    "Chase: crowd and stalls slow cars. Gang Mawas, Gang Melar and the river steps are the ways out.",
+    "Added: Kopi Loteng, cheap coffee with a roof terrace inside the existing eastern shop row. Without one cheap coffee place there is no 2026 youth.",
+    "Clock: empty at 05.30, half full at noon, stalls set up around 15.00, full from 18.00 to 22.00. At present the sound is the wrong way round (rasa-kota.md)."
+   ],
+   "storyRole": "Neutral ground. Politics shows its face here and nobody can start a fight without the whole town knowing."
+  },
+  {
+   "name": "2. Bantaran (the river edge)",
+   "mood": "Damp, close, neighbourly. Water below, washing above.",
+   "size": "0.21 km2. South bank between (-420,-560) and (820,-330)",
+   "density": "The tightest place in town: homes wall to wall, alleys 1.5 to 2.2 m clear.",
+   "contents": [
+    "Streets: Jalan Desa Lereng on top, Jalan Bantaran below. Alleys and one stair join them: Gang Kancil, Undakan Satus, Gang Welut, Gang Jemuran. A side alley every 25 to 30 m, and each one comes out again.",
+    "Riding: here the player learns 1.5 m gaps, blind corners and people who step out of a door.",
+    "Chase: cars cannot enter. Undakan Satus is 125 m, the same trip by car 428 m (measured on the plan). Jembatan Goyang is 463 m against 1,485 m by car.",
+    "Neighbours are the danger, not police: one shout, then the wooden drum, then every alley mouth closes with people.",
+    "Eating: two front-room stalls with no sign, open when the door is open.",
+    "Strip by the water: retaining wall, bamboo, washing place, small koi channel. No houses within 8 m of the river."
+   ],
+   "storyRole": "Home of the player, if the user agrees. The people here remember your father and your debts."
+  },
+  {
+   "name": "3. Balai Kota (government quarter)",
+   "mood": "Wide paving, polite words, nobody at the desk upstairs.",
+   "size": "0.71 km2. x -1500 to -420, z -420 to 480",
+   "density": "Medium: large plots in front, tight alleys behind, one gated estate.",
+   "contents": [
+    "Streets: Jalan Raya Barat goes in, Jalan Raya Selatan comes back. Gajah Madang is one-way, so the two make a loop.",
+    "Government office: Graha Paripurna with assembly yard, service hall, canteen street and rear parking. Day of a civil servant: assembly Monday 07.00, counters 08.00, lunch 12.00 at Warung Jam Rolas, home 16.00 (hours are a proposal).",
+    "Friday, corrected: since 10 April 2026 half of the real staff work from home on Fridays, but the public counters stay fully staffed (https://jatimtimes.com/baca/3331341581/20260410/145800/privacy). So on Friday the counters are open and the offices behind them are empty. That is the better joke.",
+    "Fire post: Pos Damkar Siji, on a cross street between both main roads so that one way out is always free.",
+    "Added: heroes' cemetery and a small church. Both are corners that people use to tell the way, and both are quiet places.",
+    "Added: Pelataran Minimarket on the road west, where young people really sit in 2026 (https://mojok.co/terminal/indomaret-point-songgokerto-indomaret-terbaik-di-kota-batu/).",
+    "Alleys: Gang Fotokopi, Gang Bel, Gang Jamu, Gang Cemoro. Around the dug-up junction: Gang Mlipir and Gang Nylempit.",
+    "Stealing: rear parking of the office. A scooter with the key left in it was taken from such a place in 2025 (https://jatimtimes.com/baca/331535/20250215/083400/privacy).",
+    "Chase: guard posts, gates and one estate barrier that closes at 22.00. A scooter still fits past it."
+   ],
+   "storyRole": "Power. Permits for villas, stalls and parks are signed or lost here."
+  },
+  {
+   "name": "4. Pasar Wetan (market and terminal)",
+   "mood": "03.00: lamps, steam, shouting. 08.00: swept asphalt. The same ground, another town.",
+   "size": "0.59 km2. x 560 to 1340, z -340 to 580",
+   "density": "Dense and mixed: market block, truck bays, workshops, painted kampung.",
+   "contents": [
+    "Streets: Jalan Pasar Wetan in front, Jalan Mburi Pasar behind, Jalan Terminal around the terminal. Alleys: Gang Pasar, Gang Lori, Gang Ndelik, Gang Protol, Gang Werno.",
+    "Correction: the night tables stand in the yard SOUTH of the market block (x 715 to 890, z 368 to 430). The draft had them inside the building.",
+    "Clock: tables up at 22.00, busiest 02.00 to 05.00, cleared at 07.00 (hours: https://jatimtimes.com/amp/baca/311584/20240507/113400/privacy). Building open 08.00 to 16.00.",
+    "Added: the new cheap bus. The real one leaves the terminal from 05.00 to 19.20, about every 20 minutes, cashless, and takes the southern road (https://www.metrotvnews.com/read/N4ECorRY-jadwal-tarif-dan-rute-bus-trans-jatim-koridor-i-malang-batu). It is the only thing that wakes the terminal. Our own colours and name.",
+    "Pick-up rule: ojek may drop anyone on the street but may collect only at two points, by a bank and by a minimarket (https://jatimtimes.com/baca/353321/20260120/164200/privacy). The player's ojek jobs follow it.",
+    "Stealing: pick-ups with the engine running while the driver unloads.",
+    "Fighting: the empty bays of the old vegetable market, away from families.",
+    "Painted alleys: one colour per alley, so people say 'the yellow one, then left'."
+   ],
+   "storyRole": "Ground of the old toughs (OG): daily fees, loading rights and who may sell on the road."
+  },
+  {
+   "name": "5. Jejer (the twin road and the stadium)",
+   "mood": "Evening out. Mats on the ground, town lights below, a town decoration nobody asked for.",
+   "size": "0.41 km2. Along z 560 to 960, x -200 to 1030",
+   "density": "Medium: rows of stalls on the view side, school, sports ground, kampung behind.",
+   "contents": [
+    "Streets: Jalan Jejer, two carriageways with an 8 m planted strip, 1.06 km long, 8 to 9 percent up from the thumb. Alleys: Gang Tribun around the stadium, Gang Embun down to the parks.",
+    "Correction: the view stalls move to the north side near the thumb. In the draft they looked at the back of the apple hill, so no lights could be seen. The real ones also lie on the north side of the twin road (https://www.detik.com/jatim/wisata/d-7357678/pesona-bukit-bintang-kota-batu-ini-rute-harga-fasilitas-dan-tips-berkunjung).",
+    "Riding: the best short drag race in town, with gaps in the strip for hard turns. Sunday 06.00 to 09.00 it belongs to people on foot.",
+    "Eating: grilled corn, noodles, hot ginger milk on rented mats.",
+    "Fighting: GOR Bocor for training, the stadium's back stairs after a match.",
+    "Sizes: stadium plot 170 x 130 m, school plot 90 x 110 m. Pupils are not part of any crime mechanic.",
+    "Ground between Jejer and the old viewpoint: the present apple hill. Its south foot gets orange trees and one cemetery plot with bamboo."
+   ],
+   "storyRole": "Neutral evening place: dates, quiet talks, bets on football."
+  },
+  {
+   "name": "6. Kedelai (the climb and the tempeh kampung)",
+   "mood": "In front: neon and buses in low gear. Behind: steam, boiled beans, wooden trays.",
+   "size": "1.26 km2. Both sides of Jalan Raya Oleh-Oleh, x 1000 to 3200",
+   "density": "Dense strip 60 to 90 m deep on the road, tight kampung to the south, fields begin directly north.",
+   "contents": [
+    "Main road: 3.66 km from the lower gate to the thumb, 154 m of climb, about 4 percent all the way. The front is for visitors; residents buy nothing here, they work here.",
+    "Kampung loop: Jalan Kedelai. Alleys: Gang Ragi, Gang Rebusan, Gang Kulit Ari. Trays along the walls, always 1.5 m clear.",
+    "Added: Puskesmas Dele, a small clinic. The real tempeh village has one on the main road (https://www.detik.com/jatim/berita/d-7091976/5-puskesmas-di-kota-batu-serta-fungsinya). Players who faint in the south-east wake up here.",
+    "Clock: kitchens work from midnight, scooters with crates leave at 02.30 for the market.",
+    "Riding: the crate run, a load that slides if you brake late.",
+    "Chase: buses in the way in front, steam that hides you behind. Median gaps let scooters turn where cars cannot.",
+    "Stealing: gift-shop car parks full of cars from outside, few owners near."
+   ],
+   "storyRole": "Money from visitors against the price of beans. Shop fronts are used to wash money."
+  },
+  {
+   "name": "7. Gerbang Ngisor (the lower gate)",
+   "mood": "Warmer air, brake lights, new estates with old rice between them.",
+   "size": "1.22 km2. x 2580 to 4350, z 2000 to 3120, plus the estate loop to z 3500",
+   "density": "Mixed: rental rooms and houses in rows, half-built estates, plots for sale behind fences.",
+   "contents": [
+    "Correction: two streams meet here, not one. From the south-east comes the big city, from the north-east (Jalan Lingkar Ngisor) comes the port city. That meeting makes the real jam (https://www.detik.com/jatim/berita/d-8798411/catat-ini-titik-rawan-macet-di-kota-batu-saat-nataru/amp).",
+    "Streets: gate junction, Jalan Kedungsari, Jalan Kidul Deso, Jalan Grand Lereng. Alleys: Gang Kos, Gang Sewan.",
+    "Added: Kantor Polres, the police headquarters. The real one is also down here, far from the square (position: https://www.openstreetmap.org). Everybody knows it, because of driving licences.",
+    "Added: a hamlet where a vihara and a mosque share one road.",
+    "First view when you drive in: Gunung Caping ahead and to the left, Gunung Kemul to the right, half a gate in between.",
+    "Stealing: rows of rental rooms with thirty scooters each; one guard who knows them all.",
+    "Chase: the only place where police cars are quicker than you. Escape is by field track Jalan Wates or by the unfinished block.",
+    "Every field strip that is left has a tap, a duck pen or a 'sold' board."
+   ],
+   "storyRole": "Where goods and money enter and leave. Newcomers live here and nobody asks questions."
+  },
+  {
+   "name": "8. Sawah Jembar (rice and shallot plain)",
+   "mood": "Open sky, both mountains, water running somewhere.",
+   "size": "1.88 km2. Between the river and Jalan Raya Oleh-Oleh",
+   "density": "Fields. One village street with houses on both sides, farm huts, no house without a road.",
+   "contents": [
+    "Roads: Jalan Sawah Jembar (car width), Jalan Brambang and Jalan Galengan (2.5 m concrete farm tracks), Jalan Gentenan to the one-lane bridge, footpath Jalur Gumuk to the round hill.",
+    "This is the residents' way out when the climb stands still. The real one is named in a local paper (https://timesindonesia.co.id/peristiwa-daerah/582130/jalur-alternatif-di-kota-batu-saat-libur-lebaran-cara-menghindari-kemacetan-menuju-destinasi-wisata). It is therefore built together with the climb, not later.",
+    "Land use: shallot beds near the road, rice on the wet side, fish ponds at the low end, a duck pen, a brick maker, one cemetery with bamboo.",
+    "Riding: 40 cm wide field walls can be ridden slowly. Fall and you are in mud.",
+    "Chase: seen from far away and nowhere to hide, except in standing rice at night. Good against cars, bad against men on foot who know the walls.",
+    "Errands: open a sluice, carry seedlings, bring lunch to the field at 09.00."
+   ],
+   "storyRole": "Land that developers want. One house and one field keep saying no."
+  },
+  {
+   "name": "9. Wetan Kali (villages beyond the river)",
+   "mood": "Corn, smoke, trucks changing down.",
+   "size": "2.2 km2 after trimming (draft 4.29): 150 m on each side of Jalan Wetan Kali from x 600 to 3000, plus the loop of Jalan Empok",
+   "density": "Villages of 40 to 120 homes strung on one road, fields between, all with a farm track.",
+   "contents": [
+    "Roads: Jalan Wetan Kali (the back door to the east), Jalan Empok, Jalan Jagung, Jalan Stroberi. East of x 3000 only forest, cane and three built spots: truck stop, dip, cold store.",
+    "The dip: about 27 m down and up again within 400 m, about 13 percent each way.",
+    "Riding: long bends and one big heart-jump. Trucks stop on the climb.",
+    "Added: Gudang Salon, the store of the giant loudspeakers. No village youth in 2026 would leave these out (https://timesindonesia.co.id/liputan-khusus/547673/demam-sound-horeg-di-kota-batu-euforia-warga-hingga-kontroversi-budaya-yang-terkikis).",
+    "Stealing: trucks at the truck stop while drivers sleep.",
+    "Eating: corn rice from 06.00, gone by 10.00. The best strength food in the game.",
+    "Land use: corn, cassava, strawberries under plastic, chicken sheds, clay pits with a roof-tile maker, teak plots at the edge of the forest."
+   ],
+   "storyRole": "Smuggling road. What may not pass the lower gate comes in here at night."
+  },
+  {
+   "name": "10. Kenikir (the flower road and the hill villages)",
+   "mood": "Wet leaves and engine heat on the main road, cool shade under big trees above it.",
+   "size": "2.43 km2. x -560 to 1450, z -620 to -2550",
+   "density": "House and nursery together: every yard sells something green.",
+   "contents": [
+    "Renamed from 'Kembangan', which is also a district of Jakarta. Kenikir is a common garden flower.",
+    "Roads: Jalan Kembang (visitors), Jalan Raya Utara (residents, on the other side of the nurseries), Jalan Winih between them, Jalan Punden over the eastern hill.",
+    "A dip first: the road drops to the river bridge and climbs again. The dip lies north of the present town, so nothing has to move.",
+    "Weekend rule: Jalan Kembang stands still from 09.00 to 17.00 on Saturday and Sunday. Jalan Raya Utara takes over: 1.86 km against 1.81 km.",
+    "Added: Puskesmas Kenikir at the top of the flower road. Whoever faints in the north wakes up here, not 2 km down in the centre.",
+    "Riding: kerb slalom between pots, hoses across the lane, loading vans.",
+    "Neighbours chase with water hoses and brooms and stop at the edge of their hamlet.",
+    "Land use: pots, netting houses, roses, oranges where apples were, one last old apple tree, spring with a protected ring of trees."
+   ],
+   "storyRole": "Water. Who owns a spring, and who signed for a hotel above it."
+  },
+  {
+   "name": "11. Nduwur (upper slope: old garden, new park)",
+   "mood": "Clear cold light, then car horns.",
+   "size": "1.54 km2. x -600 to 820, z -2050 to -3560",
+   "density": "Villages along one narrow road, visitor places right beside bedrooms.",
+   "contents": [
+    "Order on the road, corrected with the open map (https://www.openstreetmap.org): clinic, old village hall, old garden with the noodle stall opposite, new park with the bedrooms beside it, orchards, highest village. The draft had the hall after the park and the noodle stall 500 m before the garden.",
+    "Roads: Jalan Nduwur (6.5 m wide), Jalan Kebun Kina around the old estate, Jalan Negeri Turu around the park, Jalan Pinus into the forest.",
+    "Riding: hairpins with a view, spray water on the road, tour buses that need both lanes.",
+    "Chase: one road up and one down, so police wait at both ends. Way out: orchard rows, pine track, ridge road to the west.",
+    "Eating: noodles that take two hours. The wait is a talk scene.",
+    "After 22.00 everything shuts except Toko Melek further down. A resident describes exactly this (https://mojok.co/terminal/keresahan-saya-tinggal-di-kecamatan-bumiaji-kota-batu/2/).",
+    "Land use: apple, orange, persimmon, vegetables, some fenced villa plots with a date for the start of building that has passed."
+   ],
+   "storyRole": "The core of the satire: a town sold as a place of rest where the neighbours cannot sleep."
+  },
+  {
+   "name": "12. Pucuk Adem (the roof of the town)",
+   "mood": "Breath you can see. Carrots, diesel, stars.",
+   "size": "1.55 km2. z -3520 to -4550",
+   "density": "One village street, open vegetable slopes, farm tracks.",
+   "contents": [
+    "Roads: Jalan Pucuk Adem to the pass, Jalan Kentang west, Jalan Wortel east, footpath Jalan Tuk to the river source.",
+    "Cold: strength drops twice as fast at night without a jacket or a hot drink. The coldest village was reported at 11 degrees in 2026 (https://timesindonesia.co.id/peristiwa-daerah/597099/menggigil-sumber-brantas-jadi-desa-terdingin-di-kota-batu-sempat-11-derajat).",
+    "Riding: water from the carrot wash makes the road slippery. Fog: 40 m sight early and late.",
+    "Stealing: at night farmers and village guards sit in the fields because of potato thieves (https://jatimtimes.com/baca/3331348224/20260805/113700/marak-pencurian-kentang-di-brakseng-kota-batu-petani-terpaksa-jaga-lahan-setiap-malam). Torches come at you from three sides.",
+    "For visitors this is a photo; for the people here it is the field they live from. Every view here has somebody working in it.",
+    "Land use: potato, carrot, cabbage; wind hedges; the wood around the source is left alone."
+   ],
+   "storyRole": "Vegetable trucks leave at 02.00. Not everything under the carrots is a carrot."
+  },
+  {
+   "name": "13. Jembar Kidul (the big parks)",
+   "mood": "Coloured light, engine smell, a village behind the fence.",
+   "size": "1.67 km2. x -720 to 1400, z 960 to 2330",
+   "density": "One narrow village road with houses on both sides, big fenced sites behind them, car parks.",
+   "contents": [
+    "Roads: Jalan Jembar Kidul (narrow, full), Jalan Lingkar Kidul (12 m wide, empty), Jalan Parkir Wisata, Jalan Tembusan to the tempeh kampung.",
+    "The contrast is the design: 2.0 km of empty new road beside 1.5 km of standing buses.",
+    "Added: Jagad Antri, the one big ticket park the draft promised but never placed. Only a shell, a queue and a car park are built.",
+    "Added: stop of the new bus. It takes this road all day.",
+    "Riding: buses that leave 1.6 m on one side. Then full speed on the ring road with side wind.",
+    "Stealing: the bus and car parks. Owners are inside for four hours, keys hang at the attendant's board.",
+    "Fights: parking men against ticket sellers, about who may charge twice.",
+    "Land use: dairy grass, maize, rows of rooms for rent, car parks that are goat pasture on weekdays."
+   ],
+   "storyRole": "New gangsters: parking, tickets, rooms and what is sold behind them."
+  },
+  {
+   "name": "14. Sukoresik (the village called 'likes it clean')",
+   "mood": "Wind decides whether it is a good day.",
+   "size": "0.94 km2. x 800 to 2600, z 2300 to 3600",
+   "density": "Small village, workshops, dump, pine forest above.",
+   "contents": [
+    "Roads: southern part of Jalan Jembar Kidul, Jalan Resik through the village, Jalan TPA to the dump, Jalan Grojogan to a waterfall.",
+    "Background: in 2023 residents of the dump village blocked the road with bamboo, and since 30 August 2023 it takes no village rubbish (https://www.detik.com/jatim/berita/d-6904761/tok-semua-sampah-tak-boleh-masuk-tpa-tlekung-kota-batu). Later state not known.",
+    "Riding: gravel, ruts, dump trucks that lose bags.",
+    "Stealing in reverse: here vehicles disappear. The scrap yard takes them without questions.",
+    "Eating: one honest stall behind the wind hedge.",
+    "The joke is on whoever sends the rubbish, never on the village.",
+    "Land use: dump, sorting sheds, scrap yards, fish ponds, cassava, pine."
+   ],
+   "storyRole": "Where the town hides what it does not want to see: rubbish, wrecks, evidence."
+  },
+  {
+   "name": "15. Sumuk (warm-water valley)",
+   "mood": "Steam, moss, men in knitted caps, too many signs with the same name.",
+   "size": "0.45 km2. x -2620 to -1880, z -620 to -120. On the RIGHT hand when you ride west",
+   "density": "Family villas on narrow lanes around a bath and a half-closed market.",
+   "contents": [
+    "Mirrored: in the draft the valley lay left of the western road. On the open map the real one lies right (north) of it, and the cliff road bends left and climbs above it (https://www.openstreetmap.org). A person who rode there a thousand times would feel the wrong side at once.",
+    "Renamed from 'Banyuanget': a real hot bath in Pacitan has almost this name (https://kumparan.com/seputar-jatim/banyu-anget-pacitan-fasilitas-aktivitas-lokasi-htm-dan-jam-operasional-251OIWbRQNi). 'Sumuk' means sweaty warm: the only warm hollow in a cold town.",
+    "Roads: Jalan Sumuk and Jalan Pemandian form a loop, Trabasan leaves at its far end. Jalan Kopen starts across the western road and goes to the dairy hamlet.",
+    "Riding: soft bends, wet stone, dead-end driveways that look like lanes.",
+    "Stealing: weekend guests park outside the villas, and every villa has a watcher.",
+    "Puzzle: forty-one villas called Mawar. Deliveries are solved by asking people, not by the map.",
+    "Tone: the joke is the sameness of the signs and the plans for revival, never the people who live from letting rooms."
+   ],
+   "storyRole": "Meetings nobody should see. Old toughs grow old here."
+  },
+  {
+   "name": "16. Tanjakan Mantol (the cliff road west)",
+   "mood": "Dark road, one lit stall, the whole town as lights below.",
+   "size": "0.7 km2, a strip along 4.8 km of road",
+   "density": "Road, stalls on concrete legs over the edge, forest.",
+   "contents": [
+    "Jalan Mantol: legal way west, 3.53 km from the fork to the pass, about 5 percent. Mostly dull, slow and behind a truck, which is right.",
+    "Trabasan: forbidden way, 2.13 km for the same trip through the valley, 17 percent on average over 1.17 km. Cars blocked, scooters warned.",
+    "Corrected: in the draft it saved only 500 m and nobody would risk his brakes for that. Now it saves 1.4 km, all hairpins and the trucks.",
+    "Real state: closed to cars with concrete since 14 April 2026, motorbikes only warned (https://jatimtimes.com/baca/3331341825/20260414/160300/privacy). I found no later change.",
+    "Riding: brake heat is a mechanic here. Hot brakes fade, water and rest cool them.",
+    "Chase: police cars take Mantol, you take Trabasan, both arrive at the pass.",
+    "Eating: grilled corn, hot milk, noodles, 17.00 to 03.00. From the stalls you look down into the steam of the valley and east over the town."
+   ],
+   "storyRole": "Way out of town and place for confessions. Goods for the west pass here in fog."
+  },
+  {
+   "name": "17. Sledren and Bukit Ngalamun (vegetable villages, look-out, ridge)",
+   "mood": "Green rows directly behind the kitchen, then wind and sky.",
+   "size": "1.55 km2. x -2900 to -600, z -480 to -2230, without the valley",
+   "density": "Two villages, terraces, one ridge road with a dairy hamlet.",
+   "contents": [
+    "Roads: Jalan Sledri up from the town hall, Jalan Tembus Kulon as the residents' way round the dug-up junction, Jalan Selada as village loop, Jalan Ngalamun to the hill, Jalan Punggung along the ridge to the north.",
+    "Honest note: nobody rides the ridge to get north. It is 5.4 km against 1.9 km. Milk carriers, mountain bikers and people who are being followed use it.",
+    "Riding: 3.2 km ridge road with drops on both sides and no police post. The prettiest ride in the game, and almost empty on purpose.",
+    "Stealing: poor pickings, but nobody locks a scooter. Being seen matters more than being caught.",
+    "Land use: celery, lettuce, broccoli, chrysanthemum houses, landing meadow, cow sheds, pine forest."
+   ],
+   "storyRole": "Look-out over the whole map. Quiet people who see everything."
+  },
+  {
+   "name": "18. Dusun Puhan (dairy hamlet under the mountain)",
+   "mood": "Cow breath, wet grass, very steep.",
+   "size": "0.43 km2 along Jalan Puhan",
+   "density": "One steep lane, barns beside houses, forest at the end. 'Puhan' is meant as the polite Javanese word for milk; ask a native speaker.",
+   "contents": [
+    "Road: 1.6 km, rising 198 m, the last 450 m at 18 percent.",
+    "Riding: milk cans on both sides of the scooter. Too fast and you lose litres.",
+    "Chase: nobody follows to the top, and there is one way down. A trap or a refuge, depending on the hamlet's opinion of you.",
+    "Side way: grass track Jalan Suket to the southern ring road.",
+    "End of the road: mountain hut and footpath to the summit.",
+    "Land use: grass, barns, dung drying place, shared tank, pine edge."
+   ],
+   "storyRole": "Refuge. People take you in if you carried their milk."
+  },
+  {
+   "name": "19. Alas (forest and mountains, plus four green pockets)",
+   "mood": "Wind, water, distance.",
+   "size": "About 79 km2",
+   "density": "No houses. Purpose: water, timber, view and a clear edge of the world.",
+   "contents": [
+    "Gunung Caping, south-west: steep cone like a farmer's hat, 1,100 m above the square at (-3100, 3200). The close mountain.",
+    "Gunung Kemul, north-east: broad and mostly under cloud. Summit outside the map, painted, in the same direction as in terrain.json.",
+    "Green pocket A, behind the southern hill (x -820 to 400, z 420 to 800, and the rice terraces west of x -165): bamboo, vegetable yards, village cemetery. NO apple orchard here: the front of the hill (x -200 to 180, z 142 to 420) becomes a hill kampung, see the last rule.",
+    "Green pocket B, north of the town hall (x -900 to -430, z -900 to -430): Ledok Kali, steep river hollow with bamboo, landslide nets and one footpath. That is why nobody builds there.",
+    "Green pocket C, between parks, tempeh kampung and Sukoresik (x 700 to 2500, z 1700 to 2500): Alas Sengon, timber rows, half of it fenced with a developer's board.",
+    "Green pocket D, inside the ridge loop (x -2300 to -700, z -1900 to -1300): pine forest with resin tappers and numbered trees.",
+    "Forest starts sharply behind the last field, never as scattered houses on grass."
+   ],
+   "storyRole": "Hiding, dumping, thinking. Forest rangers instead of police."
+  }
+ ],
+ "landmarks": [
+  {
+   "inspiredBy": "The wheel as the thing everyone points at. Idle since 2022; at the end of April 2026 still no decision to repair or remove it: https://malang-post.com/?p=94408 . The user's memory leads.",
+   "ourName": "Bianglala Alun-Alun (exists)",
+   "ourDesign": "As built now. Proposal: lit but standing still at the start, turning again as a reward in the story.",
+   "x": -14,
+   "z": -8,
+   "seenFrom": "South gate, Manut, Sudi Mampir, the old viewpoint",
+   "use": "Meeting point; ride it for a view of the centre once it turns"
+  },
+  {
+   "inspiredBy": "First modern shop of the town, by 2024 only the supermarket left: https://mojok.co/terminal/senjakala-plaza-batu-ribuan-kenangan-menuju-temaram/",
+   "ourName": "Plaza Steenberg (exists)",
+   "ourDesign": "As built now. Ground floor lit, upper windows dark, one escalator used as stairs.",
+   "x": 33,
+   "z": -92,
+   "seenFrom": "North side of the square, roundabout",
+   "use": "Cheap clothes to change your look; quiet pickup point beside a crowd; empty upper floor for meetings"
+  },
+  {
+   "inspiredBy": "Hall built to move street sellers away, soon half empty: https://mojok.co/terminal/btc-sepi-dan-gagal-menjadi-solusi-masalah-pkl-di-kota-batu/",
+   "ourName": "Griya Lapak Tertata, spoken 'Gedung Kosong'",
+   "ourDesign": "Two storeys, 40 x 26 m, 80 numbered stalls, four in use. A large board with opening hours for sellers who are 200 m away on the street. Moved so that its door is on Jalan Ahad Pagi.",
+   "x": -262,
+   "z": -152,
+   "seenFrom": "Jalan Ahad Pagi, Gajah Madang west",
+   "use": "Hide; first empty base to use; card games on the upper floor; public order officers bring seized carts here"
+  },
+  {
+   "inspiredBy": "Role of the city office: five levels, wide paving, all departments in one building. Rear parking theft: https://jatimtimes.com/baca/331535/20250215/083400/privacy",
+   "ourName": "Graha Paripurna, spoken 'Amplop' (the envelope)",
+   "ourDesign": "Five floors of cream concrete. The roof is folded like an open envelope, 26 m high, and glows white at night. In front smooth paving to the main road without one tree.",
+   "x": -770,
+   "z": -235,
+   "seenFrom": "Whole west side, viewpoint, Bukit Ngalamun",
+   "use": "Service counters with queue numbers, letters and permits; watch the Monday assembly; steal from the rear parking; follow an official home"
+  },
+  {
+   "inspiredBy": "Hundreds of calls a year that are not fires, and 10 of 30 needed hydrants in 2024: https://jatimtimes.com/amp/baca/316592/20240718/125500/privacy . Asked to collect a school report and to look for a rat: https://malang-post.com/?p=76418",
+   "ourName": "Pos Damkar Siji",
+   "ourDesign": "Small red two-bay post, a 12 m tower for drying hoses, a cat asleep on the engine. A board counts days without fire and calls for cats.",
+   "x": -505,
+   "z": 40,
+   "seenFrom": "Jalan Beringin, both main roads through the cross street",
+   "use": "Errands with the crew: cat on a roof, snake in a kitchen, stuck ring, report card. Hydrants on the map are mostly for show; ten give water"
+  },
+  {
+   "inspiredBy": "The western corner that was dug up in 2026 (https://jatimtimes.com/amp/baca/3331347435/20260722/145400/privacy). In mid December 2026 the police count on its traffic lights again, so the real one seems to be in use: https://www.detik.com/jatim/berita/d-8798411/catat-ini-titik-rawan-macet-di-kota-batu-saat-nataru/amp",
+   "ourName": "Simpang Adipraja Barat, spoken 'Simpang Kates' (papaya corner)",
+   "ourDesign": "A junction under repair for the whole game. Residents planted a papaya tree in the hole. It carries fruit now, so nobody dares to finish the road.",
+   "x": -1400,
+   "z": -60,
+   "seenFrom": "Raya Barat, Jalan Mantol, Raya Selatan",
+   "use": "Barriers open and close by hand; ride the gap or take Gang Nylempit (0.6 km) while cars drive 2.3 km round; talk to the volunteers"
+  },
+  {
+   "inspiredBy": "The big old summer house that became a hotel after seven uses: https://jatimtimes.com/baca/237003/20210306/112900/privacy",
+   "ourName": "Hotel Sirep",
+   "ourDesign": "Low white villa with a deep porch, a glass floor over the old wine cellar, a peacock that hates scooters. 'Sirep' is the spell that makes a house sleep.",
+   "x": -500,
+   "z": -160,
+   "seenFrom": "Raya Barat behind its trees",
+   "use": "Politicians meet here; listen from the garden; steal a car from the valet; work one evening as a waiter"
+  },
+  {
+   "inspiredBy": "Seized vehicles have to stand somewhere. My inference, no source",
+   "ourName": "Halaman Barang Bukti",
+   "ourDesign": "Walled yard 60 x 60 m with 200 dusty scooters under numbered tags, a watchtower with a fan, a mango tree against the back wall. Moved closer to the road so it has a gate.",
+   "x": -1100,
+   "z": -165,
+   "seenFrom": "Raya Barat, Gang Nylempit from behind",
+   "use": "Buy back your own vehicle or climb the mango tree and take it at night"
+  },
+  {
+   "inspiredBy": "MISSING IN THE DRAFT. A corner known as 'the heroes' cemetery', used for telling the way and for diversions: https://jatimtimes.com/baca/3331346329/20260701/044300/privacy",
+   "ourName": "Makam Pahlawan",
+   "ourDesign": "Low white wall, one gate, rows of equal white stones, two large trees. No name of any person can be read.",
+   "x": -690,
+   "z": 215,
+   "seenFrom": "Raya Selatan, Gang Fotokopi, Gang Bel",
+   "use": "Corner for directions; quiet place without mechanics; once a year an official speech that is too long"
+  },
+  {
+   "inspiredBy": "MISSING IN THE DRAFT. The rules named churches as quiet places but none was on the map. The open map shows a Javanese-speaking congregation 370 m south-west of the real square: https://www.openstreetmap.org",
+   "ourName": "Gereja Pojok",
+   "ourDesign": "Small whitewashed church with a Javanese stepped roof, one bell in a wooden frame beside it. Own shape; no copy of a real building and no nickname of a real one.",
+   "x": -430,
+   "z": 196,
+   "seenFrom": "Raya Selatan, west end of Biola",
+   "use": "Bell on Sunday 06.00 tells the time; neighbours share the car park with the mosque on Fridays; quiet place"
+  },
+  {
+   "inspiredBy": "New market, quiet inside and full outside; about 800 morning traders: https://timesindonesia.co.id/peristiwa-daerah/590479/retribusi-jalan-terus-nasib-pedagang-pasar-pagi-kota-batu-masih-menggantung",
+   "ourName": "Pasar Wetan",
+   "ourDesign": "Three-storey block 150 x 130 m, 15 m high, ochre brick with a saw-tooth roof. The clock on the corner is one hour early, on purpose: the market lives earlier.",
+   "x": 790,
+   "z": 300,
+   "seenFrom": "Biola, terminal, thumb, view stalls",
+   "use": "Shop inside by day; at night load, carry and steal in the south yard; roof food hall with mountain view 10.00 to 16.00"
+  },
+  {
+   "inspiredBy": "Terminal too big for what is left: https://mojok.co/terminal/terminal-batu-tempat-penuh-kenangan-yang-kini-menuju-sunyi/ . New cheap bus: https://www.metrotvnews.com/read/N4ECorRY-jadwal-tarif-dan-rute-bus-trans-jatim-koridor-i-malang-batu",
+   "ourName": "Terminal Wetan, spoken 'Lapangan Bis'",
+   "ourDesign": "Concrete canopy 90 m long with eight lanes; two are used. One new bus every 20 minutes, in our own colours, and for five minutes the place is alive. Then children fly kites from lane five.",
+   "x": 990,
+   "z": 210,
+   "seenFrom": "Jalan Pasar Wetan, Jalan Umbul",
+   "use": "Take a minibus or the bus, meet informants, practise turns and slides on empty asphalt"
+  },
+  {
+   "inspiredBy": "The wholesale vegetable market whose trucks left: https://timesindonesia.co.id/pemerintahan/251433/kebutuhan-sayur-nusantara-di-pasok-dari-pasar-sayur-kota-batu",
+   "ourName": "Pasar Sayur Lawas",
+   "ourDesign": "Three long tiled roofs over truck bays, faded names of far cities on the pillars, one lit corner with a scale.",
+   "x": 700,
+   "z": 470,
+   "seenFrom": "Jalan Mburi Pasar",
+   "use": "Fight ring after midnight; hide a truck; three on one training with the old toughs"
+  },
+  {
+   "inspiredBy": "The small valley bridge that residents use when the main road is full: https://timesindonesia.co.id/peristiwa-daerah/582130/jalur-alternatif-di-kota-batu-saat-libur-lebaran-cara-menghindari-kemacetan-menuju-destinasi-wisata . Hanging bridge is our invention",
+   "ourName": "Jembatan Goyang",
+   "ourDesign": "Yellow hanging bridge, 60 m, planks, 1.8 m wide. It swings more the faster you ride. A sign asks for one scooter at a time and three are always on it.",
+   "x": 745,
+   "z": -530,
+   "seenFrom": "Jalan Bantaran, Jalan Wetan Kali",
+   "use": "Shake off cars: 0.46 km instead of 1.49 km; jump into the river when there is no other way"
+  },
+  {
+   "inspiredBy": "Large town decoration with peeling paint that residents criticise: https://mojok.co/terminal/taman-jalan-sultan-agung-bukti-betapa-jelek-selera-pemkot-batu/",
+   "ourName": "Tugu Jempol",
+   "ourDesign": "A green thumb, 18 m on a 6 m base, on a round island of 10 m radius where four roads meet. The nail is a screen that stopped at '99% PUAS'. Paint comes off in sheets.",
+   "x": 1000,
+   "z": 560,
+   "seenFrom": "Upper 1.5 km of the climb, Jejer, market, stadium",
+   "use": "Main direction point: 'left at the thumb'. Climb inside, hide things in the wrist, turn it into a protest"
+  },
+  {
+   "inspiredBy": "The town stadium that once housed the market: https://jatimtimes.com/baca/253818/20211111/104800/privacy",
+   "ourName": "Stadion Embun",
+   "ourDesign": "One roofed stand, three grass banks, four light masts of which two work. Dew rises from the pitch in the evening.",
+   "x": 540,
+   "z": 810,
+   "seenFrom": "Jejer, viewpoint, southern ring",
+   "use": "Match days, betting, a brawl on the back stairs, start of the August procession"
+  },
+  {
+   "inspiredBy": "Evening stalls on the north side of the twin road, open from 17.00, with the town lights below: https://www.detik.com/jatim/wisata/d-7357678/pesona-bukit-bintang-kota-batu-ini-rute-harga-fasilitas-dan-tips-berkunjung",
+   "ourName": "Lapak Kelip",
+   "ourDesign": "Fourteen wooden decks stepping down the slope north of the twin road, above the market. Each has one bulb colour, so you can find yours in the dark. Rented mats, charcoal smoke.",
+   "x": 752,
+   "z": 625,
+   "seenFrom": "Jalan Jejer; from the market as a string of coloured lights",
+   "use": "Eat, get warm, take someone out, hear rumours, look for your street among the lights"
+  },
+  {
+   "inspiredBy": "Schools spread over town decide friends and roads. My inference",
+   "ourName": "SMA Negeri 2 Steenberg",
+   "ourDesign": "Yellow two-storey school around a yard, iron gate, a wall with painted slogans about discipline and one ladder leaning behind it.",
+   "x": 485,
+   "z": 320,
+   "seenFrom": "Jalan Sekolahan",
+   "use": "Traffic knot at 06.45 and 15.00; lunch-box and ojek jobs. Pupils stay out of all crime mechanics"
+  },
+  {
+   "inspiredBy": "The only mall, not very big: https://mojok.co/terminal/?p=212773",
+   "ourName": "Mal Lumayan ('quite all right')",
+   "ourDesign": "Four floors, blue glass, three letters of the sign unlit. Escalators that go up only.",
+   "x": 1290,
+   "z": 640,
+   "seenFrom": "Upper climb, Jalan Umbul, thumb",
+   "use": "Phones, clothes, arcade; multi-level parking for stealing cars and for a chase down the ramp"
+  },
+  {
+   "inspiredBy": "Fruit- and vegetable-shaped shelters, once pride and now a joke: https://mojok.co/terminal/kota-batu-terlihat-kumuh-karena-halte-bentuk-buah-dan-sayur/",
+   "ourName": "Halte Nangka",
+   "ourDesign": "The largest of eight shelters in our own shapes: jackfruit, aubergine, chilli, petai pod, cabbage, pumpkin, ridge gourd and one that was never finished. Ten people fit inside this one.",
+   "x": 1735,
+   "z": 970,
+   "seenFrom": "400 m of the climb in both directions",
+   "use": "Shelter from rain, sleep to pass time, meet a contact, change clothes"
+  },
+  {
+   "inspiredBy": "The tempeh village with about 260 home kitchens: https://jatimtimes.com/baca/3331346797/20260710/162300/harga-kedelai-impor-naik-sentra-tempe-desa-beji-kota-batu-butuh-6-ton-kedelai-per-hari-terpaksa-naikkan-harga . The chimney is ours",
+   "ourName": "Cerobong Dele",
+   "ourDesign": "Shared boiling house with a square brick chimney, 22 m, white steam every night from midnight. A chalk board shows today's price of beans and how thin the tempeh is.",
+   "x": 1548,
+   "z": 1448,
+   "seenFrom": "Climb, Jalan Tembusan, ring of the parks",
+   "use": "Crate run at 02.30; steam as cover; price board changes the local economy"
+  },
+  {
+   "inspiredBy": "MISSING IN THE DRAFT. The tempeh village has its own clinic on the main road: https://www.detik.com/jatim/berita/d-7091976/5-puskesmas-di-kota-batu-serta-fungsinya",
+   "ourName": "Puskesmas Dele",
+   "ourDesign": "Mint-green single-storey clinic, a row of plastic chairs outside, a number machine that skips thirteen, a goat tied to the ambulance sign.",
+   "x": 1668,
+   "z": 1098,
+   "seenFrom": "Jalan Kedelai, climb at Halte Nangka",
+   "use": "Wake up here after fainting in the south-east; cheap bandage; wait with everybody else"
+  },
+  {
+   "inspiredBy": "Lower gateway where the traffic of two cities joins: https://www.detik.com/jatim/berita/d-8798411/catat-ini-titik-rawan-macet-di-kota-batu-saat-nataru/amp",
+   "ourName": "Gapura Separo (half a gate)",
+   "ourDesign": "Left half: 16 m of carved stone. Right half: bare steel rods and a banner 'TAHAP II'. The year on the banner has been painted over three times.",
+   "x": 3920,
+   "z": 2690,
+   "seenFrom": "Last 1 km from both cities, lower climb, estate",
+   "use": "First picture of the town; climb the rods; contraband changes cars under the finished half"
+  },
+  {
+   "inspiredBy": "MISSING IN THE DRAFT. The real headquarters also stands in the low south-east, about 4.9 km from the square: position from https://www.openstreetmap.org",
+   "ourName": "Kantor Polres Steenberg, spoken 'Kantor Ngisor'",
+   "ourDesign": "Long low blue-grey building 80 x 60 m, a practice course for the scooter test with leaning cones, a canteen that is better than the cells. Own colours and own emblem.",
+   "x": 2785,
+   "z": 2555,
+   "seenFrom": "Limo Dalan, Jalan Kedungsari",
+   "use": "Released here after a serious arrest; scooter test that nobody passes the first time; follow a detective home"
+  },
+  {
+   "inspiredBy": "New estates on old rice land; described in local reports only as search results. Design is satire of ours",
+   "ourName": "Grand Lereng Residence",
+   "ourDesign": "Gate with columns and a galloping horse. The name promises a slope, the land is flat as a table. Forty houses, nine lived in, sales office with ice-cold air.",
+   "x": 4270,
+   "z": 3010,
+   "seenFrom": "Main road at the gate, river bridge",
+   "use": "Break in, squat in block F, sell the same plot twice in a mission"
+  },
+  {
+   "inspiredBy": "A junction called 'five roads' used as a fixed point in detours: https://www.detik.com/jatim/berita/d-8284303/libur-tahun-baru-ini-jalur-alternatif-hindari-macet-di-kota-batu",
+   "ourName": "Limo Dalan",
+   "ourDesign": "Five arms around a 5 m copper rice steamer on three stones. Each arm has a sign that points to the centre.",
+   "x": 2700,
+   "z": 2400,
+   "seenFrom": "All five arms, 200 m",
+   "use": "Lose pursuers by choosing the right arm; earn coins guiding traffic; asking the way gives five answers"
+  },
+  {
+   "inspiredBy": "The single round hill in the rice plain (map observation of the earlier research)",
+   "ourName": "Gumuk Endhog (egg hill)",
+   "ourDesign": "One round hill, 35 m high, a single kapok tree on top with a bench. Footpath from the plain road, winding like orange peel.",
+   "x": 2610,
+   "z": 1310,
+   "seenFrom": "Whole plain, climb, Wetan Kali",
+   "use": "Look-out over the plain and the climb; signal with a torch; race around it"
+  },
+  {
+   "inspiredBy": "One-lane situations where neither driver reverses: https://mojok.co/terminal/dau-malang-terjepit-antara-kota-wisata-dan-kota-pelajar/",
+   "ourName": "Jembatan Gentenan (take turns)",
+   "ourDesign": "Iron truss bridge from the sugar days, 45 m, one car wide. An old man with a flag on each side; they have not spoken since 2011.",
+   "x": 2440,
+   "z": 440,
+   "seenFrom": "River plain on both sides",
+   "use": "Block a pursuer by driving on first; settle the quarrel of the two men; fishing below"
+  },
+  {
+   "inspiredBy": "The dip on the eastern road where trucks roll back: https://mojok.co/terminal/7-jalur-paling-berbahaya-bagi-orang-batu-dan-malang-raya/",
+   "ourName": "Jurang Mak Tratap",
+   "ourDesign": "Steep down, small bridge, steep up. 'Mak tratap' is the jump of the heart. Bamboo on both sides, a chalk line where wheels leave the ground.",
+   "x": 3400,
+   "z": -130,
+   "seenFrom": "Both rims, 200 m",
+   "use": "Speed jump with a score; wedge a stalled truck; ambush at the bottom"
+  },
+  {
+   "inspiredBy": "Rival markets and truck trade in the east; the building is an invention",
+   "ourName": "Gudang Beku",
+   "ourDesign": "White cold store with frost on the door frame, blue light, a guard in a winter coat in the warmest part of the map.",
+   "x": 4230,
+   "z": -100,
+   "seenFrom": "Eastern road, 1 km",
+   "use": "Smuggling target: swap crates before the truck leaves; stay inside too long and strength drops"
+  },
+  {
+   "inspiredBy": "The great spring several villages defend against building: https://mongabay.co.id/2016/01/22/kala-putusan-ma-ancam-mata-air-gemulo-warga-batu-ngadu-ke-dpr-sampai-presiden/",
+   "ourName": "Umbul Wening",
+   "ourDesign": "Clear pool under six huge trees, stone edge, forty blue pipes leaving in every direction, each with a family name on a tag.",
+   "x": 1040,
+   "z": -1196,
+   "seenFrom": "Only the tree crowns from Jalan Punden; you hear it first",
+   "use": "Drink and wash wounds; follow a pipe to find who takes too much; guard duty with the villagers. No fights here"
+  },
+  {
+   "inspiredBy": "The hamlet ancestor place with one very large tree: https://timesindonesia.co.id/peristiwa-daerah/579900/juru-pelihara-punden-di-kota-batu-bakal-terima-insentif-rp-225-juta",
+   "ourName": "Punden Wit Gede",
+   "ourDesign": "A 35 m tree with buttress roots, a low wall, swept ground, a caretaker with a broom. No name of an ancestor is given.",
+   "x": 1350,
+   "z": -1590,
+   "seenFrom": "Centre rooftops, flower road, Wetan Kali: the tallest crown in the north-east",
+   "use": "Direction point and quiet place: phones and music go silent, people lower their voice. No loot, no magic, no fighting"
+  },
+  {
+   "inspiredBy": "About a kilometre of plant kiosks on the road north: https://mojok.co/terminal/5-titik-kemacetan-di-malang-raya-yang-bikin-kepala-pusing-dan-naik-darah/",
+   "ourName": "Kembang Sakdalan ('flowers all along the road')",
+   "ourDesign": "Sixty kiosks under black netting, sorted by colour, so the road runs through red, yellow, white and violet stretches. Renamed, because 'Pasar Kembang' is a well-known street in Yogyakarta with a very different meaning.",
+   "x": 265,
+   "z": -1180,
+   "seenFrom": "All of Jalan Kembang; from Bukit Ngalamun as a coloured line",
+   "use": "Plant deliveries that must not tip over; hide behind loading vans; buy a gift"
+  },
+  {
+   "inspiredBy": "MISSING IN THE DRAFT. The real north has a clinic and a small hospital on this road: https://www.detik.com/jatim/berita/d-7091976/5-puskesmas-di-kota-batu-serta-fungsinya and https://www.openstreetmap.org",
+   "ourName": "Puskesmas Kenikir",
+   "ourDesign": "Small clinic with roses in the ambulance bay, a heater that everybody pretends not to sit next to.",
+   "x": 55,
+   "z": -1990,
+   "seenFrom": "Junction of the four northern roads",
+   "use": "Wake up here after fainting in the north or on the mountain; warm place at night"
+  },
+  {
+   "inspiredBy": "The village hall of 1909 on the main road, still in use, which on the way up comes before the old garden: https://jatimtimes.com/baca/258413/20220116/201000/melihat-5-bangunan-yang-bakal-ditetapkan-jadi-cagar-budaya-di-kota-batu ; order from https://www.openstreetmap.org",
+   "ourName": "Balai Nduwur",
+   "ourDesign": "Long low hall with a very deep porch and twenty mismatched rocking chairs. Moved from behind the new park to before the old garden.",
+   "x": 118,
+   "z": -2318,
+   "seenFrom": "Two bends of Jalan Nduwur",
+   "use": "Harvest procession, water meeting, letters stamped by a man on a rocking chair"
+  },
+  {
+   "inspiredBy": "The old hillside garden bought by villagers through shares in 1949: https://jatimtimes.com/amp/baca/304741/20240126/194700/privacy",
+   "ourName": "Taman Patungan ('we all chipped in')",
+   "ourDesign": "Terraced flower beds, a round white villa, a pool so cold that people call it the fridge, a wall with the names of families who paid for it. All names invented. Gate on Jalan Nduwur at the junction with Jalan Punden.",
+   "x": 275,
+   "z": -2650,
+   "seenFrom": "Upper flower road, Jalan Kebun Kina",
+   "use": "Swim for toughness; shareholders' meeting as a political mission; morning run with older residents"
+  },
+  {
+   "inspiredBy": "A new park beside houses; the writer lives 120 m away: https://mojok.co/terminal/tinggal-dekat-tempat-wisata-baru-mikutopia-batu-itu-menderita/ . Queue of about 3 km at Lebaran: page /2/",
+   "ourName": "Negeri Turu (Sleep Land)",
+   "ourDesign": "A theme park about sleeping. A 28 m cat lies on the roof and breathes through an air pump, three neon Z above it. Loudspeakers ask for quiet, very loudly.",
+   "x": -330,
+   "z": -2960,
+   "seenFrom": "North slope, ridge road, flower road; at night from the centre",
+   "use": "Job as a pillow mascot; switch the cat off at night; steal from the car park; the neighbours' campaign"
+  },
+  {
+   "inspiredBy": "The vanished cinchona estate and the planter's water wheel: https://mojok.co/terminal/3-fakta-tentang-kota-batu-yang-jarang-dibicarakan-orang/",
+   "ourName": "Kincir Kina",
+   "ourDesign": "Iron water wheel of 11 m that has not turned for eighty years, beside a small estate office where the neighbours keep chairs, tents and funeral benches.",
+   "x": 632,
+   "z": -3086,
+   "seenFrom": "Orchards on the upper east slope",
+   "use": "Climbing place, stash, village party store you are sent to; can be set turning in a mission"
+  },
+  {
+   "inspiredBy": "The highest village sends vegetables down at night. Truck details are an inference",
+   "ourName": "Gudang Pucuk",
+   "ourDesign": "Orange shed as long as three trucks, a mountain of carrots under floodlight, radios playing three songs at once.",
+   "x": 110,
+   "z": -3990,
+   "seenFrom": "Whole upper bowl, ridge at night",
+   "use": "Load trucks 23.00 to 02.00, drive one down with weak brakes, find what is under the carrots"
+  },
+  {
+   "inspiredBy": "The river's source kept in a small wood: https://rri.co.id/malang/budaya/2608195/festival-kali-brantas-5-gaungkan-pelestarian-sungai-brantas",
+   "ourName": "Tuk Kricik",
+   "ourDesign": "Old wood, a stone basin the size of a table, water as thin as an arm. The river Kali Kricik ('trickle') starts here. A guard counts visitors with pebbles. Renamed from 'Kresek', which in East Java recalls a monument to the killings of 1948.",
+   "x": -860,
+   "z": -4280,
+   "seenFrom": "Dark island of trees in bare fields",
+   "use": "End of a long walk; full rest once a day; quiet talk. No fighting"
+  },
+  {
+   "inspiredBy": "Hot pools in the forest behind the pass: https://jatimtimes.com/amp/baca/3331344173/20260523/171300/privacy",
+   "ourName": "Banyu Umeb",
+   "ourDesign": "Three stone pools stepping down between tree ferns, steam, a row of wet sandals that all look the same.",
+   "x": 780,
+   "z": -4650,
+   "seenFrom": "Steam above the trees from the pass",
+   "use": "Recover from cold and wounds; go home in the wrong sandals; meet someone without a phone or weapon on him"
+  },
+  {
+   "inspiredBy": "Waterfall and pine forest gate in the north: https://perhutani.co.id/en/?p=209471",
+   "ourName": "Grojogan Nguping (eavesdropping falls)",
+   "ourDesign": "A 40 m fall in a round rock bowl that carries every whisper to the other side.",
+   "x": -1550,
+   "z": -3500,
+   "seenFrom": "You hear it from 300 m; mist above the pines",
+   "use": "Listen to a deal from the far rim; trial scooter track; hide behind the water"
+  },
+  {
+   "inspiredBy": "The permanent night fair in the south as visitors' magnet. Role only",
+   "ourName": "Pasar Malam Ora Prei, with the Jamur Muter",
+   "ourDesign": "Night fair that never takes a day off. Its sign is a spinning mushroom, a 38 m chair ride with warm lamps under the cap. No second wheel, so the one on the square stays unique.",
+   "x": 120,
+   "z": 1360,
+   "seenFrom": "South half of the map, viewpoint, southern ring",
+   "use": "Rides, shooting booth, pickpockets, a chase between stalls, parking quarrels"
+  },
+  {
+   "inspiredBy": "MISSING IN THE DRAFT. The big ticket parks of the south, which residents know as a workplace and a jam, not as an outing. Role only, no real park is copied",
+   "ourName": "Jagad Antri (Universe of Queueing)",
+   "ourDesign": "A 220 x 200 m plot. A covered queue folds back and forth for 400 m and leads to one small carousel. A 20 m tower shows the number now being served: 9,412. Only the shell, the queue and the staff gate are built.",
+   "x": 530,
+   "z": 1800,
+   "seenFrom": "Jalan Jembar Kidul, Alas Sengon, southern ring",
+   "use": "Stand in line for others for money; run a pursuer into the folds; staff gate, staff canteen, staff gossip"
+  },
+  {
+   "inspiredBy": "Dirt track beside the wide ring road that held races in 2025: https://jatimtimes.com/baca/339743/20250619/171800/privacy (search listing)",
+   "ourName": "Trek Blethok (mud track)",
+   "ourDesign": "Red earth loop of 750 m with three jumps, truck tyres painted white, a judge's tower made of a chicken coop. Entrance at the ring road.",
+   "x": -560,
+   "z": 1640,
+   "seenFrom": "Southern ring road",
+   "use": "Scooter races on Saturday, time trials on other days, betting"
+  },
+  {
+   "inspiredBy": "Kiosk row at a rest stop on the wide quiet road: https://jatimtimes.com/baca/257299/20211230/134500/privacy",
+   "ourName": "Rest Area Angin",
+   "ourDesign": "Twelve kiosks chained to the ground against the wind, one with its roof on the roof of the next. Moved off the roadway.",
+   "x": -434,
+   "z": 1480,
+   "seenFrom": "1 km of the southern ring",
+   "use": "Start of night races, refuel, sell a hot car, see Gunung Kemul at dawn"
+  },
+  {
+   "inspiredBy": "The dump village that blocked its road: https://jatimtimes.com/baca/294335/20230810/170700/privacy",
+   "ourName": "Gunung Resik (Mount Clean)",
+   "ourDesign": "A terraced hill of rubbish, 30 m, covered with grass on the side that visitors can see. Fan of white birds, bulldozer on top.",
+   "x": 1380,
+   "z": 3440,
+   "seenFrom": "Southern bypass, Limo Dalan, Gunung Caping",
+   "use": "Search for thrown-away evidence, get rid of a vehicle, help the sorting women, downhill ride"
+  },
+  {
+   "inspiredBy": "Old bath and holiday market that emptied after 2015: https://www.detik.com/jatim/wisata/d-6529993/dulu-dijubeli-wisatawan-kini-pasar-wisata-songgoriti-sepi-pembeli/amp",
+   "ourName": "Pemandian Sumuk",
+   "ourDesign": "Tiled bathhouse from the seventies with a seahorse mosaic, warm water on the left, cold on the right, prices for 1998 still on the wall.",
+   "x": -2340,
+   "z": -485,
+   "seenFrom": "Jalan Sumuk, stalls on the cliff above",
+   "use": "Heal bruises, meet old toughs in towels, locker keys as mission items"
+  },
+  {
+   "inspiredBy": "Numbered stall rows on the cliff road, emptier since about 2015: https://www.detik.com/jatim/wisata/d-6227202/dulu-jadi-favorit-kini-payung-kota-batu-sepi-pengunjung",
+   "ourName": "Mantol Loro",
+   "ourDesign": "Nine stalls on concrete legs over the drop, clear plastic sheets against wind. Two are lit. Named after the rain cape a rider puts on here.",
+   "x": -2990,
+   "z": -20,
+   "seenFrom": "Valley, town hall quarter at night, Bukit Ngalamun",
+   "use": "Best view while eating, cool your brakes, watch who takes the Trabasan, sleep until the fog lifts"
+  },
+  {
+   "inspiredBy": "The short cut closed to cars with concrete in April 2026: https://jatimtimes.com/baca/3331341825/20260414/160300/privacy",
+   "ourName": "Portal Penyok (the dented barrier)",
+   "ourDesign": "Height bar at 2.2 m, bent into a smile by trucks, and three concrete blocks. One gap of 1.4 m between block and tree.",
+   "x": -2600,
+   "z": -492,
+   "seenFrom": "Far end of Jalan Sumuk",
+   "use": "Start of the forbidden road; talk volunteers into moving a block; police stop here and radio ahead"
+  },
+  {
+   "inspiredBy": "The paragliding hill that shows you your own town: https://www.detik.com/jatim/wisata/d-8286104/6-spot-di-kota-batu-yang-bisa-dikunjungi-24-jam-saat-tahun-baru",
+   "ourName": "Bukit Ngalamun (daydream hill)",
+   "ourDesign": "Grass ramp 230 m above the square and white letters NGALAMU. The last N lies in the bushes below.",
+   "x": -2760,
+   "z": -1155,
+   "seenFrom": "Whole west and centre: white letters by day, one lamp by night",
+   "use": "See the whole map and mark places, sit and talk, glide down once in the story, bring back the N"
+  },
+  {
+   "inspiredBy": "The shared milk depot of the ridge hamlet: https://jatimtimes.com/baca/342764/20250731/160700/privacy . The tank is ours",
+   "ourName": "Menara Susu",
+   "ourDesign": "Steel tank on legs, 14 m, painted like a milk can with a crooked smile. Dawn light hits it before the houses.",
+   "x": -1680,
+   "z": 1400,
+   "seenFrom": "South-west side of town, southern ring, viewpoint",
+   "use": "Milk run twice a day, density test you can cheat, warm place at 05.00"
+  },
+  {
+   "inspiredBy": "The town's own mountain, closest and steepest on the skyline",
+   "ourName": "Puncak Caping",
+   "ourDesign": "Steep cone like a farmer's hat. On top a cement post, a flag and a biscuit tin with a notebook.",
+   "x": -3100,
+   "z": 3200,
+   "seenFrom": "Everywhere. It means south-west",
+   "use": "Two-kilometre climb on foot; sunrise; read the notebook of other walkers; one message is meant for you"
+  }
+ ],
+ "smallAnchors": [
+  "ALUN-ALUN. Ketan Bakda Subuh (-43, 47): one lit door, steam, old men in sarongs, 03.30 to 07.00. Do: first warm food, morning rumours",
+  "Perpustakaan Anget (-161, 6): quiet library, free tea on the terrace. Do: rest, save, read old newspapers for clues",
+  "Dokar Pak Wiji (-62, -28): horse cart with a plastic flower. Do: slow ride, ask the way, feed the horse",
+  "Rompi Siji (53, 46): three parking men share one vest. Do: pay, argue, or borrow the vest and collect yourself",
+  "Kelurahan Tengah (118, -300): small office, hand-written board 'back in a moment'. Do: letters, notices, side jobs",
+  "Bakso Jam Sepuluh (94, -277): motor cart that opens at 22.00, sold out before midnight. Do: eat, tell the time",
+  "Bengkel Dinamo (-393, -300): man winding copper under a lamp. Do: better headlamp",
+  "Warnet Terakhir (416, -26): last internet shop, four chairs. Do: anonymous messages, old games",
+  "Lapak Cermin Spion (317, 94): hundreds of mirrors on a fence. Do: buy yours back",
+  "Kopi Loteng (150, -28): NEW. Cheap coffee on three narrow floors inside the existing shop row, roof terrace, scooters packed in front. Do: meet friends of your age, free wifi, watch the roundabout",
+  "BANTARAN. Buk Semringah (112, -565): low bridge wall worn smooth by sitting. Do: sit, listen, fish",
+  "Undakan Satus (-64, -440): 100 steps with a ramp the width of a tyre. Do: scooter down, never up",
+  "Kali Koi RT 06 (-153, -523): clean channel, fat fish, proud neighbours. Do: feed them; splash them and be chased",
+  "Jemuran Sewu (262, -440): washing over the whole alley. Do: grab a jacket, change your look, lose the chase",
+  "Pos Kentongan RT 02 (424, -438): night post with a slit drum. Do: drink coffee with the guards; when it beats, the alleys close",
+  "Menara Doro (555, -393): pigeon loft on stilts. Do: pigeon races, a boy's uncle sells messages",
+  "Pangkalan Goyang (690, -405): ojek bench under a tarpaulin at the bridge. Do: fares that cars cannot reach",
+  "BALAI KOTA. Apotek Melek (-471, -102): 24-hour chemist, sleepy cashier. Do: bandages",
+  "Beringin Kabel (-488, 23): banyan through which every cable runs, two stalls in its shade. Do: coffee, watch the fire post",
+  "Tukang Ketik (-648, -84): typist under a parasol opposite the counters. Do: letters, forms, a very good copy of a permit",
+  "Warung Jam Rolas (-719, -101): empty until 12.00, then forty uniforms. Do: eat cheaply, overhear, borrow a lanyard",
+  "Parkir Mburi (-790, -340): rear parking, a camera that points at the sky. Do: easiest scooter in town, on weekdays",
+  "Toko Stempel (-616, 45): rubber stamps on strings. Do: any stamp, no questions, on Gang Fotokopi",
+  "Toko Seragam (-896, -121): uniforms for every office. Do: disguise",
+  "Baliho Tujuh Lapis (-520, 186): poster frame seven faces thick, all invented. Moved away from the cemetery wall. Do: tear one off and see who smiled before",
+  "Pasar Cilik (-981, 40): 40 wooden stalls, herbal drink in a plastic bag, Sunday morning. Do: shop with Mother, small debts",
+  "Kunci Serep (-1181, -120): key cutter with a wall of blanks. Do: makes starting stolen vehicles easier",
+  "Portal Adem Ayem (-823, 394): estate gate, guard with a list, shut at 22.00. Do: bluff, or use the scooter gap",
+  "Depot Suket (-1198, 512): NEW. Weighing place for bundles of grass on the way to the cows, scale older than the owner. Do: carry, bet on the weight",
+  "Pasar Kaget Kulon (-1246, 55): stalls that appear when the junction is closed. Do: fried snacks, gossip on roadworks",
+  "Tiang Portal Mlipir (-1250, -36): alley post with a chain at 1.2 m. Do: duck; police scooters do not",
+  "Pagar Seng Proyek (-1330, -226): tin fence, 'work in progress', goats inside. Do: hide, short cut",
+  "Pelataran Minimarket (-1560, -14): NEW. Tables on a wide forecourt, cold hands around a cup, open all night, also on Lebaran afternoon when every coffee place is shut. Do: where people your age really sit; pay the parking man unless he knows your friend",
+  "Pom Kulon (-1748, -100): NEW. Last fuel before the climb west. Do: fuel, check tyres, ask who went up",
+  "PASAR WETAN. Lincak Subuh (800, 400): rows of low tables 22.00 to 07.00 in the yard south of the market. Do: buy, carry, slalom",
+  "Loket Karcis Harian (906, 240): booth that charges for a place you do not have. Do: pay for a trader, or collect for someone",
+  "Bengkel Cak Protol (1160, 136): workshop where bikes lose their parts. Do: sell, repaint, tune",
+  "Warung Ndelik (1036, 34): coffee stall behind the terminal wall, invisible from the road. Do: wait until the search ends",
+  "Titik Jemput Lor (946, 70): legal ojek point by the bank. Do: orders with short waiting time",
+  "Titik Jemput Kidul (904, 403): second legal point by the minimarket. Do: passengers with heavy bags",
+  "Dapur Roti Goreng (591, 228): fried-bread kitchen, carts leave at 03.30. Do: eat hot, deliver by cart",
+  "Zebra Luntur (893, 280): crossing you can hardly see. Do: stop the traffic for people with baskets, gain respect",
+  "Belik Umbul (1297, 440): walled bathing spring under bamboo. Do: help clean it with the neighbours",
+  "Tembok Gambar (1252, 303): wall repainted every August. Do: your deeds show up in the picture",
+  "Pande Cak Arit (640, 351): blacksmith, sparks from 05.00. Do: buy and sharpen blades",
+  "Buk Juwet (588, -198): culvert wall under an old juwet tree, purple stains on the stone. Do: ask who passed",
+  "Tambal Ban Pinggir Kali (994, -253): tyre patcher with a bell. Do: repairs at any hour",
+  "Kucing Lori (782, 56): alley cats on an old hand cart. Do: fire post sends you here for the seventh one",
+  "Cuci Motor (478, 92): foam over the pavement. Do: wash off mud and evidence",
+  "Pos Mal (1232, 668): NEW. Police box at the mall corner, app riders drinking coffee with the officer. Do: hear which roads are watched; worst place to park a stolen scooter",
+  "JEJER. Warung Rapat Luar (408, 250): stall where officials hold 'external meetings' at 10.00. Do: listen, embarrass them",
+  "GOR Bocor (528, 610): sports hall with eleven buckets. Do: boxing, futsal, badminton bets",
+  "Ramp Salah (617, 685): skate ramp built with the curve outwards. Do: the only jump that works backwards",
+  "Panggung CFD (798, 649): Sunday stage, gymnastics to old hits. Do: join, sell, steal nothing",
+  "Halte Terong (865, 649): aubergine shelter, purple turned grey. Do: rain, bus, meeting",
+  "Tangga Tribun (600, 925): back stairs of the stadium. Do: fights by appointment",
+  "Dealer Montor Bekas (262, 710): NEW. Row of used scooters with papers that nearly match. Do: buy, sell, recognise your neighbour's",
+  "Meja Domino (9, 866): table under one bulb, always four men and a fifth who knows better. Do: play for coins",
+  "Jagung Sengketa (-213, 908): maize on a plot with two owners' signs. Do: work for one, or for both",
+  "Tikungan Kaca (-420, 868): convex mirror, polished by an old woman daily. Do: see who is behind you",
+  "Sanggar Banteng Lor (-599, 750): bull-mask group, drums drying. Do: carry gear, guard the procession; the rite itself is not a game",
+  "KEDELAI. Pom Tetes (1201, 692): fuel station with one pump that drips. Do: fuel, till, queue quarrels",
+  "Tujuh Toko Asli (1451, 832): seven gift shops, each 'the only original'. Do: carry stock between them unseen",
+  "Bolongan Median (1999, 1192): gap in the median guarded by a man with a whistle. Do: U-turn cars cannot make",
+  "Rombong Es (2172, 1302): ice cart parked where buses overheat. Do: strength drink",
+  "Tukang Ganjal (2559, 1632): young men with wooden wedges for stalled trucks. Do: timing game, real help",
+  "Rem Adem (2849, 1862): lay-by with hoses and hissing buses. Do: cool brakes, cross to the fields",
+  "Dele Kukus Bu Rom (1606, 1150): steamed soybeans in banana leaf. Do: breakfast of the crate riders",
+  "Gang Kukus (1704, 1500): alley white with steam after midnight. Do: police lose sight at 5 m",
+  "Bale Gedhek (2049, 1570): bamboo platform for afternoon talk. Do: rest, job from the hamlet head",
+  "Lampu Mati Separo (1201, 1408): every second lamp is dark by decree. Do: night riding from light to light",
+  "Balai Desa Gondo (900, 1428): village hall with a loudspeaker. Do: announcements about you",
+  "Makam Dele (1900, 1650): NEW. Village cemetery behind bamboo at the end of a short lane. Do: nothing; people come with a broom and flowers before the fasting month",
+  "GERBANG NGISOR. Lampu Kesuwen (3945, 2712): red light of 199 seconds, sellers and singers between cars. Do: steal, sell, sing",
+  "Papan Selamat Jalan (3696, 2520): 'have a good trip' facing the wrong way. Do: people turn back here; so do pursuers",
+  "Pom Gerbang (3562, 2468): NEW. Busiest fuel station, toilets with a payment box and a very serious guard. Do: fuel, first look at who arrives",
+  "Vihara Dusun Rukun (3290, 2165): NEW. Small vihara and small mosque on one hamlet road, one shared car park. Do: quiet; help carry chairs for whoever has the feast this month",
+  "Warung Sopir Ngisor (3129, 2092): drivers' stall with a wall of licence plates. Do: news on road checks",
+  "Pabrik Es (2902, 2259): old ice works, the corner where residents say 'turn off here'. Do: southern bypass begins",
+  "Pabrik Krupuk (2514, 2156): crackers drying on racks. Do: ride through, pay for each",
+  "Lapangan Kidul Deso (2720, 2930): village pitch, goats at half time. Do: football, night feast",
+  "Kuburan Bis (2985, 3086): row of dead buses under creepers. Do: hide-out, spare parts",
+  "Pos Bayangan (2949, 2610): cardboard policeman, 170 m from the real headquarters. Do: works on everybody once",
+  "Bengkel Las Kos (3345, 2480): welder who makes window bars and removes them. Do: tools",
+  "Meja Biliar Miring (3560, 2755): table with a slope locals know by heart. Do: win against newcomers",
+  "Kos Patangpuluh Kunci (3495, 3013): forty rooms, forty keys, one landlady. Do: rent a second bed, find a tenant",
+  "Kolam Renang Kosong (3592, 3400): estate pool without water. Do: scooter bowl",
+  "Blok F (3900, 3510): unfinished houses, stairs to nowhere. Do: hide, fight, sleep free",
+  "Lapangan Voli Lampu (4211, 3392): floodlit court of the building workers. Do: evening games, find men who need work",
+  "Tugu Wates Loro (4400, 4310): two border stones 4 m apart; the pothole between belongs to nobody. Do: move one stone",
+  "Baliho Bibir Tol (4902, 3043): board for a motorway that stops at the drawing. Do: turning point of the map",
+  "Timbangan Truk (4292, 2092): weighbridge whose needle is kind. Do: get a heavy truck past",
+  "Gudang Paket (4431, 1700): parcel depot, 04.00 rush. Do: courier work, wrong parcels",
+  "Resto Rombongan (4494, 1080): NEW. Hall for 400 bus guests who all want the toilet first. Do: steal while the drivers eat, wash dishes for a meal",
+  "Pos Retribusi Kosong (4610, 500): toll hut for a fee that was abolished. Do: sit in it and people pay",
+  "SAWAH JEMBAR. Sawah Terakhir (1509, 371): last rice field inside the town, number painted on a post. Do: help the harvest",
+  "Pintu Banyu Rebutan (1750, 440): sluice with three padlocks. Do: open it for one side at night",
+  "Wong-wongan Kaos (2000, 575): scarecrows in leftover campaign shirts of invented parties. Do: dress one, take one",
+  "Gubuk Brambang (1898, 806): shallots hanging in bundles, sharp smell. Do: dry night place, load a truck",
+  "Gerobak Kopi Sepeda (2270, 723): coffee bicycle that moves with the shade. Do: energy, news of the plain",
+  "Pasir Kali (2450, 455): men dive for sand below the bridge. Do: strength job, find things thrown in",
+  "Mushola Sawah (2697, 1261): small prayer room among the fields, open tap. Do: rest and wash; safe and quiet",
+  "Omah Siji (2860, 1520): one house that did not sell, villas started on three sides. Do: protect or press the owner",
+  "Bendungan Cilik (3354, 1856): knee-high dam children jump from in stories, ducks today. Do: crossing for scooters only",
+  "WETAN KALI. Penggilingan Padi (357, -689): rice mill, noise and dust from 06.00. Do: nobody hears a talk here",
+  "Stroberi Petik Dhewe (922, -818): pick your own, weighed with a heavy thumb. Do: errands, quick food",
+  "Buk Pandan (1290, -592): sitting wall with a river view. Do: watch the hanging bridge",
+  "Sekolah Kali (1801, -478): primary school beside the river path. Do: guide the crossing at noon; no crime mechanics near it",
+  "Makam Wetan Kali (1960, -456): NEW. Village cemetery on the river side, one gate, one tap. Do: nothing; the caretaker greets you by your father's name",
+  "Pancuran Telu (2109, -386): three spouts, one warm by the afternoon sun. Do: wash off mud",
+  "Empok Mbok Nah (2137, -608): corn rice in a leaf, 06.00 to 10.00. Do: best strength for a day",
+  "Gudang Salon (2290, -722): NEW. Not a hairdresser: a barn of loudspeakers as tall as houses. Do: load the truck for the village carnival, drive it at walking pace, stop at 23.00 or explain yourself",
+  "Sapi Lewat (2660, -600): cows cross at 06.00 and 16.00 and take their time. Do: cut off a pursuer",
+  "Omah Kebo (2670, 20): buffalo shed by the bridge road. Do: hide in hay, ride nothing",
+  "Tiang Gol Miring (2680, -330): second pitch with a leaning goal on a slope. Do: score uphill",
+  "Pangkalan Truk (3000, -210): twenty trucks, hammocks underneath. Do: steal, trade, sleep",
+  "Ganjel Kayu (3600, -160): wedge team at the top of the dip. Do: help or let roll",
+  "Kantor Polsek Wetan (4492, 48): two officers, one motorbike, good coffee. Do: pay a fine cheaply",
+  "Pos Wates Wetan (4950, 86): barrier that is up. Do: eastern edge of the map",
+  "Lapangan Jagung (1900, -1359): village field with a wooden stage. Do: feast night, fights with rules",
+  "Watu Bata (2199, -1160): old brick floor found in a field, fenced with string. Do: a buyer asks, the village refuses",
+  "Jeruk Pinggir Dalan (1590, -1510): honest box with oranges. Do: pay or not; people notice",
+  "KENIKIR. Gapura Kembang (165, -872): arch of living plants, clipped into the wrong date. Do: start of the flower road",
+  "Gerbang Gondo (-285, -790): villa gate with no villa. Do: squat behind it",
+  "Mawar Sewu (-346, -1138): roses at a thousand a stem, truck twice a week. Do: load, or find out who sets the price",
+  "Makam Kenikir (-358, -1330): NEW. Village cemetery beside the rose terraces; before the fasting month roses cost five times as much. Do: sell flowers at the gate",
+  "Selang Mlaku (-131, -1238): hoses across the lane that seem to move. Do: ride slowly or slide",
+  "Truk Kembang Subuh (200, -1450): vans loaded with plants at 04.00. Do: ride hidden between ferns",
+  "Halte Cabe (118, -1660): chilli shelter, too thin to sit in. Do: meeting point",
+  "Bensin Eceran (40, -1790): NEW. Glass bottles of petrol on a rack, one of them is lemonade. Do: fuel where there is no station for 4 km",
+  "Balai Desa Kenikir (72, -1845): hall with a flower clock that runs. Do: the only correct time in town",
+  "Toko Melek (-26, -1984): small shop that never closes. Do: everything, at night prices",
+  "Tandon RW 4 (696, -1057): water tank with a public list of who has not paid. Do: collect, or cross out a name",
+  "Apel Terakhir (1258, -1800): last old apple tree between oranges, propped with poles. Do: hear why; bring it water",
+  "Sanggar Banteng Wetan (1081, -2010): rival bull-mask group. Do: settle the quarrel before August",
+  "Kandang Kelinci (874, -2158): rabbit hutches as a wall. Do: some escaped; find them",
+  "Tanjakan Ngeden (399, -2470): slope where passengers get off and push. Do: weak scooters need a run-up",
+  "NDUWUR. Kelokan Kaos Kaki (110, -2419): socks, gloves and hats hung on the crash barrier. Do: buy warmth",
+  "Mie Suwe (172, -2602): noodles from 22.00, two-hour wait, across from the old garden's gate, town lights far below. Do: long talk, strong food",
+  "Pak RT Ora Turu (-279, -2812): neighbour of Negeri Turu, keeps a noise diary, sells earplugs. Do: his campaign missions",
+  "Makam Nduwur (-70, -3012): NEW. Village cemetery one wall away from the sleep park. The only place there that is really quiet. Do: nothing",
+  "Halte Pete (-114, -3290): petai-pod shelter, five round windows. Do: rain, lift to town",
+  "Selang Semprot (620, -2956): orchard sprayers cross the road three times a day. Do: wet road, hold your breath",
+  "Soto Kebun (708, -3180): bamboo stall in an orchard that no longer bears. Do: cheap soup, Friday to Sunday",
+  "Pura Kebun (590, -3330): NEW. Small Hindu temple of the orchard hamlet behind a clipped hedge. Do: quiet; neighbours of three faiths fix its roof together",
+  "Mess Kina (521, -3388): row of estate workers' rooms, one family left. Do: stories, a bed",
+  "Jemur Kesemek (199, -3488): persimmons white with lime on racks. Do: carry carefully",
+  "Gerbang Pinus (-650, -3266): forest barrier, ranger with a harmonica. Do: enter by day, sneak in by night",
+  "Jembatan Lumut (-900, -3336): mossy bridge, 2 m wide. Do: walk your scooter or slip",
+  "PUCUK ADEM. Truk Jam Loro (-204, -3655): loading at 02.00, breath in the headlamps. Do: work, stow away",
+  "Jaga Kentang (-452, -3766): potato guards with torches and a thermos. Do: watch with them or be caught by them",
+  "Gubuk Kabut (-652, -3955): farm hut above the fog. Do: warm up, wait for sight",
+  "Kembang Kol Liar (-280, -4280): cauliflower field gone to flower because the price fell. Do: talk to the owner",
+  "Termometer Limo (36, -4123): thermometer stuck at 5 degrees. Do: visitors photograph it; the real cold is on your strength bar",
+  "Cucian Wortel (66, -3966): carrots washed by foot, water over the road. Do: help, slide",
+  "Warung Lumpur (620, -3906): stall you enter without shoes. Do: hot milk",
+  "Watu Meneng (900, -3956): rock in thick trees, very clean, nobody speaks. Do: be quiet; nothing to win",
+  "Kotak Sinyal (966, -4356): the one spot with phone signal, chairs and a queue. Do: calls, deals, love trouble",
+  "Kentang Bakar (700, -4446): potatoes in ashes. Do: strength and warm hands",
+  "Karung Penyelamat (438, -4626): wall of sand sacks at the bend. Do: crash softly",
+  "Piring Wates Lor (600, -4946): a car with its nose in a flying saucer, in the fog, northern edge of the map. Do: look, ask, be told it is nothing; come back at night",
+  "JEMBAR KIDUL. Halte Kol (248, 1150): cabbage shelter, leaves missing. Do: meet parking men",
+  "Kadung Adem (211, 1339): shop for people who came without a jacket. Do: buy warmth, sell yours dear",
+  "Parkir Bis Numpuk (420, 1330): buses parked so tight that drivers climb out of windows. Do: move one, steal one",
+  "Banjir Langganan (262, 1556): dip that floods in every rain; residents built a bench to watch. Do: push cars for coins",
+  "Halte Bis Kidul (350, 1690): NEW. Stop of the cheap new bus, the one shelter that is really used. Do: ride to the terminal for small money, no cash accepted",
+  "Karcis Ganda (560, 2210): two ticket huts for one road. Do: choose a side",
+  "Sewu Wit (801, 2390): 'one thousand trees planted here', eleven alive. Do: count, plant, blackmail",
+  "Lurus Kidul (-48, 2092): straight with old tyre marks. Do: drag race after midnight",
+  "Drum Rem (-276, 1859): oil drums full of sand at the bend. Do: they fly well",
+  "Kandang Wedhus (-560, 1156): goats on a car park, 'closed on weekdays'. Do: clear them for five buses",
+  "SUKORESIK. Pring Kidul (1039, 2499): bamboo tunnel over the road. Do: phones lose contact inside",
+  "Tabungan Rongsok (1356, 2632): rubbish weighed and paid out in a savings book. Do: honest small money",
+  "Posko Pring (1650, 2746): bamboo barrier with a kettle, ready to close the road. Do: join, or get a truck through",
+  "Pasar Loak (1292, 2851): flea market, Sundays. Do: weapons, parts, your stolen helmet",
+  "Rosokan Wak Dul (1505, 3158): scrap yard with a press. Do: make a vehicle disappear",
+  "Warung Asep (1700, 3306): smoked fish behind the wind hedge. Do: eat well where nobody comes",
+  "Grojogan Resik (1760, 3726): thin waterfall above the dump, clean as glass. Do: proof for a water sample",
+  "Halte Gambas (2251, 2768): ridge-gourd shelter with a hole at the end. Do: bench, stash",
+  "SUMUK. Pertelon Anget (-1921, -87): fork with nineteen villa boards on one post; right is the valley, left is the climb. Do: find the real one",
+  "Bapak Kupluk (-2043, -217): men in knitted caps who greet first and offer a villa second. Do: they know who sleeps where",
+  "Vila Mawar 1-41 (-2290, -255): forty-one villas with one name. Do: deliver by asking",
+  "Pasar Cendera Sepi (-2165, -405): souvenir market, one shutter in five open. Do: stone mortar, old trader's story",
+  "Petirtaan Telu (-2540, -385): three old basins, hot, plain, cold, under a tree. Do: respect; quiet, no fights",
+  "Kolam Ikan Vila (-1745, 570): carp ponds of the villa cooks, on the farm track. Do: night catch",
+  "MANTOL AND TRABASAN. Tambal Ban Mantol (-1660, -14): last tyre patcher before the climb. Do: check brakes",
+  "Mantol Siji (-2712, -135): first bend, rain capes on a line. Do: buy one, warm milk",
+  "Mantol Telu (-3420, -60): last bend, one lamp, one old woman, open till 03.00. Do: hide in fog",
+  "Bronjong Anyar (-3552, -412): fresh stone baskets after a slide, traffic one way at a time. Do: slip past the flag",
+  "Warung Kabut Kulon (-4150, -600): hut in the forest on the far side. Do: meet western buyers",
+  "Pos Wates Kulon (-4651, -610): police close the road here because of the slide, television in the hut. Do: ask to pass, be sent back",
+  "Longsor Mantol (-4720, -596): the hillside lies on the road, western edge of the map. Do: hear when it will be cleared; nobody knows",
+  "Jalur Pasir (-2790, -535): sand bed for runaways, kept by volunteers. Do: aim for it",
+  "Watu Pamit (-3125, -722): big stone at a blind bend; everybody sounds the horn once. Our own object, not a grave. Do: honk; if you never do, people comment",
+  "Pohon Tumbang (-3280, -768): fallen trunk with a scooter-wide notch. Do: police scooters slow down, cars never get here",
+  "Warung Pucuk Trabasan (-3600, -872): stall at the highest point, brake pads hung like medals. Do: cool down",
+  "SLEDREN AND RIDGE. Halte Labu (-988, -299): pumpkin shelter behind the government office. Do: officials wait here for unofficial lifts",
+  "Pring Selada (-1114, -706): bamboo pipes watering lettuce, dripping over the road. Do: slip, drink",
+  "Selada Murah (-1266, -894): heaps of lettuce when the price falls. Do: take, throw, help sell",
+  "Landasan Ayam (-1108, -1222): glider landing meadow full of hens. Do: clear it for a landing",
+  "Balai Desa Sledren (-1488, -1046): hall where every chair is different. Do: jobs, village court",
+  "Jembatan Pring (-1626, -560): bamboo bridge beside the closed concrete one. Do: scooters only",
+  "Kali Loncat (-1650, -326): ford with stepping stones. Do: jump it at 50",
+  "Warung Ngaso (-2079, -972): rest stall with a swing over the slope. Do: cool engine",
+  "Kandang Dhuwur (-2408, -1600): cow hamlet on the ridge, milk at dawn. Do: bed for a night",
+  "Leren Punggung (-1601, -2058): bench with a view to both sides. Do: decide where to run",
+  "Pos Banjir (-820, -2130): river gauge with a siren. Do: warn the villages below when rain is heavy",
+  "Halte Mung Papan (-391, -2110): the eighth shelter, only its sign was built. Do: wait, on principle",
+  "PUHAN AND CAPING. Sumber Puhan (-1330, 851): trough with two taps, cows first. Do: water for a hot engine",
+  "Suket Gendong (-850, 1056): bundles of grass that walk; a person is underneath. Do: carry one up",
+  "Tanjakan Dada (-1516, 1257): slope so steep your chest meets the bars. Do: stand up or fall",
+  "Pos Caping (-1802, 1606): hikers' hut, soup and a sign-in book. Do: rent a torch, look up a name",
+  "Kabut Tuwo (-2050, 1886): first rest place, where the fog stays. Do: wait or lose the path",
+  "Watu Turu (-2350, 2256): flat rock the size of a bed. Do: sleep, stars",
+  "Leren Loro (-2665, 2640): second rest place, last water. Do: prepare for the steep part"
+ ],
+ "roads": [
+  {
+   "name": "Jalan Raya Barat",
+   "kind": "main",
+   "why": "Square to government office to western junction. Continues Gajah Madang",
+   "pts": [
+    [
+     -380,
+     -72
+    ],
+    [
+     -470,
+     -92
+    ],
+    [
+     -600,
+     -84
+    ],
+    [
+     -760,
+     -120
+    ],
+    [
+     -960,
+     -136
+    ],
+    [
+     -1180,
+     -112
+    ],
+    [
+     -1400,
+     -60
+    ]
+   ]
+  },
+  {
+   "name": "Jalan Raya Selatan",
+   "kind": "main",
+   "why": "The way back into town, because Gajah Madang is one-way west; joins Biola and the western junction",
+   "pts": [
+    [
+     -380,
+     150
+    ],
+    [
+     -470,
+     166
+    ],
+    [
+     -610,
+     150
+    ],
+    [
+     -820,
+     190
+    ],
+    [
+     -1080,
+     170
+    ],
+    [
+     -1250,
+     60
+    ],
+    [
+     -1400,
+     -60
+    ]
+   ]
+  },
+  {
+   "name": "Jalan Berantas",
+   "kind": "main",
+   "why": "THE main road north (user: like the real one). One way inside the town, both ways from Jalan Bromocorah on; over the river and up to the flower road",
+   "pts": [
+    [
+     -222,
+     -210
+    ],
+    [
+     -214,
+     -300
+    ],
+    [
+     -250,
+     -420
+    ],
+    [
+     -236,
+     -520
+    ],
+    [
+     -240,
+     -640
+    ],
+    [
+     -236,
+     -697
+    ],
+    [
+     -150,
+     -708
+    ],
+    [
+     -40,
+     -752
+    ],
+    [
+     60,
+     -796
+    ],
+    [
+     122,
+     -838
+    ],
+    [
+     170,
+     -900
+    ]
+   ]
+  },
+  {
+   "name": "Jalan Raya Utara",
+   "kind": "street",
+   "why": "Residents' way north beside the flower road; leaves Berantas behind the bridge; serves rose growers and villas",
+   "pts": [
+    [
+     -236,
+     -697
+    ],
+    [
+     -290,
+     -860
+    ],
+    [
+     -340,
+     -1150
+    ],
+    [
+     -330,
+     -1250
+    ],
+    [
+     -310,
+     -1450
+    ],
+    [
+     -210,
+     -1750
+    ],
+    [
+     0,
+     -1950
+    ]
+   ]
+  },
+  {
+   "name": "Gang Kagok",
+   "kind": "lane",
+   "why": "Alley from the corner of Bromocorah and Semringah down to the footbridge over the river. The user, 24 Dec 2026: there was never a third street at that corner. The way to the flower road is Berantas",
+   "pts": [
+    [
+     92,
+     -210
+    ],
+    [
+     101,
+     -262
+    ],
+    [
+     108,
+     -300
+    ],
+    [
+     95,
+     -410
+    ],
+    [
+     110,
+     -500
+    ],
+    [
+     112,
+     -560
+    ],
+    [
+     130,
+     -640
+    ],
+    [
+     140,
+     -745
+    ],
+    [
+     122,
+     -838
+    ]
+   ],
+   "w": 2.6
+  },
+  {
+   "name": "Jalan Desa Lereng",
+   "kind": "street",
+   "why": "Joins the two northern roads; upper street of the river kampung (first points as in world.ts)",
+   "pts": [
+    [
+     -250,
+     -420
+    ],
+    [
+     -150,
+     -398
+    ],
+    [
+     -70,
+     -385
+    ],
+    [
+     15,
+     -396
+    ],
+    [
+     95,
+     -410
+    ]
+   ]
+  },
+  {
+   "name": "Jalan Kebun Timur",
+   "kind": "street",
+   "why": "Caping to Semringah; serves the kampung behind the police post",
+   "pts": [
+    [
+     240,
+     -22
+    ],
+    [
+     250,
+     -110
+    ],
+    [
+     225,
+     -200
+    ],
+    [
+     101,
+     -262
+    ]
+   ]
+  },
+  {
+   "name": "Jalan Bantaran",
+   "kind": "street",
+   "why": "Lower street of the river kampung, bridge to bridge",
+   "pts": [
+    [
+     -236,
+     -520
+    ],
+    [
+     -150,
+     -515
+    ],
+    [
+     -60,
+     -510
+    ],
+    [
+     10,
+     -506
+    ],
+    [
+     110,
+     -500
+    ],
+    [
+     260,
+     -450
+    ],
+    [
+     420,
+     -430
+    ],
+    [
+     560,
+     -400
+    ],
+    [
+     640,
+     -330
+    ]
+   ]
+  },
+  {
+   "name": "Jalan Cempluk",
+   "kind": "street",
+   "why": "Hospital side to the government quarter without Gajah Madang; housing",
+   "pts": [
+    [
+     -214,
+     -300
+    ],
+    [
+     -380,
+     -310
+    ],
+    [
+     -540,
+     -290
+    ],
+    [
+     -620,
+     -210
+    ]
+   ]
+  },
+  {
+   "name": "Jalan Beringin",
+   "kind": "street",
+   "why": "Cross street between the two western main roads; exit of the fire post",
+   "pts": [
+    [
+     -470,
+     -92
+    ],
+    [
+     -480,
+     20
+    ],
+    [
+     -470,
+     166
+    ]
+   ]
+  },
+  {
+   "name": "Jalan Pendopo",
+   "kind": "street",
+   "why": "Behind the government office: rear parking, deliveries, officials' houses",
+   "pts": [
+    [
+     -600,
+     -84
+    ],
+    [
+     -620,
+     -210
+    ],
+    [
+     -650,
+     -330
+    ],
+    [
+     -760,
+     -370
+    ],
+    [
+     -900,
+     -350
+    ],
+    [
+     -980,
+     -300
+    ]
+   ]
+  },
+  {
+   "name": "Jalan Pasar Cilik",
+   "kind": "street",
+   "why": "Village market street between both main roads",
+   "pts": [
+    [
+     -960,
+     -136
+    ],
+    [
+     -975,
+     0
+    ],
+    [
+     -1010,
+     90
+    ],
+    [
+     -1080,
+     170
+    ]
+   ]
+  },
+  {
+   "name": "Jalan Caping Timur",
+   "kind": "street",
+   "why": "Square to market by the quiet way",
+   "pts": [
+    [
+     320,
+     -30
+    ],
+    [
+     420,
+     -34
+    ],
+    [
+     560,
+     -62
+    ],
+    [
+     700,
+     -70
+    ],
+    [
+     820,
+     -40
+    ],
+    [
+     960,
+     -10
+    ]
+   ]
+  },
+  {
+   "name": "Jalan Juwet",
+   "kind": "street",
+   "why": "Caping to the river street and the hanging bridge",
+   "pts": [
+    [
+     560,
+     -62
+    ],
+    [
+     580,
+     -200
+    ],
+    [
+     640,
+     -330
+    ]
+   ]
+  },
+  {
+   "name": "Jalan Kali Pinggir",
+   "kind": "street",
+   "why": "Market to the hanging bridge along the river; workshops and homes",
+   "pts": [
+    [
+     960,
+     -10
+    ],
+    [
+     1050,
+     -120
+    ],
+    [
+     1000,
+     -260
+    ],
+    [
+     820,
+     -330
+    ],
+    [
+     640,
+     -330
+    ]
+   ]
+  },
+  {
+   "name": "Jalan Sawo",
+   "kind": "street",
+   "why": "Serves the housing east of the terminal, river street to painted kampung",
+   "pts": [
+    [
+     1050,
+     -120
+    ],
+    [
+     1210,
+     -30
+    ],
+    [
+     1250,
+     110
+    ],
+    [
+     1230,
+     240
+    ]
+   ]
+  },
+  {
+   "name": "Jembatan Goyang",
+   "kind": "lane",
+   "why": "Scooter and foot bridge from the river kampung to the eastern villages",
+   "pts": [
+    [
+     640,
+     -330
+    ],
+    [
+     700,
+     -430
+    ],
+    [
+     745,
+     -530
+    ],
+    [
+     770,
+     -610
+    ],
+    [
+     900,
+     -690
+    ]
+   ]
+  },
+  {
+   "name": "Jalan Biola Timur",
+   "kind": "main",
+   "why": "Centre to market and terminal",
+   "pts": [
+    [
+     320,
+     104
+    ],
+    [
+     420,
+     92
+    ],
+    [
+     560,
+     116
+    ],
+    [
+     700,
+     130
+    ],
+    [
+     830,
+     160
+    ],
+    [
+     900,
+     170
+    ]
+   ]
+  },
+  {
+   "name": "Jalan Pasar Wetan",
+   "kind": "main",
+   "why": "Front of the market and terminal, down to the thumb junction",
+   "pts": [
+    [
+     960,
+     -10
+    ],
+    [
+     930,
+     90
+    ],
+    [
+     900,
+     170
+    ],
+    [
+     890,
+     300
+    ],
+    [
+     920,
+     430
+    ],
+    [
+     1000,
+     560
+    ]
+   ]
+  },
+  {
+   "name": "Jalan Mburi Pasar",
+   "kind": "street",
+   "why": "Loading road behind the market; residents' way round the front",
+   "pts": [
+    [
+     560,
+     116
+    ],
+    [
+     600,
+     230
+    ],
+    [
+     640,
+     340
+    ],
+    [
+     700,
+     390
+    ],
+    [
+     760,
+     440
+    ],
+    [
+     920,
+     430
+    ]
+   ]
+  },
+  {
+   "name": "Jalan Terminal",
+   "kind": "street",
+   "why": "Loop around the terminal for minibuses and the new bus",
+   "pts": [
+    [
+     930,
+     90
+    ],
+    [
+     1070,
+     110
+    ],
+    [
+     1090,
+     220
+    ],
+    [
+     1050,
+     320
+    ],
+    [
+     890,
+     300
+    ]
+   ]
+  },
+  {
+   "name": "Jalan Umbul",
+   "kind": "street",
+   "why": "Terminal through the painted kampung to the mall",
+   "pts": [
+    [
+     1090,
+     220
+    ],
+    [
+     1230,
+     240
+    ],
+    [
+     1300,
+     380
+    ],
+    [
+     1270,
+     520
+    ],
+    [
+     1200,
+     680
+    ]
+   ]
+  },
+  {
+   "name": "Jalan Sekolahan",
+   "kind": "street",
+   "why": "Biola to school, sports hall and twin road",
+   "pts": [
+    [
+     420,
+     92
+    ],
+    [
+     400,
+     200
+    ],
+    [
+     400,
+     310
+    ],
+    [
+     440,
+     430
+    ],
+    [
+     520,
+     560
+    ],
+    [
+     520,
+     700
+    ]
+   ]
+  },
+  {
+   "name": "Jalan Jejer",
+   "kind": "main",
+   "why": "Twin road from the thumb to the southern shelf; view stalls on the north side, stadium on the south side",
+   "pts": [
+    [
+     1000,
+     560
+    ],
+    [
+     860,
+     640
+    ],
+    [
+     700,
+     690
+    ],
+    [
+     520,
+     700
+    ],
+    [
+     330,
+     720
+    ],
+    [
+     150,
+     770
+    ],
+    [
+     0,
+     860
+    ]
+   ]
+  },
+  {
+   "name": "Jalan Kidul Gunung",
+   "kind": "street",
+   "why": "South side of the apple hill: closes the ring from the twin road to the government quarter",
+   "pts": [
+    [
+     0,
+     860
+    ],
+    [
+     -200,
+     900
+    ],
+    [
+     -420,
+     860
+    ],
+    [
+     -600,
+     740
+    ],
+    [
+     -740,
+     560
+    ],
+    [
+     -820,
+     380
+    ],
+    [
+     -820,
+     190
+    ]
+   ]
+  },
+  {
+   "name": "Jalan Adem Ayem",
+   "kind": "street",
+   "why": "Only street of the gated estate, joins the ring to the dairy road",
+   "pts": [
+    [
+     -820,
+     380
+    ],
+    [
+     -950,
+     430
+    ],
+    [
+     -1120,
+     400
+    ]
+   ]
+  },
+  {
+   "name": "Jalan Raya Oleh-Oleh",
+   "kind": "main",
+   "why": "The main climb: lower gate to town; gift shops, buses",
+   "pts": [
+    [
+     1000,
+     560
+    ],
+    [
+     1200,
+     680
+    ],
+    [
+     1450,
+     820
+    ],
+    [
+     1720,
+     980
+    ],
+    [
+     2000,
+     1180
+    ],
+    [
+     2280,
+     1400
+    ],
+    [
+     2560,
+     1620
+    ],
+    [
+     2850,
+     1850
+    ],
+    [
+     3130,
+     2080
+    ],
+    [
+     3400,
+     2300
+    ],
+    [
+     3680,
+     2520
+    ],
+    [
+     3950,
+     2720
+    ]
+   ]
+  },
+  {
+   "name": "Jalan Kedelai",
+   "kind": "street",
+   "why": "Loop that serves the tempeh kampung",
+   "pts": [
+    [
+     1720,
+     980
+    ],
+    [
+     1600,
+     1150
+    ],
+    [
+     1480,
+     1350
+    ],
+    [
+     1560,
+     1560
+    ],
+    [
+     1800,
+     1650
+    ],
+    [
+     2050,
+     1560
+    ],
+    [
+     2280,
+     1400
+    ]
+   ]
+  },
+  {
+   "name": "Jalan Tembusan",
+   "kind": "street",
+   "why": "Tempeh kampung to the southern parks; residents' night detour",
+   "pts": [
+    [
+     1480,
+     1350
+    ],
+    [
+     1200,
+     1400
+    ],
+    [
+     900,
+     1420
+    ],
+    [
+     600,
+     1460
+    ],
+    [
+     440,
+     1500
+    ],
+    [
+     260,
+     1550
+    ]
+   ]
+  },
+  {
+   "name": "Jalan Tembus Sawah",
+   "kind": "street",
+   "why": "Main climb to the rice plain; homes on both sides",
+   "pts": [
+    [
+     1450,
+     820
+    ],
+    [
+     1470,
+     600
+    ],
+    [
+     1500,
+     360
+    ]
+   ]
+  },
+  {
+   "name": "Jalan Njero",
+   "kind": "street",
+   "why": "Inner road from the tempeh kampung to the five-arm junction, parallel to the jam",
+   "pts": [
+    [
+     2700,
+     2400
+    ],
+    [
+     2520,
+     2150
+    ],
+    [
+     2380,
+     1850
+    ],
+    [
+     2050,
+     1560
+    ]
+   ]
+  },
+  {
+   "name": "Jalan Raya Kota Besar",
+   "kind": "main",
+   "why": "Lower gate over the river to the big city; south-east exit",
+   "pts": [
+    [
+     3950,
+     2720
+    ],
+    [
+     4250,
+     2850
+    ],
+    [
+     4420,
+     2915
+    ],
+    [
+     4600,
+     2980
+    ],
+    [
+     5000,
+     3050
+    ]
+   ]
+  },
+  {
+   "name": "Jalan Lingkar Ngisor",
+   "kind": "main",
+   "why": "The road everybody from the port city takes to the lower gate; trucks, warehouses, weighbridge, bus restaurant. Never cut this one",
+   "pts": [
+    [
+     3950,
+     2720
+    ],
+    [
+     4170,
+     2420
+    ],
+    [
+     4300,
+     2100
+    ],
+    [
+     4420,
+     1700
+    ],
+    [
+     4480,
+     1300
+    ],
+    [
+     4560,
+     900
+    ],
+    [
+     4600,
+     500
+    ],
+    [
+     4500,
+     40
+    ]
+   ]
+  },
+  {
+   "name": "Jalan Kedungsari",
+   "kind": "street",
+   "why": "Five-arm junction and police headquarters to the lower gate through the rental-room quarter",
+   "pts": [
+    [
+     2700,
+     2400
+    ],
+    [
+     2950,
+     2600
+    ],
+    [
+     3250,
+     2850
+    ],
+    [
+     3500,
+     3000
+    ],
+    [
+     3750,
+     2950
+    ],
+    [
+     3950,
+     2720
+    ]
+   ]
+  },
+  {
+   "name": "Jalan Kidul Deso",
+   "kind": "street",
+   "why": "Serves the old southern village with its field and cemetery",
+   "pts": [
+    [
+     2700,
+     2400
+    ],
+    [
+     2640,
+     2640
+    ],
+    [
+     2720,
+     2920
+    ],
+    [
+     2980,
+     3080
+    ],
+    [
+     3250,
+     2850
+    ]
+   ]
+  },
+  {
+   "name": "Jalan Grand Lereng",
+   "kind": "street",
+   "why": "Serves the new estate, joins main road and Kedungsari",
+   "pts": [
+    [
+     4250,
+     2850
+    ],
+    [
+     4300,
+     3100
+    ],
+    [
+     4200,
+     3400
+    ],
+    [
+     3900,
+     3500
+    ],
+    [
+     3600,
+     3400
+    ],
+    [
+     3500,
+     3000
+    ]
+   ]
+  },
+  {
+   "name": "Jalan Wates",
+   "kind": "farm",
+   "why": "Unmapped field track to the southern border; orange growers and smugglers only. Build last or leave out",
+   "pts": [
+    [
+     3600,
+     3400
+    ],
+    [
+     3560,
+     3700
+    ],
+    [
+     3750,
+     3950
+    ],
+    [
+     4050,
+     4150
+    ],
+    [
+     4400,
+     4300
+    ],
+    [
+     5000,
+     4420
+    ]
+   ]
+  },
+  {
+   "name": "Jalan Jembar Kidul",
+   "kind": "street",
+   "why": "Twin road to the parks, the clean village and back to the main climb: the southern bypass and the line of the new bus",
+   "pts": [
+    [
+     150,
+     770
+    ],
+    [
+     180,
+     950
+    ],
+    [
+     240,
+     1150
+    ],
+    [
+     200,
+     1350
+    ],
+    [
+     260,
+     1550
+    ],
+    [
+     360,
+     1750
+    ],
+    [
+     420,
+     1980
+    ],
+    [
+     560,
+     2200
+    ],
+    [
+     800,
+     2380
+    ],
+    [
+     1060,
+     2500
+    ],
+    [
+     1350,
+     2620
+    ],
+    [
+     1650,
+     2740
+    ],
+    [
+     1950,
+     2800
+    ],
+    [
+     2250,
+     2760
+    ],
+    [
+     2500,
+     2600
+    ],
+    [
+     2700,
+     2400
+    ],
+    [
+     2900,
+     2250
+    ],
+    [
+     3130,
+     2080
+    ]
+   ]
+  },
+  {
+   "name": "Jalan Lingkar Kidul",
+   "kind": "main",
+   "why": "Wide new ring road around the parks; rest stop, dirt track",
+   "pts": [
+    [
+     -200,
+     900
+    ],
+    [
+     -250,
+     1100
+    ],
+    [
+     -380,
+     1350
+    ],
+    [
+     -420,
+     1600
+    ],
+    [
+     -300,
+     1850
+    ],
+    [
+     -50,
+     2080
+    ],
+    [
+     250,
+     2230
+    ],
+    [
+     560,
+     2200
+    ]
+   ]
+  },
+  {
+   "name": "Jalan Parkir Wisata",
+   "kind": "street",
+   "why": "Night fair to the bus parks",
+   "pts": [
+    [
+     200,
+     1350
+    ],
+    [
+     420,
+     1320
+    ],
+    [
+     600,
+     1460
+    ]
+   ]
+  },
+  {
+   "name": "Jalan TPA",
+   "kind": "street",
+   "why": "Bypass to the dump",
+   "pts": [
+    [
+     1650,
+     2740
+    ],
+    [
+     1600,
+     2950
+    ],
+    [
+     1500,
+     3150
+    ],
+    [
+     1420,
+     3350
+    ]
+   ]
+  },
+  {
+   "name": "Jalan Resik",
+   "kind": "street",
+   "why": "Main street of the village beside the dump",
+   "pts": [
+    [
+     1350,
+     2620
+    ],
+    [
+     1300,
+     2850
+    ],
+    [
+     1500,
+     3150
+    ]
+   ]
+  },
+  {
+   "name": "Jalan Grojogan",
+   "kind": "farm",
+   "why": "Dump road to pine forest and waterfall; foresters",
+   "pts": [
+    [
+     1500,
+     3150
+    ],
+    [
+     1700,
+     3300
+    ],
+    [
+     1820,
+     3500
+    ],
+    [
+     1760,
+     3720
+    ]
+   ]
+  },
+  {
+   "name": "Jalan Suket",
+   "kind": "farm",
+   "why": "Grass and milk carriers: dairy hamlet to the southern ring",
+   "pts": [
+    [
+     -1320,
+     850
+    ],
+    [
+     -1100,
+     980
+    ],
+    [
+     -850,
+     1050
+    ],
+    [
+     -600,
+     1150
+    ],
+    [
+     -380,
+     1350
+    ]
+   ]
+  },
+  {
+   "name": "Jalan Puhan",
+   "kind": "hill",
+   "why": "Town to the dairy hamlet under the mountain",
+   "pts": [
+    [
+     -1080,
+     170
+    ],
+    [
+     -1120,
+     400
+    ],
+    [
+     -1230,
+     620
+    ],
+    [
+     -1320,
+     850
+    ],
+    [
+     -1450,
+     1050
+    ],
+    [
+     -1520,
+     1250
+    ],
+    [
+     -1660,
+     1420
+    ],
+    [
+     -1800,
+     1600
+    ]
+   ]
+  },
+  {
+   "name": "Jalur Caping",
+   "kind": "path",
+   "why": "Footpath to the summit",
+   "pts": [
+    [
+     -1800,
+     1600
+    ],
+    [
+     -1900,
+     1700
+    ],
+    [
+     -2050,
+     1880
+    ],
+    [
+     -2180,
+     2100
+    ],
+    [
+     -2350,
+     2250
+    ],
+    [
+     -2450,
+     2480
+    ],
+    [
+     -2650,
+     2650
+    ],
+    [
+     -2800,
+     2880
+    ],
+    [
+     -2980,
+     3050
+    ],
+    [
+     -3100,
+     3200
+    ]
+   ]
+  },
+  {
+   "name": "Jalan Mantol",
+   "kind": "main",
+   "why": "REDRAWN. The legal way west: left at the fork, climbs above the valley to the pass; stalls, trucks, buses; west exit",
+   "pts": [
+    [
+     -1400,
+     -60
+    ],
+    [
+     -1650,
+     -40
+    ],
+    [
+     -1900,
+     -110
+    ],
+    [
+     -2060,
+     -20
+    ],
+    [
+     -2240,
+     60
+    ],
+    [
+     -2420,
+     40
+    ],
+    [
+     -2560,
+     -50
+    ],
+    [
+     -2680,
+     -130
+    ],
+    [
+     -2780,
+     -40
+    ],
+    [
+     -2720,
+     120
+    ],
+    [
+     -2800,
+     260
+    ],
+    [
+     -2930,
+     210
+    ],
+    [
+     -2950,
+     40
+    ],
+    [
+     -2960,
+     -130
+    ],
+    [
+     -3060,
+     -240
+    ],
+    [
+     -3170,
+     -140
+    ],
+    [
+     -3160,
+     40
+    ],
+    [
+     -3260,
+     170
+    ],
+    [
+     -3390,
+     80
+    ],
+    [
+     -3390,
+     -110
+    ],
+    [
+     -3410,
+     -300
+    ],
+    [
+     -3530,
+     -420
+    ],
+    [
+     -3660,
+     -530
+    ],
+    [
+     -3750,
+     -700
+    ],
+    [
+     -4000,
+     -620
+    ],
+    [
+     -4300,
+     -560
+    ],
+    [
+     -4650,
+     -600
+    ],
+    [
+     -5000,
+     -560
+    ]
+   ]
+  },
+  {
+   "name": "Jalan Sumuk",
+   "kind": "street",
+   "why": "REDRAWN. Right at the fork into the warm valley: bath, market and villas",
+   "pts": [
+    [
+     -1900,
+     -110
+    ],
+    [
+     -2010,
+     -230
+    ],
+    [
+     -2140,
+     -360
+    ],
+    [
+     -2330,
+     -450
+    ],
+    [
+     -2510,
+     -430
+    ],
+    [
+     -2450,
+     -270
+    ]
+   ]
+  },
+  {
+   "name": "Jalan Pemandian",
+   "kind": "street",
+   "why": "REDRAWN. Closes the villa loop",
+   "pts": [
+    [
+     -2010,
+     -230
+    ],
+    [
+     -2220,
+     -200
+    ],
+    [
+     -2450,
+     -270
+    ]
+   ]
+  },
+  {
+   "name": "Trabasan",
+   "kind": "hill",
+   "why": "REDRAWN. Forbidden short cut from the end of the valley to the pass; once the foresters' path. Saves 1.4 km",
+   "pts": [
+    [
+     -2510,
+     -430
+    ],
+    [
+     -2640,
+     -520
+    ],
+    [
+     -2800,
+     -560
+    ],
+    [
+     -2960,
+     -640
+    ],
+    [
+     -3120,
+     -700
+    ],
+    [
+     -3270,
+     -790
+    ],
+    [
+     -3430,
+     -810
+    ],
+    [
+     -3590,
+     -850
+    ],
+    [
+     -3750,
+     -700
+    ]
+   ]
+  },
+  {
+   "name": "Jalan Kopen",
+   "kind": "farm",
+   "why": "REDRAWN. Western road to the dairy road; onion terraces, fish ponds, grass carriers",
+   "pts": [
+    [
+     -2060,
+     -20
+    ],
+    [
+     -1990,
+     200
+    ],
+    [
+     -1890,
+     400
+    ],
+    [
+     -1720,
+     540
+    ],
+    [
+     -1500,
+     600
+    ],
+    [
+     -1230,
+     620
+    ]
+   ]
+  },
+  {
+   "name": "Jalan Sledri",
+   "kind": "street",
+   "why": "Government quarter to the vegetable villages",
+   "pts": [
+    [
+     -960,
+     -136
+    ],
+    [
+     -980,
+     -300
+    ],
+    [
+     -1040,
+     -480
+    ],
+    [
+     -1120,
+     -700
+    ],
+    [
+     -1260,
+     -900
+    ],
+    [
+     -1480,
+     -1040
+    ]
+   ]
+  },
+  {
+   "name": "Jalan Selada",
+   "kind": "street",
+   "why": "Loop that serves the second vegetable village and the landing meadow",
+   "pts": [
+    [
+     -1260,
+     -900
+    ],
+    [
+     -1080,
+     -1010
+    ],
+    [
+     -1100,
+     -1230
+    ],
+    [
+     -1340,
+     -1260
+    ],
+    [
+     -1480,
+     -1040
+    ]
+   ]
+  },
+  {
+   "name": "Jalan Tembus Kulon",
+   "kind": "street",
+   "why": "Vegetable village to the western road; car detour when the papaya corner is shut",
+   "pts": [
+    [
+     -1480,
+     -1040
+    ],
+    [
+     -1560,
+     -800
+    ],
+    [
+     -1620,
+     -560
+    ],
+    [
+     -1660,
+     -320
+    ],
+    [
+     -1650,
+     -40
+    ]
+   ]
+  },
+  {
+   "name": "Jalan Ngalamun",
+   "kind": "hill",
+   "why": "Village to the look-out hill",
+   "pts": [
+    [
+     -1480,
+     -1040
+    ],
+    [
+     -1700,
+     -990
+    ],
+    [
+     -1900,
+     -1080
+    ],
+    [
+     -2080,
+     -980
+    ],
+    [
+     -2250,
+     -1100
+    ],
+    [
+     -2420,
+     -1010
+    ],
+    [
+     -2600,
+     -1130
+    ],
+    [
+     -2750,
+     -1150
+    ]
+   ]
+  },
+  {
+   "name": "Jalan Punggung",
+   "kind": "hill",
+   "why": "Ridge road for milk carriers and people being followed: look-out hill, dairy hamlet, river bridge, northern road",
+   "pts": [
+    [
+     -2420,
+     -1010
+    ],
+    [
+     -2480,
+     -1300
+    ],
+    [
+     -2400,
+     -1600
+    ],
+    [
+     -2200,
+     -1850
+    ],
+    [
+     -1900,
+     -2000
+    ],
+    [
+     -1600,
+     -2050
+    ],
+    [
+     -1300,
+     -2050
+    ],
+    [
+     -1000,
+     -2150
+    ],
+    [
+     -820,
+     -2120
+    ],
+    [
+     -600,
+     -2150
+    ],
+    [
+     -300,
+     -2080
+    ],
+    [
+     0,
+     -1950
+    ]
+   ]
+  },
+  {
+   "name": "Jalan Wetan Kali",
+   "kind": "street",
+   "why": "Eastern villages on one line, the dip, back door out of town to the port city; east exit",
+   "pts": [
+    [
+     130,
+     -640
+    ],
+    [
+     350,
+     -680
+    ],
+    [
+     620,
+     -700
+    ],
+    [
+     900,
+     -690
+    ],
+    [
+     1200,
+     -640
+    ],
+    [
+     1500,
+     -560
+    ],
+    [
+     1800,
+     -470
+    ],
+    [
+     2100,
+     -380
+    ],
+    [
+     2400,
+     -300
+    ],
+    [
+     2700,
+     -260
+    ],
+    [
+     3000,
+     -200
+    ],
+    [
+     3200,
+     -160
+    ],
+    [
+     3400,
+     -130
+    ],
+    [
+     3600,
+     -150
+    ],
+    [
+     3900,
+     -120
+    ],
+    [
+     4200,
+     -60
+    ],
+    [
+     4500,
+     40
+    ],
+    [
+     5000,
+     100
+    ]
+   ]
+  },
+  {
+   "name": "Jalan Stroberi",
+   "kind": "street",
+   "why": "Eastern road to the spring village; strawberry plots",
+   "pts": [
+    [
+     900,
+     -690
+    ],
+    [
+     940,
+     -860
+    ],
+    [
+     960,
+     -1180
+    ]
+   ]
+  },
+  {
+   "name": "Jalan Punden",
+   "kind": "street",
+   "why": "Hill villages with spring, great tree and oranges; second way to the old garden",
+   "pts": [
+    [
+     170,
+     -900
+    ],
+    [
+     420,
+     -960
+    ],
+    [
+     700,
+     -1050
+    ],
+    [
+     960,
+     -1180
+    ],
+    [
+     1180,
+     -1350
+    ],
+    [
+     1300,
+     -1560
+    ],
+    [
+     1250,
+     -1800
+    ],
+    [
+     1080,
+     -2000
+    ],
+    [
+     860,
+     -2180
+    ],
+    [
+     620,
+     -2320
+    ],
+    [
+     400,
+     -2460
+    ],
+    [
+     200,
+     -2580
+    ]
+   ]
+  },
+  {
+   "name": "Jalan Jagung",
+   "kind": "street",
+   "why": "Hill village to the eastern road through the corn villages",
+   "pts": [
+    [
+     1300,
+     -1560
+    ],
+    [
+     1600,
+     -1500
+    ],
+    [
+     1900,
+     -1350
+    ],
+    [
+     2200,
+     -1150
+    ],
+    [
+     2450,
+     -900
+    ],
+    [
+     2650,
+     -600
+    ],
+    [
+     2700,
+     -260
+    ]
+   ]
+  },
+  {
+   "name": "Jalan Empok",
+   "kind": "street",
+   "why": "Loop that serves the largest eastern village",
+   "pts": [
+    [
+     2100,
+     -380
+    ],
+    [
+     2140,
+     -600
+    ],
+    [
+     2350,
+     -720
+    ],
+    [
+     2650,
+     -600
+    ]
+   ]
+  },
+  {
+   "name": "Jalan Sawah Jembar",
+   "kind": "street",
+   "why": "Painted kampung through the rice plain to the main climb: quiet way out",
+   "pts": [
+    [
+     1300,
+     380
+    ],
+    [
+     1500,
+     360
+    ],
+    [
+     1750,
+     430
+    ],
+    [
+     2000,
+     560
+    ],
+    [
+     2250,
+     760
+    ],
+    [
+     2500,
+     980
+    ],
+    [
+     2700,
+     1250
+    ],
+    [
+     2850,
+     1520
+    ],
+    [
+     2850,
+     1850
+    ]
+   ]
+  },
+  {
+   "name": "Jalan Gentenan",
+   "kind": "street",
+   "why": "Only car link between rice plain and eastern road, over the one-lane bridge",
+   "pts": [
+    [
+     2250,
+     760
+    ],
+    [
+     2380,
+     600
+    ],
+    [
+     2440,
+     440
+    ],
+    [
+     2560,
+     250
+    ],
+    [
+     2650,
+     0
+    ],
+    [
+     2700,
+     -260
+    ]
+   ]
+  },
+  {
+   "name": "Jalan Brambang",
+   "kind": "farm",
+   "why": "Shallot fields to the main climb",
+   "pts": [
+    [
+     2000,
+     560
+    ],
+    [
+     1900,
+     800
+    ],
+    [
+     2000,
+     1180
+    ]
+   ]
+  },
+  {
+   "name": "Jalan Galengan",
+   "kind": "farm",
+   "why": "Lower fields and cane to the main road",
+   "pts": [
+    [
+     2700,
+     1250
+    ],
+    [
+     3000,
+     1300
+    ],
+    [
+     3200,
+     1550
+    ],
+    [
+     3350,
+     1850
+    ],
+    [
+     3400,
+     2300
+    ]
+   ]
+  },
+  {
+   "name": "Jalur Gumuk",
+   "kind": "path",
+   "why": "NEW. Footpath from the plain road to the top of the round hill, which had no access in the draft",
+   "pts": [
+    [
+     2700,
+     1250
+    ],
+    [
+     2655,
+     1290
+    ],
+    [
+     2610,
+     1310
+    ]
+   ]
+  },
+  {
+   "name": "Jalan Kembang",
+   "kind": "main",
+   "why": "Flower road: river bridge to the upper villages",
+   "pts": [
+    [
+     170,
+     -900
+    ],
+    [
+     240,
+     -1050
+    ],
+    [
+     250,
+     -1250
+    ],
+    [
+     190,
+     -1450
+    ],
+    [
+     110,
+     -1650
+    ],
+    [
+     60,
+     -1850
+    ],
+    [
+     0,
+     -1950
+    ]
+   ]
+  },
+  {
+   "name": "Jalan Winih",
+   "kind": "street",
+   "why": "Joins flower road and residents' road; seedling nurseries",
+   "pts": [
+    [
+     250,
+     -1250
+    ],
+    [
+     60,
+     -1270
+    ],
+    [
+     -130,
+     -1230
+    ],
+    [
+     -330,
+     -1250
+    ]
+   ]
+  },
+  {
+   "name": "Jalan Nduwur",
+   "kind": "main",
+   "why": "Clinic, old hall, old garden, new park and upper villages, in this order; 6.5 m wide",
+   "pts": [
+    [
+     0,
+     -1950
+    ],
+    [
+     60,
+     -2120
+    ],
+    [
+     180,
+     -2260
+    ],
+    [
+     120,
+     -2420
+    ],
+    [
+     200,
+     -2580
+    ],
+    [
+     120,
+     -2760
+    ],
+    [
+     -40,
+     -2900
+    ],
+    [
+     -160,
+     -3080
+    ],
+    [
+     -120,
+     -3280
+    ],
+    [
+     -260,
+     -3450
+    ],
+    [
+     -200,
+     -3650
+    ]
+   ]
+  },
+  {
+   "name": "Jalan Pucuk Adem",
+   "kind": "main",
+   "why": "Highest village, pass and northern exit",
+   "pts": [
+    [
+     -200,
+     -3650
+    ],
+    [
+     -60,
+     -3800
+    ],
+    [
+     60,
+     -3960
+    ],
+    [
+     20,
+     -4120
+    ],
+    [
+     160,
+     -4280
+    ],
+    [
+     300,
+     -4450
+    ],
+    [
+     420,
+     -4620
+    ],
+    [
+     560,
+     -4800
+    ],
+    [
+     620,
+     -5000
+    ]
+   ]
+  },
+  {
+   "name": "Jalan Kebun Kina",
+   "kind": "street",
+   "why": "Loop through orchards and the former quinine estate",
+   "pts": [
+    [
+     120,
+     -2760
+    ],
+    [
+     380,
+     -2820
+    ],
+    [
+     620,
+     -2950
+    ],
+    [
+     700,
+     -3180
+    ],
+    [
+     520,
+     -3380
+    ],
+    [
+     200,
+     -3480
+    ],
+    [
+     -260,
+     -3450
+    ]
+   ]
+  },
+  {
+   "name": "Jalan Negeri Turu",
+   "kind": "street",
+   "why": "Serves the sleep park and the homes around it",
+   "pts": [
+    [
+     -40,
+     -2900
+    ],
+    [
+     -280,
+     -2820
+    ],
+    [
+     -470,
+     -2900
+    ],
+    [
+     -420,
+     -3060
+    ],
+    [
+     -160,
+     -3080
+    ]
+   ]
+  },
+  {
+   "name": "Jalan Pinus",
+   "kind": "farm",
+   "why": "Foresters' track to the whispering falls",
+   "pts": [
+    [
+     -120,
+     -3280
+    ],
+    [
+     -400,
+     -3240
+    ],
+    [
+     -650,
+     -3260
+    ],
+    [
+     -900,
+     -3330
+    ],
+    [
+     -1150,
+     -3380
+    ],
+    [
+     -1350,
+     -3420
+    ],
+    [
+     -1520,
+     -3480
+    ]
+   ]
+  },
+  {
+   "name": "Jalan Kentang",
+   "kind": "farm",
+   "why": "Potato fields west of the highest village",
+   "pts": [
+    [
+     -200,
+     -3650
+    ],
+    [
+     -450,
+     -3760
+    ],
+    [
+     -650,
+     -3950
+    ],
+    [
+     -560,
+     -4180
+    ],
+    [
+     -300,
+     -4300
+    ],
+    [
+     20,
+     -4120
+    ]
+   ]
+  },
+  {
+   "name": "Jalan Wortel",
+   "kind": "farm",
+   "why": "Carrot fields east of the highest village",
+   "pts": [
+    [
+     60,
+     -3960
+    ],
+    [
+     350,
+     -3980
+    ],
+    [
+     620,
+     -3900
+    ],
+    [
+     900,
+     -3950
+    ],
+    [
+     1060,
+     -4130
+    ],
+    [
+     960,
+     -4350
+    ],
+    [
+     700,
+     -4440
+    ],
+    [
+     300,
+     -4450
+    ]
+   ]
+  },
+  {
+   "name": "Jalan Tuk",
+   "kind": "path",
+   "why": "Footpath to the source of the river",
+   "pts": [
+    [
+     -560,
+     -4180
+    ],
+    [
+     -740,
+     -4250
+    ],
+    [
+     -860,
+     -4280
+    ]
+   ]
+  },
+  {
+   "name": "Jalan Banyu Umeb",
+   "kind": "street",
+   "why": "Pass to the hot pools",
+   "pts": [
+    [
+     420,
+     -4620
+    ],
+    [
+     600,
+     -4600
+    ],
+    [
+     760,
+     -4640
+    ]
+   ]
+  },
+  {
+   "name": "Undakan Satus",
+   "kind": "lane",
+   "why": "Stairs with scooter ramp between the two river streets. Starts at Jalan Bromocorah, straight on from Gang Sudi Mampir (user: these three alleys go to Bromocorah)",
+   "pts": [
+    [
+     -62,
+     -210
+    ],
+    [
+     -61,
+     -222
+    ],
+    [
+     -57,
+     -290
+    ],
+    [
+     -70,
+     -385
+    ],
+    [
+     -64,
+     -440
+    ],
+    [
+     -60,
+     -510
+    ]
+   ]
+  },
+  {
+   "name": "Gang Kancil",
+   "kind": "lane",
+   "why": "River kampung west, 1.5 m clear. Starts at Jalan Bromocorah and crosses Jalan Desa Lereng",
+   "pts": [
+    [
+     -150,
+     -210
+    ],
+    [
+     -153,
+     -300
+    ],
+    [
+     -150,
+     -398
+    ],
+    [
+     -160,
+     -440
+    ],
+    [
+     -140,
+     -480
+    ],
+    [
+     -150,
+     -515
+    ]
+   ]
+  },
+  {
+   "name": "Gang Welut",
+   "kind": "lane",
+   "why": "River kampung middle, five bends. Starts at Jalan Bromocorah and crosses Jalan Desa Lereng",
+   "pts": [
+    [
+     15,
+     -210
+    ],
+    [
+     19,
+     -300
+    ],
+    [
+     15,
+     -396
+    ],
+    [
+     30,
+     -430
+    ],
+    [
+     0,
+     -470
+    ],
+    [
+     10,
+     -506
+    ]
+   ]
+  },
+  {
+   "name": "Gang Jemuran",
+   "kind": "lane",
+   "why": "Kebun Timur to the river street, homes both sides",
+   "pts": [
+    [
+     225,
+     -200
+    ],
+    [
+     250,
+     -280
+    ],
+    [
+     230,
+     -370
+    ],
+    [
+     260,
+     -450
+    ]
+   ]
+  },
+  {
+   "name": "Gang Doro",
+   "kind": "lane",
+   "why": "Caping to the river street through Kampung Juwet",
+   "pts": [
+    [
+     420,
+     -34
+    ],
+    [
+     410,
+     -150
+    ],
+    [
+     440,
+     -290
+    ],
+    [
+     420,
+     -430
+    ]
+   ]
+  },
+  {
+   "name": "Gang Rambut",
+   "kind": "lane",
+   "why": "East-west link through Kampung Juwet, narrowest alley of the town",
+   "pts": [
+    [
+     250,
+     -110
+    ],
+    [
+     330,
+     -130
+    ],
+    [
+     410,
+     -150
+    ],
+    [
+     500,
+     -180
+    ],
+    [
+     580,
+     -200
+    ]
+   ]
+  },
+  {
+   "name": "Gang Cemoro",
+   "kind": "lane",
+   "why": "Cempluk to Raya Barat beside the hotel wall",
+   "pts": [
+    [
+     -380,
+     -310
+    ],
+    [
+     -390,
+     -190
+    ],
+    [
+     -380,
+     -72
+    ]
+   ]
+  },
+  {
+   "name": "Gang Fotokopi",
+   "kind": "lane",
+   "why": "Copy shops and stamps between both main roads",
+   "pts": [
+    [
+     -600,
+     -84
+    ],
+    [
+     -620,
+     40
+    ],
+    [
+     -610,
+     150
+    ]
+   ]
+  },
+  {
+   "name": "Gang Bel",
+   "kind": "lane",
+   "why": "Government office to Raya Selatan; homes of junior staff",
+   "pts": [
+    [
+     -760,
+     -120
+    ],
+    [
+     -770,
+     20
+    ],
+    [
+     -820,
+     190
+    ]
+   ]
+  },
+  {
+   "name": "Gang Jamu",
+   "kind": "lane",
+   "why": "Village market to Raya Barat; herbal-drink families",
+   "pts": [
+    [
+     -975,
+     0
+    ],
+    [
+     -1080,
+     20
+    ],
+    [
+     -1170,
+     -20
+    ],
+    [
+     -1180,
+     -112
+    ]
+   ]
+  },
+  {
+   "name": "Gang Mlipir",
+   "kind": "lane",
+   "why": "South bypass of the papaya corner",
+   "pts": [
+    [
+     -1180,
+     -112
+    ],
+    [
+     -1250,
+     -30
+    ],
+    [
+     -1250,
+     60
+    ]
+   ]
+  },
+  {
+   "name": "Gang Nylempit",
+   "kind": "lane",
+   "why": "North bypass of the papaya corner to the western road",
+   "pts": [
+    [
+     -1180,
+     -112
+    ],
+    [
+     -1240,
+     -210
+    ],
+    [
+     -1400,
+     -230
+    ],
+    [
+     -1530,
+     -170
+    ],
+    [
+     -1650,
+     -40
+    ]
+   ]
+  },
+  {
+   "name": "Gang Pasar",
+   "kind": "lane",
+   "why": "Biola to the rear yard of the market",
+   "pts": [
+    [
+     700,
+     130
+    ],
+    [
+     690,
+     210
+    ],
+    [
+     712,
+     290
+    ],
+    [
+     700,
+     390
+    ]
+   ]
+  },
+  {
+   "name": "Gang Lori",
+   "kind": "lane",
+   "why": "Biola to Caping, porters and hand carts",
+   "pts": [
+    [
+     830,
+     160
+    ],
+    [
+     780,
+     60
+    ],
+    [
+     700,
+     -70
+    ]
+   ]
+  },
+  {
+   "name": "Gang Ndelik",
+   "kind": "lane",
+   "why": "Behind the terminal wall",
+   "pts": [
+    [
+     960,
+     -10
+    ],
+    [
+     1030,
+     30
+    ],
+    [
+     1070,
+     110
+    ]
+   ]
+  },
+  {
+   "name": "Gang Protol",
+   "kind": "lane",
+   "why": "Terminal to Jalan Sawo past the workshops",
+   "pts": [
+    [
+     1070,
+     110
+    ],
+    [
+     1160,
+     130
+    ],
+    [
+     1250,
+     110
+    ]
+   ]
+  },
+  {
+   "name": "Gang Werno",
+   "kind": "lane",
+   "why": "Painted kampung, yellow alley",
+   "pts": [
+    [
+     1230,
+     240
+    ],
+    [
+     1170,
+     330
+    ],
+    [
+     1180,
+     430
+    ],
+    [
+     1270,
+     520
+    ]
+   ]
+  },
+  {
+   "name": "Gang Werno Loro",
+   "kind": "lane",
+   "why": "Painted kampung, blue alley, back to the terminal",
+   "pts": [
+    [
+     1050,
+     320
+    ],
+    [
+     1110,
+     400
+    ],
+    [
+     1180,
+     430
+    ]
+   ]
+  },
+  {
+   "name": "Gang Tribun",
+   "kind": "lane",
+   "why": "Around the stadium; homes on its south side",
+   "pts": [
+    [
+     700,
+     690
+    ],
+    [
+     690,
+     820
+    ],
+    [
+     600,
+     930
+    ],
+    [
+     440,
+     920
+    ],
+    [
+     330,
+     720
+    ]
+   ]
+  },
+  {
+   "name": "Gang Embun",
+   "kind": "lane",
+   "why": "Stadium kampung down to the park road",
+   "pts": [
+    [
+     440,
+     920
+    ],
+    [
+     430,
+     1060
+    ],
+    [
+     240,
+     1150
+    ]
+   ]
+  },
+  {
+   "name": "Gang Rebusan",
+   "kind": "lane",
+   "why": "Boiling kitchens across the tempeh loop",
+   "pts": [
+    [
+     1480,
+     1350
+    ],
+    [
+     1640,
+     1380
+    ],
+    [
+     1700,
+     1500
+    ],
+    [
+     1800,
+     1650
+    ]
+   ]
+  },
+  {
+   "name": "Gang Ragi",
+   "kind": "lane",
+   "why": "Tempeh homes, north part",
+   "pts": [
+    [
+     1600,
+     1150
+    ],
+    [
+     1720,
+     1230
+    ],
+    [
+     1640,
+     1380
+    ]
+   ]
+  },
+  {
+   "name": "Gang Kulit Ari",
+   "kind": "lane",
+   "why": "Tempeh homes to the main climb",
+   "pts": [
+    [
+     1720,
+     1230
+    ],
+    [
+     1880,
+     1260
+    ],
+    [
+     2000,
+     1180
+    ]
+   ]
+  },
+  {
+   "name": "Gang Kos",
+   "kind": "lane",
+   "why": "Rental rooms from the main climb to Kedungsari",
+   "pts": [
+    [
+     3400,
+     2300
+    ],
+    [
+     3350,
+     2480
+    ],
+    [
+     3320,
+     2700
+    ],
+    [
+     3250,
+     2850
+    ]
+   ]
+  },
+  {
+   "name": "Gang Sewan",
+   "kind": "lane",
+   "why": "Rental rooms, east branch",
+   "pts": [
+    [
+     3320,
+     2700
+    ],
+    [
+     3560,
+     2760
+    ],
+    [
+     3750,
+     2950
+    ]
+   ]
+  }
+ ],
+ "rules": [
+  "OWNER TEST, USER DECISION, BINDING, COMES BEFORE EVERY OTHER RULE HERE: nothing is scattered. Every house is thought through in detail as if we owned it and lived there. Read docs/peta-besar/ATURAN-RUMAH.md before placing any plot or house.",
+  "OBJECT RULE, USER DECISION, BINDING: every fence, wall, planter, bench and pole that is placed has a height taken from what is drawn. What looks passable is passable: up to 0.45 m stepped over, up to 1.15 m vaulted, up to 2.1 m climbed. Never an invisible wall, never a place that can be entered but not left. Read docs/peta-besar/ATURAN-BENDA.md; a district is not finished until all checks there pass.",
+  "STATUS. This is the draft after a critical check. I am not a real local; what I call wrong is backed by a map, a local text or a measurement, and marked where it is only my view. No project file was changed. All points were run through a script outside the project.",
+  "WHAT WAS WRONG IN THE ORDER. (1) West: the warm valley and the forbidden road lay on the left of the western road; on the open map the real ones lie on the right, and the cliff road bends left above them. Redrawn. (2) North: the old village hall now comes before the old garden, and the noodle stall stands across from the garden gate. Source for both: https://www.openstreetmap.org",
+  "WHAT NOBODY WOULD DO. Risk his brakes to save 500 m: the short cut now saves 1.4 km (2.13 against 3.53). Take the ridge road to get north: it is 5.4 km against 1.9, so it is for milk and escapes. Sit with a view of a hill's back: the night stalls moved to the open north side of the twin road.",
+  "WHAT EVERYBODY WOULD HAVE ASKED FOR. Added: clinics in the north and south-east, police headquarters, police box at the mall, heroes' cemetery as a corner, church, vihara and temple, village cemeteries, more fuel points (the draft had one), minimarket forecourt, cheap coffee, the new bus, loudspeaker barn, one big ticket park, used-scooter row.",
+  "MAINLY FOR VISITORS: Negeri Turu, Jagad Antri, Pasar Malam Ora Prei, Kembang Sakdalan, Tujuh Toko Asli, the bath, Bukit Ngalamun. Keep them, but give each a residents' door: a job, a staff gate, a complaint or a way round. Local people know these places as work and as traffic.",
+  "TOO MANY JOKES. 243 named small places became 215: about 45 dropped, about 20 added. Two gags side by side turn a street into a park, and rasa-kota.md forbids cutting the ordinary stretch of road between interesting places. First build: at most eight per district. The rest comes from the kit of small scenes.",
+  "FIXED BY MEASURING. About 60 small places stood in the middle of a road; they now stand at the edge, except those meant to be on it (bridge wall, stairs, crossing, gate, barrier, flood dip, edge lines). The night market stood inside the market building. The round hill had no path. Hall, evidence yard and rest stop had no usable front.",
+  "NAMES CHANGED BECAUSE THEY ARE REAL. Kampung Rambutan (Jakarta bus terminal: https://www.redbus.id/en/bus-terminal/jakarta/terminal-kampung-rambutan) is now Kampung Juwet. Banyuanget (bath in Pacitan) is Sumuk. Kresek (1948 monument near Madiun: https://www.metrotvnews.com/read/NQACYjVq-onthisday-18-september-77-tahun-lalu-pemberontakan-pki-madiun) is Kricik. From general knowledge, not looked up: Kembangan (Jakarta district) is Kenikir, Pasar Kembang (Yogyakarta) is Kembang Sakdalan, Jalan Blimbing is Jalan Sawo, Bank Resik is Tabungan Rongsok.",
+  "NAMES CHECKED WITHOUT A HIT: Negeri Turu, Taman Patungan, Tugu Jempol, Limo Dalan, Mal Lumayan, Hotel Sirep, Grand Lereng, Graha Paripurna, Bukit Ngalamun, Gunung Kemul, Gumuk Endhog, Stadion Embun, Sledren, Puhan, Sumuk, Kricik, Kenikir, Juwet, Jagad Antri, Kopi Loteng, Sukoresik. A web search is a weak test. Check again before release.",
+  "NUMBERS. Dense town 4.9 km2, villages, fields and villas about 15.3 km2 (draft 18.0), so the target is met. Roads 107.6 km including the present ones: main 26.6, street 49.9, hill 8.1, alley 8.7, farm track 11.9, footpath 2.5. Every road joins another except four exits, one field track and ends with a purpose (viewpoint, summit, falls, source, hot pools, dump, look-out, round hill). No road crosses another without a shared point.",
+  "PRESENT TOWN. All 13 roads and 8 sites in layout.ts stay. The OUTER roads in world.ts are replaced; their starting points are kept, so old and new meet exactly.",
+  "TERRAIN, DO THIS FIRST. The present height formula in layout.ts makes the apple hill endless towards east and west. With it the market would lie at +6 and the thumb at +23, while the plan needs -18 and -16. The hill has to fade out between x 250 and 450 in the east and between x -300 and -450 in the west before step 1 is built.",
+  "RIVER Kali Kricik, line for the terrain: (-860,-4280) (-960,-3900) (-900,-3330) (-780,-2700) (-820,-2120) (-640,-1550) (-540,-1100) (-430,-780) (-240,-640) (112,-560) (420,-505) (745,-530) (1250,-400) (1700,-180) (2100,130) (2440,440) (2900,850) (3300,1250) (3700,1700) (4000,2150) (4170,2420) (4420,2915) (4650,3500) (5000,3900). It must fall all the way: about +300 at the source, +86 below the ridge bridge, -8 at Semringah, -76 at Gentenan, -178 at the gate. Side stream of the dip: (3500,-1400) (3400,-130) (3450,500) (3300,1250).",
+  "BRIDGES, eight, each a choice in a chase: Pinus (farm), Punggung, Raya Utara, Raya Semringah, Jembatan Goyang (scooters only), Gentenan (one lane), Lingkar Ngisor, Kota Besar.",
+  "HEIGHTS in metres against the square, proposal: papaya corner +32, thumb -16, market -18, southern shelf +45, lower gate -170, southern bypass at the main climb -126, eastern dip -78, Semringah bridge deck -2, flower road start +22, junction at z -1950 +95, western fork +60, warm valley +52, top of Trabasan +262, western pass +228, look-out hill +230, dairy hamlet +225, highest village +265 to +315, northern pass +365, Puncak Caping +1100.",
+  "SLOPES. Main roads up to 10 percent, village roads up to 13, Jalan Puhan 18 at the end, Trabasan 17 on average with short parts of 25. Jalan Nduwur had a 16 percent piece at the top; spread the climb: +155 at the old garden, +172, +188, +207, +225, +245, +265 at the following points. Real texts that speak of 45 to 60 degrees are exaggerated and not used.",
+  "COMPASS WITHOUT A MAP. Gunung Caping means south-west, Gunung Kemul means north-east, down means the big city, up means cold. This keeps the directions of the painted ring in terrain.json.",
+  "TALL SIGHTS, one per direction: thumb east, envelope roof west, spinning mushroom south, breathing cat north, great tree north-east, white letters north-west, milk tower south-west, half gate far south-east. Nothing else within 400 m of each may be taller. A sight should be at least 1/60 of the distance high to be readable; test this in the game.",
+  "NIGHT. Four phone masts of 45 m blink: west once, north twice, east three times, south four times. Suggested places: (-1330,-150), (-150,-1700), (2300,-680), (1250,2580).",
+  "TWO NAMES. Every junction has an official name on the sign and a spoken name. People, missions and directions use only the spoken one. Real corners are named after a bank, a cemetery, a crematorium or a mall that changed its name long ago.",
+  "ORDER OF WORK IN EACH DISTRICT: terrain and river, main roads, side roads, alleys, plots, houses, small things. A house may only stand on a plot, a plot only on a road or alley.",
+  "ROAD KINDS. main 8 to 14 m, street 4.5 to 6.5 m, hill 4.5 to 5 m, lane 1.5 to 2.6 m clear. New kinds: farm 2.5 m concrete track with passing places every 120 m, path 1 to 1.5 m on foot. layout.ts needs these two added.",
+  "ALLEYS IN DENSE DISTRICTS. The named alleys are the spines. From each spine a side alley every 25 to 35 m, 1.5 to 2 m clear, joined to the next alley or street. No blind end without a visible reason. Every fourth meeting point widens to 4 m: turning place, well, badminton line or night post.",
+  "PLOTS. Kampung 5 to 7 m wide and 8 to 12 m deep, walls touching. Shops 4 to 6 m wide. Village house with yard 12 x 18 m. Villa 15 x 25 m. Every door faces its street or alley.",
+  "NO EMPTY LAND. Allowed uses: house, yard, garden, field, pond, cemetery with bamboo, pitch, car park, building site with fence and board, plot for sale with fence, protected river edge, timber forest. Each leftover piece gets one of these before the district counts as done.",
+  "EVERY VILLAGE HAS THE SAME SIX THINGS WITH OTHER FACES: spring or tank, cemetery at the end of a lane, one very large tree, field, hall, night post. Plus one stall open early and one open late. Cemeteries are family places, never horror.",
+  "THINNING OUT. Outside each dense edge: houses along the road, then nurseries or workshops, then fields with farm tracks, then forest. In the west the town is cut off by the cliff instead.",
+  "RHYTHM. In town half of all road points lie within 76 m of a named place, the longest gap is 258 m. Outside half lie within 107 m, nine in ten within 244 m; longer gaps only on ridge, forest and field tracks. In town fill in every 60 to 80 m from a kit of about 24 small ordinary scenes: mirror, water tank, birdcage row, broken lamp, wall painting, parked cart. No scene twice within 400 m. If a stretch feels long, shorten the road before adding things.",
+  "CHASE CHOICES, measured: square to lower gate 5.0 km by the main climb, 6.8 by the south, 7.9 by the east. Hanging bridge 0.46 against 1.49. Stairs 0.13 against 0.43. Papaya corner alley 0.6 against 2.3. Trabasan 2.13 against 3.53. Every district needs at least one such pair.",
+  "WHO CHASES. Centre: police on foot. River kampung: neighbours and the drum. Market: porters. Estates: guards. Villages: people with torches who stop at their hamlet border. Highest fields: potato guards. Ring road and lower gate: police cars. Forest: nobody, but cold and fog.",
+  "WHERE YOU WAKE UP. Fainted: nearest of hospital in the centre, Puskesmas Kenikir, Puskesmas Dele. Arrested: small matter at the post by the roundabout, serious matter at Kantor Ngisor, far from home and without your vehicle.",
+  "ALLEY GATES. Some alleys close at sunset after a theft. In the neighbouring city residents agreed on this: https://jatimtimes.com/baca/225312/20201003/184200/privacy . In the game: steal three times in one alley and its gate closes for a week.",
+  "WEEK. Monday assembly at the office. Friday the counters are open and the offices behind them half empty. Saturday and Sunday the flower road, the main climb, the park road and the upper road stand still from 09.00 to 17.00 and residents use the back roads or stay at home. Sunday morning Jejer is free of cars. Proposal: run the five Javanese market days beside the week; they decide when a grave or spring is busy.",
+  "DAY. 02.00 vegetables and tempeh come in, 04.00 fried bread and flowers, 05.00 first bus, 07.00 market yard cleared, 12.00 civil servants eat, 15.00 stalls set up, 17.00 cliff stalls, 19.20 last bus, 22.00 night bakso, market tables and noodle stall open while the north goes dark.",
+  "YEAR, small set: carnival with loudspeaker trucks in July and August, bull-mask procession in early August, people cleaning graves before the fasting month, first cold clear nights in the dry season. The clear dry nights are the coldest, not the rain. The satire of the loudspeakers aims at fees and quarrels, not at the villagers who dance.",
+  "GOVERNMENT AND FIRE POST. Civil servants have their own timetable, a canteen street, a rear parking. The satire is aimed at the building and the procedure, not at the clerk. The fire crew gets small jobs only, as in arah-game.md. Of 30 hydrants ten work. Quickest ways out: Jalan Beringin north to Raya Barat, south to Raya Selatan.",
+  "COLD AND FOOD. Strength falls faster above +200 m, at night and in wet clothes. Goal: a warm place never further than about 800 m by road; the northern pass and the ridge do not reach this yet and need one stall each.",
+  "QUIET PLACES: mosques, churches, temples, vihara, klenteng, all cemeteries, Punden Wit Gede, Petirtaan Telu, Umbul Wening, Tuk Kricik, Watu Meneng. No fighting, no loot, no damage, no luck, no ghosts. People lower their voice. Their caretakers are ordinary neighbours.",
+  "CARE. The real grave on the steep road, the flood of 2021 and the bus accident of 2025 are not used. Watu Pamit is our own object. Bull-mask groups are shown at work and in the procession; trance is never a joke or a power. The lane with a bad reputation is not copied. Children and pupils take no part in crime mechanics; near schools vehicles brake by themselves.",
+  "EDGE OF THE WORLD. Four road exits and one field track. Traffic drives on into fog; the player turns round at a visible reason: missing motorway, landslide with police and a queue (west, see the last rule), line that ends, open barrier. Proposal for the text: 'Kamu belum pamit.'",
+  "LOADING. Squares of 250 x 250 m. Near: everything. Up to 1 km: house blocks and roads. Beyond: terrain, forest colour, tall sights and mast lights. Performance targets of todo.md stay valid.",
+  "BUILD ORDER, corrected: the draft left out Jejer and Sledren and put the way back from the climb four steps too late. Connection of each step was tested; 4 and 5 were tested together. 0: terrain, main roads and trees only, ride it. 1: river kampung, market, terminal, Kampung Juwet (10.3 km). 2: government quarter, fire post, first 100 m of Jalan Sledri, first 250 m of Jalan Mantol (7.5 km). 3: Jejer and Jalan Kidul Gunung, which closes the ring round the old town (3.9 km).",
+  "BUILD ORDER, second half. 4: climb down to (2850,1850), tempeh kampung and rice plain together, so there is a loop. 5: lower gate, police headquarters, estate (4 and 5 together 18.9 km). 6: flower road, hill villages, upper slope (10.8). 7: parks, southern ring, Sukoresik (10.5). 8: west with valley, both mountain roads, Sledren, look-out, dairy hamlet (16.4). 9: east with dip, one-lane bridge, Lingkar Ngisor (12.7). 10: highest village, ridge, summit path, Jalan Wates (13.1).",
+  "OPEN ENDS WHILE BUILDING. Each unfinished road end gets a reason that people believe: after step 1 the northern bridge ('jembatan diperbaiki'), Raya Utara and the climb at the thumb; after step 2 the papaya corner itself; after step 5 the roads north of the flower gate; after step 6 landslide baskets above the last orchard. The barrier stands at a junction where a car can turn.",
+  "TEST PER DISTRICT: ride in without any text on screen and say where you are; find the way back by looking up; lose one chase by knowing a short cut; find one thing that makes a local laugh; find no house you cannot reach by scooter; ride one ordinary stretch and not be bored.",
+  "APPLE HILL, decided 24 Dec 2026 after the user said an orchard in the middle of town is odd. The large orchards belong in the north (Nduwur and the slopes above Kenikir), none inside the southern ring. The present hill south of Jalan Biola (x -200 to 180, z 142 to 420) becomes a dense hill kampung, Kampung Kebun Apel: people built on the old orchard, only the name is left. Jalan Kebun Apel keeps its line, its name and the viewpoint at (-20, 400). Alleys follow the contour lines and are joined by stairs, houses stand on stone feet, the lower part along Biola is shops and workshops, the top has a few coffee stalls with a view and a small cemetery. One old farmer still keeps a plot with a few apple trees and refuses to sell.",
+  "WEST END OF JALAN MANTOL, decided by the user 24 Dec 2026. The map ends here with a LANDSLIDE at about (-4720, -596): earth, rocks and fallen pines across the whole road from the cut slope down into the ravine, so high and steep that it is plain to see nobody gets over, half of the road broken away behind it. In front of it a police barrier with officers, cones and a tired traffic lamp at Pos Wates Kulon. ALWAYS a traffic jam: a queue only in the lane going west, from the barrier back to about x -4300, 15 to 25 vehicles (trucks, buses, cars, vegetable pick-ups; keep the budget), engines off, drivers out smoking, sellers of coffee, boiled corn and rain capes walking along it; now and then one gives up and turns round and another joins at the end. The lane going east stays free, scooters can always pass between the queue and the edge, and there is a turning place for a car before the barrier, so a chase never traps the player. The officers count as witnesses and join a chase. Satire: a board 'SEGERA DITANGANI' with the date painted over many times. Nobody is hurt or buried. The pass, Trabasan and Warung Kabut Kulon stay reachable. The road can be opened later by the story.",
+  "FOUR ENDS, FOUR REASONS. The user (24 Dec 2026) wants every end of the map closed in its own way, by what really happens on the road it is modelled on. West: landslide, see the rule before. North: the user's own idea, see below. South-east and east: proposed by Claude, the user raised no objection and only changed the north. SOUTH-EAST (Jalan Raya Kota Besar; model: Pendem junction, where the flows of two cities meet): holiday jam, police run both lanes one way INTO town, bumper to bumper, everybody wants in and nobody gets out; behind it the pit of the motorway that never came. EAST (Jalan Wetan Kali; model: the Giripurno road with the Jurang Susuh dip): a truck that did not make the climb lies across the narrow bridge at the border with its load of water gallons all over the road; two governments argue on whose side it lies. The same thing happens as a random event at Jurang Mak Tratap (3400, -130), where the wedge team earns its money. NORTH (Jalan Pucuk Adem; model: the forest road Cangar to Pacet; idea of the user: a bit mystical, so that it is strange): in thick fog A CAR HAS CRASHED INTO A UFO. A family car sits with its nose in a flying saucer that lies tilted across the whole road, one edge dug into the cut slope, the other hanging over the ravine; about 14 m wide, 5 m high, smooth and steep, so nobody gets past or over it. Our own shape, no copy from a film. Nothing announces it: the road gets quieter, no more vehicles, birds and radio go silent, the round map trembles, then a glow in the fog; first seen from about 60 m. By day it is absurd: police tape, a parking man has put a ticket on the saucer, the car's owner fills in an insurance form and asks what to write under 'other party', an official says it is an unregistered ride of a theme park, a woman sells roasted potatoes to the onlookers. At night nobody is there, the lamps of the saucer pulse slowly and lamps and engines nearby flicker. Never explained, nobody in town believes you, no marker on the big map (it only says 'jalan diperbaiki'). Nobody is hurt. Scooters with smoking brakes stay a normal sight on the climb before it. No landslide there, the west has it. Never use the real accidents with dead people.",
+  "BANK CORNER HIGH, NORTH LOW, corrected by the user 24 Dec 2026 and confirmed by the open height data in data/raw (real corner 896 m, square 887 m, 400 m down the northern road 870 m, 700 m down 862 m). The town in layout.ts now has the junction of Gajah Madang and Ahad Pagi at +10, the square at +1, Ahad Pagi at (-222,-210) at +1 and Jalan Semringah at (92,-210) at -5. This overrules rules 15 and 17 where they differ: north of the town everything keeps falling to the river and never climbs before it. Deck of the Raya Utara bridge about -8 with the river at -14, deck of the Semringah bridge about -12 with the river at -18, start of the flower road (170,-900) about +14 so that the climb behind the bridge stays under 10 percent.",
+  "ONE-WAY ROUND, corrected by the user 24 Dec 2026 and confirmed by the open road data: Gajah Madang west to the bank corner, up Jalan Berantas, right into Jalan Bromocorah, down Jalan Semringah back to the roundabout, all one way, on purpose shorter than the real one (about 870 m). It lies in src/layout.ts (br, bm, asn). Outside it Jalan Berantas is THE main road north, both ways, over the western bridge and on to the flower road at (170,-900); Jalan Raya Utara leaves it behind the bridge at (-236,-697); Jalan Raya Semringah is only a street. Jalan Desa Bukit is gone: Gang Mawas and Gang Sudi Mampir now come out on Jalan Bromocorah. Where rule 16 or 51 says Raya Utara bridge, that is the Berantas bridge.",
+  "SOUTH IS THE BIG CITY (user, 24 Dec 2026): no mountain in the south. From south to south-east the land is low and rolling, and behind it stands the outline of the big city: towers in haze by day, lit windows and red lamps by night (src/skyline.ts). The ridge that stood there is lowered by scripts/peta/selatan.py. Gunung Caping stays in the south-west.",
+  "UPS AND DOWNS FOLLOW THE REAL TOWN (user, 24 Dec 2026): heights may be made smaller, but a street that climbs in reality climbs here, in the same direction and the same order. Table in ELEVASI.md. The old town: POINTS in src/layout.ts.",
+  "ALLEYS AFTER RESEARCH (user, 24 Dec 2026): the pattern of the alleys comes from the real kampungs around the square, measured in GANG-BATU.md, not from a guess. The HUD (round map, big map, street signs) shows exactly the alleys that can be walked, with the same names.",
+  "JALAN BRANTAS HAS NO TREES along it, from the bank corner to the north (user, from memory)."
+ ],
+ "questions": [
+  "SIPUT and KURA KILAT, answer to the task: I found no Indonesian motorcycle-taxi, delivery or parcel company with either name. Checked on 24 December 2026: web searches and the Play Store search page for both names (https://play.google.com/store/search?q=siput&c=apps&hl=id&gl=ID shows only games and a wallpaper app). Small local firms may be missing from this.",
+  "One near name for KURA KILAT: Kura-Kura Bus is a real shuttle bus company in Bali, so transport but not parcels (https://kura2bus.com/about-us). The official trademark register (https://pdki-indonesia.dgip.go.id) could not be read with my tool. Before a public release a person should search both names there, for transport and for software. My advice: keep SIPUT; keep KURA KILAT for now, with BULUS KILAT as a spare (one search, no hit). Do you agree?",
+  "The wheel: should it turn, or stand still and lit until the story makes it turn? The real one has been idle since 2022, and at the end of April 2026 there was still no decision.",
+  "West: I moved the warm valley and the forbidden road to the right-hand side when you ride out of town, because the open map shows it so. Is that how you remember it?",
+  "Apples: the hill south of the square can stay. The real town also has a picking orchard on its south-west side, not only in the north (it grew apples on 10 hectares in 1990, by a student report). Does an apple hill this close to the square feel right to you?",
+  "From the middle of the square, which mountain is the big one for you? The steep near one is south-west, the broad far one north-east.",
+  "The road north goes down to a river bridge and then up. Do you remember such a dip just outside the centre?",
+  "Jalan Caping is named after the real mountain, while our own mountain is called Gunung Caping. Keep the street name, or call it Jalan Caping?",
+  "Did people say munggah and mudhun (up and down) when giving directions, or ngalor and ngidul?",
+  "Which corner names did your family use that are on no sign? I would replace our invented ones with that kind of name.",
+  "The night place of your youth: the stalls on the cliff road, the ones on the twin road, or a minimarket forecourt? The one you choose should be bigger.",
+  "Where should the player live: the river kampung, as proposed, or somewhere closer to where you grew up?",
+  "Which short cut would you never tell a visitor? It deserves a place in the plan.",
+  "Minibus colours: a local writer names orange for the north, green for the west, light purple for the big city. Does that match, and do you want our own colours instead?",
+  "May the papaya corner stay unfinished for the whole game? The real corner seems to be in use again: the police plan of 15 December 2026 counts on its traffic lights.",
+  "Is the tone right for Negeri Turu, Jagad Antri, Tugu Jempol, Gunung Resik and Simpang Kates? 'Puhan', 'Mak Tratap', 'Sirep', 'Sumuk' and 'Kenikir' should also be checked by someone who speaks Javanese at home.",
+  "About 45 small jokes from the draft were dropped to leave ordinary street between them. Is there one you miss?",
+  "Still weak: nearly all personal memories come from one local writer who lives in the north. For the south-east, the market women and people over 60 I found almost nothing. Could someone in your family look at the map for ten minutes?"
+ ]
+}

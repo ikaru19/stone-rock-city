@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Warga Steenberg</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#cfdfe6;font:600 14px/1.35 "Trebuchet MS",Verdana,sans-serif;color:#fffaf0}
+canvas{display:block;touch-action:none}#wait{position:fixed;inset:0;display:grid;place-content:center;background:#2d4a42;font-size:18px;z-index:3}.ready #wait{display:none}
+#bar{position:fixed;left:14px;right:14px;bottom:14px;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}#bar div{display:flex;flex-wrap:wrap;gap:6px}
+button{font:inherit;color:#fffaf0;background:#1f3a33e6;border:0;border-radius:6px;padding:8px 12px;cursor:pointer;touch-action:manipulation}button:hover{background:#2f5a4e}button[aria-pressed=true]{background:#a8482c}button:focus-visible{outline:2px solid #ffd27a;outline-offset:2px}
+#who{position:fixed;left:14px;top:12px;max-width:min(46ch,calc(100% - 28px));text-shadow:0 1px 3px #000a}#who b{display:block;font-size:22px;line-height:1.15}#who span{font-weight:500}
+#tags{position:fixed;inset:0;pointer-events:none;overflow:hidden}#tags i{position:absolute;left:0;top:0;font-style:normal;width:max-content;padding:3px 4px;border-radius:5px;background:#1f3a33d9;font-size:12.5px;text-align:center;line-height:1.1}#tags i.g{background:#a8482c;font-size:15px;max-width:96px;padding:5px 9px}body:not(.one) #opt,.ramai #look,.ramai #move{display:none}
+@media(max-width:1200px){#tags i.g{font-size:12.5px;padding:4px 7px;max-width:80px}}@media(max-width:640px){#bar{left:8px;right:8px;bottom:8px;gap:5px 10px}#bar div{gap:4px}button{padding:9px 10px;font-size:12.5px}#who b{font-size:18px}#tags i{padding:3px 3px}#tags i.g{font-size:11px;padding:3px 5px;max-width:66px}}@media(max-width:640px) and (max-height:720px){body:not(.one):not(.ramai) #who span{display:none}}
+</style></head><body>
+<div id="app"></div><div id="tags"></div><div id="who" role="status"></div>
+<div id="bar"><div id="pick" role="group" aria-label="Pilih orang"></div><div id="group" role="group" aria-label="Kelompok"></div><div id="look" role="group" aria-label="Pandangan"></div><div id="move" role="group" aria-label="Gerak"></div><div id="light" role="group" aria-label="Cahaya"></div><div id="opt" role="group" aria-label="Tampilan"></div></div>
+<div id="wait">Menjahit baju</div>
+<script type="module" src="/src/castlab.ts"></script></body></html>

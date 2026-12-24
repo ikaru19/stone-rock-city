@@ -1,0 +1,641 @@
+# district index | side | kind[:variant] [from-to in metres of that stretch] [key=value ...]     sides: L R B(oth) T(engah) X(across)
+batu 0 | R | baliho 18-26
+batu 0 | L | pohon:trembesi 12-44
+batu 1 | L | pohon:kaki-putih trotoar jarak=10
+batu 1 | R | pagar:biara 20-180
+batu 1 | R | pagar:kampus 195-330 warna=#e6d8b4
+batu 2 | T | median:pot
+batu 2 | L | lampu:antik trotoar jarak=26
+batu 3 | L | pohon:trembesi 10-300 jarak=16
+batu 3 | R | pkl-malam 110-190
+batu 3 | R | lapak-apel 215-250 nama="APEL SAK KERANJANG" sub="KERANJANGNYA KEMBALIKAN"
+batu 4 | R | bibit 14-46 nama="POJOK POT" sub="BELOK KANAN KALAU TIDAK BELI"
+batu 4 | R | baliho 50-58
+batu 5 | L | pagar:seng 60-115
+batu 6 | T | median:bunga
+batu 6 | B | pohon:peneduh trotoar jarak=11
+batu 6 | L | lapak-sayur 200-286 nama="TURUN DARI TRUK" sub="NAIK KE HARGA"
+batu 6 | R | halte:tomat 60-70
+batu 7 | L | pkl-malam 6-96 mulai=3
+batu 7 | R | pohon:trembesi jarak=16
+batu 7 | R | lapak-apel 120-176 mulai=2
+batu 8 | L | tembok:kali 4-205
+batu 8 | R | pagar:biara 20-180 tinggi=1.4
+batu 8 | R | pohon:trembesi 186-204
+batu 9 | T | median:taman
+batu 9 | L | umbul 4-84
+batu 10 | T | median:taman
+batu 10 | B | pohon:muda trotoar jarak=12
+batu 11 | T | median:taman
+batu 11 | B | pohon:peneduh trotoar jarak=11
+batu 12 | T | median:taman
+batu 12 | L | pohon:palem trotoar jarak=9 cat=tidak
+batu 12 | R | pkl-malam 104-198 nama="WARUNG LAMPU KOTA" sub="KOTANYA DI BAWAH, BAYARNYA DI ATAS"
+batu 12 | L | baliho 122-130
+batu 13 | T | median:taman
+batu 13 | L | pohon:trembesi trotoar jarak=14
+batu 13 | L | pkl-malam 14-150 mulai=5
+batu 14 | R | pagar:seng 8-150
+batu 14 | L | poster 10-60
+batu 15 | L | kabel jarak=26 lapis=8
+batu 16 | L | pohon:peneduh 0-100
+batu 16 | R | pagar:kampus 36-104 warna=#cfe0cf
+batu 17 | B | pohon:trembesi trotoar jarak=13
+batu 17 | R | pagar:barak 16-140
+batu 18 | L | pohon:palem 150-244 jarak=8 cat=tidak
+batu 18 | R | pohon:peneduh trotoar jarak=12
+batu 19 | L | kabel jarak=28
+batu 20 | L | kabel jarak=28 lapis=8
+batu 20 | X | spanduk 120-120
+batu 21 | L | tembok:kali 6-150 tinggi=2
+batu 21 | R | tembok:kali 6-154 tinggi=3.2
+batu 22 | B | rel:kuning-hitam 20-70
+# no trees at all along Jalan Brantas: the user says there never were any (FORMAT.md, 24 Des 16.05, nomor 4)
+batu 22 | R | pagar:kampus 74-130 warna=#c9dbe4
+batu 22 | L | papan-arah 4-14 lurus="KEMBANG" kiri="-" kanan="PANDAN"
+batu 23 | L | kios-bunga 4-690 landmark="Kembang Sakdalan"
+batu 23 | R | kios-bunga 4-320 mulai=4
+batu 23 | R | hotel 335-365 lebar=22 nama="Wisma Betah" sub="Sarapan sampai jam tujuh"
+batu 23 | R | kios-bunga 372-540 mulai=7
+batu 23 | R | bibit 548-690
+batu 23 | L | pohon:cemara trotoar jarak=9
+batu 23 | B | kerb:hitam trotoar
+batu 24 | L | kios-bunga 4-440 mulai=2
+batu 24 | R | pohon:cemara trotoar jarak=5
+batu 24 | R | bibit 30-190
+batu 24 | R | ladang:bunga 200-440 d=30
+batu 24 | L | kerb:hitam trotoar
+bumiaji 2 | R | kabel jarak=28
+bumiaji 2 | L | bibit 50-150
+bumiaji 2 | R | kios-bunga 110-190 mulai=5
+bumiaji 2 | R | umbul 226-290
+bumiaji 2 | L | halte:stroberi 300-312
+bumiaji 3 | L | pohon:palem trotoar jarak=14 cat=tidak
+bumiaji 3 | L | pohon:bugenvil 110-200
+bumiaji 3 | R | tembok:kali 190-430 tinggi=1.2
+bumiaji 4 | L | pkl-malam 8-72 mulai=1
+bumiaji 4 | R | tembok:kali 6-124
+bumiaji 5 | L | pohon:palem 24-140 jarak=7
+bumiaji 5 | L | pagar-tanaman 24-210 masuk=2.2
+bumiaji 5 | L | pohon:cemara 30-200 masuk=3.4 jarak=6
+bumiaji 5 | L | kerb:hitam trotoar
+bumiaji 5 | R | lapak-jagung 40-140
+bumiaji 6 | L | pagar-tanaman 4-130
+bumiaji 6 | L | pos-polisi 236-250
+bumiaji 6 | R | kabel 250-500 lapis=7
+bumiaji 7 | L | rel:hitam-putih 8-214
+bumiaji 7 | R | pohon:trembesi 104-130
+bumiaji 7 | L | pohon:cemara 150-250 masuk=1.2 jarak=7
+bumiaji 7 | R | halte:jeruk 180-192
+bumiaji 8 | L | tembok:kali 30-280 tinggi=1.1
+bumiaji 8 | L | ladang:apel 30-280 masuk=1 d=32
+bumiaji 8 | R | pkl-malam 90-150 mulai=6
+bumiaji 8 | R | pohon:cemara 160-420 jarak=13
+bumiaji 9 | R | lapak-apel 40-236 nama="KANTONG KUNING" sub="ISINYA APEL, JANGAN KHAWATIR" landmark="Lapak Kantong Kuning"
+bumiaji 9 | L | rel:patok 30-150
+bumiaji 9 | R | umbul 240-262
+bumiaji 10 | R | papan-arah 40-50 lurus="PALING PUCUK" kiri="TAMAN LAWAS" kanan="-"
+bumiaji 11 | L | vila 70-90 lebar=13 nama="Vila Bebas Kabut" sub="Kabutnya yang bebas"
+bumiaji 11 | L | vila 110-130 lebar=13
+bumiaji 11 | L | rel:kuning-hitam 300-430
+bumiaji 11 | R | pagar:kampus 60-150 warna=#f2dc8c
+bumiaji 11 | R | bibit 480-650
+bumiaji 11 | L | pohon:cemara 500-860 jarak=9
+bumiaji 11 | R | halte:apel 700-712
+bumiaji 12 | R | lapak-sayur 210-424 landmark="Juragan Kol" nama="JURAGAN KOL" sub="BUKAN KOL YANG DITELEPON"
+bumiaji 12 | R | bibit 440-530
+bumiaji 12 | L | pohon:gelang 190-604 jarak=8
+bumiaji 12 | L | ladang:sayur 200-600 masuk=2 d=40
+bumiaji 13 | R | pohon:gelang jarak=8 landmark="Lorong Seragam"
+bumiaji 13 | L | tembok:lumut 4-150
+bumiaji 13 | L | pohon:bugenvil 170-300 jarak=8
+bumiaji 14 | L | kabel jarak=28
+bumiaji 14 | R | ladang:sayur 120-210 d=40
+bumiaji 14 | L | lapak-sayur 370-425 mulai=2
+bumiaji 14 | R | poster 440-520
+bumiaji 15 | L | lapak-jagung 8-100 jarak=12
+bumiaji 15 | R | tembok:kali 150-390
+bumiaji 15 | L | rel:hitam-putih 280-600
+bumiaji 15 | L | pohon:payung 430-446
+bumiaji 15 | R | pohon:palem 560-650 cat=tidak
+bumiaji 16 | L | rel:patok 30-550
+bumiaji 16 | R | ladang:apel 10-560 d=36
+bumiaji 17 | L | pagar:seng 50-500
+bumiaji 17 | L | rel:kuning-hitam 510-760
+bumiaji 17 | L | pagar-tanaman:liar 770-1200
+bumiaji 17 | R | tembok:lumut 100-420
+bumiaji 17 | R | pohon:bambu 20-900 jarak=9 masuk=1.4
+bumiaji 17 | R | tikungan 560-580 nama="KLAKSON" sub="YANG DARI ATAS SUDAH TELANJUR"
+bumiaji 17 | L | tikungan 1010-1030 arah=kiri nama="TIKUNG" sub="SEKALI LAGI, KATANYA TERAKHIR"
+bumiaji 18 | B | pohon:gelang jarak=10
+bumiaji 18 | R | tembok:kali 6-560
+bumiaji 19 | B | pohon:gelang jarak=9
+bumiaji 19 | L | pagar-tanaman 20-900 masuk=1.6
+bumiaji 19 | L | ladang:sayur 20-1780 masuk=2.8 d=40
+bumiaji 19 | R | ladang:apel 20-1780 masuk=2 d=40
+bumiaji 20 | L | rel:hitam-putih 4-276
+bumiaji 20 | R | ladang:apel 4-130 d=36
+bumiaji 20 | R | ladang:sayur 136-276 d=40
+bumiaji 21 | L | warung-lembah 130-200 mulai=1
+bumiaji 21 | R | pkl-malam 60-130 mulai=4 lampu=tidak
+bumiaji 21 | R | pohon:gelang 140-260 jarak=10
+bumiaji 21 | L | rel:hitam-putih 206-300
+bumiaji 22 | L | pagar:seng 40-210
+bumiaji 22 | L | lampu:lengkung trotoar jarak=27
+bumiaji 22 | R | tembok:hitam 90-720 tinggi=1.7
+bumiaji 22 | R | lapak-sayur 760-860 mulai=1
+bumiaji 23 | L | lampu:lengkung trotoar jarak=27
+bumiaji 23 | L | selokan:got 80-900
+bumiaji 23 | R | ladang:sayur 480-960 d=45
+bumiaji 23 | B | pohon:pakis 60-460 jarak=11
+bumiaji 23 | R | halte:labu 990-1002
+bumiaji 24 | R | pagar:bambu 30-310
+bumiaji 24 | L | pohon:pinus 220-446 jarak=6
+bumiaji 24 | R | lampu:lengkung trotoar jarak=27
+bumiaji 25 | L | tembok:lumut tinggi=1.5
+bumiaji 25 | L | pohon:pinus masuk=2 jarak=6
+bumiaji 25 | R | warung-lembah 30-430 tutup=ya landmark="Warung Tutup Sak Deret"
+bumiaji 25 | R | pohon:trembesi 40-520 masuk=6.5 jarak=17
+bumiaji 26 | L | ladang:sayur 10-730 d=45
+bumiaji 26 | R | ladang:sayur 280-730 d=45
+bumiaji 26 | R | pohon:pinus 40-700 jarak=40
+bumiaji 27 | L | ladang:sayur 10-640 d=45
+bumiaji 27 | R | rel:patok 30-630
+bumiaji 27 | R | pohon:pinus 60-640 masuk=1.2 jarak=14
+bumiaji 28 | L | lapak-jagung 90-220 jarak=11
+bumiaji 28 | L | pohon:pinus 240-790 jarak=6 masuk=1
+bumiaji 28 | R | pagar:kawat 90-520
+bumiaji 28 | R | pkl-malam 560-650 mulai=2
+bumiaji 29 | L | pohon:pinus jarak=5 masuk=.8
+bumiaji 29 | R | pohon:palem 34-90 cat=tidak
+bumiaji 29 | R | rel:hitam-putih 150-540
+bumiaji 30 | L | pohon:pinus jarak=5 masuk=.8
+bumiaji 30 | R | rel:hitam-putih
+bumiaji 31 | L | tembok:kali 30-300 tinggi=1.1
+bumiaji 31 | R | rel:patok 280-620
+bumiaji 31 | R | pohon:bambu 60-700 jarak=16 masuk=1
+bumiaji 32 | L | tembok:kali 20-300 tinggi=1
+bumiaji 32 | R | pagar:kampus 30-190 warna=#b8d8b4 kaki=#2f7a5a
+bumiaji 32 | R | pohon:trembesi 200-490 jarak=18
+bumiaji 33 | R | pohon:peneduh jarak=10
+bumiaji 33 | R | pagar-tanaman 50-390 masuk=1.6
+bumiaji 33 | R | ladang:sayur 50-390 masuk=2.8 d=40
+bumiaji 33 | L | oleh-oleh 50-90 lebar=26 nama="Pusat Kripik" sub="Apel nangka salak dan udara"
+bumiaji 33 | L | oleh-oleh 110-150 lebar=26 nama="Oleh-Oleh Terakhir" sub="Setelah ini ada lagi"
+bumiaji 33 | L | kios-bunga 540-630 mulai=6
+bumiaji 34 | L | bibit 14-100 mulai=1
+bumiaji 34 | R | rel:hitam-putih 50-410
+bumiaji 34 | B | pohon:peneduh 60-410 jarak=11
+bumiaji 36 | L | tembok:kali 20-420
+bumiaji 36 | R | ladang:jagung 160-420 d=30
+bumiaji 36 | R | pohon:pisang 440-820 jarak=9
+bumiaji 37 | L | kabel jarak=28
+bumiaji 37 | R | halte:nanas 240-252
+bumiaji 37 | L | poster 420-500
+bumiaji 38 | L | lapak-jagung 30-130 jarak=12
+bumiaji 38 | L | rel:hitam-putih 160-710
+bumiaji 38 | R | tembok:kali 30-310
+bumiaji 38 | R | rel:hitam-putih 330-710
+bumiaji 38 | R | pohon:bambu 480-700 masuk=1.2
+bumiaji 38 | R | tikungan 312-328 nama="PELAN" sub="JEMBATANNYA TIDAK KE MANA-MANA"
+bumiaji 39 | L | baliho 200-210 nama="RUANG IKLAN INI KOSONG" sub="SEJAK LEBARAN YANG LALU" dasar=#ffffff huruf=#c4161c
+bumiaji 39 | L | pohon:bambu 20-190 masuk=1
+bumiaji 39 | L | tembok:kali 220-460
+bumiaji 39 | R | rel:hitam-putih 10-470
+bumiaji 40 | L | bibit 30-310 mulai=3
+bumiaji 40 | R | bibit 50-420
+bumiaji 40 | L | pagar-tanaman 330-420
+bumiaji 41 | L | ladang:bunga 6-430 d=40
+bumiaji 41 | R | pagar:bambu 60-260
+bumiaji 42 | L | ladang:bunga 30-580 d=40
+bumiaji 42 | R | pohon:pisang 40-300 jarak=10
+bumiaji 42 | R | pohon:bambu 320-580 masuk=.8
+bumiaji 43 | L | tembok:kali 10-420
+bumiaji 43 | R | ladang:apel 10-560 d=30
+bumiaji 44 | L | tembok:lumut 40-700 tinggi=1.3
+bumiaji 44 | L | pohon:pinus 40-1160 masuk=1.8 jarak=7
+bumiaji 44 | R | pohon:bambu 200-900 jarak=14
+bumiaji 44 | R | rel:patok 100-1100
+bumiaji 45 | L | tembok:semen 90-400 tinggi=2.2
+bumiaji 45 | L | pohon:cemara 90-600 masuk=1 jarak=4.5
+bumiaji 45 | R | ladang:sayur 40-620 d=45
+bumiaji 46 | L | tembok:hitam 110-268 tinggi=3.4 landmark="Watu Ngadeg"
+bumiaji 46 | R | pohon:cemara trotoar jarak=4.5
+bumiaji 46 | B | kerb:biru trotoar
+batu 27 | B | pohon:kaki-putih trotoar jarak=10
+batu 27 | B | kerb:hitam trotoar
+batu 27 | L | pagar:biara 110-262 tinggi=1.7
+batu 27 | L | pkl-malam 300-384
+batu 28 | B | pohon:kaki-putih trotoar jarak=10
+batu 28 | L | pagar:biara 20-290
+batu 28 | B | kerb:hitam trotoar
+batu 29 | B | pohon:kaki-putih trotoar jarak=10
+batu 29 | L | pohon:araukaria 66-84 masuk=1 landmark="Cemara Peng-pengan"
+batu 29 | R | rel:kuning-hitam 18-40
+batu 29 | R | pagar:biara 60-158 tinggi=1.5
+batu 30 | T | median:merah
+batu 30 | B | pohon:muda trotoar jarak=9
+batu 30 | R | umbul 150-286
+batu 30 | B | lampu:apel trotoar jarak=30
+batu 31 | T | median:merah
+batu 31 | L | pagar-tanaman 14-206 tinggi=1.3
+batu 31 | B | pohon:trembesi trotoar jarak=15
+batu 31 | R | umbul 30-150 jarak=4
+batu 32 | T | median:kuning
+batu 32 | L | tembok:kali 4-112 tinggi=2
+batu 33 | L | tembok:kali 4-384 tinggi=3
+batu 33 | L | pohon:kaki-putih trotoar jarak=8 besar=.62
+batu 34 | L | selokan:sawah 14-292
+batu 34 | L | ladang:sawah 14-292 masuk=1.5 d=45
+batu 34 | R | pohon:peneduh trotoar jarak=18
+batu 35 | R | pohon:cemara 4-92 jarak=5
+batu 35 | L | pohon:trembesi 120-138 besar=1.25
+batu 35 | R | calo-vila 96-250 jarak=20
+batu 35 | L | baliho 160-168
+batu 36 | L | tembok:kali 196-464
+batu 36 | B | pohon:kaki-putih jarak=12
+batu 36 | R | rel:hitam-putih 330-466
+batu 37 | L | tembok:hitam 16-470
+batu 37 | L | pohon:pinus 30-470 masuk=4 jarak=8
+batu 37 | R | rel:hitam-putih 10-476
+batu 37 | R | pohon:kaki-putih 30-470 masuk=1 jarak=13 miring=.13
+batu 37 | R | tikungan 250-268 nama="GIGI SATU" sub="KOPLING SUDAH DIPERINGATKAN" landmark="Tanjakan Kopling"
+batu 38 | L | tembok:kali 6-764
+batu 38 | L | pohon:pinus 10-764 masuk=4 jarak=8
+batu 38 | R | rel:hitam-putih 4-56
+batu 38 | R | warung-lembah 60-566 landmark="Mantol Loro"
+batu 38 | R | rel:hitam-putih 570-764
+batu 38 | R | lapak-jagung 580-700 masuk=.8 jarak=14
+batu 39 | L | tembok:kali 6-330
+batu 39 | L | pohon:pinus 340-900 jarak=6 masuk=1
+batu 39 | R | rel:hitam-putih 6-196
+batu 39 | R | lapak-jagung 200-280 jarak=12
+batu 39 | R | warung-lembah 410-470 mulai=6
+batu 39 | R | rel:hitam-putih 474-904
+batu 39 | R | pohon:pinus 480-904 masuk=1.2 jarak=7
+batu 39 | R | tikungan 640-658 nama="TIKUNGAN LAGI" sub="YANG TADI PEMANASAN"
+batu 40 | L | kabel jarak=26
+batu 40 | X | spanduk 210-210 lapis=3
+batu 40 | R | halte:apel-ijo 240-252
+batu 41 | R | pagar:barak 236-352
+batu 41 | B | pohon:peneduh 170-366 trotoar jarak=11
+batu 41 | L | poster 90-146
+batu 42 | L | kabel lapis=8
+batu 43 | R | kabel jarak=26
+batu 44 | R | hotel 130-160 lebar=24 nama="Hotel Puncak Sepi" sub="Sepinya kalau hari biasa"
+batu 44 | R | hotel 172-196 lebar=18 nama="Grand Menengah" sub="Bintangnya masih diurus"
+batu 45 | R | tembok:kali 8-424
+batu 45 | R | pohon:trembesi trotoar jarak=15
+batu 45 | B | kerb:biru trotoar
+batu 45 | L | lampu:antik trotoar jarak=24
+batu 46 | T | median:taman
+batu 46 | B | kerb:biru trotoar
+batu 46 | L | pohon:muda trotoar jarak=10
+batu 46 | R | pohon:palem trotoar jarak=9
+batu 46 | L | halte:semangka 180-192
+batu 47 | R | papan-arah 36-46 lurus="BALAI DESA" kiri="LEMBAH" kanan="LINGKAR"
+batu 47 | L | rel:hitam-putih 230-440
+batu 48 | L | kabel jarak=28
+batu 48 | X | spanduk 135-135
+batu 49 | R | pohon:trembesi jarak=15 landmark="Lorong Trembesi"
+batu 49 | R | pagar-tanaman:liar 10-380 masuk=2.6
+batu 49 | L | pkl-malam 250-376 mulai=7
+batu 49 | L | lampu:antik 6-240 jarak=16
+batu 50 | L | ladang:sayur 6-190 d=40
+batu 50 | L | pohon:bambu 200-320 masuk=.8
+batu 50 | R | tembok:semen 470-650
+batu 50 | L | pohon:peneduh 330-690 jarak=16
+batu 51 | L | pagar:biara 14-336
+batu 51 | B | pohon:trembesi trotoar jarak=12
+batu 51 | R | tembok:hitam 36-206 tinggi=1.8
+batu 52 | R | pagar:biara 20-216 tinggi=1.7
+batu 52 | B | pohon:peneduh trotoar jarak=15
+batu 53 | L | kabel jarak=26
+batu 54 | L | pagar:bambu 20-296
+batu 54 | L | pohon:bambu 50-210 masuk=1.4
+batu 54 | R | tembok:hitam 14-290 tinggi=2.4
+batu 55 | L | ladang:sayur 24-200 d=36
+batu 56 | L | kerb:hitam trotoar
+batu 56 | L | pagar-tanaman 8-292 masuk=3.2
+batu 56 | L | pohon:peneduh 8-292 jarak=11
+batu 56 | L | calo-vila 40-230 jarak=24
+batu 56 | R | vila 20-40 lebar=13 nama="Vila Murah" sub="Murahnya hari Selasa"
+batu 56 | R | vila 44-64 lebar=13 nama="Vila Keluarga" sub="Buktinya dibawa"
+batu 56 | R | vila 90-110 lebar=13 nama="Vila Air Panas" sub="Panasnya direbus"
+batu 56 | R | vila 140-160 lebar=13
+batu 57 | L | vila 30-50 lebar=13
+batu 57 | L | vila 56-76 lebar=13 nama="Vila Teras Dua" sub="Yang satu lagi dicor"
+batu 57 | L | hotel 120-150 lebar=18 nama="Hotel Melati Jaya" sub="Air panas jam tertentu"
+batu 57 | R | vila 40-60 lebar=13
+batu 57 | R | vila 96-116 lebar=13
+batu 57 | L | pohon:palem 170-330 cat=tidak
+batu 57 | R | pohon:cemara 130-260 jarak=6
+batu 57 | L | calo-vila 340-420 jarak=22
+batu 58 | L | ladang:sayur 460-880 d=30
+batu 58 | L | kabel 0-440 jarak=28
+batu 59 | R | pohon:bambu 60-700 jarak=15
+batu 59 | R | rel:patok 700-1300
+batu 59 | L | ladang:sayur 300-800 d=34
+batu 59 | B | pohon:pinus 1300-1660 jarak=7
+batu 60 | B | pohon:trembesi trotoar jarak=14
+batu 60 | R | pagar:kampus 10-280 warna=#d8d2c4
+batu 60 | L | lapak-jagung 60-160 jarak=14
+batu 61 | L | pohon:cemara 4-500 jarak=4.5
+batu 61 | R | tembok:hitam 30-430 tinggi=3.2
+batu 61 | R | ladang:apel 560-860 d=36
+batu 61 | L | pohon:trembesi 520-870 jarak=18
+batu 62 | L | ladang:apel 30-600 d=40
+batu 62 | L | ladang:apel 660-1180 d=40
+batu 62 | R | pagar-tanaman 500-900
+batu 63 | R | pkl-malam 396-470 mulai=8
+batu 63 | L | kabel
+batu 64 | L | pagar:kampus 30-330 warna=#cfcadf kaki=#6a4a9a
+batu 64 | L | pohon:payung 20-340 trotoar jarak=10
+batu 64 | R | pohon:palem 100-500 jarak=9 cat=tidak
+batu 65 | L | ladang:sawah 160-700 d=30
+batu 65 | L | rel:patok 760-1200
+batu 65 | L | pohon:bambu 1200-1700 jarak=14
+batu 65 | R | kabel jarak=28
+batu 66 | T | median:rumput
+batu 66 | R | selokan:got
+batu 66 | R | tembok:semen 60-700 masuk=1.2
+batu 66 | L | pohon:pinus jarak=11
+batu 66 | L | rel:hitam-putih 100-860
+batu 67 | T | median:rumput 0-1800
+batu 67 | L | lapak-jagung 260-560 jarak=26
+batu 67 | R | pohon:pinus jarak=8 masuk=1
+batu 67 | L | pohon:pinus 700-1900 jarak=14 masuk=1
+junrejo 0 | B | pohon:kaki-putih trotoar jarak=9 miring=.12 landmark="Lorong Wit"
+junrejo 0 | R | pohon:cemara 120-126
+junrejo 1 | B | pohon:kaki-putih trotoar jarak=9 miring=.13 besar=1.1
+junrejo 1 | R | pagar:kampus 4-340
+junrejo 1 | L | tembok:semen 120-250 tinggi=1.9
+junrejo 2 | B | pohon:kaki-putih trotoar jarak=10 miring=.1
+junrejo 2 | L | ladang:apel 30-380 d=36
+junrejo 2 | R | tikungan 4-24 arah=kiri nama="TIKUNGAN" sub="SETIRNYA DIPAKAI"
+junrejo 3 | R | pagar:kawat 10-90
+junrejo 3 | L | pagar:seng 60-130
+junrejo 4 | L | baliho 50-58 lebar=9 tinggi=4.4
+junrejo 4 | L | tembok:kali 190-300 tinggi=1
+junrejo 4 | R | kabel jarak=30
+junrejo 4 | L | halte:jagung 420-432
+junrejo 5 | B | kabel jarak=30 lapis=8
+junrejo 5 | L | pohon:trembesi jarak=75
+junrejo 5 | L | pagar:kampus 90-230 warna=#f4f1e6 kaki=#c9c3b4
+junrejo 5 | R | lapak-apel 300-360 nama="COBA DULU BU" sub="YANG DICOBA TERUS YANG DITAGIH"
+junrejo 5 | R | poster 420-500
+junrejo 6 | B | pohon:kaki-putih trotoar jarak=11
+junrejo 6 | R | umbul 120-210
+junrejo 7 | L | pohon:trembesi jarak=28 miring=.16
+junrejo 7 | R | kabel jarak=28
+junrejo 8 | R | pohon:bambu 56-96
+junrejo 8 | B | rel:kuning-hitam 66-86
+junrejo 9 | L | pohon:trembesi 20-240 jarak=42 miring=.14
+junrejo 10 | L | ladang:sayur 4-172 d=45
+junrejo 10 | L | selokan:sawah 4-172
+junrejo 10 | R | pohon:trembesi jarak=16
+junrejo 11 | R | pohon:peneduh trotoar jarak=8
+junrejo 11 | L | umbul 10-190
+junrejo 11 | L | lampu:antik trotoar jarak=20
+junrejo 12 | T | median:pot landmark="Median Cekak"
+junrejo 13 | B | pohon:kaki-putih trotoar jarak=11
+junrejo 13 | L | rel:kuning-hitam 140-294
+junrejo 14 | L | pohon:trembesi 146-164 besar=1.35 miring=.12
+junrejo 14 | R | kabel lapis=8 jarak=26
+junrejo 14 | X | spanduk 200-200 lapis=3
+junrejo 15 | R | kabel lapis=8 jarak=26
+junrejo 15 | R | lapak-apel 30-90 mulai=3 nama="KRIPIK BU SOPO" sub="KRENYES SAMPAI KASIR"
+junrejo 15 | L | pohon:peneduh jarak=15
+junrejo 16 | L | rel:kuning-hitam 4-226
+junrejo 16 | R | pohon:trembesi jarak=15
+junrejo 16 | R | lapak-jagung 190-250 jarak=14
+junrejo 16 | L | pohon:kaki-putih 230-350 trotoar
+junrejo 17 | R | pagar:barak 6-844
+junrejo 17 | R | pohon:trembesi trotoar jarak=15
+junrejo 17 | L | pagar-tanaman 40-300
+junrejo 17 | L | selokan:sawah 320-820
+junrejo 17 | L | ladang:sawah 320-820 masuk=1.5 d=45
+junrejo 18 | R | umbul 330-400
+junrejo 18 | L | kabel
+junrejo 19 | L | ladang:sawah 90-420 d=40
+junrejo 19 | R | ladang:sawah 230-520 d=40
+junrejo 19 | R | kabel jarak=30
+junrejo 20 | B | pohon:bambu jarak=11 masuk=1
+junrejo 20 | B | rel:hitam-putih 90-300
+junrejo 21 | R | pagar:kampus 10-336
+junrejo 22 | L | kabel jarak=28
+junrejo 22 | R | pohon:bambu 480-720
+junrejo 22 | L | pagar:seng 200-260
+junrejo 23 | R | poster 290-370
+junrejo 23 | X | spanduk 60-60
+junrejo 23 | L | pos-polisi 74-88
+junrejo 24 | R | pohon:peneduh jarak=9
+junrejo 24 | R | pagar:kawat 14-200 masuk=1.6
+junrejo 25 | L | ladang:jagung 260-720 d=40
+junrejo 25 | R | ladang:jagung 860-1330 d=40
+junrejo 25 | B | pohon:peneduh jarak=24
+junrejo 26 | R | tembok:kali 180-620 tinggi=1.6
+junrejo 26 | R | pohon:pinus 180-620 masuk=1.6 jarak=5
+junrejo 26 | L | ladang:sayur 80-560 d=40
+junrejo 27 | L | pagar-tanaman 100-420
+junrejo 27 | R | pohon:bambu 500-760 jarak=12
+junrejo 28 | R | pagar:kampus 130-270 warna=#f0c9a4
+junrejo 29 | L | ladang:jagung 30-640 d=40
+junrejo 29 | R | pohon:bambu 200-600 jarak=16
+junrejo 30 | L | pohon:pinus 20-560 jarak=6 masuk=.8
+junrejo 30 | R | ladang:jagung 180-520 d=36
+junrejo 31 | L | pagar:kampus 40-300
+junrejo 31 | R | pohon:bambu 100-420 jarak=13
+junrejo 32 | L | kabel jarak=28
+junrejo 33 | B | ladang:sawah 14-450 d=45
+junrejo 34 | L | ladang:sawah 10-1000 masuk=1.5 d=45
+junrejo 34 | L | selokan:sawah 10-1000
+junrejo 34 | R | ladang:sawah 10-1030 d=45
+junrejo 34 | R | pohon:kelapa 60-980 jarak=34
+junrejo 35 | L | pohon:bambu 10-590 jarak=10
+junrejo 35 | R | ladang:bawang 10-590 d=45
+junrejo 36 | L | ladang:bawang 10-560 d=45
+junrejo 36 | R | ladang:bawang 60-560 d=40
+junrejo 37 | L | ladang:bawang 10-1200 d=45
+junrejo 37 | R | selokan:sawah 10-1480
+junrejo 37 | R | ladang:bawang 10-1480 masuk=1.5 d=45
+junrejo 38 | R | rel:patok 20-280
+junrejo 38 | R | ladang:sawah 300-1300 d=40
+junrejo 38 | L | pohon:bambu 900-1600 jarak=15
+junrejo 39 | R | ladang:sawah 30-700 d=45
+junrejo 39 | L | pagar:kampus 440-600
+junrejo 40 | L | bibit 30-170 nama="ANGGREK MANJA" sub="JANGAN DISENTUH, DIA TAHU"
+junrejo 41 | L | kabel jarak=28
+junrejo 41 | R | pagar-tanaman 200-500
+junrejo 42 | L | ladang:sawah 14-430 d=40
+junrejo 42 | L | ladang:jagung 440-800 d=40
+junrejo 42 | R | pagar:kawat 190-250
+junrejo 42 | B | pohon:muda trotoar jarak=9
+# ---- roads and ends of roads the researched stretches do not cover: composed after the character of the neighbouring stretch; metres = real metres along that road of peta.json
+jalan payung | L | tembok:kali 2160-2900
+jalan payung | L | pohon:pinus 2160-3960 masuk=3.6 jarak=8
+jalan payung | L | tembok:lumut 2960-3900
+jalan payung | R | rel:hitam-putih 2165-2600
+jalan payung | R | warung-lembah 2620-2720 mulai=2 nama="ROTI BAKAR TERAKHIR" sub="HABIS INI HUTAN"
+jalan payung | R | rel:hitam-putih 2730-3500
+jalan payung | R | pohon:pinus 2740-3960 masuk=1.3 jarak=8
+jalan payung | R | rel:patok 3510-3960
+jalan payung | R | tikungan 3120-3140 nama="TERAKHIR" sub="KATANYA"
+jalan payung | L | baliho 3300-3310 nama="SELAMAT TINGGAL" sub="JANGAN LUPA BAYAR PARKIR" dasar=#1f8a3b huruf=#fff6da
+jalan pujon | B | pohon:pinus 0-1080 jarak=7 masuk=1
+jalan pujon | R | rel:hitam-putih 40-700
+jalan pujon | L | tembok:lumut 40-900
+jalan trunojoyo | R | pohon:kaki-putih 0-380 trotoar jarak=11 besar=.7
+jalan trunojoyo | R | kabel 0-380
+jalan tulungrejo | R | tembok:kali 600-720 tinggi=1.4
+jalan tulungrejo | R | pohon:bugenvil 730-880
+jalan suropati | B | pohon:peneduh 0-1333 trotoar jarak=14
+jalan suropati | L | kabel 0-600
+jalan suropati | R | pagar:biara 200-420 tinggi=1.6
+jalan suropati | R | poster 640-720
+jalan suropati | L | pkl-malam 700-790 mulai=2
+jalan suropati | L | pagar:kampus 860-1010 warna=#c9dbe4
+jalan suropati | R | kabel 800-1333
+jalan gani-bawah | L | kabel 0-250
+jalan sultan-agung | R | pkl-malam 730-860 mulai=6
+jalan jempol-kulon | L | umbul 10-80
+jalan agus-salim | L | pohon:peneduh 0-850 trotoar jarak=15
+jalan agus-salim | L | tembok:kali 560-740 tinggi=1.6
+jalan agus-salim | R | kabel 0-590
+jalan agus-salim | R | lapak-apel 760-800 mulai=4
+jalan agus-salim | X | spanduk 300-300
+jalan diponegoro | L | poster 60-130
+jalan imam-bonjol | L | kabel 0-614 lapis=8
+jalan imam-bonjol | R | pohon:peneduh 0-614 trotoar jarak=16
+jalan imam-bonjol | X | spanduk 180-180
+jalan pattimura-atas | B | pohon:peneduh 0-375 trotoar jarak=13
+jalan pattimura-atas | L | kabel 0-375
+jalan pattimura | L | kabel 240-590
+jalan dewi-sartika | L | kabel 0-185
+jalan dewi-sartika | L | pohon:trembesi 670-850 jarak=16
+jalan dewi-sartika | R | lapak-apel 80-120 mulai=1
+jalan soekarno | R | pohon:peneduh 720-890 trotoar jarak=12
+jalan kota-besar | B | pohon:kaki-putih 0-962 trotoar jarak=11
+jalan kota-besar | B | kabel 0-962 lapis=8
+jalan kota-besar | R | pagar:kampus 200-560
+jalan kota-besar | L | baliho 420-432 lebar=9 tinggi=4.4
+jalan kota-besar | L | umbul 80-240
+jalan hatta | L | pagar-tanaman 1150-1290
+jalan oro-oro-ombo | L | pohon:peneduh 860-1070 trotoar jarak=14
+jalan oro-oro-ombo | R | tembok:kali 930-1120 tinggi=1.8
+jalan oro-oro-ombo | R | pohon:bugenvil 1140-1370 jarak=9
+jalan oro-oro-ombo | R | pagar-tanaman 1980-2160
+jalan oro-oro-ombo | R | pohon:peneduh 1970-2400 jarak=17
+jalan hasanudin-kidul | B | pohon:peneduh 1530-2469 jarak=20
+jalan hasanudin-kidul | R | ladang:jagung 1560-1800 d=30
+jalan hasanudin-kidul | L | pagar:bambu 1790-1960
+jalan hasanudin-kidul | R | tembok:kali 1900-2060 tinggi=1
+jalan hasanudin-kidul | L | kabel 2183-2469
+jalan junrejo | L | pohon:peneduh 0-346 jarak=16
+jalan junrejo | L | kabel 0-346
+jalan junrejo | R | pohon:pisang 360-560 jarak=10
+jalan junrejo | R | pagar:bambu 580-760
+jalan junrejo | R | bibit 1090-1190 mulai=2
+jalan junrejo-kidul | L | kabel 45-848
+jalan junrejo-kidul | B | pohon:peneduh 60-1890 jarak=24
+jalan junrejo-kidul | R | selokan:got 740-950
+jalan junrejo-kidul | L | ladang:jagung 1200-1480 d=34
+jalan junrejo-kidul | R | ladang:sawah 1260-1700 d=40
+jalan junrejo-kidul | L | pagar:seng 1520-1620
+jalan junrejo-kidul | L | pohon:bambu 1650-1870 jarak=14
+jalan lingkar-kidul | L | pohon:pinus 900-1146 jarak=11
+jalan pandanrejo | L | tembok:kali 310-500 tinggi=1.3
+jalan pandanrejo | L | pohon:bugenvil 520-720 jarak=8
+jalan pandanrejo | L | lapak-jagung 1040-1120 jarak=13
+jalan pandanrejo | L | pagar:bambu 1130-1250
+jalan pandanrejo | R | pohon:bambu 2290-2450 jarak=12
+jalan giripurno | L | pagar:bambu 450-620
+jalan giripurno | L | pohon:kelapa 440-840 jarak=22
+jalan giripurno | L | kabel 440-840
+jalan giripurno | R | kabel 834-1084
+jalan giripurno | R | pohon:pisang 1180-1540 jarak=11
+jalan giripurno | L | tembok:kali 2720-3000 tinggi=1.6
+jalan giripurno | L | pohon:trembesi 3020-3440 jarak=20
+jalan giripurno | R | rel:hitam-putih 2740-3060
+jalan giripurno | R | ladang:jagung 3080-3440 d=30
+jalan giripurno | R | halte:jambu 2690-2702 nama="HALTE JAMBU" sub="BIJINYA JANGAN DIHITUNG"
+jalan alternatif | L | pohon:bambu 1640-1830 jarak=11
+jalan alternatif | R | ladang:sawah 10-280 d=36
+jalan alternatif | R | pagar-tanaman:liar 1510-1830
+jalan mojowarno | R | kabel 0-180
+jalan mojowarno | R | pohon:peneduh 510-1857 jarak=26
+jalan mojowarno | L | pagar-tanaman 900-1100
+jalan mojowarno | R | selokan:got 520-1300
+jalan locari | L | pohon:peneduh 431-1003 jarak=22
+jalan locari | R | pagar-tanaman 20-240
+jalan locari | R | kabel 0-490
+jalan locari | L | pagar:bambu 600-760
+jalan locari | R | tembok:kali 780-900 tinggi=1.2
+jalan locari | L | kabel 1131-1519
+jalan locari | R | ladang:jagung 1400-1690 d=36
+jalan locari | L | pohon:bambu 2160-2450 jarak=13
+jalan locari | R | ladang:sayur 2110-2440 d=36
+jalan locari | R | pagar-tanaman:liar 2450-2620
+jalan locari | L | rel:patok 3030-3250
+jalan locari | L | pohon:pinus 3320-3680 jarak=8 masuk=1
+jalan locari | R | pohon:pinus 2980-3300 jarak=9 masuk=1
+jalan locari | R | ladang:jagung 3320-3680 d=36
+jalan dadaprejo | L | kabel 0-150
+jalan dadaprejo | R | ladang:sawah 20-290 d=36
+jalan dadaprejo | L | pohon:peneduh 440-890 jarak=17
+jalan dadaprejo | R | kabel 543-978
+jalan lingkar-kulon | L | ladang:sayur 10-330 d=36
+jalan lingkar-kulon | R | pohon:peneduh 0-420 jarak=18
+jalan punggung | B | pohon:peneduh 0-900 jarak=26
+jalan punggung | L | ladang:sayur 60-600 d=40
+jalan punggung | R | ladang:jagung 100-520 d=36
+jalan punggung | R | rel:patok 640-1200
+jalan punggung | L | tembok:lumut 700-1150 tinggi=1.3
+jalan punggung | B | pohon:pinus 950-2600 jarak=12 masuk=1
+jalan punggung | R | lapak-jagung 1560-1700 jarak=14
+jalan punggung | R | rel:hitam-putih 1760-2560
+jalan punggung | L | tembok:semen 1800-2100
+jalan punggung | L | ladang:apel 2660-3080 d=36
+jalan punggung | R | ladang:sayur 2660-3240 d=40
+jalan punggung | L | pagar-tanaman 3120-3400
+jalan punggung | B | pohon:peneduh 3260-4120 jarak=22
+jalan punggung | R | pagar:bambu 3420-3640
+jalan punggung | L | kabel 3420-4120
+jalan selecta | L | tembok:kali 80-280 tinggi=1.5
+jalan selecta | R | pohon:cemara 20-280 jarak=6
+jalan selecta | L | pohon:bugenvil 300-400
+jalan gunungsari | R | bibit 440-600 mulai=1
+jalan wongso | L | ladang:bunga 20-360 d=36
+jalan wongso | R | bibit 30-260 mulai=4
+jalan wongso | R | ladang:bunga 300-760 d=36
+jalan wongso | L | pagar:bambu 760-960
+jalan wongso | R | pohon:pisang 800-1240 jarak=11
+jalan wongso | L | ladang:sayur 1000-1270 d=34
+jalan sumberejo | R | ladang:sayur 40-600 d=40
+jalan sumberejo | L | pohon:bambu 60-500 jarak=15
+jalan sumberejo | L | tembok:kali 520-760 tinggi=1.3
+jalan sumberejo | L | ladang:bunga 800-1300 d=36
+jalan sumberejo | R | bibit 820-960
+jalan sumberejo | R | rel:patok 1000-1500
+jalan sumberejo | L | kabel 1340-2400
+jalan sumberejo | R | pohon:kelapa 1540-2000 jarak=24
+jalan sumberejo | R | pagar-tanaman 2040-2380
+jalan sumbergondo | L | ladang:apel 100-900 d=40
+jalan sumbergondo | R | kabel 0-900
+jalan sumbergondo | L | tembok:kali 960-1300 tinggi=1.2
+jalan sumbergondo | R | ladang:sayur 940-1700 d=40
+jalan sumbergondo | L | ladang:sayur 1340-2200 d=40
+jalan sumbergondo | R | pohon:gelang 1720-2480 jarak=11
+jalan sumbergondo | L | pohon:bambu 2260-2900 jarak=14
+jalan sumbergondo | L | tembok:lumut 2920-3500 tinggi=1.3
+jalan sumbergondo | L | pohon:pinus 2920-3500 masuk=2 jarak=7
+jalan imam-bonjol-atas | L | kabel 0-254
+jalan imam-bonjol-atas | R | pohon:peneduh 0-539 jarak=16
+jalan imam-bonjol-atas | R | pagar-tanaman 650-820
+jalan imam-bonjol-atas | L | kabel 673-1009
+jalan imam-bonjol-atas | R | pohon:bugenvil 840-1000 jarak=8
+jalan katesan | L | kabel 871-1389
+jalan katesan | R | pohon:peneduh 880-1380 jarak=17
+jalan panderman-wetan | L | kabel 0-840
+jalan panderman-wetan | R | pohon:peneduh 0-840 jarak=20
+jalan panderman-wetan | L | pagar-tanaman 300-460

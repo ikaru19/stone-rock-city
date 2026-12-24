@@ -1,0 +1,128 @@
+# Todo Claude untuk CunRaMor, sampai siap dipakai bikin cerita
+
+Perintah user (24 Des 2026): kerjakan sendiri berurutan. Fokus performa dan mekanik. QA berperan sebagai pemain sungguhan. Kalau mekanik sudah enak, besarkan peta jadi satu kota. Kalau kredit habis, tunggu lalu lanjut. Kabari user kalau sudah benar-benar siap diisi cerita.
+
+## SEKARANG, urutan baru dari user 24 Des 2026 siang: PETA BESAR NOMOR SATU
+**Batas kerja (user 24 Des 20.27): "oke sampe 3 dulu. prio utama nomor 1. nanti kabari kalo udah".** Kerjakan 1, 2, 3 berurutan lalu KABARI USER dan berhenti. Nomor 4 (dua misi contoh tamat, paket siap cerita) menunggu kata user.
+1. Peta baru sampai lolos uji nyetir (ARAH BARU di bawah). Tidak ada tim lain yang jalan selama ini kecuali patokan. Kabari user dua kali: waktu gambar peta padat jadi (kabar saja, sudah disetujui), dan waktu peta terpasang.
+2. Mekanik dan warga: motor, tabrakan, lompat, orang gaya cast, petugas kerja, polisi + misi + simpan di peta besar, kelancaran.
+   - [ ] Bengkel (user 24 Des 23.15): dua layanan saja, benerin dan ngecat, dan bengkel motor serta bengkel mobil dipisah. Rancangan: docs/BENGKEL.md.
+3. Suara AI warga yang natural.
+Estimasi yang sudah dibilang ke user: gambar peta malam 24 Des, peta terpasang 25 Des malam sampai 26 Des, nomor 1 dan 2 sekitar 29 sampai 30 Des. Kalau meleset, bilang lebih awal. Pemakaian 24 Des 20.27: mingguan 2%, sekitar 4 sampai 5% per jam.
+
+Pemakaian: user sedang cuti dan bilang boleh dihabiskan, yang penting hasilnya oke. Kalau batas 5 jam habis, tunggu lalu lanjutkan. **Kalau batas MINGGUAN habis atau hampir habis, kabari user** (juga lewat notifikasi). User punya jatah reset 1 kali dan dia sendiri yang memakainya, jangan pernah aku yang memicu.
+Terakhir dicek 24 Des 12.15: mingguan 86 persen, terisi lagi 28 Des 16.00. Cek ulang tiap giliran lanjutan (get_usage). Di atas 95 persen kirim notifikasi, karena begitu habis aku tidak bisa menjawab. Setelah user reset dan bilang lanjut: lanjutkan tiap run dengan resumeFromRunId (wf_c75e8a04-bc0 peta dulu, lalu wf_dc8b0c2b-120 dan wf_fa34264e-ae0).
+User bilang jelajah bebasnya kurang memuaskan karena kotanya kecil.
+- [ ] A. DIHENTIKAN 24 Des 20.04, diganti ARAH BARU di bawah, JANGAN dilanjutkan. Dulu jalan sejak 24 Des 11.50, run wf_c75e8a04-bc0 (task waqlji6yn). Fondasi: cunramor-peta-fondasi.js. Tanah, sungai, semua jalan, muat per kotak, alat kavling, alat rumah. Begitu bisa dinaiki keliling, langsung masuk index.html dan kabari user.
+- [ ] B. Isi kawasan satu per satu, tiap kawasan langsung bisa dimainkan. Wajib ATURAN-RUMAH.md dan ATURAN-BENDA.md.
+  - [x] Bukit apel di selatan kota jadi kampung di lereng, kebun apel besar pindah ke utara (user 24 Des: aneh ada kebun di tengah kota). TERPASANG 24 Des 19.06 sesudah user komplain petanya ngaco: sisi selatan WR Supratman jadi toko dan rumah, rumah digambar di peta bulat dan peta besar, nama kampungnya benar. SISA untuk tim gang (FORMAT.md 19.06): jalur rumput di belakang toko, tepi barat bukit, bahu Jalan Kebun Apel. Catatannya di FORMAT.md bagian bawah. Kalau tim fondasi tidak sempat membacanya, masukkan ke tahap B paling awal.
+  - [x] SEMUA nama disamarkan, juga jalan besar (user 24 Des: "samarkan aja semua"). Daftar: scripts/peta/asli/samaran.json. Aturan di PETA-PADAT.md bagian Nama, pemeriksa scripts/peta/asli/cek_nama.py: 0 nama asli. Jalankan lagi sebelum peta baru dipasang.
+  - [ ] **Bukit karangan di selatan alun-alun harus hilang di peta baru (user 24 Des 20.25).** Aturannya di PETA-PADAT.md. Ukur sendiri sebelum bilang beres: scratchpad/sudiro/bukit.mjs, tanah di z 300 sampai 400 tidak boleh lebih dari 20 m.
+  - [x] Templat jalan asli yang bisa dinaiki, 20.45: http://localhost:5199/?peta=templat. Menunggu rasa dari user (jarak kepanjangan? kelok? tanjakan?). Jawabannya langsung masuk ke PETA-PADAT.md untuk tim peta. Hapus templat ini setelah peta baru terpasang.
+  - [x] Riset tempat khas tiga kecamatan selesai 20.40 dan dicek 21.00 (204 tempat, nama disamarkan). Tim pembuat bentuknya sedang jalan di run wf_cf4f01ee-3bb. Tangkapan foto jalan yang ikut tersimpan sudah dihapus. Tim gambar peta padat (run wf_93753b3d-957) masih mengerjakan peta.json di scratchpad/padat/kerja.
+  - [x] Gambar peta padat jadi 21.32, dicek dan dikirim ke user 22.45 (730 jalan, 169 km). Tanah dan jalan baru selesai 22.16 di salinan (scratchpad/padat/salin), belum terpasang.
+  - [x] 141 bentuk tempat khas dan 29 jenis pinggir jalan jadi, diuji, dan diperbaiki. Run wf_cf4f01ee-3bb SELESAI 23.31. Dicek sendiri 23.33: tebing, gapura akar, air terjun, dan bukit sekarang bagus; tsc bersih; nama 0/0.
+  - [x] Ruang pamer landmark untuk user, 24 Des: http://localhost:5199/landmark.html (src/region/pamer.ts, petunjuk tempat asli di docs/peta-besar/patokan/pamer.json, bukan bagian game). Kalau user bilang ada yang tidak mirip, langsung masuk daftar perbaikan.
+  - [ ] JALAN sejak 24 Des 23.34: run wf_cc5772ce-a1f (task wwcn9wx3d), cunramor-landmark-sisa-wf_cc5772ce-a1f.js: bentuk sendiri untuk 104 landmark yang belum punya (daftar: patokan/belum.json), lalu 2 pemeriksa, perbaikan. Komentar user tentang landmark ditulis di patokan/KATA-USER.md. Hitung ulang: scratchpad/contoh/hitung.mjs. Sisa kecil: landmark.html belum membaca lampu tanpa bola (data.glow, 37 lampu).
+  - [ ] SEBELUM PETA DIPASANG, cek sendiri: mulut Jalan Lewat Sini Saja dan simpang empat Hadap Kanan ada di peta.json dan jalan.json (terlewat waktu pembanding ke-2; rincian di akhir PETA-PADAT.md), tanah z 300 sampai 400 paling tinggi 20 m, cek_nama 0/0.
+  - [ ] User sekitar 23.00: "mirip aja kek batu intinya". Kalau ragu ikut yang asli. Diponegoro dibuka miring satu arah keluar, Supratman satu arah ke barat (nomor 8 dan 9 di akhir PETA-PADAT.md). Cek sendiri sebelum peta dipasang.
+  - [ ] User sekitar 23.40: landmark WARUNG SIDIK, detail seperti sekarang, letak harus pas. Bentuk jadi (src/region/patokan-batu-warung.ts, nama kita Warung Sidak), titik ada di peta.json proyek: `agus-salim-ngisor` meter 99 sisi timur (326.9, 785.5). BELUM ada di salinan tim peta: nomor 10 di PETA-PADAT.md. Cek sendiri sebelum peta dipasang. Nanti di bagian 2: makan di situ menambah stamina.
+- [x] DEPTH OF FIELD (user, 25 Des sekitar 00.05: "tambahin depth of field biar dramatis"), terpasang 00.18. src/engine/lens.ts (efek, setengah ukuran), src/game/focus.ts (kapan dan seberapa kuat), src/engine/picture.ts. Kuat waktu ngobrol, bidik, rebut mobil, tumbang; tipis waktu jalan dan nyetir. Pengaturan > Blur kamera: Mati, Halus, Dramatis. Bawaan HALUS (user, 25 Des: "default nya halus aja lebih bagus"). Mati di gambar rendah, kamera admin, dan foto tes (eyeAt). Beban sekitar 1,6 ms per gambar pada 2268x1275. 
+  - [ ] JALAN sejak 25 Des 00.19: run wf_c7eeb531-2b1 (cunramor-lensa-periksa): 3 pemeriksa lalu 1 perbaikan, HANYA di salinan scratchpad/lensa/p (server 5378). Kalau selesai: periksa sendiri, salin berkas yang berubah ke proyek, tsc, foto, matikan server 5378 (pid di scratchpad/lensa/vite.pid). AWAS: proyek sudah lebih baru (silau matahari), jadi jangan menimpa; gabung tiga arah dengan `git merge-file` (dasar: scratchpad/silau/dasar/src).
+- [x] SILAU MATAHARI (user, 25 Des sekitar 00.20), terpasang 00.28. src/engine/glare.ts, dipakai langkah terakhir picture.ts. Mengukur seberapa banyak matahari kelihatan dari gambar itu sendiri (ketutup pohon, awan, atap = hilang). Tidak ada waktu malam dan hujan. Pengaturan > Silau matahari. Mati di kamera admin dan foto tes (eyeAt).
+- [ ] MEMUKUL, PETASAN, KENDARAAN DINAS (user, 25 Des 00.27). Jalan sejak 00.35: run wf_51365170-764 (task wx60bx962), cunramor-pukulan. Rancangan: docs/rasa-pukulan.md. Kerja di salinan scratchpad/pukul/ (hasil gabungan di pukul/gabung, versi awal di pukul/dasar), tidak menyentuh proyek. Kalau selesai: baca pukul/gabung/SERAH.md, coba sendiri (pintu copot, motor berjejer roboh, petasan tidak kena orang di depan polisi), gabung tiga arah ke proyek dengan `git merge-file` karena proyek bisa sudah berubah (perbaikan blur, peta baru), tsc, cek_nama, baru kabari user. Tempat parkir mobil dinas di peta baru: pesan sudah ada di akhir PETA-PADAT.md. Cek sendiri sebelum peta dipasang: kantor polisi ada mobil polisi, rumah sakit ada ambulans, semua bisa dinaiki. Tiap salinan punya vite.config.js sendiri (supaya cache server tidak rebutan): JANGAN ikut dipasang ke proyek.
+- [ ] JALAN KOSONG (user, 25 Des sekitar 00.36: "masih terasa kosong, terutama di jalan jalan bawah jarang pedestrian dan mobil spawn"). Tambalan pertama terpasang 00.42: src/game/settings.ts, src/traffic.ts, src/region/streets.ts. Ukuran sebelum dan sesudah, sebab, dan target: docs/rasa-ramai.md. Perbaikan penuh jalan: run wf_a52ee9ed-b73 (task wn0hrsemw), cunramor-ramai, di salinan scratchpad/ramai/ (hasil: ramai/gabung, dasar: ramai/dasar). Kalau selesai: baca ramai/gabung/SERAH.md, ukur sendiri (ramai/alat/ukur.sh dan luar.mjs), gabung tiga arah ke proyek tanpa vite.config.js, lalu kasih tahu user.
+  - [ ] **ARAH BARU, NOMOR SATU (user 24 Des 20.00 dan 20.05): peta karangan dibuang. Jalan asli Batu dipadatkan seperti di GTA, tiga kecamatan, patokan banyak.** Acuan: docs/peta-besar/PETA-PADAT.md. Run wf_8714f796-c4d, wf_c75e8a04-bc0, dan wf_49d317bb-ee7 dihentikan 20.04, JANGAN dilanjutkan. Dua workflow baru sejak 20.12: cunramor-peta-padat (run wf_93753b3d-957, task w5vsv3u92) dan cunramor-patokan (run wf_cf4f01ee-3bb, task wi6rvolgc). Begitu docs/peta-besar/peta-padat.png jadi: periksa sendiri, lalu kirim ke user sebagai kabar, TIDAK menunggu jawabannya (24 Des 20.30: "udah oke, gak mirip 100% gapapa, yang penting rasa").
+  - [ ] **PALING PENTING (user 24 Des 19.07 dan 19.20): orang Batu tidak mengenali jalan mana.** Catatan dan ukurannya di docs/peta-besar/KENAL-JALAN.md. SUDAH 19.35: toko menjual sesuai pemiliknya, 1.006 papan kosong jadi nol, papan nama jalan sama dengan peta, jalan karangan "Raya Semeru" di sudut Bromo jadi Gang Kelud. SEDANG JALAN sejak 19.38: workflow cunramor-kenal-jalan, run wf_49d317bb-ee7, task w8dwam60p (riset, garis jalan, patokan, uji tebak lokasi dua kali). SESUDAH tim gang selesai: pasang garis jalan baru dari docs/peta-besar/kenal/garis-jalan.md, hitung ulang kavling, lalu jalan sendiri dari oleh-oleh sampai jalan bunga.
+  - [ ] Ujung barat Jalan Mantol: longsor, polisi menutup jalan, selalu macet (ide user 24 Des). Rinciannya aturan terakhir di rencana.json.
+  - [x] Sudiro di samping Masjid Agung jadi gang kecil (user 24 Des). Sudah di index.html, bagian utara di peta besar menunggu tim tanah.
+  - [ ] Ujung peta lain, rinciannya di aturan terakhir rencana.json: utara mobil nabrak UFO (ide user, mistis dan aneh, tidak pernah dijelaskan), timur truk galon melintang, tenggara macet satu arah ke dalam kota.
+  - [x] 24 Des 13.45: peta 10 x 10 km tersambung ke index.html. `tanah.mjs` dijalankan ulang 14.04 dengan Brantas dan tiga gang baru. Belum: rumah di luar kota lama (tim kavling), uji jelajah penuh.
+  - [x] Area dev dihapus dari game utama. Belum: isi bekas lahannya (x 198..330, z 4..96) dengan kampung atau kebun.
+  - [x] Lompat, panjat, dan lewati pagar pendek sudah di index.html. Pengujinya dihentikan 24 Des 15.55 karena laptop user berat (run wf_fa34264e-ae0, bisa dilanjutkan). Sisa temuannya: titik buntu setengah meter di (-5.5, 212), cek benda setinggi 1,83 m di (-7.2, 0.1), dan pengejar di kampung barat belum selesai diuji.
+  - [x] Rumah luar kota sudah ada di index.html (dicek 24 Des 15.53: Gang Kancil, Jalan Winih, Jalan Pasar Wetan).
+  - [x] Tabrakan: perbaikan penguji sudah di index.html, termasuk kendaraan yang saling nyangkut sekarang bisa lepas. Pengujinya dihentikan 24 Des 15.54 karena laptop user berat (run wf_dc8b0c2b-120, bisa dilanjutkan). Sisa: ulangi tabrakan beruntun di Gajah Mada dan cek bangkai yang tertinggal (sekali terlihat macet di -131,-43), satu motor terjebak di (-60,-202), Gang Kancil sempit di sekitar (-165,-199), macet 97 detik di Jalan WR Supratman belum dicari sebabnya.
+  - [ ] PERINTAH USER 24 Des 16.05. SUDAH terpasang 16.25: naik turun jalan ikut Batu asli (ELEVASI.md), Bromo nanjak ke Semeru, Brantas tanpa pohon, selatan dataran rendah + siluet kota besar, semua gang ada di peta bulat, peta besar, dan papan nama (gang.json, 16.30). BELUM: pola dan nama gang disamakan dengan riset (docs/peta-besar/GANG-BATU.md), itu tugas tim kavling
+  - [ ] DIHENTIKAN 24 Des 20.04, diganti ARAH BARU di atas, JANGAN dilanjutkan. Dulu jalan sejak 24 Des 17.05: run wf_8714f796-c4d (task wcwmn63v8), cunramor-gang-asli.js: gang disusun ulang ikut pola Batu asli (sasaran di GANG-BATU.md), 2 pemeriksa, perbaikan, cek akhir. Tim kavling lama sudah selesai 16.07 tanpa mengerjakan ini. Kalau batas mingguan habis: lanjutkan dengan resumeFromRunId
+  - [x] TEMBAKAN (user, 24 Des 16.20), terpasang 16.27: src/game/gunfire.ts. Sopir kena = mobil oleng, klakson panjang, penumpang kabur. Pengendara motor kena = jatuh. Yang lain ngebut, yang kejebak dekat penembak lari keluar mobil. Orang duduk (tikar, bangku, meja warung) lari, penjual jongkok. Anak kecil tidak pernah kena. Belum dites: mobil polisi (awaknya turun)
+  - [ ] ATURAN BEBAN: laptop user ikut dipakai main. Paling banyak dua browser uji sekaligus, tutup browser setelah tes, jangan tinggalkan tab game terbuka di panel aplikasi.
+  - [x] Alat admin untuk user ada di `src/game/admin.ts`. Jangan disebut di daftar tombol, petunjuk, atau README.
+  - [x] Kampung di tengah putaran penuh gang seperti peta dari user, tiga gang keluar ke Bromo. Sudah di index.html.
+  - [x] Putaran satu arah seperti aslinya tapi pendek: Gajah Mada, Brantas, Bromo, Semeru (user 24 Des). Sudah di index.html. Di peta besar Brantas jadi jalan utama ke utara, menunggu tim tanah menghitung ulang.
+  - [x] Klenteng dikecilkan, perempatan Bank Arga (BCA) dibuat tinggi dan jalannya menurun (user 24 Des). Sudah di index.html. Pastikan tim tanah ikut ketinggian barunya sebelum peta besar disambung.
+- [ ] C. Empat tim yang sudah jalan (motor, tabrakan, karakter, lompat) diselesaikan sambil itu.
+- Ukuran selesai (user, 24 Des siang): setara game kriminal kota awal 2000-an. Cukup lengkap, enak, tanpa bug parah. Untuk steenberg-qa-loop.js pakai rounds: 2, dan lewati temuan kecil.
+- [ ] D. Sesudah peta enak dijelajahi: sisa steenberg-qa-loop.js (polisi, misi, warga mikir sendiri, petugas kerja, putaran main).
+- [ ] E. Suara AI yang natural untuk ucapan warga (docs/arah-game.md).
+- [ ] F. Kabari user: SIAP BIKIN CERITA. Syaratnya cuma ini:
+  - Peta 10 x 10 km bisa dijelajahi tanpa lubang, semua kawasan ada isinya
+  - Curi motor dan mobil, berantem, dikejar warga dan polisi, ditangkap, bangun di klinik, belanja, simpan game: semuanya jalan tanpa bug parah
+  - Dua misi contoh tamat, dan cara menulis misi baru sudah dicoba di peta besar
+  - 60 fps di tempat ramai pada laptop user waktu tim lain tidak jalan
+
+## 1. Tunggu enam tim
+Catatan 24 Des 04.57: arena, senjata, fisika, inti, 40 karakter, dan performa terpotong batas pemakaian jam 03.36, lalu dilanjutkan dari titik terakhir. Perbaikan yang sempat disimpan sebelum terpotong belum ada yang memeriksa.
+
+- [x] Kota (wf_608d9a45-ce2). Dicek sendiri 24 Des: tampilan lolos, performa belum. Sisanya di docs/qa.md.
+- [x] Arena mekanik (wf_c3990a4d-5fc). Dicoba sendiri 24 Des di arena.html: curi motor dengan QTE, dikejar dan ditangkap warga, rebut mobil keluarga dari sopirnya. Sambungan di docs/sambungan/arena.md.
+- [x] Enam karakter contoh (wf_701fc3ca-9f8). Dicek sendiri 24 Des, lolos.
+- [x] Senjata (wf_f138e7d3-c6b). Dicoba sendiri 24 Des di fight.html: tiga lawan satu, tongkat, dan pistol jalan. Sambungan di docs/sambungan/senjata.md.
+- [x] Fisika (wf_781a759e-dd1). Dicoba sendiri 24 Des di physics.html: domino motor, tabrak depan, jatuh dari motor, lompat. Fisika sendiri dipakai terus, tidak ganti Rapier. Sambungan di docs/sambungan/fisika.md.
+- [x] Inti: nyawa, HUD, ganti senjata, polisi, menu, simpan, misi (cunramor-core). Dicoba sendiri 24 Des di core.html: judul, jeda, peta, polisi, dan ditangkap jalan. Sambungan di docs/sambungan/inti.md. Naskah yang menyambungkan otomatis ada di docs/sambungan/inti-naskah/, dan salinan hasilnya sudah pernah dimainkan.
+- [x] Daftar sambungan tiap tim ada di docs/sambungan/
+
+## 2. Mekanik dan performa sampai enak
+- [ ] DIHENTIKAN 24 Des 15.54 (laptop berat), bisa dilanjutkan. Dulu jalan sejak 24 Des 10.45, run wf_dc8b0c2b-120 (task wp179y5yt), cunramor-tabrakan-orang.js: rasa naik motor dan nabrak tembok (docs/rasa-motor.md), tabrakan berbobot (docs/rasa-tabrakan.md), dan semua orang bergaya cast. Permintaan langsung user, didahulukan.
+  - Bersamaan: run wf_fa34264e-ae0 (task whx4fnh5g), cunramor-lompat.js: pagar pendek dilompati, tembok sedang dipanjat (docs/rasa-lompat.md). Ikut menunggu berkas yang sama.
+  - [x] Izin tulis docs/sambungan/GABUNG-1-SELESAI.md sudah ada sejak 11.15.
+  - [x] Versi pertama karakter, motor, tabrakan, dan lompat sudah di index.html sejak 11.22, dicoba sesi utama 11.25. Catatan sisanya ada di docs/rasa-*.md. Timnya masih merapikan.
+  - Begitu tabrakan dan orang selesai dan sudah aku coba: lanjutkan steenberg-qa-loop.js dengan resumeFromRunId wf_95bb376b-494 dan args {reports: "docs/sambungan/", skip: ["make:people, first half", "make:people, second half", "join:fighting and physics", "join:people in the approved look"]}.
+- [ ] DIHENTIKAN SEMENTARA, langkah 1 dari 6 selesai jam 11.10 (docs/sambungan/gabung-1.md): steenberg-qa-loop.js, run wf_95bb376b-494. Dilanjutkan setelah empat tim di atas selesai, dengan cara yang tertulis di atas.
+- [x] Perbanyak karakter: jadi 42 tipe, masing-masing 12 versi, plus usulan tampang pemain. Dicek sendiri 24 Des di cast.html. Sambungan di docs/sambungan/karakter.md.
+- [ ] Membuat keramaian makan sekitar 1 detik sekali jalan: kerjakan di balik layar loading
+- [x] Nama SIPUT dan KURA KILAT: belum ketemu perusahaan sejenis di pencarian web dan toko aplikasi. Daftar merek resmi belum dicek, lakukan sebelum rilis publik.
+- [ ] Petugas yang benar-benar bekerja: medis dan ambulans, PNS, satpol PP, hansip, damkar (docs/arah-game.md, "Kerjaan petugas")
+- [ ] Ganti semua orang di kota ke gaya cast.html. Sudah disetujui user (24 Des 2026). Versi acuannya di docs/acuan/karakter-disukai-user. Kalau hasil polesan tim karakter bergeser jauh dari acuan, pakai acuan.
+- [ ] Tiga pemain: anak lokal naik motor, orang baru tanpa petunjuk, tukang rusuh
+- [ ] Lolos kalau dua putaran berturut-turut tidak ada masalah serius, angka performa tercapai, dan ketiga pemain mau lanjut main tanpa disuruh
+- [ ] Kalau lima putaran belum lolos: baca catatan pemain, ubah pendekatan, jalankan lagi. Jangan turunkan standar.
+- [ ] Aku main sendiri di browser sebelum menyatakan lolos
+
+- [x] Performa kota, cunramor-speed, selesai 24 Des 09.46. Gambar terberat 1,29 juta segitiga dan 436 perintah gambar, dari 4,25 juta dan 1.884. Dicek sendiri di 3 tempat. Target 1,3 juta segitiga dan 450 perintah gambar per frame, dari sekitar 4 juta dan 1.000 sampai 1.360.
+- [ ] Urutan sambung menurut penguji fisika: motor dan mobil, suara, berantem dan polisi dan warga, arena, halaman inti, baru kota utama
+- [x] docs/sambungan/BOLEH-TULIS.md sudah ditulis 24 Des 09.50. Sebelum berkas itu ada, tim sambung hanya bekerja di salinannya sendiri. Tanpa berkas itu mereka menunggu terus.
+
+## 3. Cari jiwa kotanya
+- [x] steenberg-landmarks.js, hasil di docs/peta-besar/: ojek, pedagang pasar, anak muda, warga tua, dan bentuk tanahnya
+- [ ] Bandingkan dengan ingatan user. Ingatan user selalu menang.
+
+## 4. Peta besar, 10 x 10 km
+- [ ] WAJIB untuk semua tim peta: docs/peta-besar/ATURAN-BENDA.md. Tiap benda punya tinggi, dan yang kelihatan bisa dilewati harus bisa dilewati (permintaan user 24 Des 2026). Semua cek otomatis di sana lolos per kawasan.
+- [ ] WAJIB untuk semua tim peta: docs/peta-besar/ATURAN-RUMAH.md. Tiap rumah dipikirkan seolah kita pemiliknya (keputusan user 24 Des 2026). Cek skrip gagal nol, plus 10 rumah acak per kawasan dijalani sehari.
+- [ ] Muat per potongan di sekitar pemain. Performa tahap 2 tidak boleh turun.
+- [ ] Urutan: jalan, gang, kavling, rumah. Tidak ada yang ditabur. Minimal satu motor bisa sampai depan rumah.
+- [ ] Padat di kota, luas di gunung, tidak ada tanah kosong tanpa fungsi
+- [ ] Bangun per kawasan. Tiap kawasan bisa dimainkan sebelum lanjut ke berikutnya.
+- [ ] Kantor pemerintah kota dan pos damkar masuk peta
+- [ ] Rumah pinggiran yang lama diganti di tahap ini
+- [ ] Pemain yang sama keliling lagi: tersesat, bosan, atau ada yang tidak masuk akal?
+
+## 5. Siap cerita
+- [ ] Paket dasar di docs/arah-game.md lengkap, tidak ada fitur setengah jadi
+- [ ] Dua misi contoh tamat dari awal sampai akhir, dan panduan menulis misi sudah dicoba
+- [ ] README, judul, dan menu memakai nama CunRaMor. Cek nama itu belum dipakai game lain sebelum rilis publik.
+- [ ] Mekanik, peta, dan performa lolos bareng, bukan sendiri-sendiri
+- [x] Hapus area dev (24 Des, diminta user)
+- [ ] Kabari user: siap bikin cerita. Sertakan apa yang masih lemah, apa adanya.
+
+## Menunggu user, tidak menghalangi tahap lain
+- 11 pertanyaan ingatan kota di docs/peta-besar/BACA.md. Dijawab sebelum tahap 4 lebih baik, tapi bangun tanah dan jalan bisa mulai tanpa itu.
+- Tampang tokoh utama: usulan pertama ada di cast.html, tombol Pemain
+- Setuju atau tidak bahan tembok baru dipasang ke seluruh kota
+- Simpan versi ke git lokal
+
+## Aturan kerja
+- Laporan agent adalah klaim. Cek sendiri sebelum mencentang.
+- Kalau kena batas kredit: jangan mulai dari nol. Lanjutkan workflow yang sama dengan resumeFromRunId.
+- Jangan mengabari user untuk kemajuan kecil. Kabari kalau butuh keputusan yang benar-benar menghalangi, atau kalau sudah siap.
+- [ ] Kecil: toko CUCI MOTOR KINCLONG yang lama (world.ts, baris Munif sampai Supratman) masih memajang baju. Beri isi cuci motor: selang, ember, motor basah.

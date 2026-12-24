@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lapangan fisika, CunRaMor</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#bcd3dc;font:600 14px/1.35 "Trebuchet MS",Verdana,sans-serif;color:#fffaf0}
+#app canvas{display:block;touch-action:none}
+#wait{position:fixed;inset:0;z-index:5;display:grid;place-content:center;background:#14604a;font-size:18px}.ready #wait{display:none}
+#panel{position:fixed;left:16px;top:14px;width:232px;padding:11px 14px 12px;background:#123f33e6;border-radius:7px;pointer-events:none}
+#panel h1{margin:0 0 6px;font-size:17px;line-height:1.15}#panel dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-weight:400}#panel dt{color:#dfe8dc}#panel dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;font-weight:700}#panel p{margin:1px 0 5px;font-size:12px;font-weight:400;color:#cfdccf}
+#panel .key{display:none;margin-top:7px;padding-top:7px;border-top:1px solid #fff3;font-size:12px;font-weight:400;gap:3px 12px;flex-wrap:wrap}.touch #panel .key{display:flex}.key i{display:inline-block;width:9px;height:9px;margin-right:5px;transform:rotate(45deg)}
+#bar{position:fixed;left:16px;right:16px;bottom:14px;display:grid;gap:7px}#bar div{display:flex;flex-wrap:wrap;gap:6px}
+button{font:inherit;font-size:13px;color:#fffaf0;background:#1f3a33e6;border:0;border-radius:6px;padding:8px 11px;cursor:pointer;touch-action:manipulation}button:hover{background:#2f5a4e}button[aria-pressed=true]{background:#a8482c}button:focus-visible{outline:2px solid #ffd27a;outline-offset:2px}
+#hint{position:fixed;left:50%;bottom:118px;transform:translateX(-50%);font-size:17px;text-shadow:0 1px 4px #000b;white-space:pre}
+#how{position:fixed;right:16px;top:14px;max-width:31ch;text-align:right;font-size:12.5px;font-weight:400;text-shadow:0 1px 3px #000c}
+@media(max-width:720px){#how{display:none}#panel{width:200px;padding:9px 11px}button{padding:7px 9px;font-size:12px}#hint{bottom:178px;font-size:15px}}
+</style></head><body>
+<div id="app"></div>
+<div id="panel"><h1>Lapangan fisika</h1><dl>
+<dt>Yang bangun</dt><dd id="n-awake">0</dd></dl><p id="n-kinds"></p><dl>
+<dt>Titik sentuh</dt><dd id="n-touch">0</dd><dt>Benturan</dt><dd id="n-hits">0</dd><dt>Hitungan fisika</dt><dd><span id="n-ms">0</span> ms</dd><dt>Paling lama</dt><dd><span id="n-peak">0</span> ms</dd><dt>Dibetulkan paksa</dt><dd id="n-fix">0</dd><dt>Gambar per detik</dt><dd id="n-fps">0</dd><dt>Waktu buka</dt><dd><span id="n-load">0</span> dtk</dd></dl>
+<div class="key"><span><i style="background:#ffd23f"></i>benda</span><span><i style="background:#ff5a3c"></i>kendaraan</span><span><i style="background:#3fd0ff"></i>orang</span></div></div>
+<div id="how">WASD jalan atau nyetir, Shift lari, Spasi lompat, E naik kendaraan. Seret layar buat muter pandangan.</div>
+<div id="hint" role="status"></div>
+<div id="bar"><div id="scenes" role="group" aria-label="Adegan"></div><div id="tools" role="group" aria-label="Alat"></div></div>
+<div id="wait">Menata lapangan</div>
+<script type="module" src="/src/game/physicslab.ts"></script></body></html>
