@@ -161,7 +161,7 @@ async function boot() {
     busy: () => menu.open || vitals.busy || hud.busy || held() || qte.active, put: at => { calm(); place(at) }, day: () => (state.d.day - 1) % 7, skipTo: h => state.skip((h - state.d.hour + 24) % 24),
     ride: (kind, at, name) => { if (kind === 'car') return stand('hatch', '#7f8590', at, { name, owner: 'player' }); rides.parkScooters([at], [...name].reduce((n, c) => n + c.charCodeAt(0), 0)); /* the name decides the colour, so it is the same one after loading */ const r = rides.all[rides.all.length - 1]; r.name = name; r.owner = 'player'; return r },
     moveRide: (r, at) => rides.put(r, at), dropRide: r => { if (driving === r) off(true); scrap(r) },
-    mood: a => { const f = combat.has(a); return !f ? 'biasa' : f.ko ? 'tumbang' : f.role === 'plead' || f.role === 'run' || f.role === 'crawl' ? 'takut' : 'biasa' }, provoke: a => { missions.lend(a); combat.provoke(a) }, free: a => { heat.lose(a); pol.lose(a); combat.forget(a); folk.give(a) }, armed: () => combat.armed, eat: n => state.eat(n), heal: n => state.heal(n), clear: eye, save: () => saves.soon(),
+    mood: a => { const f = combat.has(a); return !f ? 'biasa' : f.ko ? 'tumbang' : f.role === 'plead' || f.role === 'run' || f.role === 'slip' || f.role === 'back' || f.role === 'duck' || f.role === 'crawl' ? 'takut' : 'biasa' }, provoke: a => { missions.lend(a); combat.provoke(a) }, free: a => { heat.lose(a); pol.lose(a); combat.forget(a); folk.give(a) }, armed: () => combat.armed, eat: n => state.eat(n), heal: n => state.heal(n), clear: eye, save: () => saves.soon(),
   }, bus), missionView = new MissionView(scene, missions, roadY, { audio: () => (snd.muted ? null : snd.c) }); missions.talk.ray = ray; missions.warm()
 
   /* ---- saves and menu ---- */

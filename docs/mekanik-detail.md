@@ -20,6 +20,8 @@ Artinya: yang sederhana dulu, tapi detailnya kerasa. Dari tiga tambahan, **jual 
 - **Reda pelan-pelan.** Pistol disimpan, orang tidak langsung biasa lagi. Mengintip dulu, lalu lanjut.
 - Anak-anak tetap dijauhkan ke orang dewasa, tidak pernah jadi sasaran.
 
+**Terpasang 25 Des dini hari** (combat.ts: `gunSeen`, `react`, `spread`, peran see, back, slip, duck). Diuji di Jalan Manut: dalam 5 detik reaksinya enam macam dan mulainya tidak bareng; sesudah tembakan orang merunduk dulu, baru lari; tenang lagi sekitar 30 detik. Belum: pengendara motor yang berhenti di depanmu masih cuek waktu pistol cuma dipegang.
+
 ## 2. Penadah: jual motor dan mobil curian
 Bukan tombol jual. Orang yang kerjanya menilai barang.
 - **Tempat:** halaman rongsokan di pinggir jalan yang bisa dimasuki mobil. Pagar seng, tumpukan pintu dan ban, satu anjing malas. Peta baru akan dipasang, jadi letaknya dibaca dari data dengan satu titik cadangan untuk peta sekarang.
