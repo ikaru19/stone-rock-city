@@ -1,6 +1,6 @@
 import * as THREE from 'three'
 import type { Car, Model } from '../vehicles'
-import { SCOOTER, scooterGeo, scooterWheel, vmat } from '../vehicles'
+import { PAINT_UV, SCOOTER, scooterGeo, scooterWheel, vmat } from '../vehicles'
 import { Caster, SunSight, casters } from './shadows'
 import { Sight } from './sight'
 import { Shape, simplify } from './simplify'
@@ -17,6 +17,18 @@ const lampOn = { value: .1 }, make = <T extends THREE.MeshStandardMaterial>(m: T
   }; m.customProgramCacheKey = () => 'fleet' + coat; return m
 }
 const FINE = make(new THREE.MeshPhysicalMaterial({ vertexColors: true, clearcoat: .35, clearcoatRoughness: .3 }), true), PLAIN = make(new THREE.MeshStandardMaterial({ vertexColors: true }), false), SOLID = new THREE.MeshBasicMaterial()
+/** The same for a model with painted sides. The simpler shapes have no uv any more, so the place in the picture is worked out from the place on the body, with the layout of PAINT_UV. */
+const skinned = (m: Model, coat: boolean) => {
+  const s = m.spec, mat = make(coat ? new THREE.MeshPhysicalMaterial({ vertexColors: true, clearcoat: .35, clearcoatRoughness: .3 }) : new THREE.MeshStandardMaterial({ vertexColors: true }), coat), base = mat.onBeforeCompile, size = new THREE.Vector3(s.W, s.tall ?? s.H, s.L), v4 = (r: readonly number[]) => `vec4(${r.map(x => x.toFixed(3)).join()})`, P = PAINT_UV
+  mat.onBeforeCompile = (o, r) => {
+    base.call(mat, o, r); o.uniforms.uSkin = { value: m.skin }; o.uniforms.uSize = { value: size }; o.vertexShader = 'varying vec3 vSP; varying vec3 vSN;\n' + o.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vSP = position; vSN = normal;')
+    o.fragmentShader = 'varying vec3 vSP; varying vec3 vSN; uniform sampler2D uSkin; uniform vec3 uSize;\n' + o.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+  if (vMat.z > 0.) { vec3 sp = vSP / uSize + vec3(.5, 0., .5), sn = abs(vSN), dx = dFdx(vSP) / uSize, dy = dFdy(vSP) / uSize; vec4 r; vec2 q, gx, gy;
+    if (sn.y > .75) { r = ${v4(P.top)}; q = sp.zx; gx = dx.zx; gy = dy.zx; } else if (sn.x >= sn.z) { r = vSN.x > 0. ? ${v4(P.left)} : ${v4(P.right)}; float e = vSN.x > 0. ? -1. : 1.; q = vec2(vSN.x > 0. ? 1. - sp.z : sp.z, sp.y); gx = vec2(dx.z * e, dx.y); gy = vec2(dy.z * e, dy.y); }
+    else { r = vSN.z > 0. ? ${v4(P.front)} : ${v4(P.back)}; float e = vSN.z > 0. ? 1. : -1.; q = vec2(vSN.z > 0. ? sp.x : 1. - sp.x, sp.y); gx = vec2(dx.x * e, dx.y); gy = vec2(dy.x * e, dy.y); }
+    vec2 k = r.zw - r.xy; diffuseColor.rgb *= textureGrad(uSkin, r.xy + k * clamp(q, vec2(.002, .004), vec2(.998, .996)), gx * k, gy * k).rgb; }`)
+  }; mat.customProgramCacheKey = () => 'fleet-kulit' + coat; return mat
+}
 /** From how far (metres) each simpler shape is used, and how far (metres) its surface may be off: less than a pixel at that distance. */
 const FROM = [0, 15, 34, 72, 140], OFF = [0, .02, .055, .12, .26], LAST = FROM.length - 1
 /** The same for what throws the shadow. Near the player it must be close to the real shape, or a wheel lies in the shadow of its own simple copy. */
@@ -65,9 +77,10 @@ class Herd {
 /** One model in all its versions: near with turning wheels, further away in one piece. */
 class Kind {
   body: Herd[]; wheel: Herd[]; still: Herd[]; live: Herd[]; all: Herd[]; dark: Herd[]
-  constructor(body: Part[], wheel: Part, at: THREE.Matrix4[], fine: boolean, ready: () => void) {
+  constructor(body: Part[], wheel: Part, at: THREE.Matrix4[], fine: boolean, ready: () => void, skin?: Model) {
+    const FINE_ = skin ? skinned(skin, true) : FINE, PLAIN_ = skin ? skinned(skin, false) : PLAIN
     // until the simpler shapes have come back from the worker, the full ones stand in for them
-    const b = join(body), w = join([wheel]), whole = join([...body, ...at.map(m => ({ ...wheel, m }))]); this.body = OFF.map((_, i) => new Herd(i < 2 ? b : whole, fine && i < 2 ? FINE : PLAIN)); this.wheel = [0, 1].map(() => new Herd(w, PLAIN)); const dark = () => DARK.map(() => new Herd(whole, SOLID, true)); this.still = dark(); this.live = dark(); this.all = [...this.body, ...this.wheel]; this.dark = [...this.still, ...this.live]
+    const b = join(body), w = join([wheel]), whole = join([...body, ...at.map(m => ({ ...wheel, m }))]); this.body = OFF.map((_, i) => new Herd(i < 2 ? b : whole, fine && i < 2 ? FINE_ : PLAIN_)); this.wheel = [0, 1].map(() => new Herd(w, PLAIN)); const dark = () => DARK.map(() => new Herd(whole, SOLID, true)); this.still = dark(); this.live = dark(); this.all = [...this.body, ...this.wheel]; this.dark = [...this.still, ...this.live]
     helper.ask([[list(whole), OFF.slice(1)], [list(b), [OFF[1]]], [list(w), [OFF[1]]]], ([far, [one], [rim]]) => { const f = far.map(solid); f.slice(1).forEach((g, i) => this.body[i + 2].swap(g)); this.body[1].swap(solid(one)); this.wheel[1].swap(solid(rim)); for (const h of [this.still, this.live]) h.forEach((q, i) => q.swap(f[i])); ready() })
   }
 }
@@ -95,7 +108,7 @@ export class Fleet extends THREE.LOD {
   private keep(k: Kind) { for (const h of k.all) this.add(h.mesh); this.parent?.dispatchEvent({ type: 'childadded', child: this } as never); return k }
   private carKind(m: Model) {
     let k = this.cars.get(m); if (k) return k; const s = m.spec, at: THREE.Matrix4[] = []; for (const z of [s.zf, s.zr]) for (const x of [1, -1]) at.push(new THREE.Matrix4().makeTranslation(x * (s.W / 2 - m.track), s.R, z).multiply(new THREE.Matrix4().makeScale(x, 1, 1)))
-    k = new Kind([{ g: m.paint, look: [.34, .25, 1, 1] }, flat(m.trim), { g: m.glass, look: [.1, .85, 0, 0], color: vmat.glass.color }, { g: m.head, look: [.15, .3, 0, 2], color: vmat.head.color }, { g: m.tail, look: [.25, 0, 0, 3] }], flat(m.wheel), at, true, () => this.changed()); this.cars.set(m, k); return this.keep(k)
+    k = new Kind([{ g: m.paint, look: [.34, .25, 1, 1] }, flat(m.trim), { g: m.glass, look: [.1, .85, 0, 0], color: vmat.glass.color }, { g: m.head, look: [.15, .3, 0, 2], color: vmat.head.color }, { g: m.tail, look: [.25, 0, 0, 3] }], flat(m.wheel), at, true, () => this.changed(), m.skin ? m : undefined); this.cars.set(m, k); return this.keep(k)
   }
   private bikeKind(sport: boolean, stand: boolean) {
     const id = `${sport}|${stand}`; let k = this.bikes.get(id); if (k) return k; const key = new THREE.Color(KEY), at = [SCOOTER.zf, SCOOTER.zr].map(z => new THREE.Matrix4().makeTranslation(0, SCOOTER.R, z)), look: Part['look'] = [.35, .25, 0, 0]

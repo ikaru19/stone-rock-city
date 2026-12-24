@@ -7,16 +7,17 @@ import type { Region } from './region'
 export class Veil {
   private el = document.createElement('div'); private text = document.createElement('p'); private t = 0; private step: '' | 'wait' | 'close' | 'open' = ''; private warned = false; /** what is told at the edge, by exit */ note: (s: string) => void = () => {}
   /** Nobody can do anything while it hangs. */ get on() { return this.step === 'wait' || this.step === 'close' }
+  /** Others who need a moment before the picture is complete: it waits for them too. */ also: () => boolean = () => true
   constructor(private R: Region) {
     const css = document.createElement('style'); css.textContent = '#tirai{position:fixed;inset:0;z-index:4;background:#0b1f1a;opacity:0;pointer-events:none;transition:opacity .35s;display:grid;place-items:center}#tirai.on{opacity:1}#tirai p{color:#fffaf0;font:600 22px "Trebuchet MS",Verdana,sans-serif;letter-spacing:.01em;margin:0;text-align:center;padding:0 24px}@media (prefers-reduced-motion:reduce){#tirai{transition:none}}'
     document.head.append(css); this.el.id = 'tirai'; this.el.setAttribute('role', 'status'); this.el.append(this.text); document.body.append(this.el)
   }
   private show(s: string) { this.text.textContent = s; this.el.classList.add('on') }
   /** Put down here: hangs only if something is missing. */
-  arrive(x: number, z: number) { if (this.R.settled(x, z)) return; this.step = 'wait'; this.t = 0; this.show('') }
+  arrive(x: number, z: number) { if (this.R.settled(x, z) && this.also()) return; this.step = 'wait'; this.t = 0; this.show('') }
   /** `turn` puts the player and whatever they ride back on the road, facing home. */
   update(dt: number, x: number, z: number, turn: (at: { x: number; z: number; a: number }) => void, film = false) {
-    if (film) { if (this.step) { this.step = ''; this.el.classList.remove('on') } return } this.t += dt; if (this.step === 'wait') { if (this.R.settled(x, z) || this.t > 9) { this.step = 'open'; this.el.classList.remove('on') } else if (this.t > 1.2 && !this.text.textContent) this.text.textContent = 'Sebentar, kabutnya turun.'; return }
+    if (film) { if (this.step) { this.step = ''; this.el.classList.remove('on') } return } this.t += dt; if (this.step === 'wait') { if ((this.R.settled(x, z) && this.also()) || this.t > 9) { this.step = 'open'; this.el.classList.remove('on') } else if (this.t > 1.2 && !this.text.textContent) this.text.textContent = 'Sebentar, kabutnya turun.'; return }
     const out = this.R.edge(x, z); if (this.step === 'close') { if (this.t > .42) { turn(this.home(x, z)); this.step = 'open'; this.t = 0; this.arrive(x, z); if (this.step === 'open') this.el.classList.remove('on') } return }
     if (out > 38) { this.step = 'close'; this.t = 0; this.show('Kamu belum pamit.') } else if (out > 0 && !this.warned) { this.warned = true; this.note(this.reason(x, z)) } else if (!out) this.warned = false
   }

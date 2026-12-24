@@ -29,6 +29,7 @@ export type Ride = {
   x: number; z: number; heading: number; speed: number; lean: number
   owner: 'player' | 'someone'; /** 0 easy to start, 1 hard */ hard: number
   /** engine on */ on: boolean; /** visible person inside or on it */ driver: Person | null
+  /** a vehicle with a job: its kind, as in dinas-data.ts and dinas-motor.ts */ dinas?: string
 }
 /** Vehicles driven by townspeople. The host lets go of one when the player takes it. */
 export type Drivers = { near(x: number, z: number, r: number): Ride[]; detach(r: Ride): void }

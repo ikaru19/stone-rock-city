@@ -3,6 +3,7 @@ import { Person } from '../people'
 import { Rng, V3, clamp, lerp, smooth, v3 } from '../util'
 import { Held, PALM, WEAPONS, Weapon, WeaponId, girth, lying, stowed } from './weapons'
 import type { Combat, Fighter as Rules, Loose } from './combat'
+import { Impact } from './impact'
 
 /* ------------------------------------------------------------------ *
  *  FIGHT MOVEMENTS on top of a Person: call after person.update(dt).  *
@@ -20,7 +21,7 @@ export const MOVES = ['guard', 'jab', 'cross', 'hook', 'heavy', 'kick', 'swingR'
 export type Move = typeof MOVES[number]
 export type DoOpts = { /** strength of a reaction, 0..1; for 'lie' 0 = out cold, 1 = awake and groaning */ k?: number; /** a blow from the other side */ mirror?: boolean; /** heavy blows: wait at the top of the wind-up until release() */ hold?: boolean; /** seconds to blend in */ blend?: number; /** 'draw': what comes out. It is in the hand from the contact on; with 'holster' the hand is empty from the contact on. */ id?: WeaponId }
 /** What `mimic` needs to know. Fighter in combat.ts is one. */
-export type Acted = { readonly move: Move | ''; readonly mt: number; readonly k: number; readonly side: 1 | -1; readonly phase: number; readonly len: number; readonly hand: WeaponId; readonly breath: number; readonly hold: number; readonly missed: boolean; readonly ko: boolean; readonly quiet: number; readonly shake: { readonly n: number; readonly k: number; readonly x: number; readonly z: number }; readonly x: number; readonly z: number; readonly aim: { readonly x: number; readonly z: number } | null }
+export type Acted = { readonly move: Move | ''; readonly mt: number; readonly k: number; readonly side: 1 | -1; readonly phase: number; readonly len: number; readonly hand: WeaponId; readonly breath: number; readonly hold: number; readonly missed: boolean; readonly ko: boolean; readonly quiet: number; /** a blow to the belly, given or taken */ readonly low: boolean; /** thrown through the air */ readonly flung: number; readonly shake: { readonly n: number; readonly k: number; readonly x: number; readonly z: number }; readonly x: number; readonly z: number; readonly aim: { readonly x: number; readonly z: number } | null }
 /** contact = the moment that counts: a blow arrives, a hand closes, a shot goes off. thud = a body meets the ground (k = how hard). */
 export type FightEvent = { t: 'contact' | 'thud' | 'end'; move: Move; k: number }
 
@@ -111,25 +112,34 @@ const faster = (c: Clip, f: number) => { for (const k of c.k) k.t = (k.t ?? 0) *
 const CLIPS: Record<string, (G: Key) => Clip> = {
   guard: G => ({ loop: true, walk: true, blend: .22, k: [{ ...G, t: 0 }] }),
   /* ---- fists ---- */
-  jab: G => ({ wind: .08, hit: .19, end: .26, walk: true, blend: .1, k: [{ ...G, t: 0 }, { t: .08, H: [-.01, -.06, -.03], h: [4, -12, 0], s: [6, -3, 0], c: [8, -2, 0], L: [.15, 1.27, .27, -.5, .66, -.5, 18] },
-    { t: .19, H: [.02, -.075, .075], h: [8, -32, 0], s: [7, -8, 0], c: [6, -16, 0], n: [9, 0, -3], m: [0, .1], L: [.03, 1.46, .83, -.9, .42, -.1, 44], uL: 3, R: [-.09, 1.36, .24, .5, .66, -.5, 10], r: [-.15, -.2, -34, -24] },
-    { t: .26, H: [.02, -.075, .085], c: [6, -18, 0], m: [0, .12], L: [.015, 1.45, .84, -.9, .42, -.1, 46] }, { t: .52, ...G, m: [0, .12] }] }),
-  cross: G => ({ wind: .13, hit: .26, end: .35, walk: true, blend: .12, k: [{ ...G, t: 0 }, { t: .13, H: [-.03, -.08, -.05], h: [6, -36, 2], s: [6, -7, 0], c: [7, -13, 0], n: [8, 0, 0], R: [-.2, 1.24, .02, .4, .8, -.3, 26], uR: 0, r: [-.15, -.2, -34, 0] },
-    { t: .26, H: [.035, -.1, .1], h: [11, 24, -2], s: [9, 8, 0], c: [7, 18, 0], n: [10, 0, 4], m: [0, .17], R: [.0, 1.46, .87, .9, .42, -.1, 48], uR: 3.2, L: [.15, 1.36, .24, -.5, .66, -.5, 20], r: [-.13, -.2, 6, -40] },
-    { t: .35, H: [.045, -.115, .13], h: [13, 32, -3], c: [8, 24, 0], n: [12, 0, 5], m: [0, .2], R: [.06, 1.38, .89, .9, .42, -.1, 50] }, { t: .74, ...G, m: [0, .2] }] }),
-  hook: G => ({ wind: .15, hit: .29, end: .39, walk: true, blend: .13, k: [{ ...G, t: 0 }, { t: .15, H: [.045, -.09, .02], h: [7, 18, -4], s: [8, 5, -3], c: [8, 12, -2], n: [8, 0, 0], L: [.36, 1.2, .16, -.3, .9, -.2, 34], uL: 0, R: [.04, 1.37, .28, .2, .66, -.7, 16] },
-    { t: .29, H: [-.01, -.075, .05], h: [6, -36, 3], s: [6, -9, 2], c: [5, -20, 2], n: [9, 0, -4], m: [0, .08], L: [.0, 1.46, .64, -.1, .98, -.15, 74], uL: 2.8, R: [-.2, 1.41, .1, .7, .66, -.12, 10], l: [.12, .16, -34, -34] },
-    { t: .39, H: [-.035, -.07, .05], h: [6, -52, 4], c: [6, -28, 3], n: [10, -4, -6], m: [0, .1], L: [-.2, 1.4, .42, -.1, .95, -.3, 78], R: [-.23, 1.38, .03, .7, .66, .13, 12], l: [.12, .16, -44, -38] }, { t: .84, ...G, m: [0, .1] }] }),
+  // back slowly, forward late and fast: the hand is at full speed when it arrives, and goes on through
+  jab: G => ({ wind: .08, hit: .16, end: .23, walk: true, blend: .07, k: [{ ...G, t: 0 }, { t: .08, H: [-.015, -.07, -.05], h: [4, -6, 0], s: [6, 0, 0], c: [8, 6, 0], n: [9, 0, 0], L: [.16, 1.27, .22, -.45, .7, -.45, 16] },
+    { t: .125, H: [.005, -.075, .02], h: [7, -26, 0], s: [7, -6, 0], c: [7, -6, 0], L: [.12, 1.38, .4, -.7, .6, -.3, 26] },
+    { t: .16, H: [.025, -.08, .085], h: [9, -38, 0], s: [8, -10, 0], c: [6, -20, 0], n: [10, 0, -3], m: [0, .1], L: [.03, 1.48, .78, -.9, .42, -.1, 44], uL: 3.2, R: [-.09, 1.37, .22, .5, .66, -.5, 10], r: [-.15, -.2, -34, -28] },
+    { t: .23, H: [.03, -.08, .12], h: [10, -44, 0], c: [6, -27, 0], m: [0, .12], L: [.0, 1.47, .93, -.9, .42, -.1, 46] }, { t: .34, H: [.01, -.07, .05], h: [7, -28, 0], c: [7, -12, 0], L: [.12, 1.38, .5, -.6, .6, -.4, 20] }, { t: .52, ...G, m: [0, .12] }] }),
+  cross: G => ({ wind: .13, hit: .25, end: .34, walk: true, blend: .09, k: [{ ...G, t: 0 }, { t: .13, H: [-.04, -.09, -.06], h: [6, -42, 2], s: [6, -8, 0], c: [7, -17, 0], n: [8, 0, 0], R: [-.22, 1.24, -.02, .4, .8, -.3, 28], uR: 0, r: [-.15, -.2, -34, 0] },
+    { t: .2, H: [.0, -.1, .03], h: [9, -6, 0], s: [8, 0, 0], c: [7, -6, 0], R: [-.2, 1.34, .2, .5, .75, -.2, 34], L: [.15, 1.35, .34, -.5, .66, -.5, 14], r: [-.14, -.2, -16, -20] },
+    { t: .25, H: [.035, -.105, .1], h: [11, 26, -2], s: [9, 8, 0], c: [7, 20, 0], n: [10, 0, 4], m: [0, .17], R: [.0, 1.47, .82, .9, .42, -.1, 48], uR: 3.2, L: [.15, 1.36, .22, -.5, .66, -.5, 20], r: [-.13, -.2, 6, -42] },
+    { t: .34, H: [.05, -.115, .15], h: [13, 38, -3], c: [8, 30, 0], n: [12, 0, 5], m: [0, .2], R: [.05, 1.42, .96, .9, .42, -.1, 50] }, { t: .74, ...G, m: [0, .2] }] }),
+  /** Down in the knees, then up from the legs into the belly. */
+  gut: G => ({ wind: .15, hit: .27, end: .36, walk: true, blend: .1, k: [{ ...G, t: 0 }, { t: .15, H: [-.055, -.16, -.04], h: [12, -44, 5], s: [10, -9, 4], c: [9, -18, 4], n: [2, 0, 2], R: [-.3, .98, -.1, .2, .95, .2, 20], uR: -1, L: [.15, 1.36, .34, -.5, .66, -.5, 12], l: [.13, .2, 4, 0, 0, 14], r: [-.15, -.2, -34, 0, 0, 10] },
+    { t: .22, H: [-.02, -.17, .05], h: [14, -8, 1], s: [10, -1, 1], c: [9, -6, 1], R: [-.24, .96, .14, .25, .95, .1, 22], L: [.17, 1.28, .36, -.5, .66, -.5, 10], r: [-.14, -.2, -14, -20, 0, 8] },
+    { t: .27, H: [.04, -.14, .14], h: [13, 28, -4], s: [9, 9, -2], c: [5, 20, -3], n: [2, 0, 4], m: [0, .14], R: [-.03, 1.1, .76, .3, .95, -.1, 24], uR: 2, L: [.2, 1.22, .3, -.5, .66, -.5, 10], r: [-.13, -.2, 8, -44, 0, 6] },
+    { t: .36, H: [.055, -.09, .18], h: [9, 42, -5], s: [4, 12, -3], c: [0, 28, -3], n: [0, 2, 6], m: [0, .18], R: [.0, 1.1, .84, .3, .95, -.15, 26], uR: 2 }, { t: .52, H: [.02, -.09, .07], h: [8, 12, -1], c: [6, 6, 0], R: [-.08, 1.24, .4, .5, .7, -.4, 18] }, { t: .74, ...G, m: [0, .18] }] }),
+  hook: G => ({ wind: .16, hit: .3, end: .41, walk: true, blend: .11, k: [{ ...G, t: 0 }, { t: .16, H: [.06, -.12, .01], h: [8, 28, -6], s: [8, 7, -4], c: [7, 19, -3], n: [8, 0, 0], L: [.43, 1.2, .06, -.3, .9, -.2, 40], uL: 0, R: [.04, 1.37, .28, .2, .66, -.7, 16], l: [.12, .16, 8, 0, 0, 14] },
+    { t: .235, H: [.02, -.1, .04], h: [7, -8, -1], s: [7, 0, -1], c: [6, 8, -1], n: [8, 0, 0], L: [.47, 1.36, .28, -.3, .95, -.2, 66], uL: 1.5, l: [.12, .16, -14, -18] },
+    { t: .3, H: [-.02, -.075, .06], h: [6, -40, 3], s: [6, -10, 2], c: [5, -22, 2], n: [9, 0, -4], m: [0, .08], L: [.06, 1.47, .62, -.1, .98, -.15, 78], uL: 3, R: [-.2, 1.41, .1, .7, .66, -.12, 10], l: [.12, .16, -40, -38] },
+    { t: .41, H: [-.055, -.075, .08], h: [7, -66, 5], c: [6, -36, 4], n: [10, -6, -7], m: [0, .1], L: [-.32, 1.4, .34, -.1, .95, -.3, 80], R: [-.23, 1.38, .03, .7, .66, .13, 12], l: [.12, .16, -52, -42] }, { t: .6, H: [-.02, -.07, .04], h: [6, -40, 1], c: [7, -18, 0], L: [-.05, 1.36, .36, -.4, .8, -.4, 40] }, { t: .86, ...G, m: [0, .1] }] }),
   /** The big one: everything he has, and it shows a mile off. */
-  heavy: G => ({ wind: .36, hit: .56, end: .72, blend: .2, k: [{ ...G, t: 0 }, { t: .36, H: [-.05, -.1, -.1], h: [-2, -50, 5], s: [-4, -12, 3], c: [-3, -24, 3], n: [4, 0, 4], L: [.2, 1.32, .42, -.6, .7, .2, 26], gL: 40, R: [-.47, 1.34, -.27, .1, .9, .4, 40], uR: 1.5, l: [.12, .2, 4, 12], r: [-.16, -.2, -46, 0] },
-    { t: .5, H: [.01, -.1, .06], h: [10, -4, 0], s: [6, 0, 0], c: [4, -2, 0], n: [8, 0, 0], m: [0, .22], R: [-.36, 1.46, .26, .4, .85, .3, 60], uR: 3 },
-    { t: .56, H: [.03, -.12, .12], h: [16, 26, -3], s: [12, 9, -2], c: [8, 18, -3], n: [12, 0, 6], m: [0, .32], R: [.0, 1.47, .87, .8, .56, -.15, 58], uR: 3.4, L: [.3, 1.16, .02, -.5, .7, .4, 40], l: [.14, -.12, 18, -26], r: [-.1, .24, -10] },
-    { t: .72, H: [.05, -.19, .2], h: [24, 42, -5], s: [20, 13, -4], c: [12, 26, -4], n: [18, 6, 8], m: [0, .44], R: [.3, 1.08, .6, .6, .5, -.5, 40], uR: 2, L: [.34, 1.1, -.16, -.4, .7, .5, 46], l: [.15, -.2, 26, -34], r: [-.1, .24, -4] },
-    { t: .98, H: [.01, -.13, .1], h: [16, 16, -2], s: [16, 4, -2], c: [12, 8, -1], n: [10, 0, 2], m: [0, .46], R: [.02, 1.16, .36, .5, .6, -.4, 26], L: [.26, 1.2, .2, -.5, .7, -.2, 26], gL: 150 }, { t: 1.36, ...G, m: [0, .46] }] }),
+  heavy: G => ({ wind: .36, hit: .54, end: .7, blend: .14, k: [{ ...G, t: 0 }, { t: .16, H: [-.03, -.12, -.03], h: [6, -36, 3], s: [4, -8, 1], c: [4, -16, 1], n: [6, 0, 2], L: [.18, 1.34, .42, -.6, .7, .1, 20], R: [-.3, 1.24, .02, .3, .9, .2, 30], l: [.12, .18, 4, 0, 0, 10] }, { t: .36, H: [-.065, -.12, -.12], h: [-2, -58, 6], s: [-5, -14, 4], c: [-6, -28, 4], n: [2, 0, 5], L: [.16, 1.38, .46, -.6, .7, .2, 26], gL: 40, R: [-.48, 1.4, -.3, .1, .9, .4, 44], uR: 2, l: [.12, .22, 4, 14], r: [-.16, -.2, -46, 0, 0, 12] },
+    { t: .47, H: [.0, -.11, .04], h: [7, -12, 1], s: [2, -4, 1], c: [0, -14, 1], n: [7, 0, 2], m: [0, .2], R: [-.47, 1.52, -.04, .35, .85, .35, 62], uR: 3, L: [.24, 1.28, .24, -.5, .7, .3, 32], l: [.12, .22, 4, 0, 0, 12], r: [-.15, -.2, -20, -26] },
+    { t: .54, H: [.035, -.12, .1], h: [10, 28, -3], s: [8, 10, -2], c: [7, 22, -3], n: [10, 0, 6], m: [0, .32], R: [.0, 1.49, .82, .8, .56, -.15, 58], uR: 3.6, L: [.3, 1.16, .02, -.5, .7, .4, 40], l: [.14, -.12, 18, -26], r: [-.1, .24, -10] },
+    { t: .7, H: [.055, -.19, .18], h: [20, 50, -6], s: [18, 15, -4], c: [12, 32, -4], n: [18, 6, 8], m: [0, .44], R: [.34, 1.06, .56, .6, .5, -.5, 40], uR: 2, L: [.34, 1.1, -.16, -.4, .7, .5, 46], l: [.15, -.2, 26, -36], r: [-.1, .24, -4] },
+    { t: .98, H: [.01, -.13, .1], h: [14, 16, -2], s: [14, 4, -2], c: [12, 8, -1], n: [10, 0, 2], m: [0, .46], R: [.02, 1.16, .36, .5, .6, -.4, 26], L: [.26, 1.2, .2, -.5, .7, -.2, 26], gL: 150 }, { t: 1.36, ...G, m: [0, .46] }] }),
   /** Sole first, like kicking a stuck door. */
-  kick: G => ({ wind: .22, hit: .36, end: .45, blend: .16, k: [{ ...G, t: 0 }, { t: .12, H: [.05, -.07, .02], h: [6, -8, -3], r: [-.13, -.1, -20, -30, .05, 4] }, { t: .22, H: [.07, -.05, .05], h: [-6, 6, -3], s: [14, -2, 2], c: [8, -4, 2], n: [6, 0, 0], L: [.34, 1.22, .3, -.4, .8, .2, 40], gL: 60, R: [-.34, 1.16, .16, .4, .8, .2, 40], gR: 60, l: [.09, .1, 16, 0, 0, 10], r: [-.08, .27, -6, 4, .52, 8] },
-    { t: .36, H: [.07, -.07, .12], h: [-24, 16, -4], s: [16, -4, 2], c: [10, -8, 2], n: [6, 0, 0], m: [0, .08], L: [.42, 1.14, .24, -.3, .9, .2, 50], R: [-.4, 1.12, -.02, .3, .9, .2, 50], r: [-.03, .84, 0, 24, .74, 6] },
-    { t: .45, H: [.07, -.08, .15], h: [-22, 18, -4], m: [0, .12], r: [-.02, .88, 0, 20, .7, 6] }, { t: .64, H: [.03, -.1, .08], h: [4, 6, 0], s: [12, 0, 0], c: [9, 0, 0], m: [0, .3], L: [.3, 1.2, .3, -.5, .7, -.2, 30], R: [-.26, 1.2, .16, .5, .7, -.2, 30], r: [-.1, .3, -8, -4, .1] },
+  kick: G => ({ wind: .22, hit: .36, end: .45, blend: .16, k: [{ ...G, t: 0 }, { t: .12, H: [.05, -.07, .02], h: [6, -8, -3], r: [-.13, -.1, -20, -30, .05, 4] }, { t: .22, H: [.07, -.05, .05], h: [-6, 6, -3], s: [14, -2, 2], c: [8, -4, 2], n: [6, 0, 0], L: [.34, 1.22, .3, -.4, .8, .2, 40], gL: 60, R: [-.34, 1.16, .16, .4, .8, .2, 40], gR: 60, l: [.09, .1, 16, 0, 0, 10], r: [-.08, .24, -6, 4, .54, 8] },
+    { t: .31, H: [.07, -.06, .08], h: [-14, 10, -3], r: [-.06, .44, -4, 16, .64, 7] }, { t: .36, H: [.07, -.07, .13], h: [-24, 16, -4], s: [16, -4, 2], c: [10, -8, 2], n: [6, 0, 0], m: [0, .08], L: [.42, 1.14, .24, -.3, .9, .2, 50], R: [-.4, 1.12, -.02, .3, .9, .2, 50], r: [-.03, .84, 0, 24, .74, 6] },
+    { t: .45, H: [.07, -.08, .18], h: [-20, 20, -4], m: [0, .12], r: [-.02, .96, 0, 18, .7, 6] }, { t: .64, H: [.03, -.1, .08], h: [4, 6, 0], s: [12, 0, 0], c: [9, 0, 0], m: [0, .3], L: [.3, 1.2, .3, -.5, .7, -.2, 30], R: [-.26, 1.2, .16, .5, .7, -.2, 30], r: [-.1, .3, -8, -4, .1] },
     { t: .76, H: [.0, -.14, .07], h: [10, 4, 0], r: [-.11, .24, -10], m: [0, .4] }, { t: 1.12, ...G, m: [0, .42] }] }),
   /* ---- one hand on the weapon ---- */
   swingR: G => ({ wind: .22, hit: .38, end: .54, walk: true, blend: .15, k: [{ ...G, t: 0 }, { t: .22, H: [-.04, -.07, -.05], h: [3, -38, 3], s: [3, -8, 2], c: [4, -18, 2], n: [5, 0, 2], R: [-.42, 1.44, -.1, -.3, .75, -.55, 46], uR: 2, L: [.2, 1.3, .38, -.5, .8, 0, 26], r: [-.15, -.18, -40, 0] },
@@ -186,15 +196,22 @@ const CLIPS: Record<string, (G: Key) => Clip> = {
   dodgeL: G => ({ hit: .12, end: .3, blend: .08, free: true, k: [{ ...G, t: 0 }, { t: .07, H: [-.03, -.11, 0], h: [8, -14, 2], s: [10, -4, 3], n: [8, 0, 0] }, { t: .22, H: [.1, -.13, -.02], h: [9, -20, -9], s: [12, -6, -9], c: [11, -6, -6], n: [9, 0, -8], m: [.34, -.06], dL: [.08, -.05, -.04], dR: [.04, .03, .03] }, { t: .34, H: [.03, -.15, 0], h: [9, -18, -3], s: [10, -5, -2], c: [10, -6, -1], n: [9, 0, -3], m: [.46, -.08] }, { t: .62, ...G, m: [.46, -.08] }] }),
   dodgeR: G => ({ hit: .12, end: .3, blend: .08, free: true, k: [{ ...G, t: 0 }, { t: .07, H: [.03, -.11, 0], h: [8, -20, -2], s: [10, -5, -3], n: [8, 0, 0] }, { t: .22, H: [-.1, -.13, -.02], h: [9, -14, 9], s: [12, -2, 9], c: [11, -4, 6], n: [9, 0, 8], m: [-.34, -.06], dR: [-.08, -.05, -.04], dL: [-.03, .03, .03] }, { t: .34, H: [-.03, -.15, 0], h: [9, -17, 3], s: [10, -4, 2], c: [10, -6, 1], n: [9, 0, 3], m: [-.46, -.08] }, { t: .62, ...G, m: [-.46, -.08] }] }),
   /* ---- taking it: written for the hardest blow, softer ones use less of it ---- */
-  hitFront: G => ({ amp: true, hit: .02, end: .2, blend: .05, free: true, k: [{ ...G, t: 0 }, { t: .05, H: [0, -.03, -.05], h: [-4, -10, 0], s: [-8, 0, 0], c: [-12, 0, 1], n: [-4, 0, 0] }, { t: .13, H: [-.01, -.05, -.12], h: [-9, -6, 2], s: [-13, 6, 2], c: [-16, 10, 4], n: [-34, 12, 8], m: [0, -.12], dL: [.12, -.05, .1], dR: [-.16, -.02, .06], eL: 40, eR: 40, gL: 40, uL: 2, uR: 2 }, { t: .27, H: [0, -.13, -.1], h: [6, -4, 2], s: [10, 4, 2], c: [8, 6, 3], n: [2, 8, 8], m: [0, -.26], dL: [.0, -.14, -.04], dR: [.04, -.12, -.02] }, { t: .46, H: [.02, -.11, -.03], h: [12, -10, 0], s: [14, 0, 0], c: [12, 0, 0], n: [16, 2, 2], m: [0, -.32] }, { t: .82, ...G, m: [0, -.32] }] }),
+  hitFront: G => ({ amp: true, hit: .02, end: .2, blend: .04, free: true, k: [{ ...G, t: 0 }, { t: .045, H: [0, -.02, -.07], h: [-6, -8, 0], s: [-11, 2, 1], c: [-15, 5, 2], n: [-34, 8, 4] }, { t: .12, H: [-.01, -.05, -.13], h: [-10, -6, 2], s: [-15, 6, 2], c: [-19, 12, 5], n: [-50, 16, 10], m: [0, -.12], dL: [.14, -.06, .12], dR: [-.18, -.03, .08], eL: 40, eR: 40, gL: 40, uL: 2, uR: 2 }, { t: .27, H: [0, -.13, -.1], h: [6, -4, 2], s: [10, 4, 2], c: [8, 6, 3], n: [4, 8, 8], m: [0, -.26], dL: [.0, -.14, -.04], dR: [.04, -.12, -.02] }, { t: .46, H: [.02, -.11, -.03], h: [12, -10, 0], s: [14, 0, 0], c: [12, 0, 0], n: [16, 2, 2], m: [0, -.32] }, { t: .82, ...G, m: [0, -.32] }] }),
+  /** Into the belly: folds in the middle, both arms round the sore spot. */
+  fold: G => ({ amp: true, hit: .02, end: .24, blend: .04, free: true, k: [{ ...G, t: 0 }, { t: .045, H: [0, -.05, -.16], h: [16, -6, 0], s: [20, 0, 0], c: [12, 0, 0], n: [-4, 0, 0], L: [.24, 1.1, .3, -.7, .5, -.2, 40], R: [-.24, 1.08, .3, .7, .5, -.2, 40], gL: 40, gR: 40 }, { t: .14, H: [.0, -.15, -.27], h: [30, -4, 2], s: [30, 0, 2], c: [22, 0, 3], n: [38, 4, 6], L: [.03, 1.0, .06, -.9, .3, .1, 34], R: [-.05, 1.05, .1, .9, .3, .1, 34], uL: 3, uR: 3, l: [.14, .12, 8, 0, 0, 12], r: [-.16, -.22, -30, -14, 0, 12] },
+    { t: .27, H: [.01, -.17, -.24], h: [27, -6, 1], s: [26, 0, 1], c: [20, 0, 2], n: [28, 2, 4] }, { t: .42, H: [.0, -.11, -.12], h: [13, -10, 0], s: [14, -2, 0], c: [12, -3, 0], n: [8, 0, 0], L: [.08, 1.08, .24, -.8, .5, -.1, 26], R: [-.08, 1.1, .2, .8, .5, -.1, 26] }, { t: .8, ...G }] }),
   hitBack: G => ({ amp: true, hit: .02, end: .2, blend: .05, free: true, k: [{ ...G, t: 0 }, { t: .06, H: [0, -.03, .07], h: [-6, 0, 0], s: [-12, 0, 0], c: [-10, 2, 0], n: [-22, 0, 0], dL: [.12, .04, -.14], dR: [-.12, .04, -.14], eL: 40, eR: 40 }, { t: .2, H: [0, -.12, .1], h: [18, 0, 0], s: [16, 0, 2], c: [12, 0, 2], n: [6, 0, 4], m: [0, .2], dL: [.08, -.04, .14], dR: [-.1, -.04, .16], gL: 30 }, { t: .4, H: [0, -.13, .06], h: [18, -6, 0], s: [14, 0, 0], c: [10, 0, 0], n: [12, 0, 0], m: [0, .34] }, { t: .8, ...G, m: [0, .36] }] }),
   /** Blow from the left; mirrored for the right. */
-  hitSide: G => ({ amp: true, hit: .02, end: .2, blend: .05, free: true, k: [{ ...G, t: 0 }, { t: .05, H: [-.05, -.03, -.01], h: [4, -14, 4], s: [2, -6, 8], c: [2, -8, 8], n: [4, -4, -4] }, { t: .14, H: [-.1, -.07, -.02], h: [4, -26, 9], s: [4, -12, 12], c: [4, -18, 13], n: [2, -36, 28], m: [-.12, -.03], dL: [.08, .02, -.02], dR: [-.16, -.04, .02], eR: 50, gL: 40, uL: 2 }, { t: .3, H: [-.06, -.14, 0], h: [9, -20, 2], s: [12, -8, -2], c: [10, -10, 0], n: [12, -18, 12], m: [-.24, -.05], dR: [.06, -.12, .02] }, { t: .48, H: [0, -.11, 0], h: [10, -16, 0], s: [12, -4, 0], c: [10, -6, 0], n: [14, -4, 2], m: [-.28, -.06] }, { t: .84, ...G, m: [-.28, -.06] }] }),
-  /** Legs try to catch up with the body. */
-  stagger: G => ({ end: .9, blend: .1, free: true, k: [{ ...G, t: 0 }, { t: .16, H: [0, -.06, -.14], h: [-12, -6, 3], s: [-6, 4, 3], c: [-8, 6, 3], n: [-10, 0, 4], tw: 0, m: [0, -.12], L: [.46, 1.36, .16, -.2, .8, .4, 60], gL: 22, R: [-.42, 1.24, -.06, .2, .8, .4, 50], uL: 2, uR: 2, l: [.15, .06, 10], r: [-.15, -.3, -20] },
-    { t: .36, H: [.05, -.12, -.12], h: [-4, -10, -7], s: [8, 0, -6], c: [6, 0, -5], n: [4, 0, -8], m: [.04, -.36], L: [.48, 1.08, -.04, -.2, .8, .4, 50], R: [-.46, 1.42, .16, .2, .8, .4, 64], l: [.17, -.06, 16], r: [-.14, -.24, -20] },
-    { t: .58, H: [-.06, -.14, -.06], h: [8, -2, 7], s: [12, 0, 6], c: [10, 0, 5], n: [10, 0, 8], m: [-.03, -.58], L: [.42, 1.3, .22, -.2, .8, .4, 56], R: [-.4, 1.06, .1, .2, .8, .4, 40], l: [.14, .1, 8], r: [-.2, -.16, -26] },
-    { t: .84, H: [.02, -.12, .0], h: [16, -8, -2], s: [20, -2, 0], c: [14, 0, 0], n: [20, 0, 0], m: [0, -.7], L: [.24, .92, .3, -.5, .6, .5, 30], R: [-.22, .88, .28, .5, .6, .5, 30], uL: 0, uR: 0 }, { t: 1.1, H: [.02, -.09, .0], h: [13, -10, 0], n: [14, 0, 0], m: [0, -.72] }, { t: 1.5, ...G, m: [0, -.72] }] }),
+  hitSide: G => ({ amp: true, hit: .02, end: .2, blend: .05, free: true, k: [{ ...G, t: 0 }, { t: .045, H: [-.07, -.03, -.01], h: [4, -14, 6], s: [2, -8, 11], c: [2, -12, 12], n: [2, -26, 20] }, { t: .14, H: [-.13, -.07, -.02], h: [4, -28, 11], s: [4, -14, 15], c: [4, -22, 17], n: [0, -48, 36], m: [-.12, -.03], dL: [.08, .02, -.02], dR: [-.16, -.04, .02], eR: 50, gL: 40, uL: 2 }, { t: .3, H: [-.06, -.14, 0], h: [9, -20, 2], s: [12, -8, -2], c: [10, -10, 0], n: [12, -18, 12], m: [-.24, -.05], dR: [.06, -.12, .02] }, { t: .48, H: [0, -.11, 0], h: [10, -16, 0], s: [12, -4, 0], c: [10, -6, 0], n: [14, -4, 2], m: [-.28, -.06] }, { t: .84, ...G, m: [-.28, -.06] }] }),
+  /** Legs try to catch up with the body: two steps, arms wide, and the head comes last. */
+  stagger: G => ({ end: .9, blend: .07, free: true, k: [{ ...G, t: 0 }, { t: .05, H: [0, -.04, -.1], h: [-9, -6, 3], s: [-8, 5, 3], c: [-12, 9, 4], n: [-22, 6, 8], tw: 0, L: [.36, 1.34, .3, -.3, .8, .2, 50], gL: 26, R: [-.34, 1.2, .1, .3, .8, .2, 44] }, { t: .17, H: [.02, -.07, -.18], h: [-17, -4, 5], s: [-9, 5, 5], c: [-13, 8, 5], n: [-24, 8, 14], m: [0, -.12], L: [.54, 1.42, .1, -.2, .8, .4, 64], R: [-.5, 1.22, -.12, .2, .8, .4, 54], uL: 3, uR: 3, l: [.16, .02, 10], r: [-.16, -.34, -20] },
+    { t: .37, H: [.07, -.14, -.13], h: [-3, -10, -9], s: [9, 0, -8], c: [7, 0, -7], n: [6, 0, -12], m: [.04, -.36], L: [.5, 1.02, -.06, -.2, .8, .4, 50], R: [-.5, 1.48, .14, .2, .8, .4, 68], l: [.18, -.08, 16], r: [-.14, -.24, -20] },
+    { t: .6, H: [-.07, -.16, -.06], h: [10, -2, 9], s: [14, 0, 7], c: [11, 0, 6], n: [14, 0, 10], m: [-.03, -.58], L: [.44, 1.32, .22, -.2, .8, .4, 56], R: [-.42, 1.0, .1, .2, .8, .4, 40], l: [.14, .1, 8], r: [-.21, -.16, -26] },
+    { t: .85, H: [.02, -.13, .0], h: [17, -8, -2], s: [22, -2, 0], c: [15, 0, 0], n: [22, 0, 0], m: [0, -.7], L: [.22, .92, .3, -.5, .6, .5, 30], R: [-.2, .88, .28, .5, .6, .5, 30], uL: 0, uR: 0 }, { t: 1.1, H: [.02, -.09, .0], h: [13, -10, 0], n: [14, 0, 0], m: [0, -.72] }, { t: 1.5, ...G, m: [0, -.72] }] }),
+  /** Kicked in the stomach: the middle goes back first, arms and head stay behind, then two steps to catch up. */
+  buckle: G => ({ end: .9, blend: .05, free: true, k: [{ ...G, t: 0 }, { t: .05, H: [0, -.06, -.17], h: [18, -4, 0], s: [22, 0, 0], c: [14, 0, 0], n: [-6, 0, 0], tw: 0, L: [.26, 1.12, .42, -.7, .5, -.1, 30], gL: 24, R: [-.25, 1.1, .4, .7, .5, -.1, 30] }, { t: .17, H: [.01, -.14, -.3], h: [30, -2, 1], s: [28, 0, 2], c: [18, 0, 2], n: [28, 3, 5], m: [0, -.14], L: [.2, .98, .34, -.8, .4, .1, 30], R: [-.2, .96, .34, .8, .4, .1, 30], uL: 3, uR: 3, l: [.15, .1, 8], r: [-.16, -.26, -24] },
+    { t: .37, H: [.03, -.18, -.2], h: [26, -6, -4], s: [24, 0, -4], c: [18, 0, -3], n: [30, 0, -5], m: [.02, -.38], L: [.04, 1.0, .08, -.9, .3, .1, 34], R: [-.05, 1.05, .1, .9, .3, .1, 34], l: [.17, -.06, 14], r: [-.14, -.22, -20] }, { t: .6, H: [-.03, -.16, -.12], h: [20, -4, 4], s: [22, 0, 3], c: [16, 0, 3], n: [24, 0, 5], m: [-.02, -.58], l: [.14, .1, 8], r: [-.19, -.16, -26] },
+    { t: .85, H: [.01, -.12, -.03], h: [16, -8, 0], s: [19, -2, 0], c: [14, 0, 0], n: [18, 0, 0], m: [0, -.7], L: [.1, 1.06, .24, -.8, .5, -.1, 26], R: [-.1, 1.08, .2, .8, .5, -.1, 26], uL: 0, uR: 0 }, { t: 1.45, ...G, m: [0, -.72] }] }),
   /* ---- going down and coming back ---- */
   fallBack: G => ({ sync: true, blend: .07, free: true, then: 'lie', thud: [[.47, .8], [.64, 1]], k: [{ ...G, t: 0 }, { t: .1, H: [0, -.07, -.1], h: [-10, -4, 2], s: [-10, 2, 1], c: [-13, 3, 2], n: [-26, 4, 5], tw: 0, L: [.42, 1.46, .16, -.2, .85, .3, 56], gL: 18, R: [-.36, 1.12, .24, .3, .8, .3, 44], gR: 30, bL: 0, bR: 0 },
     { t: .28, H: [.01, -.34, -.27], h: [-14, -4, 3], s: [14, 2, 2], c: [12, 3, 2], n: [14, 0, 2], L: [.5, 1.0, .1, -.2, .8, .4, 56], R: [-.46, .8, -.2, .2, .7, -.5, 40], uL: 2, uR: 2, l: [.14, .16, 10], r: [-.15, -.08, -22] },
@@ -202,6 +219,13 @@ const CLIPS: Record<string, (G: Key) => Clip> = {
     { t: .56, H: [.01, -.79, -.46], h: [-62, 1, 4], s: [8, 1, 2], c: [8, 1, 2], n: [-22, 0, 4], pl: 0, L: [.56, .5, -.5, -.1, .5, .8, 46], R: [-.52, .05, -.74], l: [.16, .3, 16, 30, .2], r: [-.17, .2, -18, 22, .26] },
     { t: .66, H: [0, -.8, -.49], h: [-87, 2, 3], s: [0, 0, 2], c: [2, 0, 2], n: [-66, 0, 6], L: [.58, .05, -.86, .1, .2, 1, 40], R: [-.54, .05, -.72, .3, .2, .9, 30], bR: 0, l: [.17, .3, 20, 34, .24], r: [-.18, .16, -20, 26, .3] },
     { t: .76, n: [-88, 0, 12], h: [-88, 2, 3], l: [.17, .29, 22, 30, .1], r: [-.18, .1, -16, 14, .12] }, { t: .86, n: [-82, 0, 14], l: [.17, .28, 24], r: [-.17, .02, -10] }, { t: 1.05, n: [-86, 0, 18] }, { t: 1.75, ...BACK }] }),
+  /** Both feet leave the ground: bent back over the blow, flat in the air, down on the shoulders, legs last. */
+  flung: G => ({ sync: true, blend: .04, free: true, then: 'lie', thud: [[.4, 1], [.62, .5]], k: [{ ...G, t: 0 }, { t: .05, H: [0, -.02, -.1], h: [-14, -2, 2], s: [-12, 3, 2], c: [-16, 6, 3], n: [-40, 8, 8], tw: 0, L: [.34, 1.4, .44, -.4, .8, .1, 40], gL: 20, R: [-.3, 1.24, .4, .4, .8, .1, 40], gR: 24, bL: 0, bR: 0, l: [.13, .1, 6, 8, .02], r: [-.14, -.08, -18, 0, .02] },
+    { t: .16, H: [.01, .03, -.2], h: [-38, 0, 5], s: [-4, 3, 3], c: [-8, 5, 4], n: [-34, 8, 10], pl: 0, L: [.5, 1.5, .36, -.2, .8, .5, 56], R: [-.44, 1.36, .3, .2, .8, .5, 50], uL: 3, uR: 3, l: [.15, .34, 10, 18, .22], r: [-.16, .22, -14, 10, .16] },
+    { t: .28, H: [.02, -.16, -.32], h: [-66, 0, 6], s: [6, 2, 2], c: [6, 3, 2], n: [-34, 4, 6], L: [.58, 1.24, .1, -.2, .7, .6, 56], R: [-.54, 1.1, .02, .2, .7, .6, 50], l: [.17, .5, 14, 34, .5], r: [-.18, .4, -16, 26, .4] },
+    { t: .4, H: [.01, -.76, -.46], h: [-86, 1, 5], s: [6, 1, 2], c: [8, 2, 2], n: [-48, 0, 6], gr: 1, L: [.62, .5, -.6, -.1, .5, .8, 50], R: [-.58, .34, -.6, .3, .4, .8, 44], l: [.18, .4, 18, 46, .52], r: [-.19, .32, -18, 40, .46] },
+    { t: .5, H: [0, -.8, -.49], h: [-90, 2, 4], s: [-3, 0, 2], c: [-2, 0, 2], n: [-94, 0, 8], L: [.6, .05, -.86, .1, .2, 1, 44], R: [-.58, .05, -.78, .3, .2, .9, 34], l: [.18, .36, 20, 42, .34], r: [-.19, .24, -20, 34, .36] },
+    { t: .62, n: [-80, 0, 14], h: [-87, 2, 3], s: [1, 0, 2], c: [2, 0, 2], l: [.17, .3, 22, 30, .02], r: [-.18, .1, -16, 14, .1] }, { t: .74, n: [-88, 0, 16], l: [.17, .29, 24], r: [-.17, .02, -10] }, { t: 1.05, n: [-86, 0, 18] }, { t: 1.75, ...BACK }] }),
   fallFront: G => ({ sync: true, blend: .07, free: true, then: 'lie', thud: [[.44, .6], [.7, 1]], k: [{ ...G, t: 0 }, { t: .1, H: [0, -.05, .06], h: [-6, 0, 0], s: [-10, 0, 0], c: [-10, 0, 0], n: [-18, 0, 0], tw: 0, L: [.34, 1.24, .1, -.3, .8, .3, 50], gL: 16, R: [-.34, 1.2, .06, .3, .8, .3, 50], bL: 0, bR: 0, r: [-.13, -.24, -14, -30] },
     { t: .28, H: [0, -.3, .1], h: [12, 0, 1], s: [10, 0, 1], c: [8, 0, 1], n: [6, 0, 0], m: [0, .1], L: [.32, .98, .42, -.4, .5, .6, 40], R: [-.32, .92, .38, .4, .5, .6, 40], l: [.13, -.14, 8, -48, .02], r: [-.13, -.3, -10, -56, .02] },
     { t: .44, H: [0, -.47, .08], h: [26, 0, 2], s: [18, 0, 1], c: [12, 0, 1], n: [22, 0, 0], pl: 0, m: [0, .2], L: [.28, .5, .66, -.8, .2, .5, 24], bL: [0, -.3, 1], gL: 6, R: [-.28, .44, .62, .8, .2, .5, 24], bR: [0, -.3, 1], gR: 6, l: [.13, -.42, 6, -62, .02], r: [-.13, -.46, -8, -62, .02] },
@@ -325,11 +349,14 @@ export class Fighter {
   /** Weapon in the hand at once, without a movement. null or 'fists' empties the hand; the old weapon is returned, taken off the hand. */
   arm(id: WeaponId | null) { const o = this.held; if (this.p.look.kid) return o; o?.drop(); this.held = id && id !== 'fists' ? new Held(id).take(this.p) : null; if (this.b?.loop && this.stanceMove) this.do(this.stanceMove); return o }
   /** World place the blow is meant for, a chest or a head, or null. The striking hand corrects itself towards it, 18 cm at most. */
-  mark: V3 | null = null; private mk = v3()
+  mark: V3 | null = null; private mk = v3(); /** a bonnet or a saddle: the hand may go well below shoulder height for it */ deep = false
   /** Metres to the middle of the one being hit, 0 = nobody. Up close the arm stays bent, so fist and weapon stop at the body and not behind it. */
   range = 0
   /** Out cold: lies flat and does not move. */
   cold = false
+  /** The blow goes to the belly, or came from there; and off the feet through the air. */
+  low = false; flung = false
+  /** The moment a blow arrives: this much of the reaction shows in the very same picture, before both stand still. */ private pop = 0; private rattle = 0; private flip1 = 1; private tx = 0; private tz = 0
   private next: WeaponId | null = null; private lost = false
   private get will(): Weapon { return this.next ? WEAPONS[this.next] : this.spec }
   private get st() { const s = this.will; return s.kind === 'fists' ? 'fist' : s.kind === 'pistol' ? 'gun' : s.two && !this.held?.broken ? 'two' : 'one' }
@@ -338,6 +365,10 @@ export class Fighter {
     const two = this.st === 'two', w = this.will
     switch (m) {
       case 'swingR': case 'swingL': case 'overhead': case 'stab': return two ? m + '2' : m
+      case 'cross': return this.low && w.kind === 'fists' ? 'gut' : m
+      case 'hitFront': return this.low ? 'fold' : m
+      case 'stagger': return this.low ? 'buckle' : m
+      case 'fallBack': return this.flung ? 'flung' : m
       case 'heavy': return w.kind !== 'melee' ? 'heavy' : two ? 'overhead2' : w.id === 'sandal' ? 'slap' : 'overhead'
       case 'block': return two ? 'block2' : w.kind === 'fists' ? 'block' : 'block1'
       case 'lie': return this.down === 'front' ? 'lieFront' : k > 0 && !this.cold ? 'lieBack' : 'lieOut'
@@ -378,8 +409,8 @@ export class Fighter {
   /** The whole coupling to combat.ts in one call per frame, between person.update(dt) and update(dt): movement, weapon in the hand, tiredness, hit-stop, misses. */
   mimic(f: Acted) {
     // a blow shows even when it does not stop them: head and chest jump away from it
-    if (f.shake.n !== this.shook) { this.shook = f.shake.n; if (f.quiet < .1 && !this.down) { const k = f.shake.k, a = wrap(Math.atan2(-f.shake.x, -f.shake.z) - this.p.heading), c = Math.cos(a), s = Math.sin(a); this.head.v[0] -= c * 380 * k; this.head.v[2] += s * 330 * k; this.jolt.v[0] -= c * 130 * k; this.jolt.v[2] += s * 110 * k } }
-    const m = f.move, id = f.hand === 'fists' ? null : f.hand; this.cold = f.ko; this.range = f.aim ? Math.hypot(f.aim.x - f.x, f.aim.z - f.z) : 0; this.tired = lerp(this.tired, clamp(1 - f.breath), .1)
+    if (f.shake.n !== this.shook) { this.shook = f.shake.n; if (f.quiet < .1 && !this.down) { const k = f.shake.k, h = this.p.heading, a = wrap(Math.atan2(-f.shake.x, -f.shake.z) - h), c = Math.cos(a), s = Math.sin(a), low = f.low && c > 0 ? -.55 : 1; this.head.v[0] -= c * 620 * k * low; this.head.v[1] -= s * 760 * k; this.head.v[2] += s * 420 * k; this.jolt.v[0] -= c * 170 * k * low; this.jolt.v[1] -= s * 190 * k; this.jolt.v[2] += s * 120 * k; this.pop = f.hold > 0 ? .026 : 0; this.rattle = f.hold > 0 ? k : 0; this.tx = f.shake.x * Math.cos(h) - f.shake.z * Math.sin(h); this.tz = f.shake.x * Math.sin(h) + f.shake.z * Math.cos(h) } }
+    const m = f.move, id = f.hand === 'fists' ? null : f.hand; this.low = f.low; this.flung = f.flung > 0; this.cold = f.ko; this.range = f.aim ? Math.hypot(f.aim.x - f.x, f.aim.z - f.z) : 0; this.tired = lerp(this.tired, clamp(1 - f.breath), .1)
     // 'draw' and 'holster' change the hand at the right moment by themselves; a stump stays until the blow is over
     if ((this.held?.id ?? null) !== id && m !== 'draw' && m !== 'holster' && !(this.held?.broken && this.busy)) { this.next = null; this.arm(id) }
     if (this.lead.m !== m || f.mt < this.lead.t - 1e-4) { if (m === 'draw') { this.do(m, { id: f.hand }); this.lead.m = m; this.lead.t = f.mt } else if (m === 'fire') this.held?.fire() }
@@ -407,7 +438,7 @@ export class Fighter {
   /** A shot: starts 'fire', kicks slide and shoulders. */
   shoot() { this.held?.fire(); return this.do('fire') }
   /** Gives the body back at once, without a movement: after a hospital, a teleport, a car door. */
-  stop() { const B = this.p.bones; if (B[0].quaternion.x === this.wrote[0]) { for (let i = 0; i < N; i++) B[i].quaternion.copy(this.bq[i]); B[0].position.copy(this.bhip); B[J.ShL].position.copy(this.bsh[0]); B[J.ShR].position.copy(this.bsh[1]) } this.b = null; this.move = this.stance = this.stanceMove = this.down = ''; this.lead.m = ''; this.lead.t = 0; this.W = 0; this.ice = this.over = 0; this.next = null; this.lost = this.hold = this.turned = this.mirror = this.cold = false; this.tired = 0; this.reset() }
+  stop() { this.low = this.flung = false; this.pop = this.rattle = 0; const B = this.p.bones; if (B[0].quaternion.x === this.wrote[0]) { for (let i = 0; i < N; i++) B[i].quaternion.copy(this.bq[i]); B[0].position.copy(this.bhip); B[J.ShL].position.copy(this.bsh[0]); B[J.ShR].position.copy(this.bsh[1]) } this.b = null; this.move = this.stance = this.stanceMove = this.down = ''; this.lead.m = ''; this.lead.t = 0; this.W = 0; this.ice = this.over = 0; this.next = null; this.lost = this.hold = this.turned = this.mirror = this.cold = false; this.tired = 0; this.reset() }
   /** Forget planted feet after being moved by code. */
   reset() { this.lx = this.yaw = NaN; for (const f of this.feet) { f.own = 0; f.on = false; f.u = -1; f.loose = false } }
 
@@ -432,7 +463,7 @@ export class Fighter {
     const hd = this.yaw, sn = Math.sin(hd), cs = Math.cos(hd), px = g.position.x, pz = g.position.z; if (Number.isNaN(this.lx) || Math.hypot(px - this.lx, pz - this.lz) > 2) { const v = Number.isNaN(this.lx) ? p.speed : 0 /* may start on the run */; this.lx = px; this.lz = pz; this.v = Math.abs(v); this.ux = sn * v; this.uz = cs * v; this.ax = 0; this.az = clamp(v, -3, 3) / k; this.sink = 0; this.sx = this.sz = 0; this.base(); for (const f of this.feet) { f.own = 0; f.u = -1; f.on = false } } else this.base()
     // speed of walking, without our own lunges
     { const dx = px - this.lx, dz = pz - this.lz, v = Math.min(Math.hypot(dx, dz), Math.hypot(dx - this.sx, dz - this.sz)) / dt; this.lx = px; this.lz = pz; this.v = lerp(this.v, v, 1 - Math.exp(-dt * 16)); const e = 1 - Math.exp(-dt * 18); this.ux = lerp(this.ux, dx / dt, e); this.uz = lerp(this.uz, dz / dt, e); const c = Math.min(1, 3 / (Math.hypot(this.ux, this.uz) || 1)) / k; this.ax = (this.ux * cs - this.uz * sn) * c; this.az = (this.ux * sn + this.uz * cs) * c }
-    const frozen = this.ice > 0; if (frozen) this.ice -= dt; const s = frozen ? dt * .04 : dt; this.time += s
+    const frozen = this.ice > 0; if (frozen) this.ice -= dt; else this.rattle = 0; const s = this.pop || (frozen ? dt * .04 : dt); this.pop = 0; this.flip1 = -this.flip1; this.time += s
 
     // 1. clock and channels
     const c = this.cur; let b = this.b; this.old.set(c); if (b) { this.advance(s, sn, cs, k); b = this.b }
@@ -484,7 +515,7 @@ export class Fighter {
     this.breath += s * lerp(1.7, 4.4, tired); const br = Math.sin(this.breath) * lerp(.9, 3.4, tired), t = this.time, dr = (n: number) => Math.sin(t * .9 + n) * .5 + Math.sin(t * 1.63 + n * 2.7) * .35, calm = up * (loop ? 1 : .35), shiver = this.move === 'giveUp' ? Math.sin(t * 23) * .5 : this.hold && this.charge > 0 ? Math.sin(t * 31) * .5 * this.charge : 0
     const ov = this.overT < .9 ? this.over * smooth(0, .16, this.overT) * smooth(.9, .3, this.overT) : 0, tn = this.b?.turn ?? 0
     for (let i = 0; i < 3; i++) pull(this.jolt, i, 0, 17, .42, s); const jo = this.jolt.x, jolt = clamp(jo[0], -22, 22)
-    const hx = c[C.px] + dr(0) * .012 * calm + ov * .02 * -tn, hy = c[C.py] - tired * .012 * up + Math.sin(this.breath) * .0015, hz = c[C.pz] + dr(3) * .008 * calm + ov * .05
+    const hx = c[C.px] + dr(0) * .012 * calm + ov * .02 * -tn, hy = c[C.py] - tired * .012 * up + Math.sin(this.breath) * .0015, hz = c[C.pz] + dr(3) * .008 * calm + ov * .05, rt = this.rattle * this.flip1 * .013 // time stands still and the body trembles
     rot(HB, c[C.hp] + ov * 6, c[C.hy] + dr(5) * 1.6 * calm + ov * 13 * tn, c[C.hr] + dr(1) * 1.2 * calm)
     // chest direction the tables want, whatever the hips do while walking
     rot(Q1, c[C.sp] + (S.lean + tired * 7) * up + ov * 8 - br * .3 * up, c[C.sy] + ov * 5 * tn, c[C.sr] + S.side * calm - ov * 3 * tn); rot(Q2, c[C.cp] + (S.lean * .5 + tired * 5) * up + br * .8 + ov * 6, c[C.cy] * S.wild + ov * 10 * tn, c[C.cr]); QC.copy(HB).multiply(Q1).multiply(Q2)
@@ -492,7 +523,7 @@ export class Fighter {
     const aiming = this.b && (this.b.name === 'aim' || this.b.name === 'aimWalk' || this.b.name === 'fire') ? 1 : 0; this.gun2 = lerp(this.gun2, aiming, 1 - Math.exp(-dt * 12)); this.gun[0] = lerp(this.gun[0], clamp(this.aimYaw, -1.15, 1.15), 1 - Math.exp(-dt * 20)); this.gun[1] = lerp(this.gun[1], clamp(this.aimPitch, -.7, .7), 1 - Math.exp(-dt * 20)); if (this.gun2 > .01) QC.premultiply(Q3.setFromEuler(eu.set(-this.gun[1] * this.gun2, this.gun[0] * this.gun2, 0, 'YXZ')))
 
     // 3. hips: from the table when standing our ground, from the walk (a little lower) when moving
-    const H = PP[0].set(hx, R[0].y + hy, hz), hq = PQ[0].copy(HB); if (f > .001) { va.copy(this.bhip); va.y += c[C.py] * .75; va.x += c[C.px] * .5; H.lerp(va, f); Q3.copy(this.bq[0]).premultiply(turnY(Q4, c[C.hy] * .3 * D)); hq.slerp(Q3, f) } if (W < 1) { H.lerpVectors(this.bhip, vb.copy(H), W); Q3.copy(hq); hq.copy(this.bq[0]).slerp(Q3, W) }
+    const H = PP[0].set(hx + this.tx * rt, R[0].y + hy, hz + this.tz * rt), hq = PQ[0].copy(HB); if (f > .001) { va.copy(this.bhip); va.y += c[C.py] * .75; va.x += c[C.px] * .5; H.lerp(va, f); Q3.copy(this.bq[0]).premultiply(turnY(Q4, c[C.hy] * .3 * D)); hq.slerp(Q3, f) } if (W < 1) { H.lerpVectors(this.bhip, vb.copy(H), W); Q3.copy(hq); hq.copy(this.bq[0]).slerp(Q3, W) }
     // lying on a slope: lay the whole pose on it
     if (gr > .01) { const e = .45, x = gp.x, z = gp.z, dz = (this.ground(x + sn * e, z + cs * e) - this.ground(x - sn * e, z - cs * e)) / (2 * e), dx = (this.ground(x + cs * e, z - sn * e) - this.ground(x - cs * e, z + sn * e)) / (2 * e); va.set(-clamp(dx, -.6, .6), 1, -clamp(dz, -.6, .6)).normalize(); this.Qs.copy(I).slerp(Q3.setFromUnitVectors(UP, va), gr); this.gy = lerp(0, (this.ground(x, z) - gp.y) / k, gr) } else { this.Qs.identity(); this.gy = 0 } this.Qi.copy(this.Qs).invert()
 
@@ -582,7 +613,7 @@ export class Fighter {
     const d = F1.set(c[o + A.dx], c[o + A.dy], c[o + A.dz]).applyQuaternion(QC).normalize(), b = PO.set(c[o + A.bx], c[o + A.by], c[o + A.bz]).applyQuaternion(QC), q = clamp(c[o + A.q]), two = i ? 0 : clamp(c[C.tw]) * (armed && w.two && !this.held!.broken ? 1 : 0), tilt = i && armed ? w.tilt : two * .12, fist = !armed || (!i && !two), lo = fist ? 1.36 : .84, hi = fist ? 1.78 : 2.25
     { const m = this.b; if (this.range > 0 && m && m.wind !== undefined && m.hit !== undefined && m.name !== 'throw' && m.name !== 'kick') { const lim = Math.max(.34, this.range / (this.p.g.scale.y || 1) - .1 - (armed ? this.held!.reach * .8 * Math.max(0, d.z) : 0)); if (T.z > lim) T.z = lerp(T.z, Math.max(lim, T.z - (armed ? m.name.startsWith('over') ? .1 : .26 : .4)), smooth(m.wind, lerp(m.wind, m.hit, .7), this.t) * smooth(m.T, m.end ?? m.hit, this.t)) } }
     // the last bit goes to the body itself, wherever it leans or stoops
-    { const m = this.b; if (this.mark && m && m.wind !== undefined && m.hit !== undefined && m.name !== 'throw' && m.name !== 'kick' && !m.name.startsWith('draw') && i === (!armed && (m.name === 'jab' || m.name === 'hook') ? 0 : 1)) { const g = armed ? clamp(vb.copy(this.mk).sub(T).dot(d), this.held!.reach * .35, this.held!.reach) : .07; vb.copy(T).addScaledVector(d, armed ? g : 0); if (!armed) vb.z += g; vc.copy(this.mk).sub(vb); const l = vc.length(), max = .18; if (l > max) vc.multiplyScalar(max / l); const k = smooth(lerp(m.wind, m.hit, .35), m.hit, this.t) * smooth(m.end ?? m.T, m.hit, this.t); T.addScaledVector(vc, k)
+    { const m = this.b; if (this.mark && m && m.wind !== undefined && m.hit !== undefined && m.name !== 'throw' && m.name !== 'kick' && !m.name.startsWith('draw') && i === (!armed && (m.name === 'jab' || m.name === 'hook') ? 0 : 1)) { const g = armed ? clamp(vb.copy(this.mk).sub(T).dot(d), this.held!.reach * .35, this.held!.reach) : .07; vb.copy(T).addScaledVector(d, armed ? g : 0); if (!armed) vb.z += g; vc.copy(this.mk).sub(vb); if (!armed && m.name === 'hook' && !this.deep) { vc.x += .085; vc.z += .045 } /* round the side, on the cheek */ const l = vc.length(), max = this.deep ? .5 : armed ? .18 : .3; if (l > max) vc.multiplyScalar(max / l); const k = smooth(lerp(m.wind, m.hit, armed ? .35 : .58 /* not before it is there */), m.hit, this.t) * smooth(m.end ?? m.T, m.hit, this.t); T.addScaledVector(vc, k)
       if (armed) { vc.copy(this.mk).sub(T).normalize(); const a = Math.acos(clamp(vc.dot(d), -1, 1)); if (a > 1e-3) d.lerp(vc, Math.min(1, .45 / a) * k).normalize() } /* a long thing needs turning as well: shifting the hand does not bring its far end round */ } }
     // shoulder: lifted, and pulled along by a long reach
     const S = S1.copy(this.len.sh[i]); S.y += c[o + A.u] * .01; vb.copy(T).sub(PP[2]).applyQuaternion(Q5.copy(cq).invert()).sub(S); const far = smooth(.36, .56, vb.length()); vb.normalize(); S.addScaledVector(vb, .036 * far); if (W < 1) S.lerpVectors(this.bsh[i], vc.copy(S), W); this.shP[i].copy(S); S.applyQuaternion(cq).add(PP[2])
@@ -626,7 +657,7 @@ export class Fighter {
  *    person.update of everybody > view.update > camera and picture    *
  *  Then the arm arrives in the same frame in which the blow counts.   *
  * ------------------------------------------------------------------ */
-type Shown = { b: Fighter; /** last frame the rules wanted this body */ on: number; /** seconds since then */ out: number; hung: string; hang: THREE.Object3D[] }
+type Shown = { b: Fighter; /** the last blow whose dust was seen */ n: number; /** last frame the rules wanted this body */ on: number; /** seconds since then */ out: number; hung: string; hang: THREE.Object3D[] }
 type Chip = { m: THREE.Mesh; vx: number; vy: number; vz: number; s: number; t: number }
 export class FightView {
   readonly bodies = new Map<Person, Shown>()
@@ -634,23 +665,26 @@ export class FightView {
   on: ((p: Person, e: FightEvent) => void) | null = null
   private n = 0; private ground = new Map<Loose, THREE.Object3D>(); private chips: Chip[] = []; private aim = v3(); private from = v3()
   /** lying: also draw what lies around (leave it out when pickups.ts does that). worn: show what somebody carries on belt and back. */
-  constructor(private c: Combat, private scene: THREE.Object3D, private o: { lying?: boolean; worn?: boolean } = {}) { c.onSnap = f => this.snap(f) }
+  constructor(private c: Combat, private scene: THREE.Object3D, private o: { lying?: boolean; worn?: boolean } = {}) { c.onSnap = f => this.snap(f); this.dust = new Impact(scene) }
+  /** dust and sweat of a blow */ private dust: Impact
   /** For Pistol.muzzle: where the barrel was in the last finished picture. At the moment of asking, Person.update has already let the arms drop again. */
   readonly muzzle = (out: V3) => { const m = this.c.me; if (this.armed) out.copy(this.at); else out.set(m.x + Math.sin(m.heading) * .6, m.p.g.position.y + 1.4 * m.size, m.z + Math.cos(m.heading) * .6) }
   private at = v3(); private armed = false
   get(p: Person) { return this.bodies.get(p)?.b ?? null }
-  private show(p: Person) { let s = this.bodies.get(p); if (!s) { const b = new Fighter(p); s = { b, on: 0, out: 0, hung: '', hang: [] }; b.on = e => this.on?.(p, e); this.bodies.set(p, s) } return s }
+  private show(p: Person) { let s = this.bodies.get(p); if (!s) { const b = new Fighter(p); s = { b, n: -1, on: 0, out: 0, hung: '', hang: [] }; b.on = e => this.on?.(p, e); this.bodies.set(p, s) } return s }
   /** eye and dir: camera and view, so the gun points where the player looks. */
   update(dt: number, eye?: V3, dir?: V3) {
-    const c = this.c; this.n++; c.each(f => {
+    const c = this.c; this.n++; for (const late of [false, true]) c.each(f => { // who strikes comes last: the hand looks for the body where it is in this picture
+      if ((f.act === 'wind' || f.act === 'hit') !== late) return
       const p = f.p, s = this.bodies.get(p) ?? (f.move || f.hand !== 'fists' || f.pocket || (f.me && c.bag.length) ? this.show(p) : null); if (!s || f.kid) return; const b = s.b; s.on = this.n; s.out = 0
       if (p.sit) { if (b.held) b.held.g.visible = false; if (b.acting) b.stop(); return } if (b.held) b.held.g.visible = true
       const to = f.me ? c.lock : f.foe, gun = f.me && c.aiming; if (gun && eye && dir) { this.aim.copy(eye).addScaledVector(dir, 14); b.aimYaw = wrap(Math.atan2(this.aim.x - f.x, this.aim.z - f.z) - f.heading); b.aimPitch = Math.atan2(this.aim.y - p.g.position.y - 1.42 * f.size, Math.hypot(this.aim.x - f.x, this.aim.z - f.z)) } else { b.aimPitch = 0; b.aimYaw = to && f.move === 'guard' ? wrap(Math.atan2(to.x - f.x, to.z - f.z) - f.heading) : 0 }
-      const T = f.aim, q = T && 'p' in T ? T.p : null; if (T && (f.act === 'wind' || f.act === 'hit')) { b.mark ??= v3(); if (q) { const low = f.move === 'stab' || f.hand === 'golok' && f.move !== 'overhead', i = f.hand === 'fists' || f.hand === 'sandal' || f.move === 'overhead' ? J.Head : low ? J.Spine : J.Chest; q.bones[i].getWorldPosition(b.mark); if (i !== J.Head) b.mark.y += .1 * q.look.height } else b.mark.set(T.x, p.g.position.y + 1.2, T.z) } else if (f.act !== 'rest') b.mark = null; b.mimic(f); b.update(dt); if (this.o.worn) this.wear(s, f)
+      const T = f.aim, q = T && 'p' in T ? T.p : null; if (T && (f.act === 'wind' || f.act === 'hit')) { b.mark ??= v3(); b.deep = !q && 'h' in T; if (q) { const low = f.low || f.move === 'stab' || f.hand === 'golok' && f.move !== 'overhead', i = f.hand === 'fists' && !f.low || f.hand === 'sandal' || f.move === 'overhead' ? J.Head : low ? J.Spine : J.Chest; q.bones[i].getWorldPosition(b.mark); if (i !== J.Head) b.mark.y += (f.low ? .01 : .1) * q.look.height } else b.mark.set(T.x, p.g.position.y + ('h' in T ? T.h as number : 1.2), T.z) } else if (f.act !== 'rest') b.mark = null; b.mimic(f); b.update(dt); if (this.o.worn) this.wear(s, f)
+      const k = f.shake; if (k.n !== s.n) { s.n = k.n; if (f.quiet < .1) { const low = f.low || f.move === 'block'; p.bones[low ? J.Spine : J.Head].getWorldPosition(this.from); this.from.x -= k.x * .12; this.from.z -= k.z * .12; this.from.y += low ? .05 : .07; this.dust.burst(this.from, k.x, k.z, k.k, !low) } }
     })
     for (const [p, s] of this.bodies) { if (s.on === this.n) continue; s.out += dt; if (s.b.down) s.b.stop(); if (s.b.held) s.b.arm(null); s.b.relax(); s.b.update(dt); if (s.out > .7 && !s.b.busy) { for (const h of s.hang) h.removeFromParent(); this.bodies.delete(p) } }
     const h = this.bodies.get(c.me.p)?.b.held; if ((this.armed = h?.id === 'pistol')) h!.muzzle(this.at, this.from)
-    if (this.o.lying) this.floor(); this.fly(dt)
+    if (this.o.lying) this.floor(); this.fly(dt); this.dust.update(dt)
   }
   private wear(s: Shown, f: Rules) {
     let k = ''; if (f.me) { for (const w of this.c.bag) if (w.id !== f.hand) k += w.id + ' ' } else if (f.pocket) k = f.pocket + ' '; if (f.act === 'busy' && s.hung.length < k.length) return // still on its way to the belt

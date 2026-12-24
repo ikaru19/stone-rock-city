@@ -3,6 +3,7 @@ import type { Person } from '../people'
 import type { Player } from '../player'
 import { SCOOTER, SPECS } from '../vehicles'
 import type { Car } from '../vehicles'
+import { DINAS, deret } from '../dinas-data'
 import { Rng, V3, clamp, lerp, smooth, v3 } from '../util'
 import { GRAVITY, type Env, type Touch } from './physics'
 import { strike } from './poses'
@@ -37,6 +38,7 @@ export type Hands = {
   /** From now on only this module moves r. A parked one has to become a full model in the scene here. */ take?(r: Ride): void
   back?(r: Ride, s: Back): void; knock?(k: Knock): void; thrown?(t: Throw): void
   /** A slow touch: move this person a little. */ push?(who: Actor, dx: number, dz: number): void
+  /** It is falling over in the driving model and looks after itself. */ tips?(r: Ride): boolean
   /** Asked before somebody is thrown. false: this one cannot fall now, so they are only pushed aside. */ can?(who: Actor): boolean
 }
 export type CrashNow = {
@@ -56,13 +58,15 @@ type Kind = {
 /** how much of the missing push a contact between two vehicles gives in each pass, see `small` */ const SHARE = [.12, .16, .22, .3, .45, .7, 1, 1]
 const G = GRAVITY, DT = 1 / 60, REACH = 60, LIE = 1.22, STAND = -.1, TOP = 25, TAU = Math.PI * 2, ROUND = .14
 const KG: Record<string, number> = { hatch: 950, mpv: 1250, sedan: 1250, angkot: 1100, pickup: 1200 }, RIDER = 70
+for (const k in DINAS) KG[k] = DINAS[k].ride[4]
 const kinds = new Map<unknown, Kind>()
 function carKind(s: Car['m']['spec']): Kind {
   let k = kinds.get(s); if (k) return k; const kg = KG[Object.keys(SPECS).find(n => SPECS[n] === s) ?? 'mpv'] ?? 1150, hw = s.W / 2, hl = s.L / 2, c = .36, m = hl - hw - .1, r = .13, cy = s.H * .31, w2 = 118, [g0, g1, g2, g3] = s.g, z0 = (g0 + g2) / 2, z1 = (g1 + g3) / 2, pts: Kind['pts'] = []
   for (const x of [1, -1]) for (const z of [1, -1]) pts.push([x * (hw - r), s.sill + r + .02, z * (hl - r - .06), r]); for (const x of [1, -1]) { for (const z of [1, -1]) pts.push([x * (hw - r), s.belt - r, z * (hl - r), r]); pts.push([x * (hw * .84 - r), s.H - r, g2 + .15, r], [x * (hw * .84 - r), s.H - r, g3 - .1, r], [x * (hw - r), .55, 0, r]) } for (const z of [1, -1]) pts.push([0, .55, z * (hl - r), r])
   k = { car: true, kg, hw, hl, R: s.R, zf: s.zf, zr: s.zr, wheels: [s.zf, s.zr].flatMap(z => [1, -1].map(x => [x * (hw - .135), z] as [number, number])), cy, cz: (s.zf + s.zr) / 2, I: [(kg * (s.H * s.H + s.L * s.L)) / 12, (kg * (s.L * s.L + s.W * s.W) * .85) / 12, (kg * (s.W * s.W + s.H * s.H)) / 12], rad: Math.hypot(hl, hw), pts, w2, sag: G / w2, room: .1, hard: 3.8,
-    balls: [...[1, -1].flatMap(x => [1, -1].map(z => [x * (hw - c), z * (hl - c), c] as [number, number, number])), ...[m, 0, -m].map(z => [0, z, hw - .02] as [number, number, number])],
+    balls: [...[1, -1].flatMap(x => [1, -1].map(z => [x * (hw - c), z * (hl - c), c] as [number, number, number])), ...deret(m, hw - .02, 1.55).map(z => [0, z, hw - .02] as [number, number, number])],
     boxes: [[(s.belt + .1) / 2, 0, hw, (s.belt - .1) / 2, hl], [(s.belt - .1 + s.H) / 2, (z0 + z1) / 2, hw * .86, (s.H - s.belt + .1) / 2, (z1 - z0) / 2]] }
+  if (s.box) { const [y0, y1, a, b] = s.box; k.boxes.push([(y0 + y1) / 2, (a + b) / 2, hw * .96, (y1 - y0) / 2, (b - a) / 2]); for (const x of [1, -1]) for (const z of [a + r, b - r]) pts.push([x * (hw - r), y1 - r, z, r]) }
   kinds.set(s, k); return k
 }
 const BIKE: Kind = {
@@ -163,6 +167,7 @@ export class Crash {
   /** Where it is drawn is where it is. */
   private read(b: Wreck) { const g = b.r.g; b.q.copy(g.quaternion).normalize(); axes(b); arm(b, 0, 0, 0, A3); b.x = g.position.x - A3.x; b.y = g.position.y - A3.y; b.z = g.position.z - A3.z }
   private watch(b: Wreck, dt: number) {
+    if (this.hands.tips?.(b.r)) { this.read(b); b.seen = true; b.vx = b.vy = b.vz = b.wx = b.wy = b.wz = 0; b.mode = 'parked'; b.yf = NaN; return }
     const ox = b.x, oz = b.z, oy = b.y, op = b.pitch, ot = b.turn, m = b.m, was = b.seen; this.read(b); b.pitch = -Math.asin(clamp(m[7], -1, 1)); b.turn = Math.atan2(m[6], m[8]); b.seen = true; const d = Math.hypot(b.x - ox, b.z - oz); if (!was || dt <= 0 || d > 30 * dt + .05) { // put somewhere else, not driven there
       b.vx = b.vy = b.vz = b.wx = b.wy = b.wz = 0; b.mode = 'parked'; b.yf = NaN; return }
     b.vx = (b.x - ox) / dt; b.vy = clamp((b.y - oy) / dt, -9, 9); b.vz = (b.z - oz) / dt; const wp = clamp((b.pitch - op) / dt, -3, 3), wa = clamp(spin(b.turn - ot) / dt, -5, 5); b.wx = m[0] * wp; b.wy = m[1] * wp + wa; b.wz = m[2] * wp; const v = b.speed, real = Math.abs(b.r.speed); if (v > real + 6) { // only the picture is catching up with a corrected place
@@ -482,11 +487,12 @@ export class CrashFx {
  *  Whoever is falling is `by` 'jatuh': do not move or pose them.      *
  * ------------------------------------------------------------------ */
 /** The three extra noises next to those of the loose things: metal on metal, metal on a wall or the road, a body. */
-export const BANGS = { bodi: { puff: [[640, .7, .19, .34], [3600, 1, .1, .1]], tone: [150, 48, .17, .3, 'triangle'] }, tembok: { puff: [[380, .7, .13, .26]], tone: [105, 40, .13, .26, 'triangle'] }, badan: { puff: [[300, .8, .08, .22]], tone: [92, 44, .1, .2, 'sine'] } } as const satisfies Record<string, { puff: readonly (readonly [number, number, number, number])[]; tone: readonly [number, number, number, number, OscillatorType] }>
+export const BANGS = { bodi: { puff: [[640, .7, .19, .34], [3600, 1, .1, .1]], tone: [150, 48, .17, .3, 'triangle'] }, tembok: { puff: [[380, .7, .13, .26]], tone: [105, 40, .13, .26, 'triangle'] }, badan: { puff: [[300, .8, .08, .22]], tone: [92, 44, .1, .2, 'sine'] },
+  /* smash.ts: a sheet of tin, glass that cracks, glass that falls, a door that lands on the road, a dry hinge */ seng: { puff: [[820, .8, .14, .3], [2500, 1.6, .1, .13]], tone: [205, 88, .24, .3, 'triangle'] }, retak: { puff: [[6100, 1.7, .05, .24], [3100, 2, .04, .15]], tone: [1750, 900, .04, .06, 'square'] }, kaca: { puff: [[5200, .7, .26, .32], [7600, 1.6, .36, .17], [2300, 1, .08, .22]], tone: [2900, 1500, .13, .07, 'triangle'] }, copot: { puff: [[1700, .7, .32, .34], [480, .8, .17, .32]], tone: [390, 150, .4, .26, 'triangle'] }, engsel: { puff: [[1500, 4, .12, .1]], tone: [510, 760, .15, .05, 'sawtooth'] } } as const satisfies Record<string, { puff: readonly (readonly [number, number, number, number])[]; tone: readonly [number, number, number, number, OscillatorType] }>
 export type Bang = Noise | keyof typeof BANGS
 /** What is asked of rides.ts. */
 export type Lender = {
-  readonly all: Ride[]; adopt(r: Ride): Ride; forget(r: Ride): void; dismount(r: Ride, force?: boolean): Spot | null; drive(r: Ride, i: DriveInput, dt: number): void
+  readonly all: Ride[]; /** tipping over by itself */ tipping?(r: Ride): boolean; adopt(r: Ride): Ride; forget(r: Ride): void; dismount(r: Ride, force?: boolean): Spot | null; drive(r: Ride, i: DriveInput, dt: number): void
   /** hand it over, and take it back exactly as it is */ lend(r: Ride): void; regain(r: Ride, s: Back): void; /** the rider is gone without getting off */ unseat(r: Ride): void; /** a small knock from outside, m/s and rad/s */ jolt(r: Ride, dx: number, dz: number, turn?: number): void
   /** Everybody who drives passes through here. */ guide: ((r: Ride, i: DriveInput) => DriveInput) | null
   /** Called first when somebody puts a vehicle elsewhere or takes it out of the game. */ gone: ((r: Ride) => void) | null
@@ -506,6 +512,8 @@ export type Stage = {
   sound?(n: Bang, k: number): void; shake?(k: number): void; /** the player got hurt: 0 to 1, and everything from one 'fall' together is never more than 1 */ hurt?(k: number, how: 'car' | 'scooter' | 'fall'): void
   /** the middle of what counts, and where one listens from; the player when left out */ eye?: XZ; /** every single hit, for checking */ seen?(x: number, y: number, z: number, k: number, who: 'benda' | 'mobil' | 'orang'): void; knock?(k: Knock): void
 }
+/** Things that are worth a kick when they lie on the ground. */
+const FLAT = new Set(['pintu', 'sepeda'])
 const ME = 'jatuh', HALT: DriveInput = { f: 0, s: 0, brake: true }, FAR = 60, KIDS = 160, NOBODY: Ride[] = []
 export class Matter {
   readonly props: Props; readonly dolls: Ragdolls; readonly crash: Crash; readonly fx: CrashFx
@@ -518,7 +526,7 @@ export class Matter {
     this.self = { p: s.hero.me, x: 0, z: 0, v: 0, by: 'player', brave: 1 }; this.now = { player: this.eye, mine: null, rides: this.near, people: this.walkers, traffic: NOBODY, kids: this.kids }; this.props = new Props(s.scene, s.ground); this.dolls = new Ragdolls(s.scene, s.ground); const { props, dolls } = this
     this.crash = new Crash(s.road ?? s.ground, {
       take: r => { const R = s.rides; if (!R.all.includes(r) && !s.knocked?.(r)) { const p = r.driver; s.drivers?.detach(r); r.driver = p; R.adopt(r); this.strays.add(r); s.stray?.(r) } R.lend(r) },
-      back: (r, b) => s.rides.regain(r, b), push: (a, x, z) => { const o = a === this.self ? s.hero : a; o.x += x; o.z += z },
+      back: (r, b) => s.rides.regain(r, b), tips: r => s.rides.tipping?.(r) ?? false, push: (a, x, z) => { const o = a === this.self ? s.hero : a; o.x += x; o.z += z },
       can: a => { if (a === this.self) return !this.floored && s.hero.state !== 'door' && s.can?.() !== false; if (s.people.take(a, ME)) return true; s.free?.(a); return s.people.take(a, ME) },
       thrown: t => { if (!t.who) { s.rides.unseat(t.ride); if (t.person === s.hero.me) this.toll = .05 + .9 * t.hard * t.hard } else if (t.who === this.self) { this.toll = 1; s.hurt?.(t.hard, t.ride.kind) } this.fall(t.person, { v: t.v, spin: t.spin, tone: 1 - t.hard * .6, down: .5 + t.hard * 2, off: t.who ? undefined : t.ride }, t.who, t.ride) }, knock: k => this.knock(k),
     }); this.fx = new CrashFx(s.scene, this.crash, s.ground.ground); this.fx.dents.eye = this.eye; s.rides.guide = (r, i) => this.guide(r, i); s.rides.spare = (r, x, z, a) => this.crash.spare(r, x, z, a); s.rides.gone = r => { this.crash.forget(r); this.strays.delete(r) }; s.rides.apartFrom = true
@@ -535,7 +543,7 @@ export class Matter {
   begin(): boolean {
     this.fx.dents.lift()
     for (const [p, f] of this.fallen) if (f.t <= 0 && !this.dolls.holds(p)) { this.fallen.delete(p); this.rise(p, f.a, f.r) }
-    if (!this.floored) return false; const H = this.s.hero, g = H.me.g.position; if (this.dolls.holds(H.me)) return true; this.floored = false; H.put(g.x, g.z, H.me.heading); return false
+    if (!this.floored) return false; const H = this.s.hero, g = H.me.g.position; if (this.dolls.holds(H.me)) return true; this.floored = false; H.put(g.x, g.z, H.me.heading, g.y); return false
   }
   /** After everybody has moved and been drawn. `wet`: 0 dry, 1 pouring. */
   update(dt: number, wet = 0) {
@@ -589,9 +597,9 @@ export class Matter {
     if (k.shake > .04) this.s.shake?.(k.shake); this.s.seen?.(k.x, k.y, k.z, clamp(k.dv / 8), 'mobil'); this.s.knock?.(k); if (k.crime) this.s.bus?.emit({ t: 'crime', what: 'hit', x: k.x, z: k.z, ride: k.who ? k.ride : k.other ?? k.ride, victim: k.who ?? undefined })
   }
   /** Loose things worth a blow, for `Help.posts` of combat.ts. The list is used again. */
-  posts(x: number, z: number, r: number): readonly XZ[] { const L = this.posts0, g = this.s.ground.ground(x, z, this.s.hero.y + 1); L.length = 0; for (const t of this.props.things) if (Math.abs(t.x - x) < r && Math.abs(t.z - z) < r && Math.hypot(t.x - x, t.z - z) < r && (t.info.H > .45 || (t.body && t.body.y > g + .4))) L.push(t); return L }
+  posts(x: number, z: number, r: number, /** also what lies flat: a door, a bicycle */ low = false): readonly XZ[] { const L = this.posts0, g = this.s.ground.ground(x, z, this.s.hero.y + 1); L.length = 0; for (const t of this.props.things) if (Math.abs(t.x - x) < r && Math.abs(t.z - z) < r && Math.hypot(t.x - x, t.z - z) < r && (t.info.H > .45 && !(FLAT.has(t.kind) && t.body && t.body.up < .7) || (t.body && t.body.y > g + .4) || (low && FLAT.has(t.kind)))) L.push(t); return L }
   /** A blow that met no person, from `Combat.onHit`: at (x, z), `shock` as given there. */
-  blow(who: XZ, x: number, z: number, shock: number) { const y = this.s.ground.ground(who.x, who.z, this.s.hero.y + 1.4), dx = x - who.x, dz = z - who.z, L = Math.hypot(dx, dz) || 1, far = L + .5; for (const [h, d] of [[1.15, -.5], [.7, -.25]]) { const n = Math.hypot(1, d); if (this.props.strike(who.x, y + h, who.z, dx / L / n, d / n, dz / L / n, far, 8 + shock * 30, who) < far) return true } return false }
+  blow(who: XZ, x: number, z: number, shock: number) { const y = this.s.ground.ground(who.x, who.z, this.s.hero.y + 1.4), dx = x - who.x, dz = z - who.z, L = Math.hypot(dx, dz) || 1, far = L + .5; for (const [h, d] of [[1.15, -.5], [.7, -.25], [.6, -.5 / L]]) { const n = Math.hypot(1, d); if (this.props.strike(who.x, y + h, who.z, dx / L / n, d / n, dz / L / n, far, 8 + shock * 30, who) < far) return true } return false }
   /** A bullet on its way, from `Pistol.onBullet`. true: a loose thing stopped it. */
   shot(from: V3, to: V3, dir: V3) { const L = from.distanceTo(to); return this.props.strike(from.x, from.y, from.z, dir.x, dir.y, dir.z, L, 6, this.s.hero.me) < L - .02 }
 }

@@ -1,7 +1,8 @@
 import * as THREE from 'three'
 import type { Person } from '../people'
-import { SCOOTER, SPECS, Shell, scooterGeo, scooterWheel, vmat } from '../vehicles'
+import { SCOOTER, SPECS, Shell, doorOf, scooterGeo, scooterWheel, vmat } from '../vehicles'
 import type { Car, Model } from '../vehicles'
+import { DINAS, deret } from '../dinas-data'
 import { Fleet } from '../engine/fleet'
 import type { Parked } from '../engine/fleet'
 import { Marks } from './marks'
@@ -72,11 +73,12 @@ const CARS: Record<string, [string, number, number, number, number, number]> = {
 }
 /** What each is like to steer: bite, grip, hold, wait, swing. The hatchback is eager, the saloon calm, the pickup has a light tail and the angkot is a box on wheels. */
 const FEEL: Record<string, [number, number, number, number, number]> = { hatch: [15.2, 1.5, 11, .17, 2.5], mpv: [13.6, 1.4, 10.5, .21, 2.2], sedan: [14.6, 1.5, 11.5, .2, 2.2], angkot: [13, 1.32, 10, .22, 2.2], pickup: [14, 1.3, 9, .19, 2.6] }
+for (const k in DINAS) { CARS[k] = DINAS[k].ride; FEEL[k] = DINAS[k].feel }
 const kinds = new Map<unknown, Kind>()
 function carKind(s: Model['spec']): Kind {
   let k = kinds.get(s); if (k) return k; const name = Object.keys(SPECS).find(n => SPECS[n] === s) ?? 'mpv', F = FEEL[name] ?? FEEL.mpv, [, top, push, power, kg] = CARS[name], hw = s.W / 2, hl = s.L / 2, c = .36, m = hl - hw - .1, wb = s.zf - s.zr
-  k = { zf: s.zf, zr: s.zr, R: s.R, hw, hl, kg, I: (s.L * s.L + s.W * s.W) / 12, lumps: [[hl - hw, hw], [0, hw], [hw - hl, hw]], top, push, power, roll: .18, air: drag(top, power, .18), stop: 8.6, hand: 5.4, back: 5.5, tight: wb / .78, grip: F[1], bite: F[0], hold: F[2], wait: F[3], heavy: .0085, loose: .15, wide: 1.6, swing: F[4],
-    balls: [...[1, -1].flatMap(x => [1, -1].map(z => ({ x: x * (hw - c), z: z * (hl - c), r: c }))), ...[m, 0, -m].map(z => ({ x: 0, z, r: hw - .02 }))] }
+  k = { zf: s.zf, zr: s.zr, R: s.R, hw, hl, kg, I: (s.L * s.L + s.W * s.W) / 12, lumps: deret(hl - hw, hw, 1.65).map((z): [number, number] => [z, hw]), top, push, power, roll: .18, air: drag(top, power, .18), stop: 8.6, hand: 5.4, back: 5.5, tight: wb / .78, grip: F[1], bite: F[0], hold: F[2], wait: F[3], heavy: .0085, loose: .15, wide: 1.6, swing: F[4],
+    balls: [...[1, -1].flatMap(x => [1, -1].map(z => ({ x: x * (hw - c), z: z * (hl - c), r: c }))), ...deret(m, hw - .02, 1.55).map(z => ({ x: 0, z, r: hw - .02 }))] }
   kinds.set(s, k); return k
 }
 /** For whoever plans a way for a vehicle: the tightest bend in metres, and the sideways pull a full turn of the bars asks for in m/s2. */
@@ -138,7 +140,7 @@ type Mind = {
   /** last place where it touched nothing */ sx: number; sz: number; sa: number; /** the drawn vehicle catches up with a corrected place */ ox: number; oz: number; oa: number
   /** no headway: seconds going forward, seconds going back */ no: [number, number]; px: number; pz: number; /** seconds of bumping around in one small pocket */ trap: number; bang: [number, number]; qx: number; qz: number
   /** being driven, or just let go of */ awake: boolean; settle: number; /** knocked and still sliding or falling */ loose: boolean; tip: number; fell: boolean; fixed: boolean
-  /** started once, so no mini game any more */ open: boolean; moved: boolean; lumps: Solid[]; walls: Solid[]; mat: THREE.Matrix4; /** its place in the picture while it stands parked */ slot: Parked | null; kit: Kit | null; paint: string; sport: boolean; body: THREE.Object3D[]
+  /** started once, so no mini game any more */ open: boolean; moved: boolean; lumps: Solid[]; walls: Solid[]; mat: THREE.Matrix4; /** its place in the picture while it stands parked */ slot: Parked | null; kit: Kit | null; paint: string; sport: boolean; body: THREE.Object3D[]; /** strapped to a scooter: a box, baskets, a sign */ dress: THREE.Object3D | null
   /** turning that a knock gave it, on top of what the driver steers; how much the tyres slide after one (0..1); its speed at the end of the last frame; seconds since it touched a wall, and since the last bang */ kw: number; slick: number; ux: number; uz: number; wallT: number; bangT: number; /** seconds that the engine still coughs after a hard knock: off the pedal it stops by itself, and does not roll into whoever it has just hit once more */ daze: number
   on: number; onLen: number; from: THREE.Quaternion[]; fp: V3; fq: THREE.Quaternion; foot: number; foot2: number; walk: number; acc: number; stand: number
 }
@@ -151,7 +153,7 @@ export const SPILL = 9
 const WALL = {} as WallHit, PT: XZ = { x: 0, z: 0 }, HIT = { x: 0, z: 0, d: 0 }
 let ids = 1
 /** Scooters that were taken apart once and went back to the traffic. */
-const kits = new WeakMap<THREE.Object3D, { kit: Kit; paint: string; sport: boolean }>()
+const kits = new WeakMap<THREE.Object3D, { kit: Kit; paint: string; sport: boolean; dress: THREE.Object3D | null }>()
 
 export class Rides {
   all: Ride[] = []; /** what the player sits on or in */ riding: Ride | null = null; rain = 0
@@ -173,13 +175,13 @@ export class Rides {
 
   /* ---------------- what there is ---------------- */
   private mind(r: Ride, k: Kind): Mind {
-    const m: Mind = { r, k, vx: 0, vz: 0, om: 0, own: 0, aft: 0, turn: 0, thr: 0, hill: 0, st: 0, lock: 0, side: 1, rev: 0, wob: 0, clock: 0, f: new Axle(), b: new Axle(), lean: new Spring(), dip: new Spring(), roll: new Spring(), heave: new Spring(), tilt: 0, sx: r.x, sz: r.z, sa: r.heading, ox: 0, oz: 0, oa: 0, no: [0, 0], px: r.x, pz: r.z, trap: 0, bang: [0, 0], qx: r.x, qz: r.z, awake: false, settle: 0, loose: false, tip: 0, fell: false, fixed: false, open: r.owner === 'player', moved: false, lumps: k.lumps.map(l => ({ x: 0, z: 0, r: l[1] })), walls: [], mat: new THREE.Matrix4(), slot: null, kit: null, paint: '#8f2620', sport: false, body: [], kw: 0, slick: 0, ux: 0, uz: 0, wallT: 9, bangT: 9, daze: 0, on: 1, onLen: .5, from: [], fp: v3(), fq: new THREE.Quaternion(), foot: 1, foot2: 0, walk: 0, acc: 0, stand: 1 }
+    const m: Mind = { r, k, vx: 0, vz: 0, om: 0, own: 0, aft: 0, turn: 0, thr: 0, hill: 0, st: 0, lock: 0, side: 1, rev: 0, wob: 0, clock: 0, f: new Axle(), b: new Axle(), lean: new Spring(), dip: new Spring(), roll: new Spring(), heave: new Spring(), tilt: 0, sx: r.x, sz: r.z, sa: r.heading, ox: 0, oz: 0, oa: 0, no: [0, 0], px: r.x, pz: r.z, trap: 0, bang: [0, 0], qx: r.x, qz: r.z, awake: false, settle: 0, loose: false, tip: 0, fell: false, fixed: false, open: r.owner === 'player', moved: false, lumps: k.lumps.map(l => ({ x: 0, z: 0, r: l[1] })), walls: [], mat: new THREE.Matrix4(), slot: null, kit: null, paint: '#8f2620', sport: false, body: [], dress: null, kw: 0, slick: 0, ux: 0, uz: 0, wallT: 9, bangT: 9, daze: 0, on: 1, onLen: .5, from: [], fp: v3(), fq: new THREE.Quaternion(), foot: 1, foot2: 0, walk: 0, acc: 0, stand: 1 }
     this.all.push(r); this.list.push(m); this.of.set(r, m); return m
   }
   /** A car that stands somewhere. Its place is read from `car.g` and `car.heading`. */
   addCar(car: Car, o: { name?: string; owner?: Ride['owner']; hard?: number } = {}): Ride {
-    const c = CARS[Object.keys(SPECS).find(n => SPECS[n] === car.m.spec) ?? 'mpv'], owner = o.owner ?? 'someone', r: Ride = { id: ids++, kind: 'car', name: o.name ?? c[0], g: car.g, car, x: car.g.position.x, z: car.g.position.z, heading: car.heading, speed: 0, lean: 0, owner, hard: o.hard ?? (owner === 'player' ? 0 : c[5]), on: false, driver: null }
-    this.carMind(r); if (!((car.g.children[0] as THREE.Mesh).material as THREE.MeshStandardMaterial).map) this.fleet.addCar(car); return r // with something painted on it, it keeps drawing itself
+    const key = Object.keys(SPECS).find(n => SPECS[n] === car.m.spec) ?? 'mpv', c = CARS[key], owner = o.owner ?? 'someone', r: Ride = { id: ids++, kind: 'car', name: o.name ?? c[0], g: car.g, car, x: car.g.position.x, z: car.g.position.z, heading: car.heading, speed: 0, lean: 0, owner, hard: o.hard ?? (owner === 'player' ? 0 : c[5]), on: false, driver: null }
+    if (DINAS[key]) r.dinas = key; this.carMind(r); if (!((car.g.children[0] as THREE.Mesh).material as THREE.MeshStandardMaterial).map || car.m.skin) this.fleet.addCar(car); return r // with something painted on it, it keeps drawing itself, unless the paint belongs to the model
   }
   private carMind(r: Ride) { const c = r.car!, m = this.mind(r, carKind(c.m.spec)); m.body = c.g.children.filter(o => (o as THREE.Mesh).isMesh); m.open = r.owner === 'player'; this.rest(m); return m }
   /** All of them stand on their side stand and are drawn in a handful of calls. Each one can be taken. */
@@ -189,9 +191,13 @@ export class Rides {
       const m = this.mind(r, BIKE); m.paint = paint; m.sport = sport; m.lean.set(STAND); this.rest(m)
     }
   }
+  /** One scooter of a certain kind, see dinas-motor.ts. `dress` is what is strapped to it: it goes wherever the scooter goes, and falls over with it. */
+  addScooter(s: Spot, o: { name: string; paint: string; sport?: boolean; hard?: number; dress?: THREE.Object3D; dinas?: string }): Ride {
+    const r: Ride = { id: ids++, kind: 'scooter', name: o.name, g: new THREE.Group(), x: s.x, z: s.z, heading: s.a, speed: 0, lean: STAND, owner: 'someone', hard: o.hard ?? .3, on: false, driver: null, dinas: o.dinas }, m = this.mind(r, BIKE); m.paint = o.paint; m.sport = !!o.sport; m.dress = o.dress ?? null; m.lean.set(STAND); this.rest(m); return r
+  }
   /** Takes over a vehicle that somebody else was driving, engine running. Give it once `Drivers.detach` has let go. */
   adopt(r: Ride): Ride {
-    if (this.of.has(r)) return r; if (r.car) { const m = this.carMind(r); m.open = m.moved = true; this.launch(m); return r } this.fleet.drop(r.g); const had = kits.get(r.g); if (had) { const m = this.mind(r, BIKE); m.kit = had.kit; m.paint = had.paint; m.sport = had.sport; if (r.driver) m.kit.frame.add(r.driver.g); m.lean.set(r.lean); m.open = m.moved = true; m.stand = 0; this.launch(m); return r }
+    if (this.of.has(r)) return r; if (r.car) { const m = this.carMind(r); m.open = m.moved = true; this.launch(m); return r } this.fleet.drop(r.g); const had = kits.get(r.g); if (had) { const m = this.mind(r, BIKE); m.kit = had.kit; m.paint = had.paint; m.sport = had.sport; m.dress = had.dress; if (r.driver) m.kit.frame.add(r.driver.g); m.lean.set(r.lean); m.open = m.moved = true; m.stand = 0; this.launch(m); return r }
     const m = this.mind(r, BIKE), body = r.g.children.find(o => { const g = (o as THREE.Mesh).geometry; if (!g) return false; g.computeBoundingBox(); return g.boundingBox!.max.z - g.boundingBox!.min.z > 1.2 }) as THREE.Mesh | undefined, at = (z: number) => r.g.children.find(o => o !== body && !(o as THREE.Mesh).isMesh && Math.abs(o.position.y - SCOOTER.R) < .02 && Math.abs(o.position.z - z) < .02), w = [at(SCOOTER.zf), at(SCOOTER.zr)]
     if (body) { // read the paint back from the body, so it can stand among the others later
       const c = body.geometry.attributes.color as THREE.BufferAttribute; m.paint = `#${new THREE.Color().fromBufferAttribute(c, 0).getHexString()}`; const red = new THREE.Color('#b5402f'); for (let i = 0; i < c.count && !m.sport; i++) m.sport = Math.abs(c.getX(i) - red.r) + Math.abs(c.getY(i) - red.g) + Math.abs(c.getZ(i) - red.b) < .01
@@ -202,11 +208,11 @@ export class Rides {
   /** The other way round from `adopt`: whoever steered it before draws it again from now on. It stays in the picture, just as it stands. The two wheels of a scooter come back. */
   release(r: Ride): THREE.Object3D[] {
     const m = this.of.get(r); if (!m) return []; this.gone?.(r); if (!m.awake) this.wake(m); this.unwall(m); for (const a of [this.list, this.near, this.bare, this.slack]) { const i = a.indexOf(m); if (i >= 0) a.splice(i, 1) } this.lent.delete(m); this.all.splice(this.all.indexOf(r), 1); this.of.delete(r); if (m.slot) this.fleet.unpark(m.slot); if (this.riding === r) this.riding = null
-    for (const o of m.body) { o.rotation.set(0, 0, 0); o.position.y = 0 } if (r.car) for (const w of r.car.wheels) w.parent!.position.y = m.k.R; const t = m.kit; if (!t) return []; t.frame.rotation.x = t.frame.position.y = t.bars.rotation.y = t.fork.rotation.y = 0; t.stand.quaternion.copy(FLAT); kits.set(r.g, { kit: t, paint: m.paint, sport: m.sport }); return [t.front, t.rear]
+    for (const o of m.body) { o.rotation.set(0, 0, 0); o.position.y = 0 } if (r.car) for (const w of r.car.wheels) w.parent!.position.y = m.k.R; const t = m.kit; if (!t) return []; t.frame.rotation.x = t.frame.position.y = t.bars.rotation.y = t.fork.rotation.y = 0; t.stand.quaternion.copy(FLAT); kits.set(r.g, { kit: t, paint: m.paint, sport: m.sport, dress: m.dress }); return [t.front, t.rear]
   }
   private launch(m: Mind) { const r = m.r; this.wake(m); m.vx = m.ux = Math.sin(r.heading) * r.speed; m.vz = m.uz = Math.cos(r.heading) * r.speed; m.settle = 1 }
   /** Takes a vehicle out of the game, for example when it drives off and leaves the map. */
-  forget(r: Ride) { const m = this.of.get(r); if (!m) return; this.gone?.(r); this.unwall(m); for (const a of [this.list, this.near, this.bare, this.slack]) { const i = a.indexOf(m); if (i >= 0) a.splice(i, 1) } this.all.splice(this.all.indexOf(r), 1); this.of.delete(r); r.g.removeFromParent(); if (m.slot) this.fleet.unpark(m.slot); this.fleet.drop(r.g); if (this.riding === r) this.riding = null }
+  forget(r: Ride) { const m = this.of.get(r); if (!m) return; this.gone?.(r); this.unwall(m); for (const a of [this.list, this.near, this.bare, this.slack]) { const i = a.indexOf(m); if (i >= 0) a.splice(i, 1) } this.all.splice(this.all.indexOf(r), 1); this.of.delete(r); r.g.removeFromParent(); m.dress?.removeFromParent(); if (m.slot) this.fleet.unpark(m.slot); this.fleet.drop(r.g); if (this.riding === r) this.riding = null }
 
   /** Sets a vehicle down somewhere else, standing still. */
   put(r: Ride, at: Spot) {
@@ -232,8 +238,9 @@ export class Rides {
   /** Line for the hint at the bottom of the screen. */
   prompt(r: Ride) { return this.locked(r) ? `E "pinjam" ${r.name}` : `E naik ${r.name}` }
   /** The whole taking step: mini game when needed, then the crime or the alarm is reported. True when you may get on. */
+  /** Set by smash.ts: a door or a front window is gone, so there is no lock left to pick. Taking it is still stealing. */ ajar: ((r: Ride) => boolean) | null = null
   async unlock(r: Ride, game: Pick<Qte, 'start'>) {
-    if (!this.locked(r)) return true; const end = await game.start({ hard: r.hard, label: r.name }); if (end === 'ok') { this.stolen(r); return true }
+    if (!this.locked(r)) return true; if (this.ajar?.(r)) { this.stolen(r); return true } const end = await game.start({ hard: r.hard, label: r.name }); if (end === 'ok') { this.stolen(r); return true }
     if (end === 'fail') this.bus.emit({ t: 'crime', what: 'alarm', x: r.x, z: r.z, ride: r }); return false
   }
   private stolen(r: Ride) { const m = this.of.get(r); if (!m || !this.locked(r)) return; m.open = true; this.bus.emit({ t: 'crime', what: 'steal', x: r.x, z: r.z, ride: r }) }
@@ -249,12 +256,12 @@ export class Rides {
     if (r.kind === 'scooter') { r.g.removeFromParent(); this.wall(m); this.stow(m) }
   }
   /** Back among the ones that are drawn together. */
-  private stow(m: Mind) { const r = m.r, p = r.g.position, s = (m.slot ??= this.fleet.park(p.x, p.y, p.z, r.heading, m.paint, m.sport)); s.x = p.x; s.y = p.y; s.z = p.z; s.a = r.heading; s.m = m.mat; s.on = true; this.fleet.changed() }
+  private stow(m: Mind) { const r = m.r, p = r.g.position, s = (m.slot ??= this.fleet.park(p.x, p.y, p.z, r.heading, m.paint, m.sport)); s.x = p.x; s.y = p.y; s.z = p.z; s.a = r.heading; s.m = m.mat; s.on = true; this.fleet.changed(); if (m.dress) { m.mat.decompose(m.dress.position, m.dress.quaternion, m.dress.scale); this.scene.add(m.dress) } }
   private wall(m: Mind) { if (!this.solids || m.r.kind === 'car') return; if (m.walls.length && Math.hypot(m.walls[0].x - m.lumps[0].x, m.walls[0].z - m.lumps[0].z) < .01) { m.walls.forEach((w, i) => (w.r = m.lumps[i].r)); return } m.walls = m.lumps.map(l => ({ ...l })); this.solids.push(...m.walls) }
   private unwall(m: Mind) { for (const w of m.walls) w.r = -99 }
   /** From the pile to a vehicle of its own. */
   private wake(m: Mind) {
-    const r = m.r; this.unwall(m); if (m.slot?.on) { m.slot.on = false; this.fleet.changed() } if (r.kind === 'scooter' && !m.kit) m.kit = assemble(r.g, bodyOf(m.paint, m.sport), vmat.bike); r.g.visible = true; if (!r.g.parent) this.scene.add(r.g); m.awake = true; m.settle = 0; m.loose = false; const i = this.slack.indexOf(m); if (i >= 0) this.slack.splice(i, 1)
+    const r = m.r; this.unwall(m); if (m.slot?.on) { m.slot.on = false; this.fleet.changed() } if (r.kind === 'scooter' && !m.kit) m.kit = assemble(r.g, bodyOf(m.paint, m.sport), vmat.bike); if (m.dress) { m.kit!.frame.add(m.dress); m.dress.position.set(0, 0, 0); m.dress.quaternion.identity() } r.g.visible = true; if (!r.g.parent) this.scene.add(r.g); m.awake = true; m.settle = 0; m.loose = false; const i = this.slack.indexOf(m); if (i >= 0) this.slack.splice(i, 1)
     this.around(m); this.hs(m); m.vx = m.vz = m.om = m.own = m.turn = m.thr = m.wob = m.lock = m.rev = m.kw = m.slick = m.ux = m.uz = 0; m.wallT = m.bangT = 9; m.no[0] = m.no[1] = m.trap = m.bang[0] = m.bang[1] = 0; m.px = m.qx = r.x; m.pz = m.qz = r.z; if (!this.clear(m)) this.free(m); m.sx = r.x; m.sz = r.z; m.sa = r.heading
   }
 
@@ -269,7 +276,7 @@ export class Rides {
   /** Room for a person right there? */
   private open(x: number, z: number, y: number, not: Mind) { PT.x = x; PT.z = z; if (this.place.collide(PT, .3) && Math.hypot(PT.x - x, PT.z - z) > .06) return false; if (Math.abs(this.place.h(x, z) - y) > .6) return false; for (const m of this.list) if (m !== not && Math.abs(m.r.x - x) < 3 && Math.abs(m.r.z - z) < 3) for (const c of m.lumps) if (Math.hypot(c.x - x, c.z - z) < c.r + .28) return false; return true }
   private beside(m: Mind): Spot {
-    const r = m.r, s = Math.sin(r.heading), c = Math.cos(r.heading), o = m.k.hw + (r.car ? .52 : .3), y = m.b.y, a = r.car ? -1 : 1, z0 = r.car ? .1 : -.1 // kerb side first on a scooter, driver's door (right) in a car
+    const r = m.r, s = Math.sin(r.heading), c = Math.cos(r.heading), o = m.k.hw + (r.car ? .52 : .3), y = m.b.y, a = r.car ? -1 : 1, z0 = r.car ? doorOf(r.car) : -.1 // kerb side first on a scooter, driver's door (right) in a car
     for (const [l, f] of [[a * o, z0], [-a * o, z0], [a * o, z0 - .8], [-a * o, z0 - .8], [0, -m.k.hl - .5], [0, m.k.hl + .5], [a * (o + .7), z0], [-a * (o + .7), z0]]) { const x = r.x + c * l + s * f, z = r.z - s * l + c * f; if (this.open(x, z, y, m)) return { x, z, a: r.heading } }
     PT.x = r.x + c * a * o; PT.z = r.z - s * a * o; this.place.collide(PT, .3); return { x: PT.x, z: PT.z, a: r.heading }
   }
@@ -410,8 +417,22 @@ export class Rides {
     const all = Math.hypot(dx, dz) || 1, k = Math.min(1, .08 / all), d = all * k, y = this.place.h(q.r.x, q.r.z), no = () => { q.r.x -= dx; q.r.z -= dz; this.circles(q); q.fixed = true; q.vx = q.vz = 0; return false }; dx *= k; dz *= k; q.r.x += dx; q.r.z += dz; this.circles(q)
     for (const l of q.lumps) { PT.x = l.x; PT.z = l.z; if (this.place.collide(PT, l.r) && Math.hypot(PT.x - l.x, PT.z - l.z) > d * .4 + .002) return no() } if (this.place.h(q.r.x, q.r.z) - y > .36) return no(); this.loosen(q); return true
   }
+  /** A scooter was hit by its neighbour, or lands on the road. */ onFall: ((r: Ride, k: number, how: 'kena' | 'jatuh') => void) | null = null
+  /** A kick or a fist against a parked scooter: over it goes, to `side` (1 = its right), and takes the row along. Below 1 it only rocks on its stand. One that lies there already slides on. */
+  tumble(r: Ride, side: 1 | -1, k: number, px = 0, pz = 0) {
+    const m = this.of.get(r); if (!m || r.car || r.driver || this.lent.has(m) || (m.awake && !m.settle)) return false; if (m.walls.length && m.walls[0].r > 0) { this.unwall(m); this.bare.push(m) } if (m.tip) { m.vx += px * k * 1.5; m.vz += pz * k * 1.5; this.loosen(m); return true }
+    if (k < 1) { m.lean.v += side * 4.4 * k; m.oa += side * .06 * k; this.loosen(m); return true } /* two good swings, the bars and the wheel with it */ m.vx += px * .5; m.vz += pz * .5; this.topple(m, side, .9 + .7 * (k - 1)); return true
+  }
+  /** A blow rocks the body on its springs, wheels where they are: rad/s of pitch (nose up) and roll (to its right), m/s down. */
+  rock(r: Ride, dip: number, roll: number, down = 0) { const m = this.of.get(r); if (!m || !r.car) return; const f = Math.min(1, Math.sqrt(1550 / m.k.kg)) /* a lorry hardly notices */; m.dip.v = clamp(m.dip.v + dip * f, -1.2, 1.2); m.roll.v = clamp(m.roll.v + roll * f, -1.2, 1.2); m.heave.v -= down * f; if (!m.awake && !this.lent.has(m)) this.bob.add(m) }
+  private bob = new Set<Mind>()
+  private sway(dt: number) { for (const m of this.bob) { if (m.awake || this.lent.has(m)) { this.bob.delete(m); continue } let e = 0; for (const [s, w, z] of [[m.dip, 13, .2], [m.roll, 11, .17], [m.heave, 15, .25]] as const) { s.to(0, w, z, dt); e = Math.max(e, Math.abs(s.x), Math.abs(s.v) * .1) } if (e < .0012) { m.dip.set(0); m.roll.set(0); m.heave.set(0); this.bob.delete(m) } for (const o of m.body) { o.rotation.set(m.dip.x, 0, m.roll.x); o.position.y = m.heave.x } } }
   private loosen(q: Mind) { q.moved = true; if (!q.loose && !q.awake) { q.loose = true; this.slack.push(q) } }
-  private topple(q: Mind, side: number) { q.tip = side * LIE; q.lean.v = side * .9; this.loosen(q); if (q.awake) { q.awake = false; q.loose = true; if (!this.slack.includes(q)) this.slack.push(q) } }
+  /** Tipping over by itself, in this file: crash.ts leaves it alone until it lies there. */
+  tipping(r: Ride) { const m = this.of.get(r); return !!m && m.loose && !r.car && (m.tip !== 0 || m.lean.v !== 0) }
+  /** How far over: flat on the road, or against a wall that stands in the way. */
+  private far(m: Mind, side: number) { const r = m.r, x = Math.cos(r.heading) * -side, z = Math.sin(r.heading) * side; if (this.list.some(q => q !== m && !q.r.car && Math.hypot(q.r.x - r.x - x * .8, q.r.z - r.z - z * .8) < .6)) return LIE; for (const d of [.45, .65, .85, 1.02]) { PT.x = r.x + x * d; PT.z = r.z + z * d; const X = PT.x, Z = PT.z; if (this.place.collide(PT, .05) && Math.hypot(PT.x - X, PT.z - Z) > .01) return clamp(Math.asin(clamp(d - .12)), .3, LIE) } return LIE }
+  private topple(q: Mind, side: number, v = .9) { q.tip = side * this.far(q, side); q.lean.v = side * v; this.loosen(q); if (q.awake) { q.awake = false; q.loose = true; if (!this.slack.includes(q)) this.slack.push(q) } }
 
   /** Touching nothing (a finger's width is fine)? */
   private clear(m: Mind) { const r = m.r, s = Math.sin(r.heading), c = Math.cos(r.heading); for (const b of m.k.balls) { const x = r.x + b.x * c + b.z * s, z = r.z - b.x * s + b.z * c; PT.x = x; PT.z = z; if (this.place.collide(PT, b.r - .02) && Math.hypot(PT.x - x, PT.z - z) > .012) return false } return true }
@@ -433,9 +454,9 @@ export class Rides {
     r.x = x; r.z = z; r.heading = a
   }
   private lookAt(m: Mind, k: number, dt = 0) {
-    const V = this.view, r = m.r, v = Math.abs(r.speed), bike = !r.car, q = smooth(3, bike ? 20 : 28, v), go = Math.hypot(m.vx, m.vz), way = go > 1.5 && r.speed > -.5 ? spin(Math.atan2(m.vx, m.vz) - r.heading) : 0
+    const V = this.view, r = m.r, k0 = m.k, v = Math.abs(r.speed), bike = !r.car, q = smooth(3, bike ? 20 : 28, v), go = Math.hypot(m.vx, m.vz), way = go > 1.5 && r.speed > -.5 ? spin(Math.atan2(m.vx, m.vz) - r.heading) : 0
     if (dt) { const s = Math.sin(r.heading), c = Math.cos(r.heading), z = m.k.zr, k = m.b.air || m.f.air ? 0 : this.fx.skid * (1 - this.rain * .75), w = bike ? 0 : m.k.hw - .16, h = this.place.h; for (let i = 0; i < (bike ? 1 : 2); i++) { const e = i ? -w : w; this.marks.slide(i, r.x + s * z + c * e, r.z + c * z - s * e, k, bike ? .045 : .08, h) } }
-    m.aft = r.speed < -1.2 ? m.aft + dt : r.speed > .3 || !go ? 0 : m.aft; V.yaw = r.heading + (m.aft > 1.1 ? Math.PI : clamp(way * .5, -.7, .7) + clamp(m.own * .1, -.16, .16)); V.pull = (bike ? 3.9 : 3.3) * smooth(.1, 1.8, go + Math.abs(m.own) * 1.3); V.hill += (m.hill - V.hill) * ease(2.5, dt); V.dist += ((bike ? 4.2 + q * 1.2 : 6.2 + q * 1.5) - V.dist) * k; V.height += ((bike ? 1.3 : 1.4) - V.height) * k; V.ahead += (clamp(m.r.speed * .15, -.6, bike ? 2.8 : 3.4) - V.ahead) * k; V.fov += (q * 8 - V.fov) * k; V.roll += ((bike ? -m.lean.x * .1 : m.roll.x * -.35) - V.roll) * Math.min(1, k * 2)
+    m.aft = r.speed < -1.2 ? m.aft + dt : r.speed > .3 || !go ? 0 : m.aft; V.yaw = r.heading + (m.aft > 1.1 ? Math.PI : clamp(way * .5, -.7, .7) + clamp(m.own * .1, -.16, .16)); V.pull = (bike ? 3.9 : 3.3) * smooth(.1, 1.8, go + Math.abs(m.own) * 1.3); V.hill += (m.hill - V.hill) * ease(2.5, dt); const big = bike ? 0 : Math.max(0, k0.hl - 2.25) /* a lorry needs more room in the picture */; V.dist += ((bike ? 4.2 + q * 1.2 : 6.2 + q * 1.5) + big * 2.4 - V.dist) * k; V.height += ((bike ? 1.3 : 1.4) + big * .8 - V.height) * k; V.ahead += (clamp(m.r.speed * .15, -.6, bike ? 2.8 : 3.4) - V.ahead) * k; V.fov += (q * 8 - V.fov) * k; V.roll += ((bike ? -m.lean.x * .1 : m.roll.x * -.35) - V.roll) * Math.min(1, k * 2)
   }
 
   /* ---------------- drawing ---------------- */
@@ -471,7 +492,7 @@ export class Rides {
   /* ---------------- everybody else, once a frame ---------------- */
   /** Call after `drive` and after the person on foot was updated. */
   update(dt: number, n: Pick<Now, 'rain'> & { player: XZ }) {
-    this.prepare(dt); this.rain = n.rain; this.quiet -= dt; if (dt > 0) { dt = Math.min(dt, .05); this.fall(dt); this.step(dt); for (const m of this.list) if (m.awake && m.settle && !this.lent.has(m)) this.park(m, dt)
+    this.prepare(dt); this.rain = n.rain; this.quiet -= dt; if (dt > 0) { dt = Math.min(dt, .05); this.fall(dt); if (this.bob.size) this.sway(dt); this.step(dt); for (const m of this.list) if (m.awake && m.settle && !this.lent.has(m)) this.park(m, dt)
       for (const m of this.lent) { const r = m.r, t = m.kit, q = Math.exp(-dt * 9); m.lean.x = r.lean; this.hs(m); this.circles(m); if (t) { m.dip.x = t.frame.rotation.x *= q; m.heave.x = t.frame.position.y *= q; m.st *= q; t.bars.rotation.y = t.fork.rotation.y = -m.st; t.front.rotation.x += (r.speed * dt) / m.k.R; t.stand.quaternion.slerpQuaternions(UP, FLAT, smooth(0, 1, m.stand)); if (r.driver) this.pose(m, r.driver, dt) } if (r === this.riding) this.lookAt(m, ease(3.2, dt), dt) } }
     if (this.lent.size) for (const m of this.lent) this.around(m)
     for (let i = this.bare.length - 1; i >= 0; i--) { const m = this.bare[i], by = (q: Ride) => Math.abs(m.r.x - q.x) < 9 && Math.abs(m.r.z - q.z) < 9; let busy = !!this.riding?.driver && by(this.riding); if (!busy) for (const q of this.lent) if (q !== m && by(q.r)) { busy = true; break } if (busy) continue; if (!m.awake && !m.loose) this.wall(m); this.bare.splice(i, 1) }
@@ -491,8 +512,8 @@ export class Rides {
     for (let i = this.slack.length - 1; i >= 0; i--) {
       const m = this.slack[i], r = m.r, v = Math.hypot(m.vx, m.vz), l = v ? Math.max(0, v - (m.tip ? 5 : 7.5) * dt) / v : 0; m.vx *= l; m.vz *= l
       if (v > .03) { const x = r.x, z = r.z, y = this.place.h(x, z); r.x += m.vx * dt; r.z += m.vz * dt; this.circles(m); if (v > .3 && !this.apartFrom) this.pass(m); for (const c of m.lumps) { PT.x = c.x; PT.z = c.z; if (this.place.collide(PT, c.r)) { const dx = PT.x - c.x, dz = PT.z - c.z; if (Math.hypot(dx, dz) > .3) { r.x = x; r.z = z; m.vx = m.vz = 0; break } r.x += dx; r.z += dz; m.vx *= .5; m.vz *= .5 } } if (this.place.h(r.x, r.z) - y > .36 || this.spare?.(r, x, z, r.heading)) { r.x = x; r.z = z; m.vx = m.vz = 0 } this.circles(m) }
-      if (m.tip) { const s = Math.sign(m.tip), was = Math.abs(m.lean.x); m.lean.v += s * (1.5 + Math.sin(Math.min(1.2, was)) * 11) * dt; m.lean.x += m.lean.v * dt; const now = m.lean.x * s; if (now > .4 && !m.fell) { m.fell = true; this.domino(m, s) } if (now > Math.abs(m.tip)) { m.lean.x = m.tip; m.lean.v *= -.22; if (Math.abs(m.lean.v) < .5) m.lean.v = 0 } r.lean = m.lean.x }
-      this.hs(m); this.show(m, dt); r.g.updateMatrix(); m.mat.copy(r.g.matrix); if (m.slot) { m.slot.x = r.x; m.slot.y = r.g.position.y; m.slot.z = r.z } if (v < .05 && (!m.tip || (m.lean.x === m.tip && !m.lean.v))) { this.slack.splice(i, 1); m.lean.v = 0; this.rest(m) }
+      if (m.tip) { const s = Math.sign(m.tip), was = Math.abs(m.lean.x); m.lean.v += s * (1.5 + Math.sin(Math.min(1.2, was)) * 11) * dt; m.lean.x += m.lean.v * dt; const now = m.lean.x * s; if (!m.fell) m.fell = this.domino(m, s, Math.abs(m.lean.x - STAND)) || now > .6; if (now > Math.abs(m.tip)) { if (Math.abs(m.lean.v) > 1) this.onFall?.(r, clamp(Math.abs(m.lean.v) / 5), 'jatuh'); m.lean.x = m.tip; m.lean.v *= -.22; if (Math.abs(m.lean.v) < .5) m.lean.v = 0 } r.lean = m.lean.x } else if (m.lean.v && !r.car) { m.lean.to(STAND, 9, .16, dt); m.st = (m.lean.x - STAND) * 1.5; if (Math.abs(m.lean.v) < .05 && Math.abs(m.lean.x - STAND) < .01) { m.lean.set(STAND); m.st = 0 } r.lean = m.lean.x }
+      this.hs(m); this.show(m, dt); r.g.updateMatrix(); m.mat.copy(r.g.matrix); if (m.slot) { m.slot.x = r.x; m.slot.y = r.g.position.y; m.slot.z = r.z } if (m.dress?.parent === this.scene) m.mat.decompose(m.dress.position, m.dress.quaternion, m.dress.scale); if (v < .05 && (!m.tip ? !m.lean.v || r.car : m.lean.x === m.tip && !m.lean.v)) { this.slack.splice(i, 1); m.lean.v = 0; this.rest(m) }
     }
   }
   /** A sliding vehicle hands its swing on to the next one. */
@@ -501,8 +522,9 @@ export class Rides {
       const nx = HIT.x, nz = HIT.z, n = (m.vx - q.vx) * nx + (m.vz - q.vz) * nz, wa = 1 / heft(m), wb = q.awake || q.r.driver ? 0 : 1 / heft(q); if (n >= 0) continue; r.x += nx * HIT.d; r.z += nz * HIT.d; this.circles(m); const j = (-1.1 * n) / (wa + wb); m.vx += nx * j * wa; m.vz += nz * j * wa
       if (wb) { q.vx -= nx * j * wb; q.vz -= nz * j * wb; this.loosen(q); if (!q.r.car && !q.tip && j * wb > .9) this.topple(q, -nx * Math.cos(q.r.heading) + nz * Math.sin(q.r.heading) > 0 ? -1 : 1) } } }
   }
-  private domino(m: Mind, side: number) {
-    const r = m.r, x = r.x + Math.cos(r.heading) * side * -.8, z = r.z + Math.sin(r.heading) * side * .8; for (const q of this.list) { if (q === m || q.r.car || q.tip || q.awake || Math.abs(q.r.x - x) > .5 || Math.abs(q.r.z - z) > .5) continue; const a = Math.cos(q.r.heading - r.heading); if (Math.abs(a) < .7) continue; m.tip = side * .92; if (q.walls.length && q.walls[0].r > 0) { this.unwall(q); this.bare.push(q) } this.topple(q, side * Math.sign(a)); return }
+  /** True once the next one has been hit. That is as soon as the handlebars meet: the closer they stand, the sooner. `now`: how far it has tipped from where it stood. */
+  private domino(m: Mind, side: number, now: number) {
+    const r = m.r, x = r.x + Math.cos(r.heading) * side * -.8, z = r.z + Math.sin(r.heading) * side * .8; for (const q of this.list) { if (q === m || q.r.car || q.tip || q.awake || Math.abs(q.r.x - x) > .5 || Math.abs(q.r.z - z) > .5) continue; const a = Math.cos(q.r.heading - r.heading); if (Math.abs(a) < .7) continue; if (now < clamp(Math.abs((q.r.x - r.x) * Math.cos(r.heading) - (q.r.z - r.z) * Math.sin(r.heading)) - .6, .12, .45)) return false; m.tip = side * .92; if (q.walls.length && q.walls[0].r > 0) { this.unwall(q); this.bare.push(q) } this.topple(q, side * Math.sign(a), clamp(Math.abs(m.lean.v) * .8, .9, 3)); this.onFall?.(q.r, clamp(Math.abs(m.lean.v) / 4), 'kena'); return true } return false
   }
   /** The person who just got off glides from the seat to the ground instead of jumping there. */
   private step(dt: number) {

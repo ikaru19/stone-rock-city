@@ -44,12 +44,12 @@ export type AfterHost = {
 }
 
 /** Hazard lights: four amber lamps on every wreck that still has somebody waiting in it. One draw call, none without wrecks. */
-class Hazards {
+export class Hazards {
   private mesh: THREE.InstancedMesh; private m = new THREE.Matrix4(); private p = new THREE.Vector3(); private q = new THREE.Quaternion(); private s = new THREE.Vector3(); private t = 0
   constructor(scene: THREE.Object3D) { const mat = new THREE.MeshBasicMaterial({ color: new THREE.Color(3.4, 1.35, .12) }); this.mesh = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 8, 6), mat, 24); this.mesh.frustumCulled = false; this.mesh.visible = false; this.mesh.name = 'lampu-hazard'; scene.add(this.mesh) }
-  /** True on the frame they light up: that is the tick you hear. */
-  update(dt: number, rides: readonly Ride[]) {
-    const was = this.t; this.t = (this.t + dt) % .74; const on = this.t < .38; let n = 0; if (on) for (const r of rides) { const c = r.car; if (!c || n > 20) continue; const L = c.m.lampAt; r.g.updateMatrix(); for (const [a, k] of [[L.head, .02], [L.tail, -.02]] as const) for (const x of [1, -1]) { this.p.set(a.x * x * 1.02, a.y, a.z + k).applyMatrix4(r.g.matrix); this.mesh.setMatrixAt(n++, this.m.compose(this.p, this.q.setFromRotationMatrix(r.g.matrix), this.s.set(.075, .05, .03))) } }
+  /** True on the frame they light up: that is the tick you hear. `of`: what is broken there, a dead lamp stays dark. */
+  update(dt: number, rides: readonly Ride[], of?: (r: Ride) => Readonly<Damage>) {
+    const was = this.t; this.t = (this.t + dt) % .74; const on = this.t < .38; let n = 0; if (on) for (const r of rides) { const c = r.car; if (n > 20) continue; if (!c) { r.g.updateMatrix(); for (const x of [.13, -.13]) this.mesh.setMatrixAt(n++, this.m.compose(this.p.set(x, .72, -.82).applyMatrix4(r.g.matrix), this.q.setFromRotationMatrix(r.g.matrix), this.s.set(.04, .028, .016))); continue } const L = c.m.lampAt, D = of?.(r).lamps; r.g.updateMatrix(); for (const [a, k] of [[L.head, .02], [L.tail, -.02]] as const) for (const x of [1, -1]) { if (D?.[(a === L.head ? 0 : 2) + (x > 0 ? 0 : 1)]) continue; this.p.set(a.x * x * 1.02, a.y, a.z + k).applyMatrix4(r.g.matrix); this.mesh.setMatrixAt(n++, this.m.compose(this.p, this.q.setFromRotationMatrix(r.g.matrix), this.s.set(.075, .05, .03))) } }
     this.mesh.visible = n > 0; this.mesh.count = n; if (n) this.mesh.instanceMatrix.needsUpdate = true; return on && was > this.t && n > 0
   }
 }
@@ -116,7 +116,7 @@ export class Aftermath implements Drivers {
   /** The rider who was thrown off is on their feet again. True: they go back to their scooter. */
   up(p: Person, r: Ride) { const c = this.of.get(r); if (!c || c.m.rider !== p || r.driver) return false; c.man = p; c.falls++; c.mx = p.g.position.x; c.mz = p.g.position.z; p.sit = 0; this.go(c, 'walk'); this.say(c, SAY.bike, p); return true }
   /** Passers-by stop and look. */
-  private gawk(x: number, z: number) { for (const a of this.h.people.near(x, z, 17)) { if (a.by || a.p.sit) continue; const w = (a as Actor & { w?: { hold: number; face: number | null; legs: { cross?: unknown }[]; role: string } | null }).w; if (!w || w.role === 'sit' || w.legs[0]?.cross || w.hold > .5) continue; w.hold = this.rng.range(1.6, 4.5); w.face = atan2(x - a.x, z - a.z) } }
+  gawk(x: number, z: number) { for (const a of this.h.people.near(x, z, 17)) { if (a.by || a.p.sit) continue; const w = (a as Actor & { w?: { hold: number; face: number | null; legs: { cross?: unknown }[]; role: string } | null }).w; if (!w || w.role === 'sit' || w.legs[0]?.cross || w.hold > .5) continue; w.hold = this.rng.range(1.6, 4.5); w.face = atan2(x - a.x, z - a.z) } }
 
   /* ---------------- every frame ---------------- */
   update(dt: number, P: XZ) {
@@ -124,7 +124,7 @@ export class Aftermath implements Drivers {
       const c = this.cases[i], r = c.r; c.t += dt; c.age += dt; c.held = this.h.held(r); if (r === mine || !this.h.rides.all.includes(r)) { this.close(c); this.traffic.lost(c.m); if (r === mine) this.h.taken?.(r); continue }
       const d = hypot(r.x - P.x, r.z - P.z); if (!c.held && d > (c.step === 'back' ? 150 : 95) && this.h.hid(r.x, r.z)) { this.clear(c); continue } this.one(c, dt, d) }
     for (const c of this.cases) { const L = this.lumps(c.r), on = !c.held && (c.step === 'wreck' || c.step === 'down' || c.step === 'gone'); if (L.length && !!L[0].wreck !== on) for (const q of L) q.wreck = on }
-    this.blinks.length = 0; for (const c of this.cases) if (c.r.car && c.r.driver && (c.step === 'wreck' || (c.step === 'wait' && c.mood < .8)) && hypot(c.r.x - P.x, c.r.z - P.z) < 110) this.blinks.push(c.r); if (this.hazards.update(dt, this.blinks)) { let d = 1e9; for (const r of this.blinks) d = min(d, hypot(r.x - P.x, r.z - P.z)); if (d < 14) this.h.tick?.(1 - d / 14) }
+    this.blinks.length = 0; for (const c of this.cases) if (c.r.car && c.r.driver && (c.step === 'wreck' || (c.step === 'wait' && c.mood < .8)) && hypot(c.r.x - P.x, c.r.z - P.z) < 110) this.blinks.push(c.r); if (this.hazards.update(dt, this.blinks, q => this.h.damage(q))) { let d = 1e9; for (const r of this.blinks) d = min(d, hypot(r.x - P.x, r.z - P.z)); if (d < 14) this.h.tick?.(1 - d / 14) }
     this.update0()
   }
   private go(c: Case, s: Step) { c.step = s; c.t = 0 }
@@ -139,7 +139,7 @@ export class Aftermath implements Drivers {
     if (c.honk > 0 && c.mine && r.car && (c.honk -= dt) <= 0 && c.mood > .25 && this.honkT <= 0 && d < 45) { this.honkT = 1.2; this.h.horn?.(r.x, r.z) }
     if (c.step === 'hit') { io.brake = c.age > .55 || !c.held; R.drive(r, io, dt); c.still = !c.held && abs(r.speed) < .35 ? c.still + dt : 0; if (c.still < .3) return; const D = this.h.damage(r); if (r.car && (D.smoke > .3 || max(D.front, D.back) > .93)) { this.stats.wrecks++; this.go(c, 'wreck'); this.say(c, SAY.mild); return } this.go(c, 'wait'); if (c.said < 2) this.say(c, c.mood > .62 ? SAY.hot : c.mood < .22 && c.mine ? SAY.meek : SAY.mild); if (c.mood < .22 && c.mine) { c.wait = min(c.wait, 1); c.m.rush = 6 } else if (this.cross(c)) c.wait = min(c.wait, 1.5); return }
     if (c.step === 'wreck') { R.drive(r, io, dt); return }
-    if (c.step === 'wait') { R.drive(r, io, dt); if (c.t > c.wait && !c.kept && !c.told && this.cross(c)) { c.told = true; if (d < 15 && this.climb(c)) return } if (c.t > c.wait && !c.kept && !(c.t < c.wait + 6 && d < 3.2)) { this.go(c, 'back'); c.look = c.rev = c.stuck = 0; c.fwd = 0 } return }
+    if (c.step === 'wait') { R.drive(r, io, dt); if (c.t > c.wait && !c.kept && !c.told && this.cross(c)) { c.told = true; if (d < 15 && this.climb(c)) return } if (c.t > c.wait && !c.kept && !(c.t < c.wait + 6 && d < 3.2 && !c.m.rush /* scared: off, whoever stands beside it */)) { this.go(c, 'back'); c.look = c.rev = c.stuck = 0; c.fwd = 0 } return }
     if (c.step === 'board') { R.drive(r, io, dt); if (c.t > 1) { this.go(c, 'wait'); c.wait = .6 } return }
     if (c.kept) { R.drive(r, io, dt); return } this.home(c, dt); R.drive(r, io, dt)
   }

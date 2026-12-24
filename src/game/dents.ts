@@ -2,6 +2,7 @@ import * as THREE from 'three'
 import { Rng, clamp, smooth } from '../util'
 import type { Car } from '../vehicles'
 import type { Side } from './crash'
+import { sheetsOf } from './cabin'
 
 /* ------------------------------------------------------------------ *
  *  DENTS: what a crash leaves behind on a car. The sheet metal of the *
@@ -15,9 +16,9 @@ const { abs, max, hypot } = Math
 const grain = (x: number, y: number, z: number) => (Math.sin(x * 13 + z * 4.1 + 1.3) + Math.sin(y * 17 - x * 5.3 + 4.2) + Math.sin(z * 15 + y * 6.7 + 2.1)) / 2.4
 const GLUM = new THREE.MeshStandardMaterial({ color: '#241d1b', roughness: .55, metalness: 0 })
 
-type Hit = { side: Side; x: number; y: number; z: number; dv: number }
+type Hit = { side: Side; x: number; y: number; z: number; dv: number; /** metres it reaches; left out: what a crash of this strength does */ r?: number }
 /** `shapes`: for every shape a part of this car has worn, the bent copy of it. */
-type Bent = { hits: Hit[]; parts: THREE.Mesh[]; shapes: Map<THREE.BufferGeometry, THREE.BufferGeometry>; on: [THREE.Mesh, THREE.BufferGeometry, THREE.BufferGeometry][]; dark: boolean[]; cover: THREE.Mesh | null; /** too far away to see it: then it is drawn together with all the whole cars again */ far: boolean }
+type Bent = { hits: Hit[]; parts: THREE.Mesh[]; shapes: Map<THREE.BufferGeometry, THREE.BufferGeometry>; on: [THREE.Mesh, THREE.BufferGeometry, THREE.BufferGeometry][]; dark: boolean[]; cover: THREE.Mesh | null; /** faces that are not there any more, by their corners: broken windows, a mirror */ cuts: { of: unknown; v: ReadonlySet<number>; glass: boolean }[]; ix: Map<THREE.BufferGeometry, { a: THREE.BufferAttribute; /** corners left, -1 = work it out again */ n: number }>; /** too far away to see it: then it is drawn together with all the whole cars again */ far: boolean }
 /** The bent shapes are worn only while the picture is drawn: `wear` right before it, `lift` when the next frame begins. All other code (cabin.ts changes shapes when a door opens, and finds the parts by their shape) sees nothing but the shapes it knows. */
 export class Dents {
   private cars = new Map<Car, Bent>()
@@ -25,17 +26,24 @@ export class Dents {
   get count() { return this.cars.size }
   has(c: Car) { return this.cars.has(c) }
   private own(c: Car) {
-    let b = this.cars.get(c); if (b) return b; const m = c.m; this.lift(); b = { hits: [], parts: [m.paint, m.trim, m.glass, m.head, m.tail].map((g, i) => c.g.children.find(o => (o as THREE.Mesh).geometry === g) ?? c.g.children[i]).filter(o => (o as THREE.Mesh).isMesh) as THREE.Mesh[], shapes: new Map(), on: [], dark: [false, false, false, false], cover: null, far: false }; this.cars.set(c, b); return b
+    let b = this.cars.get(c); if (b) return b; const m = c.m; this.lift(); b = { hits: [], parts: [m.paint, m.trim, m.glass, m.head, m.tail].map((g, i) => c.g.children.find(o => (o as THREE.Mesh).geometry === g) ?? c.g.children[i]).filter(o => (o as THREE.Mesh).isMesh) as THREE.Mesh[], shapes: new Map(), on: [], dark: [false, false, false, false], cover: null, cuts: [], ix: new Map(), far: false }; this.cars.set(c, b); return b
   }
   wear() {
     for (const [c, b] of this.cars) {
-      if (b.on.length || !c.g.visible) continue; if (this.eye) { const p = c.g.position; b.far = hypot(p.x - this.eye.x, p.z - this.eye.z) > (b.far ? 60 : 66) } if (b.cover && (b.cover.parent === c.g) === b.far) { if (b.far) b.cover.removeFromParent(); else { c.g.add(b.cover); b.cover.updateWorldMatrix(false, false) } } if (b.far) continue; if (b.hits.length) for (const m of b.parts) { const was = m.geometry; let g = b.shapes.get(was); if (!g) { g = copy(was); for (const h of b.hits) press(c, was, g, h); b.shapes.set(was, g) } m.geometry = g; b.on.push([m, was, g]) }
+      if (b.on.length || !c.g.visible) continue; if (this.eye) { const p = c.g.position; b.far = hypot(p.x - this.eye.x, p.z - this.eye.z) > (b.far ? 60 : 66) } if (b.cover && (b.cover.parent === c.g) === b.far) { if (b.far) b.cover.removeFromParent(); else { c.g.add(b.cover); b.cover.updateWorldMatrix(false, false) } } if (b.far) continue; if (b.hits.length || b.cuts.length) for (const L of [b.parts, sheetsOf(c)]) for (let i = 0; i < L.length; i++) { const m = L[i], was = m.geometry, g = this.shape(c, was, L === b.parts ? i < 2 : i % 3 < 2 /* paint and trim, not the glass */); if (b.cuts.length) { const q = this.index(b, was, !(m.material as THREE.Material).transparent), ix = q?.a ?? base(was).index!; if (g.index !== ix) g.setIndex(ix); g.setDrawRange(0, q?.n ?? Infinity) } m.geometry = g; b.on.push([m, was, g]) }
     }
+  }
+  /** The bent copy of one of this car's shapes. */
+  shape(c: Car, was: THREE.BufferGeometry, sheet = false) { const b = this.own(c); let g = b.shapes.get(was); if (!g) { const o = base(was, sheet); g = copy(o); for (const h of b.hits) press(c, o, g, h); b.shapes.set(was, g) } return g }
+  /** Leaves faces out from now on: those of `of` with a corner in `v`. Broken glass is only left out where one can look inside, the cheap dark glass looks like a hole by itself. */
+  cut(c: Car, of: THREE.BufferGeometry, v: ReadonlySet<number>, glass: boolean) { const b = this.own(c); b.cuts.push({ of: of.attributes.position, v, glass }); for (const q of b.ix.values()) q.n = -1 }
+  private index(b: Bent, was: THREE.BufferGeometry, dull: boolean) {
+    const C = b.cuts.filter(q => q.of === was.attributes.position && !(q.glass && dull)); if (!C.length) return null; let q = b.ix.get(was); if (q && q.n >= 0) return q; const I = base(was).index!.array; if (!q) b.ix.set(was, (q = { a: new THREE.BufferAttribute(I.slice() as typeof I, 1), n: 0 })); const A = q.a.array; q.n = 0; for (let i = 0; i < I.length; i += 3) if (!C.some(e => e.v.has(I[i]) || e.v.has(I[i + 1]) || e.v.has(I[i + 2]))) { A[q.n++] = I[i]; A[q.n++] = I[i + 1]; A[q.n++] = I[i + 2] } q.a.needsUpdate = true; return q
   }
   lift() { for (const b of this.cars.values()) { for (const [m, was, g] of b.on) if (m.geometry === g) m.geometry = was; b.on.length = 0 } }
   /** Pushes the sheet in at (x, y, z) of the model. `dv`: how much of its speed the car lost there, m/s. */
-  hit(c: Car, side: Side, x: number, y: number, z: number, dv: number) {
-    const b = this.own(c), s = c.m.spec, h = { side, x: clamp(x, -s.W / 2, s.W / 2), y: clamp(y, .3, 1.05), z: clamp(z, -s.L / 2, s.L / 2), dv }; b.hits.push(h); for (const [was, g] of b.shapes) press(c, was, g, h); if (b.cover) this.glum(c, b)
+  hit(c: Car, side: Side, x: number, y: number, z: number, dv: number, r?: number) {
+    const b = this.own(c), s = c.m.spec, h = { side, x: clamp(x, -s.W / 2, s.W / 2), y: clamp(y, .3, max(1.05, s.belt - .06)), z: clamp(z, -s.L / 2, s.L / 2), dv, r }; b.hits.push(h); for (const [was, g] of b.shapes) press(c, base(was), g, h); if (b.cover) this.glum(c, b)
   }
   /** Lamps: 0, 1 the left and right one in front, 2, 3 at the back. */
   lamp(c: Car, i: number, off: boolean) { const b = off ? this.own(c) : this.cars.get(c); if (!b || b.dark[i] === off) return; b.dark[i] = off; this.glum(c, b) }
@@ -51,20 +59,35 @@ export class Dents {
   }
   dark(c: Car, i: number) { return !!this.cars.get(c)?.dark[i] }
   /** Whole again. */
-  mend(c: Car) { const b = this.cars.get(c); if (!b) return; this.lift(); b.dark.fill(false); this.glum(c, b); for (const g of b.shapes.values()) free(g); this.cars.delete(c) }
+  mend(c: Car) { const b = this.cars.get(c); if (!b) return; this.lift(); b.dark.fill(false); this.glum(c, b); for (const [was, g] of b.shapes) free(g, b.ix.get(was)?.a ?? null); this.cars.delete(c) }
   each(f: (c: Car) => void) { for (const c of this.cars.keys()) f(c) }
+}
+/** A door is drawn with four corners, and four corners cannot have a dent in the middle. Sheet metal that gets hit is cut into triangles of about a hand first, once per model; the edges are halved the same way on both sides, so nothing tears open. */
+const fine = new WeakMap<THREE.BufferGeometry, THREE.BufferGeometry>(), HAND = .13
+const base = (was: THREE.BufferGeometry, sheet = false) => { let g = fine.get(was); if (!g) { if (!sheet) return was; fine.set(was, (g = refine(was))) } return g }
+export function refine(was: THREE.BufferGeometry, hand = HAND, all = false) {
+  const A = Object.entries(was.attributes).map(([k, a]) => ({ k, n: a.itemSize, d: Array.from(a.array as Float32Array) })), P = A.find(a => a.k === 'position')!.d; let T: number[] = Array.from(was.index!.array), count = P.length / 3; const long = (a: number, b: number) => (P[a * 3] - P[b * 3]) ** 2 + (P[a * 3 + 1] - P[b * 3 + 1]) ** 2 + (P[a * 3 + 2] - P[b * 3 + 2]) ** 2 > hand * hand
+  for (let pass = 0; pass < 5; pass++) {
+    const mids = new Map<number, number>(), out: number[] = [], mid = (a: number, b: number) => { const k = a < b ? a * 1048576 + b : b * 1048576 + a; let m = mids.get(k); if (m === undefined) { m = count++; mids.set(k, m); for (const q of A) for (let e = 0; e < q.n; e++) q.d.push((q.d[a * q.n + e] + q.d[b * q.n + e]) / 2) } return m }
+    for (let i = 0; i < T.length; i += 3) {
+      const a = T[i], b = T[i + 1], c = T[i + 2], ya = P[a * 3 + 1], yb = P[b * 3 + 1], yc = P[c * 3 + 1]; if (!all && (max(ya, yb, yc) < .34 || Math.min(ya, yb, yc) > 1.3)) { out.push(a, b, c); continue } // the floor and the roof: nobody hits those
+      const x = long(a, b), y = long(b, c), z = long(c, a); if (!x && !y && !z) { out.push(a, b, c); continue } const p = x ? mid(a, b) : -1, q = y ? mid(b, c) : -1, r = z ? mid(c, a) : -1
+      if (x && y && z) out.push(a, p, r, p, b, q, r, q, c, p, q, r); else if (x && y) out.push(p, b, q, a, p, q, a, q, c); else if (y && z) out.push(q, c, r, b, q, r, b, r, a); else if (z && x) out.push(r, a, p, c, r, p, c, p, b); else if (x) out.push(a, p, c, p, b, c); else if (y) out.push(b, q, a, q, c, a); else out.push(c, r, b, r, a, b)
+    } if (out.length === T.length) break; T = out
+  }
+  const g = new THREE.BufferGeometry(); for (const q of A) { if (q.k === 'normal') for (let i = 0; i < q.d.length; i += 3) { const l = hypot(q.d[i], q.d[i + 1], q.d[i + 2]) || 1; q.d[i] /= l; q.d[i + 1] /= l; q.d[i + 2] /= l } g.setAttribute(q.k, new THREE.Float32BufferAttribute(q.d, q.n)) } g.setIndex(T); g.boundingSphere = was.boundingSphere; g.boundingBox = was.boundingBox; return g
 }
 /** A shape with places and normals of its own; everything else stays shared. */
 function copy(was: THREE.BufferGeometry) { const g = new THREE.BufferGeometry(); for (const k of Object.keys(was.attributes)) g.setAttribute(k, k === 'position' || k === 'normal' ? (was.attributes[k] as THREE.BufferAttribute).clone() : was.attributes[k]); g.setIndex(was.index); for (const q of was.groups) g.addGroup(q.start, q.count, q.materialIndex); g.boundingSphere = was.boundingSphere; g.boundingBox = was.boundingBox; return g }
 /** Lets go of it without taking along what the others still use. */
-function free(g: THREE.BufferGeometry) { for (const k of Object.keys(g.attributes)) if (k !== 'position' && k !== 'normal') g.deleteAttribute(k); g.setIndex(null); g.dispose() }
+function free(g: THREE.BufferGeometry, own: THREE.BufferAttribute | null) { for (const k of Object.keys(g.attributes)) if (k !== 'position' && k !== 'normal') g.deleteAttribute(k); g.setIndex(own); g.dispose() }
 function press(c: Car, was: THREE.BufferGeometry, g: THREE.BufferGeometry, h: Hit) {
-  const { side, x, y, z, dv } = h, s = c.m.spec, end = side === 'front' || side === 'back', k = clamp((dv - 1.6) / 13), deep = (end ? .34 : .15) * Math.pow(k, .75) + .02, most = end ? .42 : .17, R = end ? .5 + k * .5 : .42 + k * .4, dx = side === 'left' ? -1 : side === 'right' ? 1 : 0, dz = side === 'front' ? -1 : side === 'back' ? 1 : 0
+  const { side, x, y, z, dv, r: own } = h, s = c.m.spec, end = side === 'front' || side === 'back', k = clamp((dv - 1.6) / 13), deep = (end ? .34 : .15) * Math.pow(k, .75) + .02, most = end ? .42 : own ? .08 /* what is behind the sheet of a door begins there */ : .17, R = own ?? (end ? .5 + k * .5 : .42 + k * .4), dx = side === 'left' ? -1 : side === 'right' ? 1 : 0, dz = side === 'front' ? -1 : side === 'back' ? 1 : 0
   const P = g.attributes.position as THREE.BufferAttribute, A = P.array as Float32Array, F = was.attributes.position.array as Float32Array, n = A.length / 3; let any = false; if (!moved || moved.length < n) moved = new Uint8Array(max(n, 4096)); moved.fill(0, 0, n)
   for (let i = 0; i < n; i++) {
     const q = i * 3, X = F[q], Y = F[q + 1], Z = F[q + 2], a = end ? X - x : Z - z, u = Y - y, d = end ? abs(Z - z) : abs(X - x), w = smooth(R, R * .15, hypot(a * (end ? .75 : .6), u * .8)) * smooth(end ? 1.05 : .6, .05, d); if (w < .015) continue
     const r = grain(X, Y, Z), low = Y < s.belt + .1 ? 1 : .35 /* the roof and the posts hold better */, D = deep * w * (1 + r * .42) * low
-    const ox = A[q] - X + dx * D + (end ? grain(Z, X, Y) * deep * w * .22 * low : 0), oy = A[q + 1] - Y + (end ? deep * w * smooth(s.belt - .25, s.belt, Y) * smooth(.05, .5, d) * .55 * low : 0) + r * deep * w * .12, oz = A[q + 2] - Z + dz * D, l = hypot(ox, oy, oz), t = l > most ? most / l : 1; A[q] = X + ox * t; A[q + 1] = Y + oy * t; A[q + 2] = Z + oz * t; moved[i] = 1; any = true
+    const ox = A[q] - X + dx * D + (end ? grain(Z, X, Y) * deep * w * .22 * low : 0), oy = A[q + 1] - Y + (end ? deep * w * smooth(s.belt - .25, s.belt, Y) * smooth(.05, .5, d) * .55 * low : 0) + r * deep * w * .12, oz = A[q + 2] - Z + dz * D, l = hypot(ox, oy, oz), far = own ? max(most, hypot(A[q] - X, A[q + 1] - Y, A[q + 2] - Z)) : most, t = l > far ? far / l : 1; A[q] = X + ox * t; A[q + 1] = Y + oy * t; A[q + 2] = Z + oz * t; moved[i] = 1; any = true
   } if (any) { P.needsUpdate = true; bend(g) }
 }
 let moved: Uint8Array | null = null; const acc = { a: new Float32Array(0) }

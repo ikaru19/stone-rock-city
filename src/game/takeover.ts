@@ -6,6 +6,7 @@ import type { Actor, Bus, Drivers, People, Place, Ride, Spot, XZ } from './types
 import type { Rides, Solid } from './rides'
 import { Cabins, cabinOf, openCabin } from './cabin'
 import { Poser, poseTime, strike } from './poses'
+import { doorOf } from '../vehicles'
 
 /* ------------------------------------------------------------------ *
  *  TAKEOVER: getting somebody out of a vehicle that is in use.     *
@@ -102,7 +103,7 @@ export class Takeover {
       const o = this.out!; if (r.car) { c?.door(min(1, .6 + this.t * 4)); o.a.p.g.updateMatrixWorld(true); o.a.p.bones[2].getWorldPosition(this.chest); this.chest.y += .1 } me.update(dt); strike(me, r.car ? 'pull' : 'shove', dt, { target: r.car ? this.chest : null })
       if (!this.sent && this.t > .3) { this.sent = true; this.say(SAY.win); this.h.bus.emit({ t: 'crime', what: 'carjack', x: r.x, z: r.z, ride: r, victim: o.a }) }
       if (this.t < (r.car ? poseTime('pull') : .75)) return true; strike(me, '', dt); this.step = 'seat'; const D = this.h; D.drivers.detach(r); D.rides.adopt(r); const got = () => { this.step = ''; this.ride = this.ghost = null; D.cabins.hold = null; D.got(r) }
-      if (r.car) H.board({ x: r.x, z: r.z, heading: r.heading, w: r.car.m.spec.W, seatZ: .1 }, () => { this.empty(r); D.rides.mount(r, me); D.cabins.board(r.car!, me); D.door(); got() }); else { D.rides.mount(r, me); got() } return true
+      if (r.car) H.board({ x: r.x, z: r.z, heading: r.heading, w: r.car.m.spec.W, seatZ: doorOf(r.car) }, () => { this.empty(r); D.rides.mount(r, me); D.cabins.board(r.car!, me); D.door(); got() }); else { D.rides.mount(r, me); got() } return true
     }
     if (this.step === 'seat') { H.update(dt, IDLE, 0, NONE); return true }
     me.update(dt); strike(me, 'shoved', dt); if (this.t > poseTime('shoved')) { strike(me, '', dt); this.step = ''; this.ride = null } return true
