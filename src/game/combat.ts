@@ -624,7 +624,8 @@ export class Combat {
     for (let i = this.folk.length - 1; i >= 0; i--) { const f = this.folk[i]; f.act = 'free'; this.release(f) } const me = this.me; me.clear(); me.v = 0; this.bag.length = this.loose.length = 0; this.ammo.in = this.ammo.spare = 0; this.lock = null; this.aiming = this.drive.own = this.told = this.rushed = false; this.still = 99; this.heldT = this.jail = this.sorry = this.peace = this.scanT = this.effort = 0
     this.seen.clear(); this.beaten = new WeakMap(); this.dents.clear(); for (const k of Object.keys(this.last) as Trouble[]) this.last[k] = -99
   }
-  private say(f: Fighter, how: Say, must = false) { if (f.kid || !f.a || f.mute > this.t || (!must && this.sayT > this.t) || hypot(f.x - this.me.x, f.z - this.me.z) > 45) return; f.mute = this.t + this.rng.range(3, 6); this.sayT = this.t + .6; const L = this.rng.pick(LINES[how]), to = how === 'help' ? f.pal : f.foe; this.bus.emit({ t: 'shout', text: to?.p?.look.female ? L.replace(/\bMas\b/g, 'Mbak') : L, who: f.a }) }
+  /** What was called out last: nobody repeats it in the next breath. */ private lately: string[] = []
+  private say(f: Fighter, how: Say, must = false) { if (f.kid || !f.a || f.mute > this.t || (!must && this.sayT > this.t) || hypot(f.x - this.me.x, f.z - this.me.z) > 45) return; f.mute = this.t + this.rng.range(3, 6); this.sayT = this.t + .6; const all: readonly string[] = LINES[how], left = all.filter(q => !this.lately.includes(q)), L = this.rng.pick(left.length ? left : all), to = how === 'help' ? f.pal : f.foe; this.lately.push(L); if (this.lately.length > 5) this.lately.shift(); this.bus.emit({ t: 'shout', text: to?.p?.look.female ? L.replace(/\bMas\b/g, 'Mbak') : L, who: f.a }) }
   private note(text: string) { this.bus.emit({ t: 'note', text }) }
   noise(n: Noise, at: XZ, k: number) { this.onNoise?.(n, at.x, at.z, k) }
 }
