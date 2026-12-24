@@ -54,7 +54,7 @@ export const RULE = {
   /** button held longer than this turns the blow into a heavy one */ hold: .2, /** a heavy blow can be kept back this long */ keep: .4, /** where the arm waits meanwhile, as a share of the wind-up; fightposes.ts has the arm all the way back there */ top: .62,
   /** body radius for reach, and how close two people may stand */ girth: .24, gap: .68, /** a blow still counts this far past TOUCH: the hand can make up that much */ slack: .15,
   /** most attackers of one person at a time, for small groups and from `many` people on */ turns: [1, 2], many: 5, pack: 5, /** most people we steer */ max: 72,
-  /** what people notice */ see: 20, kids: 30, shot: 100, /** how far a brawl is heard */ loud: 16,
+  /** what people notice */ gun: 24, see: 20, kids: 30, shot: 100, /** how far a brawl is heard */ loud: 16,
   /** extra seconds between two attackers for every friend they have with them, and how long a good hit makes the others hesitate */ air: .22, awe: .9,
   /** seconds knocked down, and out cold */ down: [1.3, 2.4], out: [30, 55], /** seconds before others dare to help, and before an ambulance is called */ help: 8, medic: 26,
 }
@@ -79,6 +79,7 @@ export type Bill = { /** hours asleep in the hospital */ hours: number; /** rupi
 
 type Act = 'free' | 'wind' | 'hit' | 'rest' | 'dodge' | 'reel' | 'fall' | 'lie' | 'rise' | 'busy'
 export type Role = 'none' | 'wait' | 'fight' | 'run' | 'plead' | 'freeze' | 'gawk' | 'crawl' | 'hold' | 'out' | 'cool' | 'help' | 'kid' | 'hide' | 'home'
+  /* what a pistol does to a street: takes notice, backs off, walks away quickly, drops down */ | 'see' | 'back' | 'slip' | 'duck'
 
 const TAU = Math.PI * 2, { sin, cos, atan2, hypot, min, max, abs, exp, sqrt, PI } = Math, CRUMBS = 24
 const wrap = (a: number) => { a = (a + PI) % TAU; return a < 0 ? a + PI : a - PI }
@@ -95,7 +96,7 @@ export class Fighter {
   act: Act = 'free'; /** for fightposes.ts: movement, seconds in it, strength, and which side (1 left, -1 right) */ move: Move = ''; mt = 0; k = 1; side: 1 | -1 = 1
   t = 0; wind = 0; len = 0; /** hit-stop */ hold = 0; combo = 0; heavy = false; charge = 0; queue = false; linger = 0; missed = false; /** the last blow that arrived, for fightposes.ts: a counter, how hard, and the direction it pushed */ readonly shake = { n: 0, k: 0, x: 0, z: 0 }; /** the guard caught it: stumbles as soon as the contact has been seen */ thrown = false; /** number of the current blow */ blow = 0; /** metres the feet may still make up during this wind-up */ lunge = 0; aim: Fighter | Actor | XZ | null = null
   /** seconds the guard has been up */ guard = 0; brace = 0; px = 0; pz = 0; /** seconds since a blow was given or taken */ quiet = 99; /** seconds since they last struck or put their guard up */ rest = 99; ko = false; lame = false
-  role: Role = 'none'; rt = 0; rl = 0; next: Role = 'none'; foe: Fighter | null = null; turn = false; turnT = 0; left = 0; wait = 0; slot = 0; way: 1 | -1 = 1; saw = 0; react = 0; reactT = 0; cover = 0; /** a breather between attackers */ lull = 0; /** how many are after this one */ crowd = 0; fx = 0; fz = 0; esc = 0; escT = 0; /** the only way out leads back to the trouble */ cornered = false; pal: Fighter | null = null; adult: Actor | null = null; stall: XZ | null = null; paid = false; asked = false
+  role: Role = 'none'; rt = 0; rl = 0; next: Role = 'none'; foe: Fighter | null = null; turn = false; turnT = 0; left = 0; wait = 0; slot = 0; way: 1 | -1 = 1; saw = 0; react = 0; reactT = 0; cover = 0; /** a breather between attackers */ lull = 0; /** how many are after this one */ crowd = 0; fx = 0; fz = 0; esc = 0; escT = 0; /** the only way out leads back to the trouble */ cornered = false; /** comes after this role, for the ones that lead to another */ then: Role = 'none'; /** how many people the news has come through, and whether they only heard of it */ gen = 0; heard = false; pal: Fighter | null = null; adult: Actor | null = null; stall: XZ | null = null; paid = false; asked = false
   sideT = 0; jams = 0; cx = 0; cz = 0; ct = 0; hx = 0; hz = 0; ha = 0; trail = new Float32Array(CRUMBS * 2); n = 0; mute = 0; age = 0
   /** 0..1 winding up, 1..2 the moment of contact, 2..3 recovering */
   get phase() { return this.act === 'wind' ? min(.999, this.t / this.wind) : this.act === 'hit' ? 1 + min(.999, this.t / this.len) : this.act === 'rest' ? 2 + min(1, this.t / this.len) : 0 }
@@ -104,7 +105,7 @@ export class Fighter {
   get safe() { return this.kid || this.felled || this.act === 'fall' || this.act === 'lie' || (this.act === 'rise' && this.move !== 'standUp' /* only getting up from a seat */) || this.role === 'plead' || this.role === 'crawl' || this.role === 'hold' || this.role === 'out' || this.role === 'help' }
   get down() { return this.act === 'fall' || this.act === 'lie' }
   clear() {
-    this.a = null; this.own = this.kid = this.heavy = this.queue = this.cornered = this.thrown = this.missed = this.ko = this.lame = this.turn = this.paid = this.asked = false; this.body = this.breath = this.nerve = this.k = this.side = this.way = 1; this.poise = this.anger = this.wear = this.mt = this.t = this.hold = this.combo = this.guard = this.brace = this.px = this.pz = this.v = this.vx = this.vz = this.saw = this.react = this.cover = this.sideT = this.jams = this.ct = this.n = this.mute = this.age = this.linger = this.lunge = this.rt = this.rl = this.wait = this.escT = this.lull = this.crowd = 0
+    this.a = null; this.then = 'none'; this.gen = 0; this.heard = false; this.own = this.kid = this.heavy = this.queue = this.cornered = this.thrown = this.missed = this.ko = this.lame = this.turn = this.paid = this.asked = false; this.body = this.breath = this.nerve = this.k = this.side = this.way = 1; this.poise = this.anger = this.wear = this.mt = this.t = this.hold = this.combo = this.guard = this.brace = this.px = this.pz = this.v = this.vx = this.vz = this.saw = this.react = this.cover = this.sideT = this.jams = this.ct = this.n = this.mute = this.age = this.linger = this.lunge = this.rt = this.rl = this.wait = this.escT = this.lull = this.crowd = 0
     this.hand = 'fists'; this.pocket = null; this.act = 'free'; this.move = ''; this.quiet = this.rest = 99; this.role = this.next = 'none'; this.foe = this.pal = null; this.aim = this.adult = null; this.stall = null; return this
   }
 }
@@ -116,6 +117,7 @@ const LINES = {
   freeze: ['Lho, lho, lho.', 'Ini beneran?'], gawk: ['Pisahkan, rek!', 'Jangan dipisah dulu. Eh, pisahkan!', 'Panggil RT!', 'Siapa yang mulai?'], cool: ['Wis, wis. Capek.', 'Awas ya. Tak tandai jaketmu.', 'Untung aku sabar.', 'Sudah. Malu dilihat orang.'],
   thanks: ['Suwun, Mas. Aku pulang.', 'Nggak lapor, Mas. Sumpah.'], shame: ['Sandal, rek! Isin aku!', 'Lho, tak kira apa. Sandal!', 'Bekasnya ada merknya, Mas!'], gun: ['Pistol! Bawa pistol!', 'Tiarap, rek! Tiarap!', 'Itu asli ta?'], shot: ['Itu bukan petasan!', 'Masuk! Masuk semua!', 'Tutup pintunya!'],
   help: ['Bisa berdiri, Mas?', 'Pelan-pelan. Minum dulu.', 'Sudah, sudah pergi orangnya.'], medic: ['Halo, ambulans? Yang cepat. Iya, macet, tahu.'], blade: ['Pisau, rek! Mundur!', 'Taruh dulu, Mas. Kita ngopi.'],
+  scold: ['Taruh, Mas. Malu dilihat orang.', 'Heh, simpan itu!', 'Iku dudu dolanan, Mas!', 'Ibumu tahu kamu bawa itu?'], toy: ['Mainan itu, paling.', 'Korek api ta iku?', 'Lagi syuting ta, Mas?'], slip: ['Jangan dilihat. Jalan aja.', 'Ayo pulang. Sekarang.', 'Aku nggak lihat apa-apa.'], low: ['Lho. Lho. Pelan, Mas.', 'Aku mundur, ya. Mundur.', 'Mas, itu diisi ta?'], heard: ['Petasan ta?', 'Suara opo iku?', 'Ban meletus?'], follow: ['Lapo kok mlayu?', 'Onok opo, rek?', 'Lari dulu, tanya nanti!'], shut: ['Tutup, tutup!', 'Ambil aja, Mas. Kembaliannya juga.', 'Tokonya libur!'],
 }
 type Say = keyof typeof LINES
 /** What an unfriendly person may have on them, and what a stall has within reach. */
@@ -390,12 +392,12 @@ export class Combat {
   }
   /** Gives them back to their day. */
   private release(f: Fighter) {
-    const i = this.folk.indexOf(f), a = f.a!; if (i < 0) return; this.folk[i] = this.folk[this.folk.length - 1]; this.folk.pop(); this.of.delete(a); this.seen.set(a, this.t + 5); for (const g of this.folk) { if (g.foe === f) g.foe = null; if (g.pal === f) g.pal = null } if (this.lock === f) this.lock = null; if (this.me.aim === f) this.me.aim = null
+    const i = this.folk.indexOf(f), a = f.a!; if (i < 0) return; if (f.role === 'duck') f.p.do('', 1, .3); this.folk[i] = this.folk[this.folk.length - 1]; this.folk.pop(); this.of.delete(a); this.seen.set(a, this.t + 5); for (const g of this.folk) { if (g.foe === f) g.foe = null; if (g.pal === f) g.pal = null } if (this.lock === f) this.lock = null; if (this.me.aim === f) this.me.aim = null
     f.move = ''; if (f.own) { a.v = 0; a.p.lookYaw = null; this.people.give(a) } this.spare.push(f)
   }
   /** The host calls this before it removes somebody. */
   forget(a: Actor) { const f = this.of.get(a); if (f) { f.own = false; this.release(f) } }
-  private to(f: Fighter, role: Role, len = 99) { f.role = role; f.left = 0; f.rt = 0; f.rl = len; f.turn = false; f.guard = 0; f.escT = 0; f.jams = 0; if (f.act === 'free') this.pose(f, '') }
+  private to(f: Fighter, role: Role, len = 99) { if (f.role === 'duck' && role !== 'duck') f.p.do('', 1, .3); f.role = role; f.then = 'none'; f.left = 0; f.rt = 0; f.rl = len; f.turn = false; f.guard = 0; f.escT = 0; f.jams = 0; if (f.act === 'free') this.pose(f, '') }
   /** Somebody was hit, or is about to be. */
   private fuss(f: Fighter, q: Fighter) {
     this.still = 0; this.spot.x = q.x; this.spot.z = q.z; this.tell('brawl', q.x, q.z, RULE.loud, 3); if (q.me || q.kid) return; q.fx = f.x; q.fz = f.z
@@ -434,18 +436,45 @@ export class Combat {
   private scan() {
     const me = this.me, r = this.rng, W = ARSENAL[me.hand], S = this.spot; if (this.seen.size > 200) this.seen.clear()
     // a weapon in the open
-    if (W.fear > .1 && !this.P.ride) {
-      const R = 5 + W.fear * 9; let any = false; S.x = me.x; S.z = me.z; for (const a of this.people.near(me.x, me.z, R, me.hand === 'pistol')) {
+    if (me.hand === 'pistol') { if (!this.P.ride) this.gunSeen() } else if (W.fear > .1 && !this.P.ride) {
+      const R = 5 + W.fear * 9; let any = false; S.x = me.x; S.z = me.z; for (const a of this.people.near(me.x, me.z, R)) {
         if (this.of.has(a) || (this.seen.get(a) ?? 0) > this.t) continue; const d = hypot(a.x - me.x, a.z - me.z), c = cos(wrap(atan2(me.x - a.x, me.z - a.z) - a.p.heading)); if (c < -.2 && d > 2.5) continue; if (!this.open(a.x, a.z, me.x, me.z, d)) continue; any = true; this.seen.set(a, this.t + r.range(4, 8)); if (isChild(a.p.look)) { this.kid(a); continue }
-        if (r.next() > W.fear * (me.hand === 'pistol' ? 3 : 1.25) * (1.15 - d / R)) continue; const f = this.enlist(a); if (!f) continue; f.fx = me.x; f.fz = me.z; if (me.hand === 'pistol' && this.of.size < RULE.max) { f.foe = me; if (d < 6 && r.chance(.6)) this.yield(f); else this.to(f, 'run', r.range(5, 10)); this.say(f, 'gun') } else if (f.stall) this.decide(f, me, false); else { const b = f.brave + r.range(-.15, .15); this.to(f, b < .35 ? 'run' : b < .5 ? 'freeze' : 'gawk', r.range(3, 7)); if (W.fear > .6) this.say(f, 'blade') } }
+        if (r.next() > W.fear * 1.25 * (1.15 - d / R)) continue; const f = this.enlist(a); if (!f) continue; f.fx = me.x; f.fz = me.z; if (f.stall) this.decide(f, me, false); else { const b = f.brave + r.range(-.15, .15); this.to(f, b < .35 ? 'run' : b < .5 ? 'freeze' : 'gawk', r.range(3, 7)); if (W.fear > .6) this.say(f, 'blade') } }
       if (any) { this.still = min(this.still, 1); this.tell('armed', me.x, me.z, R, 6) }
     }
-    if (this.still < 3) { // something is going on over there
+    this.spread(); if (this.still < 3 && me.hand !== 'pistol' && this.t - this.last.shot > 20) { // something is going on over there
       this.gawks = 0; for (const f of this.folk) if (f.role === 'gawk') this.gawks++
       for (const a of this.people.near(S.x, S.z, RULE.see)) { if (this.of.has(a) || isChild(a.p.look) || (this.seen.get(a) ?? 0) > this.t) continue; this.seen.set(a, this.t + 7); const d = hypot(a.x - S.x, a.z - S.z), st = this.help.stall?.(a); if (st) { if (hypot(st.x - S.x, st.z - S.z) < 4.5) { const f = this.enlist(a), foe = this.instigator(); if (f && foe) this.decide(f, foe, false) } continue } if (d > 14 || (a.p.sit && d > 3.2) || r.chance(.35)) continue; /* whoever sits watches from there */ const b = a.brave ?? .5, f = this.enlist(a); if (!f) break; f.fx = S.x; f.fz = S.z; if (b < .3) this.to(f, 'run', r.range(3, 6)); else if (this.gawks++ < 8) { this.to(f, 'gawk', r.range(5, 10)); if (r.chance(.4)) this.say(f, 'gawk') } else this.release(f) }
       for (const a of this.people.near(S.x, S.z, RULE.kids)) if (isChild(a.p.look) && !this.of.has(a)) this.kid(a)
     }
     for (const q of this.folk) if (q.act === 'lie' && (q.ko || q.lame) && q.t > RULE.help) this.rescue(q)
+  }
+  /** In sight of the player's pistol: is it raised, or only carried? */
+  private get raised() { return this.me.hand === 'pistol' && (this.me.move === 'aim' || this.me.move === 'aimWalk' || this.me.move === 'fire') }
+  /** One after the other they notice it: those close by and facing you at once, others after a while, some not at all. */
+  private gunSeen() {
+    const me = this.me, r = this.rng, up = this.raised, R = RULE.gun, S = this.spot; let any = false; for (const a of this.people.near(me.x, me.z, R, true)) {
+      if ((this.seen.get(a) ?? 0) > this.t) continue; const old = this.of.get(a); if (old && old.role !== 'home' && !(up && (old.role === 'slip' || old.role === 'gawk' || old.role === 'back') && old.rt > .8)) continue
+      const d = hypot(a.x - me.x, a.z - me.z), c = cos(wrap(atan2(me.x - a.x, me.z - a.z) - a.p.heading)); if (c < -.2 && d > 2.5) continue
+      if (!r.chance(clamp(1.12 - d / R) * (up ? .8 : .42) * (c > .5 ? 1 : .55) * (a.p.sit ? .6 : 1)) || !this.open(a.x, a.z, me.x, me.z, d)) continue
+      this.seen.set(a, this.t + r.range(5, 9)); any = true; if (isChild(a.p.look)) { S.x = me.x; S.z = me.z; this.kid(a); continue } const f = old ?? this.enlist(a); if (!f?.own) continue; f.foe = me; f.fx = me.x; f.fz = me.z; f.gen = 0; f.heard = false; this.to(f, 'see', (old ? .1 : .3) + d * (up ? .025 : .045) + r.range(0, .4))
+    }
+    if (any) this.tell('armed', me.x, me.z, up ? 20 : 14, 6)
+  }
+  /** They have taken it in: what now? No two people come to the same answer. */
+  private react(f: Fighter) {
+    const me = this.me, r = this.rng, d = hypot(f.fx - f.x, f.fz - f.z), b = f.brave + r.range(-.14, .14) - (f.p.look.age > .85 ? .12 : 0), x = r.next(), hot = this.t - this.last.shot < 14, go = (role: Role, len: number, then: Role = 'none', say?: Say) => { this.to(f, role, len); f.then = then; if (say) this.say(f, say) }
+    if (f.heard) { // only a bang far away, or people running past
+      if (hot && this.t - this.last.shot < 5 && d < 45 || b < .22) go('run', r.range(5, 9), 'none', 'follow'); else if (x < .4) go('gawk', r.range(1.5, 4), x < .2 ? 'slip' : 'none', f.gen ? 'follow' : 'heard'); else if (x < .85) go('slip', r.range(7, 13), 'none', f.gen ? 'follow' : 'heard'); else this.to(f, 'home'); return }
+    if (hot) { go('run', r.range(7, 12), 'none', 'shot'); return } if (me.hand !== 'pistol') { go('gawk', r.range(1, 2.5)); return }
+    if (this.raised) { const on = cos(wrap(atan2(f.x - me.x, f.z - me.z) - me.heading)) > .82; if (on && d < 6) this.yield(f); else if (on && b < .3) go('freeze', r.range(1, 2.6), 'run', 'freeze'); else if (on || x < .3) go('duck', r.range(.7, 2.4), 'run', 'gun'); else go('run', r.range(6, 11), 'none', 'gun'); return }
+    if (f.stall) go('duck', r.range(4, 9), 'gawk', 'shut'); else if (b > .7 && d < 10) go('gawk', r.range(3.5, 7), 'slip', 'scold'); else if (d > 8 && x < .2) go('gawk', r.range(1.6, 3.5), x < .08 ? 'none' : 'slip', 'toy'); else if (b < .16) go('run', r.range(5, 9), 'none', 'gun')
+    else if (d < 8) go('back', r.range(.9, 2.4), 'slip', 'low'); else if (x < .4) go('gawk', r.range(1.5, 4.5), 'slip'); else go('slip', r.range(8, 15), 'none', 'slip')
+  }
+  /** Somebody runs past: those who saw nothing wonder, and some of them run too. It dies out after a few people. */
+  private spread() {
+    for (let i = 0, n = this.folk.length; i < n; i++) { const f = this.folk[i]; if (f.role !== 'run' || f.gen > 2 || f.left || f.rt < .3 || (this.me.hand !== 'pistol' && this.t - this.last.shot > 20)) continue; f.left = 1
+      for (const a of this.people.near(f.x, f.z, 7)) { if (this.of.has(a) || isChild(a.p.look) || (this.seen.get(a) ?? 0) > this.t || !this.rng.chance(.55)) continue; this.seen.set(a, this.t + this.rng.range(5, 9)); const g = this.enlist(a); if (!g?.own) continue; g.foe = null; g.fx = f.x; g.fz = f.z; g.gen = f.gen + 1; g.heard = true; this.to(g, 'see', this.rng.range(.35, 1.1)) } }
   }
   private instigator(): Fighter | null { if (hypot(this.me.x - this.spot.x, this.me.z - this.spot.z) < 6) return this.me; for (const f of this.folk) if (f.role === 'fight') return f; return null }
   private kid(a: Actor) { const f = this.enlist(a); if (f && f.role !== 'kid') { this.to(f, 'kid', 60); f.fx = this.spot.x; f.fz = this.spot.z } }
@@ -458,17 +487,19 @@ export class Combat {
 
   /** Everybody within earshot of a shot. The streets empty. */
   panic(x: number, z: number, r = RULE.shot) {
-    this.still = 0; this.spot.x = x; this.spot.z = z; this.tell('shot', x, z, r, 0); let said = 0
+    const again = this.t - this.last.shot < 12 && this.t - this.last.shot > .05; this.still = 0; this.spot.x = x; this.spot.z = z; this.tell('shot', x, z, r, 0); let said = 0
     for (const a of this.people.near(x, z, r, true)) {
       if (isChild(a.p.look)) { this.kid(a); continue } const f = this.enlist(a); if (!f || f.safe) continue; f.fx = x; f.fz = z; const d = hypot(a.x - x, a.z - z)
       if (f.role === 'fight' && f.foe?.hand === 'pistol') { f.nerve -= .7; if (f.nerve > 0) continue; if (f.act === 'free') this.quit(f); continue } if ((f.act !== 'free' && f.act !== 'rise') || f.role === 'run') { f.rl = max(f.rl, f.rt + 5); continue } if (f.act === 'free' && d < 5 && this.rng.chance(.35)) { this.yield(f); continue }
-      if (d < 14 && f.brave < .12) { this.to(f, 'freeze', this.rng.range(2, 4)); f.next = 'run'; continue } f.next = 'run'; this.to(f, 'wait', this.rng.range(.1, .45) + d * .004); if (said++ < 3) this.say(f, 'shot', true)
+      f.gen = 0; f.heard = false; if (f.role === 'duck') { f.then = 'run'; f.rl = max(f.rl, f.rt + this.rng.range(.2, .9)); continue } if (f.role === 'wait' && f.next === 'duck') continue
+      if (!again && d > 42) { f.foe = null; f.heard = true; this.to(f, 'see', this.rng.range(.5, 1.6)); continue } // one bang, far off: could be anything
+      f.next = 'duck'; this.to(f, 'wait', this.rng.range(.04, .26) + d * .004); if (d < 40 && said++ < 2) this.say(f, 'shot', true)
     }
   }
   /** Away from (x, z), now. */
   flee(a: Actor, x: number, z: number) { if (isChild(a.p.look)) { this.kid(a); return } const f = this.enlist(a); if (!f) { this.people.give(a); return } if (f.safe || !f.own) return; f.fx = x; f.fz = z; f.foe = null; this.to(f, 'run', this.rng.range(8, 13)); this.say(f, 'shot') }
   /** The sights rest on them. */
-  threaten(a: Actor) { if (isChild(a.p.look)) return; const f = this.enlist(a); if (!f || f.safe || !f.own) return; f.foe = this.me; f.fx = this.me.x; f.fz = this.me.z; if (f.role === 'fight' && f.brave > .86 && a.p.look.seed % 5 < 2 && f.nerve > .5) return /* there is always one */; if (f.act === 'free' && f.role !== 'run') { if (this.rng.chance(.72)) this.yield(f); else this.to(f, 'run', 8) } }
+  threaten(a: Actor) { if (isChild(a.p.look)) return; const f = this.enlist(a); if (!f || f.safe || !f.own) return; f.foe = this.me; f.fx = this.me.x; f.fz = this.me.z; if (f.role === 'fight' && f.brave > .86 && a.p.look.seed % 5 < 2 && f.nerve > .5) return /* there is always one */; if (f.act !== 'free' || f.role === 'run' || (f.role === 'freeze' && f.then !== 'none')) return; if (f.role === 'plead') { this.yield(f); return } this.to(f, 'freeze', this.rng.range(.22, .7)); f.then = this.rng.chance(.72) ? 'plead' : 'run' } // it takes a moment before the hands go up
   /** A round reached somebody. Chest: down and out. Leg: down, and only crawling away. Arm: drops what they hold and gives up. */
   shot(a: Actor, zone: 'chest' | 'leg' | 'arm', dx: number, dz: number) {
     if (isChild(a.p.look)) return; const q = this.enlist(a); if (!q || q.safe) return; const from = wrap(atan2(-dx, -dz) - q.heading), back = abs(from) < 1.57; q.foe = this.me; q.quiet = 0; q.nerve = 0; q.anger = 0; q.side = from > 0 ? 1 : -1; this.noise('thump', q, .8)
@@ -504,13 +535,17 @@ export class Combat {
     const r = this.rng, me = this.me; f.rt += dt; const foe = f.foe; if (foe) { f.fx = foe.x; f.fz = foe.z } const d = hypot(f.fx - f.x, f.fz - f.z)
     if (!f.own) { if (f.quiet > 1.5) this.release(f); return } if (f.role !== 'fight' && f.role !== 'plead' && f.role !== 'crawl' && f.role !== 'help') this.pose(f, '')
     switch (f.role) {
-      case 'wait': this.look(f, f.fx, f.fz, dt); if (f.rt > f.rl) { if (f.next === 'fight' && foe && !foe.safe) { this.fight(f, foe); this.say(f, 'friend', true) } else if (f.next === 'run') this.to(f, 'run', r.range(7, 12)); else this.to(f, 'home') } return
+      case 'wait': this.look(f, f.fx, f.fz, dt); if (f.rt > f.rl) { if (f.next === 'fight' && foe && !foe.safe) { this.fight(f, foe); this.say(f, 'friend', true) } else if (f.next === 'run') this.to(f, 'run', r.range(7, 12)); else if (f.next === 'duck') { const low = f.brave < .2 && d < 16; this.to(f, 'duck', low ? r.range(1.6, 4) : r.range(.3, .95)); f.then = f.brave > .8 && d > 16 ? 'gawk' : 'run' } else this.to(f, 'home') } return
+      case 'see': { f.p.lookYaw = atan2(f.fx - f.x, f.fz - f.z); if (f.rt < .32 && f.v > .3) this.walk(f, f.x + sin(f.heading) * 2, f.z + cos(f.heading) * 2, f.v * .92, dt); else { f.v = toward(f.v, 0, dt * 5); if (f.rt > .32) this.look(f, f.fx, f.fz, dt) } if (f.act === 'free' && f.rt > f.rl) this.react(f); return } // the head first, then the feet stop, then the whole body turns
+      case 'back': { const a = atan2(f.fx - f.x, f.fz - f.z); this.walk(f, f.x - sin(a) * 2, f.z - cos(a) * 2, d < 4 ? 1.35 : .95, dt, a); f.p.lookYaw = a; if (f.rt > f.rl) this.to(f, 'slip', r.range(8, 14)); return }
+      case 'slip': { this.escape(f, dt); const out = this.me.hand === 'pistol'; this.walk(f, f.x + sin(f.esc) * 4, f.z + cos(f.esc) * 4, lerp(1.75, 2.45, f.might), dt); f.p.lookYaw = (f.rt + f.slot) % 2.6 < .75 ? atan2(f.fx - f.x, f.fz - f.z) : null; if (f.cornered && d < 7 && f.rt > 1) { this.to(f, 'duck', r.range(2, 5)); f.then = 'slip'; return } if ((f.rt > f.rl && d > 13) || d > 42 || f.rt > 26 || (!out && f.rt > 3 && this.t - this.last.shot > 20)) { if (out && d < 30) { this.to(f, 'gawk', r.range(1.5, 3.5)); return } this.to(f, 'home') } return }
+      case 'duck': if (!f.left && f.act === 'free') { f.left = 1; f.p.do('crouch', 1, .14) } f.v = toward(f.v, 0, dt * 9); f.p.lookYaw = atan2(f.fx - f.x, f.fz - f.z); if (f.rt > f.rl) { const t = f.then; this.to(f, t === 'none' ? 'home' : t, t === 'run' ? r.range(7, 12) : t === 'gawk' ? r.range(2, 5) : r.range(7, 13)); if (t === 'run') f.foe = null } return
       case 'fight': this.brawl(f, dt); return
-      case 'run': { this.pose(f, ''); this.escape(f, dt); if (f.cornered && d > 7) { this.to(f, 'hide', r.range(8, 14)); return } const top = lerp(3.7, 5.3, clamp(f.might * .5 + .5 - f.p.look.age * .4)); this.walk(f, f.x + sin(f.esc) * 4, f.z + cos(f.esc) * 4, top, dt); if ((f.rt > f.rl && d > 9) || d > 70 || f.rt > 24) { const gun = this.t - this.last.shot < 25; this.to(f, gun ? 'hide' : 'home', gun ? r.range(12, 22) : 99) } return }
+      case 'run': { this.pose(f, ''); this.escape(f, dt); if (f.cornered && d > 7) { this.to(f, 'hide', r.range(8, 14)); return } const top = lerp(3.7, 5.3, clamp(f.might * .5 + .5 - f.p.look.age * .4)); this.walk(f, f.x + sin(f.esc) * 4, f.z + cos(f.esc) * 4, top, dt); if ((f.rt > f.rl && d > 9) || d > 70 || f.rt > 24) { const gun = this.t - this.last.shot < 25; if (gun) this.to(f, 'hide', r.range(12, 22)); else if (this.me.hand === 'pistol' && d < 26) this.to(f, 'slip', r.range(5, 9)); else this.to(f, 'gawk', r.range(1.2, 3)) } return } // a look back before they go on
       case 'hide': if (d < 5 && this.still < 3 && f.rt > 1.5) { this.to(f, 'run', r.range(4, 7)); return } f.v = toward(f.v, 0, dt * 6); this.look(f, f.fx, f.fz, dt); if (f.rt > f.rl && this.still > 9) this.to(f, 'home'); else if (f.rt > 60) this.to(f, 'home'); return
       case 'plead': { this.pose(f, 'giveUp'); this.look(f, f.fx, f.fz, dt); const gone = d > 9 || (this.peace > 0 && f.rt > 1.2) || (foe?.me && f.rt > 6 && !this.armed && this.still > 4); if (gone || f.rt > f.rl) { if (d < 9 && this.peace > 0) this.say(f, 'thanks', true); this.beaten.set(f.a!, this.t); this.to(f, gone ? 'home' : 'run', 6) } return }
-      case 'freeze': this.look(f, f.fx, f.fz, dt); f.v = toward(f.v, 0, dt * 7); if (f.rt > f.rl) this.to(f, f.next === 'run' || (d < 5 && this.still < 3) ? 'run' : 'home', r.range(4, 7)); return
-      case 'gawk': if (d < (f.left ? 5.4 : 4)) { f.left = 1; this.walk(f, f.x * 2 - f.fx, f.z * 2 - f.fz, d < 2.5 ? 2 : 1.5, dt); f.p.lookYaw = atan2(f.fx - f.x, f.fz - f.z) } else { f.left = 0; this.look(f, f.fx, f.fz, dt); f.v = toward(f.v, 0, dt * 7) } if (f.rt > f.rl && (this.still > 3 || f.rt > 22)) this.to(f, 'home'); return
+      case 'freeze': this.look(f, f.fx, f.fz, dt); f.v = toward(f.v, 0, dt * 7); if (f.rt > f.rl && f.then === 'plead') { this.yield(f); return } if (f.rt > f.rl) this.to(f, f.then === 'run' || f.next === 'run' || (d < 5 && this.still < 3) ? 'run' : 'home', r.range(4, 7)); return
+      case 'gawk': if (d < (f.left ? 5.4 : 4)) { f.left = 1; this.walk(f, f.x * 2 - f.fx, f.z * 2 - f.fz, d < 2.5 ? 2 : 1.5, dt); f.p.lookYaw = atan2(f.fx - f.x, f.fz - f.z) } else { f.left = 0; this.look(f, f.fx, f.fz, dt); f.v = toward(f.v, 0, dt * 7) } if (f.rt > f.rl && f.then === 'slip') { this.to(f, 'slip', r.range(8, 14)); if (r.chance(.4)) this.say(f, 'slip'); return } if (f.rt > f.rl && (this.still > 3 || f.rt > 22)) this.to(f, 'home'); return
       case 'crawl': { this.pose(f, 'crawl'); this.escape(f, dt); this.walk(f, f.x + sin(f.esc) * 3, f.z + cos(f.esc) * 3, .42, dt); if (f.rt > f.rl || (d > 7 && !f.lame)) { this.beaten.set(f.a!, this.t); if (f.lame) { this.set(f, 'lie', 'lie', r.range(RULE.out[0], RULE.out[1])); this.to(f, 'hold'); f.v = 0 } else this.rise(f, d < 4 ? 'plead' : 'run') } return }
       case 'cool': this.look(f, f.fx, f.fz, dt); f.v = toward(f.v, 0, dt * 6); if (f.rt > f.rl) this.to(f, 'home'); return
       case 'help': { const q = f.pal; if (!q || q.act !== 'lie' || f.rt > f.rl) { if (q && q.pal === f) q.pal = null; f.pal = null; this.to(f, 'home'); return } const e = hypot(q.x - f.x, q.z - f.z); if (e > .95) { this.walk(f, q.x, q.z, e > 3 ? 2.6 : 1.3, dt); return } f.v = 0; this.look(f, q.x, q.z, dt); if (f.move !== 'pickUp') { this.pose(f, 'pickUp', .8); this.say(f, 'help', true) } if (f.mt > 1.5) { q.ko = q.lame = false; q.pal = null; q.body = .45; q.foe = null; q.fx = f.x; q.fz = f.z; this.beaten.set(q.a!, this.t); this.rise(q, 'home'); f.pal = null; this.to(f, 'cool', 2); f.fx = q.x; f.fz = q.z } return }
