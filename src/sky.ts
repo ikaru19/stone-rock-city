@@ -68,7 +68,7 @@ export class Atmosphere {
   private makeRain() {
     const n = 4200, p = new Float32Array(n * 6), e = new Float32Array(n * 2); for (let i = 0; i < n; i++) { const x = Math.random() * 36, y = Math.random() * 18, z = Math.random() * 36; p.set([x, y, z, x, y, z], i * 6); e[i * 2 + 1] = 1 }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(p, 3)); g.setAttribute('e', new THREE.BufferAttribute(e, 1))
-    const d = new THREE.LineSegments(g, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { uT: this.u.uT, uC: { value: v3() }, uA: { value: 0 }, uL: { value: new THREE.Color() } }, vertexShader: 'attribute float e;uniform float uT;uniform vec3 uC;void main(){vec3 p=position;p.y-=uT*13.;p.x+=uT*1.2;p=mod(p-uC,vec3(36.,18.,36.))+uC-vec3(18.,7.,18.);p.y+=e*.42;p.x-=e*.04;gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}', fragmentShader: 'uniform float uA;uniform vec3 uL;void main(){gl_FragColor=vec4(uL,uA);}' })); d.frustumCulled = false; return d
+    const d = new THREE.LineSegments(g, new THREE.ShaderMaterial({ transparent: true, /* with depth, or the lens gives a drop the blur of the mountain behind it */ depthWrite: true, uniforms: { uT: this.u.uT, uC: { value: v3() }, uA: { value: 0 }, uL: { value: new THREE.Color() } }, vertexShader: 'attribute float e;uniform float uT;uniform vec3 uC;void main(){vec3 p=position;p.y-=uT*13.;p.x+=uT*1.2;p=mod(p-uC,vec3(36.,18.,36.))+uC-vec3(18.,7.,18.);p.y+=e*.42;p.x-=e*.04;gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}', fragmentShader: 'uniform float uA;uniform vec3 uL;void main(){gl_FragColor=vec4(uL,uA);}' })); d.frustumCulled = false; d.renderOrder = 9; return d
   }
 
   update(dt: number, eye: THREE.Vector3, at: THREE.Vector3) {
