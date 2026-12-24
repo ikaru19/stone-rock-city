@@ -1,4 +1,4 @@
-import { garis3, kulit } from './patokan-alam.ts'
+import { garis3, kulit, pinusGunung } from './patokan-alam.ts'
 import { lathe } from './patokan-bumiaji-alat.ts'
 import { BOTH, C, CREAM, type Col, type Ctx, EVER, FAR, FINE, FLOOR, FLY, Fr, INK, type Lot, MID, NEAR, SB, SF, SIDES, SL, SR, ST, STEEL, SU, type Skin, type V, WALLS, egg, flight, lerp, mix, mul, part, ringOf } from './patokan-batu-alat.ts'
 /* ------------------------------------------------------------------ *
@@ -55,10 +55,7 @@ void CREAM; void INK; void SL; void SR
 /** Plain cross of wood, stone or iron. */
 export const salib = (c: Ctx, f: Fr, u: number, y: number, d: number, h: number, col: Col, to = EVER) => c.pen.seen(to, () => { c.pen.box(f, [u - h * .05, u + h * .05, y, y + h, d - h * .05, d + h * .05], 'flat', col, SIDES); c.pen.box(f, [u - h * .3, u + h * .3, y + h * .62, y + h * .72, d - h * .05, d + h * .05], 'flat', col, SIDES | SU) })
 /** Tall pine of the hills: bare straight trunk, crown in tiers near the top, closed from below. */
-export function pinus(c: Ctx, f: Fr, u: number, d: number, H: number, R: number, far = true, col: Col = C('#7fa862')) {
-  const k = c.pen, q = f.sub(u, 0, d, u * 1.3 + d), y0 = H * .46, t = .1 + H * .009, tier = (to: number, N: number, n: number) => k.seen(to, () => { for (let j = 0; j < N; j++) { const a = j / N, y = lerp(y0, H, a), r = R * (1 - a * .75), top = Math.min(H, y + (H - y0) / N * 1.6); k.post(q, 0, y, top, 0, r, .04, n, 'grass', mul(col, .78 + .26 * a + (j % 2) * .06)); if (!j) k.post(q, 0, y - r * .22, y, 0, .12, r, n, 'grass', mul(col, .5)) } })
-  for (const [to, n] of [[NEAR, 5], [MID, 3]] as const) k.seen(to, () => k.tube(q, [0, -.2, 0], [0, H * .9, 0], t, .06, n, 'bark', mix(C('#c8a488'), C('#ffffff'), .3))); tier(NEAR, 3, 6); tier(MID, 1, 5); if (far) k.seen(FAR, () => { k.post(q, 0, y0 * .5, H, 0, R * 1.4, .05, 4, 'flat', mul(col, .74)) }); c.solid.round(q.ox, q.oz, t, q.oy, q.oy + H * .8)
-}
+export const pinus = (c: Ctx, f: Fr, u: number, d: number, H: number, R: number, far = true, tint = 1) => pinusGunung(c, f.sub(u, 0, d, u * 1.3 + d), H, R * 1.12, { bare: .42, far, tint })
 /** Wall along a line between two points (u, d) of frame f, whose top may slope. */
 export const antara = (f: Fr, a: readonly [number, number], b: readonly [number, number]): [Fr, number] => { const P = f.xz(a[0], a[1]), Q = f.xz(b[0], b[1]); return [Fr.wall(P, Q, f.oy), Math.hypot(P[0] - Q[0], P[1] - Q[1])] }
 /** Stairs that turn halfway, beside a house with galleries. f: corner of the house, u away from the house, d1 in front. Two lanes of width w; n floors of height F. Reaches the gallery at u = 0, lane in front. */

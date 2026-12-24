@@ -18,11 +18,11 @@ import type { Plot, Square } from './square.ts'
  *  Show room for the landmarks: landmark.html. One place at a time on *
  *  a road of 9 metres, to walk around. Not part of the game.          *
  * ------------------------------------------------------------------ */
-type Part = { name: string; w: number; d: number; at?: 'utara' | 'selatan' | 'atas' | 'tengah'; up?: number; round?: boolean; dx?: number }
+type Part = { name: string; w: number; d: number; at?: 'utara' | 'selatan' | 'atas' | 'tengah'; up?: number; round?: boolean; dx?: number; /** how far the way in lies from the middle */ pintu?: number }
 type Item = { n: string; group: number; parts: Part[]; /** how much the land behind it lies higher or lower */ back: number }
 type Hint = { mirip?: string; penting?: number }
 const $ = <T extends HTMLElement>(s: string) => document.querySelector<T>(s)!, ROAD = 9, MID = 150
-const SLOPE: Record<string, number> = { 'Mantol Loro': -14, 'Lapak Kelip': -14, 'Bukit Ngalamun': -16, 'Balkon Kulon': -12, 'Punthuk Kabut': -12, 'Jurang Mak Tratap': -16, 'Plataran Cemara': -12, 'Watu Ngadeg': 14, 'Ladang Miring': 14, 'Pemandian Sumuk': 8, 'Kelokan Kethek': 10, 'Makam Pinggir Kutha': 6, 'Ladang Jagung Nanjak': 12, 'Ladang Jagung Nanjak Terus': 12, 'Grojogan Kembar Siji': 18, 'Makam Dele': 7, 'Puri Prasasti Anyar': 9 }
+const SLOPE: Record<string, number> = { 'Mantol Loro': -14, 'Lapak Kelip': -14, 'Bukit Ngalamun': -16, 'Balkon Kulon': -12, 'Punthuk Kabut': -12, 'Jurang Mak Tratap': -16, 'Plataran Cemara': -12, 'Watu Ngadeg': 14, 'Ladang Miring': 14, 'Pemandian Sumuk': 8, 'Kelokan Kethek': 10, 'Makam Pinggir Kutha': 6, 'Ladang Jagung Nanjak': 12, 'Ladang Jagung Nanjak Terus': 12, 'Grojogan Kembar Siji': 18, 'Makam Dele': 7, 'Puri Prasasti Anyar': 9, 'Sawah Undak Ukir': 12, 'Grojogan Ondo': 15, 'Gua Tentara': 8, 'Hotel Ijo Royo': 16 }
 const items: Item[] = []
 for (const u of UKURAN_BATU) { const q: Part = { name: u.name, w: u.w, d: u.d, at: u.at === 'atas' ? 'atas' : u.at === 'tengah' ? 'tengah' : 'utara' }, parts = [q]; if (u.at === 'pagar') parts.push({ ...q, at: 'selatan' }); if (u.name === 'Dua Menara Setrum') { q.dx = -13; parts.push({ ...q, dx: 13 }) } items.push({ n: u.name, group: 0, parts, back: SLOPE[u.name] ?? 0 }) }
 for (const [name, w, d] of UKURAN) { const parts: Part[] = [{ name, w, d }]; if (name === 'Lorong Seragam') parts.push({ name, w, d, at: 'selatan' }); items.push({ n: name, group: 1, parts, back: SLOPE[name] ?? 0 }) }
@@ -51,7 +51,7 @@ function square(it: Item): Square {
     if (q.at === 'atas') { p = [[x - d / 2, MID - w / 2], [x + d / 2, MID - w / 2], [x + d / 2, MID + w / 2], [x - d / 2, MID + w / 2]]; door = [x - d / 2 - .6, MID]; y = raw(x, MID) + .03 }
     else if (q.at === 'tengah') { p = q.round ? Array.from({ length: 14 }, (_, i): P2 => [x + Math.cos(i * .4488) * w / 2, MID + Math.sin(i * .4488) * d / 2]) : [[x - w / 2, MID - d / 2], [x + w / 2, MID - d / 2], [x + w / 2, MID + d / 2], [x - w / 2, MID + d / 2]]; door = [x, MID + d / 2 + .5] }
     else if (q.at === 'selatan') { p = [[x + w / 2, S + d], [x - w / 2, S + d], [x - w / 2, S], [x + w / 2, S]]; door = [x, S - .6] }
-    else { p = [[x - w / 2, N - d], [x + w / 2, N - d], [x + w / 2, N], [x - w / 2, N]]; door = [x, N + .8] }
+    else { p = [[x - w / 2, N - d], [x + w / 2, N - d], [x + w / 2, N], [x - w / 2, N]]; door = [x + (q.pintu ?? 0), N + .8] }
     plots.push({ id: 'pamer-' + plots.length, use: 'khusus', p, y, door, road: 'jalan', what: 'landmark', name: q.name, wall: [0, 0, 0, 0] })
   }
   return { key: '0_0', district: 'Kenikir', alleys: [], plots, land: [], things: [], pinggir }

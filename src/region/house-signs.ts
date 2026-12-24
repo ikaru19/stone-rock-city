@@ -25,7 +25,7 @@ export class Signs {
   /** Height of the sheet in dots, a power of two. */
   get height() { return this.list.length ? Math.min(DEEP, 2 ** Math.ceil(Math.log2(this.low))) : 0 }
   add(f: Fr, u0: number, u1: number, y0: number, y1: number, d: number, text: string, bg: string, fg: string, sub = '', style?: Board['style']) {
-    const L = u1 - u0, H = y1 - y0; let h = ROW, wide = Math.max(ROW, (ROW * L) / H); this.main.seen(MID, () => this.main.plate(f, u0, u1, y0, y1, d, 'flat', C(bg)))
+    const L = u1 - u0, H = y1 - y0; let h = ROW, wide = Math.max(ROW, (ROW * L) / H); this.main.seen(MID, () => this.main.plate(f, u0, u1, y0, y1, d + .04, 'flat', C(bg))) /* far away the board stands a little further out, or it flickers with the wall behind it */
     const key = [text, sub, bg, style, Math.round(wide / 24)].join('|'); let b = this.same.get(key); if (!b) { // two boards with the same words share one place
       const q = susun(text, sub, wide, h, kira); if (H > .34 && (q.s < 17 || sub && q.q < 10.5)) { h = ROW * 2; wide *= 2 } const w = Math.round(Math.min(h > ROW ? 384 : 248, Math.max(ROW, wide * (h > ROW ? .56 : .68)))), r = (this.rows[h] ??= { x: SHEET, y: 0 })
       if (r.x + w > SHEET) { if (this.low + h > DEEP) { this.lost++; return this.main.seen(NEAR, () => this.main.plate(f, u0, u1, y0, y1, d, 'flat', C(bg))) } r.x = 0; r.y = this.low; this.low += h }

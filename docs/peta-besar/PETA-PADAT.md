@@ -131,5 +131,13 @@ Kata user: "masih terasa kosong si terutama di jalan jalan bawah jarang pedestri
 - Target di docs/rasa-ramai.md berlaku di peta baru, terutama jalan oleh-oleh, Junrejo, Beji, dan semua jalan bawah. Ukur dengan cara yang sama sebelum bilang selesai.
 - Tiap jalan harus punya tempat orang muncul dengan wajar: teras, mulut gang, warung, halte, dan tempat parkir di pinggir jalan.
 
-## Landmark yang belum tersambung ke bentuknya
-Delapan titik di peta.json yang namanya belum cocok dengan bentuk mana pun di patokan*.ts (dicek 25 Des 01.10): Mantol Siji, Mantol Telu, Mantol Ijen, Pakan Burung, Kampung Anggrek Manja, Median Cekak, Oleh-Oleh Sak Kampung, Warung Tutup Sak Deret. Sebagian mungkin sudah punya bentuk dengan nama lain (Mantol Loro, "Pakan Burung, Oli, dan Rujak"). Sambungkan namanya atau buat bentuknya sebelum peta dipasang, supaya tidak jadi halaman kosong.
+## Pesan tambahan dari tim landmark untuk tim peta (25 Des 03.15, semua bentuk sudah jadi)
+- Semua landmark di peta.json sekarang punya bentuk sendiri, kecuali enam yang digambar kota lama (src/world.ts). Bentuk hanya muncul kalau petaknya `what: 'landmark'` dan namanya PERSIS. `node hitung.mjs` di scratchpad/contoh menghitung ulang; pemasangan peta harus berakhir dengan nol petak landmark tanpa bentuk.
+- Nama persis: 'Balai Pandan' dan 'Balai Mawar' (bukan 'Balai Desa ...').
+- Melintang di atas jalan (kind 'atas'): Gapura Tapel Wates Wetan (petak sekitar 3,5 m lebih lebar dari jalan), Gapura Mawar, Gapura Mlebu Alon-Alon.
+- Deret, ulangi petak dengan nama sama: Alas Mantol (60x12, dua sisi), Wit Kaos Kaki (58x4), Wit Papan Pengumuman (30x3), Dalan Ciut (36x5), Deret Nuwun Sewu (48x10). Pasar Cilik: tembok 0, 60x11 tiap sisi jalan.
+- Dua bagian, dua-duanya harus ada: Buk Tapel Wates dan Buk Tapel Wates Seberang (bahu berseberangan); Pagar Barak Ijo diulang dengan satu Pagar Barak Ijo Gerbang; Ladang Jagung Nanjak lalu Ladang Jagung Nanjak Terus; Simpang Papat Mlengkung dan tokonya di dua pojok.
+- Warung Ngisor Nongko dan Warung Pemanasan harus jadi petak landmark, bukan warung biasa.
+- Tugu Jempol: kalau petaknya dipasang, thumb() kasar di build.ts harus hilang, kalau tidak ada dua patung.
+- Hotel Kastil Basah minimal 82 x 78 m. Toko Serba Hampir di pojok jalan, sisi bulat di kiri depan. Gang Warna Temu Mas butuh gang atau tanah kosong di belakangnya.
+- Lebih bagus dengan tanah turun di belakangnya: Gardu Angin Gratis, Kafe Sapi Ngelamun, Pagar Belang, Wit Kaos Kaki, Warung Undak-Undakan.

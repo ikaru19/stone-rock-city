@@ -272,19 +272,19 @@ Berkas: `patokan-batu-sisa.ts` (daftar nama dan yang besar), `patokan-batu-sisa-
 
 | Nama petak | Tanah (lebar x dalam, m) | Letak | Depan menghadap | Segitiga dekat / tengah / jauh | Catatan |
 |---|---|---|---|---|---|
-| Tugu Jempol | 22 x 22 | pulau di tengah jalan | jalan di sisi pintu petak | 2582 / 980 / 150 | apel hijau raksasa yang mengepal, ibu jarinya jadi tangkai; tinggi 18 m, layar kuku 99% PUAS; menggantikan jempol kasar dari `thumb()` di build.ts |
+| Tugu Jempol | 22 x 22 | pulau di tengah jalan | jalan di sisi pintu petak | 3820 / 1388 / 168 | apel hijau raksasa yang mengepal, ibu jarinya jadi tangkai; tinggi 18 m, layar kuku 99% PUAS; menggantikan jempol kasar dari `thumb()` di build.ts |
 | Pertelon Trabasan | 16 x 9 | tepi jalan | Jalan Mantol | 1139 / 536 / 56 | tepat di mulut Trabasan; tangan tripleks 6,7 m "OJO, LE" |
 | Alas Mantol | 60 x 12 | jalur sepanjang tepi jalan | jalan, dari kedua sisi | 2626 / 924 / 154 | satu petak = 60 m di SATU sisi; pasang berderet di dua sisi sampai 600 m. Tiap petak memilih isinya sendiri (papan hutan, tiang satu bar sinyal, pohon rebah, polos) dari letaknya |
 | Gardu Angin Gratis | 30 x 14 | tepi jalan | jalan | 1188 / 678 / 113 | belakangnya turun, pemandangan kota; layangan besar terbang 6 m keluar petak di sisi kanan, 17 m di atas tanah |
-| Hotel Jangkung Kurus | 46 x 36 | tepi jalan | Jalan Lingkar Kulon | 4694 / 1430 / 172 | menara 11 lantai, 35 m, huruf JANGKUNG di atap dan KURUS turun di sudut; satu huruf mati |
+| Hotel Jangkung Kurus | 46 x 36 | tepi jalan | Jalan Lingkar Kulon | 4664 / 1430 / 172 | menara 11 lantai, 35 m, huruf JANGKUNG di atap dan KURUS turun di sudut; satu huruf mati |
 | Kafe Sapi Ngelamun | 42 x 30 | tepi jalan | Jalan Mantol | 3466 / 1376 / 196 | BELAKANG petak menghadap lembah; sapi 4 m berdiri di kiri depan dan melihat ke lembah |
 | Pagar Belang | 36 x 4 | tepi jalan | jalan | 1651 / 750 / 0 | belakangnya jurang; jangan ada rumah di belakang |
-| Papan Gigi Siji | 8 x 3 | tepi jalan | jalan | 628 / 370 / 114 | di kaki tanjakan; papan kuning 6,5 m |
+| Papan Gigi Siji | 8 x 3 | tepi jalan | jalan | 682 / 400 / 122 | di kaki tanjakan; papan kuning 6,5 m |
 | Papan Puncak Sementara | 8 x 3 | tepi jalan | jalan | 802 / 388 / 152 | sebelum tikungan terakhir |
 | Portal Penyok | 12 x 6 | tepi jalan | jalan | 710 / 612 / 196 | mulut jalan buntu: aspal rusak masuk ke dalam petak; sepeda motor lewat celah di antara beton |
 | Pos Rem Adem | 22 x 7 | tepi jalan | jalan | 1395 / 479 / 5 | tempat menepi di jalan turun; piramida jeriken biru 4,3 m |
 | Warung Rem Tangan | 8 x 6 | tepi jalan | jalan | 901 / 376 / 100 | di ujung atas tanjakan; tuas rem tangan 5 m |
-| Warung Undak-Undakan | 12 x 10 | tepi jalan | jalan | 1012 / 382 / 12 | tiga teras naik ke belakang; paling bagus kalau belakangnya sungai atau lembah |
+| Warung Undak-Undakan | 12 x 10 | tepi jalan | jalan | 986 / 382 / 12 | tiga teras naik ke belakang; paling bagus kalau belakangnya sungai atau lembah |
 | Toko Jas Hujan Sak Dunya | 12 x 12 | tepi jalan | jalan | 1940 / 638 / 178 | menempel toko lain boleh; jas kuning kosong 5 m berdiri di atap |
 | Wit Kaos Kaki | 58 x 4 | tepi jalan | jalan | 2084 / 1302 / 66 | satu petak = 58 m, pasang tiga kali berderet untuk 175 m; pohonnya condong 3 sampai 5 m ke BELAKANG petak, di atas jurang |
 | Pasar Cilik | 60 x 11 | tepi jalan | jalan | 3942 / 1132 / 52 | satu petak di tiap sisi jalan: yang menghadap selatan jadi lapak kayu terpal biru, yang menghadap utara jadi ruko dengan meja dan tukang leker |
@@ -293,12 +293,12 @@ Berkas: `patokan-batu-sisa.ts` (daftar nama dan yang besar), `patokan-batu-sisa-
 | Pasar Sore Telat | 30 x 14 | tepi jalan | jalan | 3120 / 602 / 118 | gerobak di bawah terpal oranye; boleh menempel bangunan di belakang |
 | Pom Sisa Setengah | 45 x 35 | tepi jalan | jalan | 1537 / 691 / 116 | saluran kali kecil lewat di sisi kanan petak |
 | Pom Terakhir Katanya | 42 x 29 | tepi jalan | jalan | 3139 / 1022 / 80 | menara ban di kiri depan; kanopi payung satu tiang |
-| Pos Caping | 60 x 40 | tepi jalan | jalan | 4118 / 1373 / 168 | gerbang bertopi caping 8 m; pintu belakang petak = awal jalan setapak ke gunung |
+| Pos Caping | 60 x 40 | tepi jalan | jalan | 4058 / 1373 / 160 | gerbang bertopi caping 8 m; pintu belakang petak = awal jalan setapak ke gunung |
 | Rest Area Angin dan Trek Blethok | 90 x 40 | tepi jalan | jalan | 3342 / 768 / 30 | trek tanah merah bisa dinaiki motor, tiga gundukan loncat; pintu trek di kanan |
 | Rumah Dinas Lampu Nyala | 60 x 60 | tepi jalan | jalan | 3015 / 1265 / 119 | pagar tertutup, gerbang di pintu petak; semua lampu menyala malam hari |
-| Sawah Undak Ukir | 90 x 64 | tepi jalan | jalan | 3011 / 815 / 113 | sawah bertingkat naik ke belakang; petak 90 x 64 ini potongan yang bisa diulang, sisa 300 x 250 m tetap sawah biasa di lereng |
-| Taman Ngilmu Banter | 80 x 70 | tepi jalan | jalan | 5066 / 1460 / 206 | gerbang sempoa raksasa; ayunan berputar 14 m |
-| Toko Serba Hampir | 23 x 21 | tepi jalan | pojok simpang, lengkung di kiri depan | 1160 / 662 / 28 | untuk pojok simpang bank di kota lama; tanahnya belum ada |
+| Sawah Undak Ukir | 90 x 64 | tepi jalan | jalan | 3008 / 838 / 136 | sawah bertingkat naik ke belakang; petak 90 x 64 ini potongan yang bisa diulang, sisa 300 x 250 m tetap sawah biasa di lereng |
+| Taman Ngilmu Banter | 80 x 70 | tepi jalan | jalan | 5066 / 1460 / 200 | gerbang sempoa raksasa; ayunan berputar 14 m |
+| Toko Serba Hampir | 23 x 21 | tepi jalan | pojok simpang, lengkung di kiri depan | 1180 / 682 / 28 | untuk pojok simpang bank di kota lama; tanahnya belum ada |
 
 Tidak digambar lagi karena sudah ada di kota lama (`src/landmarks.ts`): Bank Arga, Bianglala Alun-Alun, Masjid Agung, Klenteng, Plaza Steenberg, RS Sabar Waras.
 <!-- sisa: akhir -->
@@ -310,8 +310,8 @@ Berkasnya `src/region/patokan-batu-kecil*.ts`. Semua diuji pada 0,87 sampai 1,15
 
 | Nama petak | Tanah (lebar x dalam, m) | Letak | Depan menghadap | Segitiga dekat / tengah / jauh | Catatan |
 |---|---|---|---|---|---|
-| Alas Cilik | 64.6 x 108.6 | tepi jalan | jalan | 3584 / 1404 / 168 | petak bersudut banyak boleh, pohon hanya tumbuh di dalam petak; rumah baca beratap buku telungkup |
-| Bengkel Melek Bengi | 16 x 14 | tepi jalan | jalan | 1475 / 492 / 82 | mata 6 m di atap menyala malam; menempel bangunan lain boleh |
+| Alas Cilik | 64.6 x 108.6 | tepi jalan | jalan | 2720 / 900 / 168 | petak bersudut banyak boleh, pohon hanya tumbuh di dalam petak; rumah baca beratap buku telungkup |
+| Bengkel Melek Bengi | 16 x 14 | tepi jalan | jalan | 1630 / 676 / 146 | mata 6 m di atap menyala malam; menempel bangunan lain boleh |
 | Candi Lembah | 22 x 22 | tepi jalan | jalan | 2243 / 626 / 40 | tempat tenang, tanpa lelucon; beri ruang kosong di sekelilingnya |
 | Gang Warna Temu Mas | 16 x 6 | tepi jalan | jalan | 984 / 464 / 66 | tiga mulut gang tembus ke belakang: di belakang petak harus ada gang atau tanah kosong, jangan pagar |
 | Gardu Ronda Mlaku-Mlaku | 8 x 7 | tepi jalan | jalan | 960 / 532 / 56 | gardu beroda; bagus di pertigaan kampung |
@@ -319,15 +319,35 @@ Berkasnya `src/region/patokan-batu-kecil*.ts`. Semua diuji pada 0,87 sampai 1,15
 | Griya Lapak Tertata | 68 x 67 | tepi jalan | jalan | 1768 / 820 / 136 | muat juga di 40 x 26 (sudah ada di kotak -2_-1); landai di tengah bisa dilewati motor |
 | Hotel Bintang Setengah | 70 x 45 | tepi jalan | jalan | 3967 / 1140 / 108 | sampai 41 m tinggi, terlihat dari jauh; tangga darurat di sisi kiri |
 | Hotel Kastil Basah | 95 x 90 | tepi jalan | jalan | 3888 / 1469 / 148 | kolam dan perosotan di kiri depan; di bawah 80 x 75 mulai sempit |
-| Jalan Sepi Ayam Jantan | 90 x 90 | tepi jalan | jalan | 2810 / 838 / 135 | tempat tenang; di 50 x 40 jadi dua rumah dan satu kapel |
-| Kantor Pos Nyusul | 30 x 30 | tepi jalan | jalan | 1525 / 548 / 100 | kotak surat jingga 4,5 m di kiri atau kanan pintu masuk |
-| Kios Siji-Sijine | 10 x 8 | tepi jalan | jalan | 918 / 340 / 22 | sendirian di jalan kosong; lampu kuning 6 m |
+| Jalan Sepi Ayam Jantan | 90 x 90 | tepi jalan | jalan | 2810 / 838 / 127 | tempat tenang; di 50 x 40 jadi dua rumah dan satu kapel |
+| Kantor Pos Nyusul | 30 x 30 | tepi jalan | jalan | 1495 / 548 / 100 | kotak surat jingga 4,5 m di kiri atau kanan pintu masuk |
+| Kios Siji-Sijine | 10 x 8 | tepi jalan | jalan | 908 / 340 / 22 | sendirian di jalan kosong; lampu kuning 6 m |
 | Koperasi Susu Seger | 60 x 50 | tepi jalan | jalan | 3002 / 1223 / 128 | di bawah 40 m lebar warung susunya hilang, sapinya tetap |
-| Gedung Seni Kosong Tengah | 60 x 50 | tepi jalan | jalan | 1307 / 560 / 88 | muat juga di 40 x 34 |
-| Madrasah Ngarep Pasar | 90 x 70 | tepi jalan | jalan | 2902 / 962 / 108 | tempat tenang; muat juga di 60 x 44; tangga sampai lantai tiga bisa dinaiki |
-| Masjid Halaman Kota | 45 x 45 | tepi jalan | jalan | 1734 / 796 / 114 | tempat tenang; muat juga di 18 x 18; atap tajug tiga lapis, satu menara |
-| Masjid Ngarep Sekolah | 93.3 x 49.3 | tepi jalan | jalan | 2402 / 1028 / 180 | tempat tenang; di bawah 48 m lebar hanya masjidnya, tanpa sekolah |
-| Pasar Kembang Pindahan | 90 x 70 | tepi jalan | jalan | 3082 / 1218 / 32 | parkir kosong di depan memang disengaja |
-| Pondok Lereng | 200 x 150 | tepi jalan | jalan | 3812 / 1360 / 194 | tempat tenang; dua undak 2,4 m di dalam petak, jadi tanah petaknya datar saja; di 64 x 46 satu asrama tanpa undak |
+| Gedung Seni Kosong Tengah | 60 x 50 | tepi jalan | jalan | 1297 / 560 / 88 | muat juga di 40 x 34 |
+| Madrasah Ngarep Pasar | 90 x 70 | tepi jalan | jalan | 5326 / 1380 / 166 | tempat tenang; muat juga di 60 x 44; tangga sampai lantai tiga bisa dinaiki |
+| Masjid Halaman Kota | 45 x 45 | tepi jalan | jalan | 1986 / 808 / 114 | tempat tenang; muat juga di 18 x 18; atap tajug tiga lapis, satu menara |
+| Masjid Ngarep Sekolah | 93.3 x 49.3 | tepi jalan | jalan | 2412 / 1050 / 194 | tempat tenang; di bawah 48 m lebar hanya masjidnya, tanpa sekolah |
+| Pasar Kembang Pindahan | 90 x 70 | tepi jalan | jalan | 3797 / 1322 / 92 | parkir kosong di depan memang disengaja |
+| Pondok Lereng | 200 x 150 | tepi jalan | jalan | 4202 / 1490 / 224 | tempat tenang; dua undak 2,4 m di dalam petak, jadi tanah petaknya datar saja; di 64 x 46 satu asrama tanpa undak |
 | Rujak Judes | 8 x 8 | tepi jalan | jalan | 709 / 218 / 20 | pohonnya 8 m, jangan di bawah kabel |
 <!-- kecil A-O: akhir -->
+
+## Perbaikan ketiga (25 Desember)
+
+Angka segitiga di tabel sudah angka baru. Gambar: [perbaikan](gambar/perbaikan-tiga-kawasan.jpg).
+
+- Dibentuk ulang: **Tugu Jempol** (dua muka), **Pasar Kembang Pindahan** (atap sayap kupu-kupu, papan kedatangan), **Toko Serba Hampir** (atap, papan), **Rest Area Angin dan Trek Blethok** (dua bagian yang jelas terpisah). Tempat yang terdiri dari beberapa tapak tidak mengulang leluconnya lagi (`patokan-baris.ts`).
+- **Pom Ngos** sekarang di `patokan-pom.ts`: satu atap di atas dua tiang, pompa capek, botol angin raksasa. Muat di 18 x 20 dan 44 x 36.
+- **Sawah Undak Ukir**: tangga dan undaknya padat persis seperti gambarnya.
+- Papan nama dari jauh berdiri 4 cm lebih maju (`house-signs.ts`), jadi tidak berkedip lagi dengan dinding di belakangnya.
+- Payung penjual: tiangnya sampai ke pucuk.
+- `patokan-selubung.ts`: alat bersama tanpa impor lain. Berkas Bumiaji jangan mengimpor `patokan-batu-alat.ts` atau `patokan-batu-sisa-alat.ts`, nanti urutan muatnya berputar.
+
+Untuk tim peta:
+
+- Pasar Cilik: `wall` 0, 60 x 11 di tiap sisi jalan.
+- Tanah lebih tinggi di belakang cocok untuk: Toko Jas Hujan Sak Dunya, Bengkel Melek Bengi, Warung Pemanasan, Warung Undak-Undakan, Pos Rem Adem, Kios Siji-Sijine, Sawah Undak Ukir.
+- Pintu di tengah sisi depan. Kalau digeser 30% ke samping, yang masih terhalang: Koperasi Susu Seger, Jalan Sepi Ayam Jantan, Pos Caping, Rumah Dinas Lampu Nyala. Di draf peta sekarang semuanya di tengah.
+- Alas Mantol dan ragamnya: pakai `ourName` persis.
+
+Masih kurang: Pondok Lereng punya 224 segitiga jauh (batas 200).

@@ -59,17 +59,17 @@ Triangles are near (with small things) / middle / far, at the wanted size.
 | Barak Hadap Kanan | barak-hadap-kanan (4) | 124 x 70 | south and west: walls along two roads | 3494 / 1082 / 188 | [7.jpg](gambar-junrejo/7.jpg) row 1, 1 | closed on purpose, nobody goes in |
 | Rumah Sakit Lereng | rs-lereng (4) | 92 x 74 | west, avenue from the road | 6062 / 1388 / 198 | [7.jpg](gambar-junrejo/7.jpg) row 1, 2 |  |
 | SMP Ngisor Dalan | smp-atap-biru (4) | 60 x 46 | north-east, yellow and black railing on the road | 1948 / 926 / 36 | [8.jpg](gambar-junrejo/8.jpg) row 1, 1 | level the plot 4 m BELOW the road; stairs and retaining wall come by themselves |
-| Pom Ngos Ngisor | pom-ngarep (3) | 46 x 38 | north | 942 / 412 / 148 | [3.jpg](gambar-junrejo/3.jpg) row 2, 3 |  |
-| Pom Kurang Sithik | pom-kurang-sithik (3) | 44 x 36 | south-west | 874 / 404 / 104 | [3.jpg](gambar-junrejo/3.jpg) row 2, 4 |  |
+| Pom Ngos Ngisor | pom-ngarep (3) | 46 x 38 | north | 1549 / 722 / 152 | [3.jpg](gambar-junrejo/3.jpg) row 2, 3 |  |
+| Pom Kurang Sithik | pom-kurang-sithik (3) | 44 x 36 | south-west | 1766 / 948 / 144 | [3.jpg](gambar-junrejo/3.jpg) row 2, 4 |  |
 | Hotel Kipas Angin | hotel-kipas (3) | 28 x 24 | north, wide parking | 1171 / 363 / 44 | [7.jpg](gambar-junrejo/7.jpg) row 1, 3 |  |
-| Balai Desa Rukun | balai-mojorejo (3) | 24 x 22 | south | 1136 / 354 / 24 | [8.jpg](gambar-junrejo/8.jpg) row 1, 2 |  |
-| Balai Desa Dele | balai-beji (3) | 24 x 22 | south-west | 1152 / 342 / 24 | [8.jpg](gambar-junrejo/8.jpg) row 1, 3 |  |
-| Balai Desa Brambang | balai-torongrejo (3) | 24 x 22 | south-west | 1116 / 358 / 24 | [8.jpg](gambar-junrejo/8.jpg) row 1, 4 |  |
-| Puskesmas Ngisor | puskesmas-ngisor (3) | 24 x 26 | west | 876 / 210 / 24 | [8.jpg](gambar-junrejo/8.jpg) row 3, 1 |  |
-| Balai Desa Gabah | balai-pendem (2) | 24 x 22 | south to the main road | 1114 / 308 / 24 | [8.jpg](gambar-junrejo/8.jpg) row 2, 1 |  |
-| Balai Desa Pilah | balai-tlekung (2) | 24 x 22 | east | 1072 / 314 / 24 | [8.jpg](gambar-junrejo/8.jpg) row 2, 2 |  |
-| Pom Turah Sithik | pom-turah-sithik (2) | 44 x 36 | east | 940 / 398 / 132 | [8.jpg](gambar-junrejo/8.jpg) row 2, 3 |  |
-| Pom Ngampir Gigit | pom-junrejo (2) | 44 x 36 | north-west | 978 / 524 / 102 | [8.jpg](gambar-junrejo/8.jpg) row 2, 4 |  |
+| Balai Desa Rukun | balai-mojorejo (3) | 24 x 22 | south | 1083 / 520 / 28 | [8.jpg](gambar-junrejo/8.jpg) row 1, 2 |  |
+| Balai Desa Dele | balai-beji (3) | 24 x 22 | south-west | 1308 / 360 / 28 | [8.jpg](gambar-junrejo/8.jpg) row 1, 3 |  |
+| Balai Desa Brambang | balai-torongrejo (3) | 24 x 22 | south-west | 1722 / 700 / 50 | [8.jpg](gambar-junrejo/8.jpg) row 1, 4 |  |
+| Puskesmas Ngisor | puskesmas-ngisor (3) | 24 x 26 | west | 1512 / 686 / 108 | [8.jpg](gambar-junrejo/8.jpg) row 3, 1 |  |
+| Balai Desa Gabah | balai-pendem (2) | 24 x 22 | south to the main road | 884 / 532 / 82 | [8.jpg](gambar-junrejo/8.jpg) row 2, 1 |  |
+| Balai Desa Pilah | balai-tlekung (2) | 24 x 22 | east | 1470 / 411 / 157 | [8.jpg](gambar-junrejo/8.jpg) row 2, 2 |  |
+| Pom Turah Sithik | pom-turah-sithik (2) | 44 x 36 | east | 1512 / 568 / 146 | [8.jpg](gambar-junrejo/8.jpg) row 2, 3 |  |
+| Pom Ngampir Gigit | pom-junrejo (2) | 44 x 36 | north-west | 2666 / 755 / 200 | [8.jpg](gambar-junrejo/8.jpg) row 2, 4 |  |
 
 By night: [malam-1](gambar-junrejo/malam-1.jpg), [malam-2](gambar-junrejo/malam-2.jpg), [malam-3](gambar-junrejo/malam-3.jpg).
 
@@ -83,38 +83,38 @@ By night: [malam-1](gambar-junrejo/malam-1.jpg), [malam-2](gambar-junrejo/malam-
 | Papan Dalan Kantor | papan-dalan-kantor (4) | 9 x 3 | faces the arriving rider | 503 / 174 / 38 | [kecil-1.jpg](gambar-junrejo/kecil-1.jpg) row 1, 2 | green office sign on two poles, small garden under it; the arrow points into the office road |
 | Pagar Barak Ijo | pagar-barak (4) | 60 x 5 | along the road | 2656 / 894 / 118 | [kecil-1.jpg](gambar-junrejo/kecil-1.jpg) row 1, 4 | fence strip, any length, repeat it; trees with white and green feet |
 | Pagar Barak Ijo Gerbang | pagar-barak (4) | 44 x 18 | gate on the road | 2456 / 832 / 146 | [kecil-1.jpg](gambar-junrejo/kecil-1.jpg) row 2, 1 | once in the row of fences; closed on purpose, the clock tower is the thing seen from far |
-| Ladang Jagung Nanjak | jagung-nanjak (4) | 56 x 32 | open to the road | 6745 / 654 / 88 | [kecil-1.jpg](gambar-junrejo/kecil-1.jpg) row 2, 2 | once, with scarecrow and hut; the field climbs away from the road (slope of 12 m in the show room) |
-| Ladang Jagung Nanjak Terus | jagung-nanjak (4) | 48 x 32 | open to the road | 5643 / 371 / 12 | [kecil-1.jpg](gambar-junrejo/kecil-1.jpg) row 2, 3 | repeat it after the first one to fill the 190 m |
+| Ladang Jagung Nanjak | jagung-nanjak (4) | 56 x 32 | open to the road | 4013 / 766 / 100 | [kecil-1.jpg](gambar-junrejo/kecil-1.jpg) row 2, 2 | once, with scarecrow and hut; the field climbs away from the road (slope of 12 m in the show room) |
+| Ladang Jagung Nanjak Terus | jagung-nanjak (4) | 48 x 32 | open to the road | 3231 / 471 / 24 | [kecil-1.jpg](gambar-junrejo/kecil-1.jpg) row 2, 3 | repeat it after the first one to fill the 190 m |
 | Sekolah Ngarep Lapangan | sekolah-lapangan (4) | 92 x 56 | village field on the road, school behind it | 2381 / 976 / 72 | [kecil-1.jpg](gambar-junrejo/kecil-1.jpg) row 2, 4 | the field is the front yard; school with red roof and gable in the middle |
 | Buk Tapel Wates | buk-wates (3) | 10 x 3.5 | on the verge | 526 / 366 / 6 | [kecil-1.jpg](gambar-junrejo/kecil-1.jpg) row 1, 3 | parapet of the small border bridge; `at: dua` |
 | Buk Tapel Wates Seberang | buk-wates (3) | 10 x 3.5 | on the opposite verge | 492 / 366 / 6 | [kecil-1.jpg](gambar-junrejo/kecil-1.jpg) row 1, 3 | the other parapet, with the fishing rod |
-| Gereja Kecil Nanjak | gereja-nanjak (3) | 22 x 26 | gable to the road | 1474 / 658 / 40 | [kecil-1.jpg](gambar-junrejo/kecil-1.jpg) row 3, 1 | white, blue doors, two cypresses; quiet, no joke |
+| Gereja Kecil Nanjak | gereja-nanjak (3) | 22 x 26 | gable to the road | 1722 / 802 / 84 | [kecil-1.jpg](gambar-junrejo/kecil-1.jpg) row 3, 1 | white, blue doors, two cypresses; quiet, no joke |
 | Musala Mudhun | musala-mudhun (3) | 14 x 14 | porch to the road | 1416 / 636 / 26 | [kecil-1.jpg](gambar-junrejo/kecil-1.jpg) row 3, 2 | turquoise roof in two layers; quiet, no joke |
 | Vihara Ujung Gang | vihara-gang (3) | 18 x 22 | gate at the end of the lane | 1696 / 908 / 58 | [kecil-1.jpg](gambar-junrejo/kecil-1.jpg) row 3, 3 | small red roof with raised corners, one big tree; quiet, no joke. The large golden one is another place |
 | Watu Lungguh | watu-lungguh (3) | 8 x 8 | open on all sides | 642 / 393 / 18 | [kecil-1.jpg](gambar-junrejo/kecil-1.jpg) row 3, 4 | seated stone under a roof, between paddy fields; respectful |
-| Sumber Jeding | sumber-jeding (3) | 24 x 24 | steps from the road | 941 / 482 / 50 | [kecil-1.jpg](gambar-junrejo/kecil-1.jpg) row 4, 1 | old bathing pool, terraces of .2 and .44 m, one big tree |
+| Sumber Jeding | sumber-jeding (3) | 24 x 24 | steps from the road | 1095 / 584 / 62 | [kecil-1.jpg](gambar-junrejo/kecil-1.jpg) row 4, 1 | old bathing pool, terraces of .2 and .44 m, one big tree |
 | Makam Dadar Rejo | makam-dadaprejo (3) | 60 x 60 | gate on the main road | 4948 / 1070 / 136 | [kecil-1.jpg](gambar-junrejo/kecil-1.jpg) row 4, 2 | white wall, two kapok trees taller than everything around; quiet |
 | Warung Ngisor Nongko | warung-nongko (3) | 14 x 10 | open to the road | 1956 / 1186 / 33 | [kecil-2.jpg](gambar-junrejo/kecil-2.jpg) row 1, 1 | must be a landmark plot, not `use: warung`; a jackfruit tree through the roof |
 | Warung Pemanasan | warung-pemanasan (3) | 14 x 10 | open to the road | 1972 / 446 / 27 | [kecil-2.jpg](gambar-junrejo/kecil-2.jpg) row 1, 2 | must be a landmark plot, not `use: warung`; big green teapot on the roof |
 | Simpang Papat Mlengkung | simpang-patang-dalan (3) | 18 x 14 | corner of the junction | 1297 / 676 / 54 | [kecil-2.jpg](gambar-junrejo/kecil-2.jpg) row 1, 3 | pole with all arrows to the same place, fruit stall |
 | Simpang Papat Mlengkung Toko | simpang-patang-dalan (3) | 16 x 15 | corner of the junction | 1116 / 196 / 34 | [kecil-2.jpg](gambar-junrejo/kecil-2.jpg) row 1, 4 | the shop on another corner of the same junction |
-| Hotel Transit Sebentar | hotel-transit (3) | 46 x 48 | yard open to the road | 2268 / 956 / 52 | [kecil-2.jpg](gambar-junrejo/kecil-2.jpg) row 2, 2 | U of low rooms round one very tall cypress |
-| Grojogan Kembar Siji | grojogan-kembar (3) | 56 x 66 | car park and gate on the road | 4471 / 1519 / 204 | [kecil-2.jpg](gambar-junrejo/kecil-2.jpg) row 2, 3 | rock of 18 m at the back is part of the design, plot stays level; one fall runs, one is dry |
-| SMA Gelora | sma-gelora (3) | 78 x 86 | long side on the road | 3160 / 962 / 116 | [kecil-2.jpg](gambar-junrejo/kecil-2.jpg) row 3, 1 | green roof on two floors, running track behind the wall DISIPLIN |
-| Taman Nyicil Permai | perum-nyicil (3) | 100 x 82 | big gate on the road | 3864 / 1608 / 186 | [kecil-2.jpg](gambar-junrejo/kecil-2.jpg) row 3, 2 | houses are closed on purpose; half a fountain |
-| Puri Prasasti Anyar | puri-prasasti (3) | 96 x 84 | split brick gate on the road | 3202 / 1514 / 210 | [kecil-2.jpg](gambar-junrejo/kecil-2.jpg) row 3, 3 | three palace roofs, slope of 9 m behind |
-| Makam Dele | makam-beji (2) | 58 x 60 | low bamboo fence on the road | 5042 / 1146 / 70 | [kecil-1.jpg](gambar-junrejo/kecil-1.jpg) row 4, 3 | three terraces with bamboo round it; quiet |
+| Hotel Transit Sebentar | hotel-transit (3) | 46 x 48 | yard open to the road | 2482 / 1028 / 70 | [kecil-2.jpg](gambar-junrejo/kecil-2.jpg) row 2, 2 | U of low rooms round one very tall cypress |
+| Grojogan Kembar Siji | grojogan-kembar (3) | 56 x 66 | car park and gate on the road | 4477 / 1373 / 188 | [kecil-2.jpg](gambar-junrejo/kecil-2.jpg) row 2, 3 | rock of 18 m at the back is part of the design, plot stays level; one fall runs, one is dry |
+| SMA Gelora | sma-gelora (3) | 78 x 86 | long side on the road | 3212 / 1020 / 150 | [kecil-2.jpg](gambar-junrejo/kecil-2.jpg) row 3, 1 | green roof on two floors, running track behind the wall DISIPLIN |
+| Taman Nyicil Permai | perum-nyicil (3) | 100 x 82 | big gate on the road | 4038 / 1532 / 206 | [kecil-2.jpg](gambar-junrejo/kecil-2.jpg) row 3, 2 | houses are closed on purpose; half a fountain |
+| Puri Prasasti Anyar | puri-prasasti (3) | 96 x 84 | split brick gate on the road | 3304 / 1494 / 190 | [kecil-2.jpg](gambar-junrejo/kecil-2.jpg) row 3, 3 | three palace roofs, slope of 9 m behind |
+| Makam Dele | makam-beji (2) | 58 x 60 | low bamboo fence on the road | 4964 / 1182 / 100 | [kecil-1.jpg](gambar-junrejo/kecil-1.jpg) row 4, 3 | three terraces with bamboo round it; quiet |
 | Masjid Dadar Rejo | masjid-mts (2) | 58 x 58 | forecourt on the road | 4769 / 1211 / 151 | [kecil-1.jpg](gambar-junrejo/kecil-1.jpg) row 4, 4 | blue dome, one minaret, school building behind; quiet, no joke |
 | Lapangan Wetan | lapangan-dadaprejo (2) | 88 x 64 | fence on the road | 1720 / 543 / 58 | [kecil-2.jpg](gambar-junrejo/kecil-2.jpg) row 2, 4 | football field, small stand, goats |
-| Polsek Ndeso | polsek-junrejo (2) | 28 x 26 | yard on the road | 1639 / 582 / 22 | [kecil-2.jpg](gambar-junrejo/kecil-2.jpg) row 2, 1 | low house, tall radio mast, a car without wheels in the yard |
+| Polsek Ndeso | polsek-junrejo (2) | 28 x 26 | yard on the road | 1641 / 584 / 22 | [kecil-2.jpg](gambar-junrejo/kecil-2.jpg) row 2, 1 | low house, tall radio mast, a car without wheels in the yard |
 
 By night: [kecil-malam](gambar-junrejo/kecil-malam.jpg).
 
 **Over the budget of 4,000 / 1,500 / 200 for small ones**
 
-- Near: Makam Dele 5042, Makam Dadar Rejo 4948, Masjid Dadar Rejo 4769, Grojogan Kembar Siji 4471. All four are grounds of about 60 m.
-- Middle: Taman Nyicil Permai 1608, Grojogan Kembar Siji 1519, Puri Prasasti Anyar 1514.
-- Far: Puri Prasasti Anyar 210, Grojogan Kembar Siji 204.
+- Near: Makam Dele 4964, Makam Dadar Rejo 4948, Masjid Dadar Rejo 4769, Grojogan Kembar Siji 4477. All four are grounds of about 60 m.
+- Middle: Taman Nyicil Permai 1532.
+- Far: Taman Nyicil Permai 206.
 
 **For the map team**
 
@@ -155,3 +155,39 @@ The triangle counts in the table are the counts after the repairs. The pictures 
 - Halte Lombok ends in a point that curls up, Halte Terong is fat at one end: they no longer look alike.
 - Kendi Gedhe, Vihara Stupa Emas, Lorong Trembesi, the village halls, the four petrol stations and Gedung Setuju: solids, boards or lamps put right.
 - A yard that was filled up is now solid ground for wheels as well; its edge above 0.55 m is a wall to them (1 m within 4 m of `door`). So for the map: `y` of the plot = height of the road at the door.
+
+## Third round (25 December)
+
+The triangle counts in all tables are the new ones. Picture: [halls and petrol stations](gambar-junrejo/perbaikan-balai-pom.jpg).
+
+Twelve village halls, four petrol stations and the health post shared one shape before. Each has its own now (`patokan-balai.ts`, `patokan-pom.ts`), and two places are new (`patokan-tambah-tenang.ts`).
+
+| name of the plot | ground | near / middle / far | what one remembers |
+|---|---|---|---|
+| Balai Desa Ijo Rejo | 24 x 22 | 1314 / 474 / 70 | long low hall, number 040 on the queue board |
+| Balai Desa Dele | 24 x 22 | 1308 / 360 / 28 | two floors, soybean pods and tempeh on the gable |
+| Balai Desa Bumi Adem | 24 x 22 | 1986 / 632 / 82 | joglo, cart with round concrete apples |
+| Balai Desa Jembar | 24 x 22 | 1089 / 506 / 48 | very long roof, the suggestion box is locked |
+| Balai Desa Rukun | 24 x 22 | 1083 / 520 / 28 | white front with columns, two loudspeakers like horns, bench under the mango tree |
+| Balai Desa Nuwun Sewu | 24 x 22 | 800 / 376 / 32 | low square roof, notice board that hangs crooked |
+| Balai Desa Kembang | 24 x 22 | 1887 / 475 / 76 | eight corners with petals, tower of flower pots |
+| Balai Desa Brambang | 24 x 22 | 1722 / 700 / 50 | giant shallot on the roof, scale, drying racks |
+| Balai Desa Sumber Wangi | 24 x 22 | 1639 / 1013 / 102 | tiny hall, huge stage with loudspeakers |
+| Balai Desa Gabah | 24 x 22 | 884 / 532 / 82 | roof in three steps, rice barn on legs |
+| Balai Desa Sumber Kabar | 24 x 22 | 673 / 268 / 22 | sports hall beside a sloping pitch |
+| Balai Desa Pilah | 24 x 22 | 1470 / 411 / 157 | roofs that lean inwards, eleven bins and a twelfth |
+| Pom Kurang Sithik | 44 x 36 | 1766 / 948 / 144 | green wave, a coin with a bite out of it |
+| Pom Turah Sithik | 44 x 36 | 1512 / 568 / 146 | red butterfly roof, a sweet on a pole |
+| Pom Ngampir Gigit | 44 x 36 | 2666 / 755 / 200 | orange jaw with teeth, trucks |
+| Pom Ngos Ngisor | 46 x 38 | 1549 / 722 / 152 | round stadium roof, giant tyre, prayer room |
+| Puskesmas Ngisor | 24 x 26 | 1512 / 686 / 108 | two floors, a kind giant scale, bay for the ambulance |
+| Masjid Limo Dalan | 36 x 34 | 2648 / 1238 / 122 | three-step roof, tall white minaret; quiet |
+| Gereja Pojok Limo Dalan | 24 x 24 | 1114 / 361 / 70 | steep roof down to the ground, bell tower; quiet |
+
+- SMA Gelora: brick red, the gate is in line with the way in. Polsek Ndeso: the board "BARANG HILANG" stands beside the path, not on it. Sumber Jeding: brick wall with three spouts, overflow and a small stream to the road. Makam Dele, Puri Prasasti Anyar, Taman Nyicil Permai, Hotel Transit Sebentar: gates follow the way in.
+- Grojogan Kembar Siji: what holds follows the drawn rock. The walk test still finds a few spots on the very top that it cannot leave: three single ones at the wanted size, groups of 8, 6 and 1 at 0.87, four groups of 1 to 3 at 1.15 (one spot is 0.25 m).
+- Real key presses (walk in, wander, ride in at full speed) in 51 places on a test map: nobody stuck for good, apart from the fall described below.
+
+**For the map team**: halls 24 x 22, petrol stations 44 x 36 or 46 x 38, Puskesmas Ngisor 24 x 26, Masjid Limo Dalan 36 x 34, Gereja Pojok Limo Dalan 24 x 24. Makam Dele: a `landmark` plot. Pagar Barak Ijo Gerbang: way in in the middle.
+
+**Found in the game itself, not changed**: whoever gets up after a fall is put on the land under him, not on the floor he fell on (`src/game/crash.ts` calls `H.put(g.x, g.z, ...)` when the fall is over, and `put()` in `src/player.ts` looks for a floor only up to `h(x, z) + .3`; the height of the body, `g.y`, is not used). On stairs, dikes and terraces he then stands up to 1.35 m inside them (tried at Kali Karet and Warung Undak-Undakan) and only gets out by jumping.

@@ -103,38 +103,38 @@ Semua tempat kecamatan bumiaji di `belum.json` sekarang punya bentuk sendiri. Be
 
 | Penting | Nama tapak | Diminta (m) | Terkecil (m) | Anggaran | Gambar | Catatan letak |
 |---|---|---|---|---|---|---|
-| 4 | Gapura Tapel Wates Wetan | 3 x 3 | 2,4 x 2,4 | 1494 / 1158 / 24 | [kecil-1](gambar-bumiaji/kecil-1.jpg) | **melintang** (jenis `atas`): lebar tapak = jalan + 3,5 m, dalam 1,8 sampai 3 m; lebar bersih = lebar tapak - 2,4 m, tinggi bersih 5,1 m. Sisi SUGENG RAWUH otomatis menghadap timur. Kalau ditaruh di tepi (3 x 3) gapuranya menjangkau ke seberang |
+| 4 | Gapura Tapel Wates Wetan | 3 x 3 | 2,4 x 2,4 | 1486 / 1158 / 24 | [kecil-1](gambar-bumiaji/kecil-1.jpg) | **melintang** (jenis `atas`): lebar tapak = jalan + 3,5 m, dalam 1,8 sampai 3 m; lebar bersih = lebar tapak - 2,4 m, tinggi bersih 5,1 m. Sisi SUGENG RAWUH otomatis menghadap timur. Kalau ditaruh di tepi (3 x 3) gapuranya menjangkau ke seberang |
 | 4 | Pangkalan Prau Oren | 34 x 24 | 28 x 20 | 3362 / 1014 / 110 | [kecil-1](gambar-bumiaji/kecil-1.jpg) | dua dayung raksasa bersilang di jalan masuk; di sisi sungai, tangga turun muncul sendiri kalau tanah di belakang lebih rendah |
-| 4 | Umbul Wening | 50 x 40 | 38 x 32 | 8831 / 1496 / 145 | [kecil-1](gambar-bumiaji/kecil-1.jpg) | mengganti bentuk lama di public.ts; mata air di teras batu, empat puluh pipa biru, satu pipa kembali sendiri |
-| 4 | Wit Papan Pengumuman | 30 x 3 | 10 x 2,2 | 1782 / 464 / 126 | [kecil-1](gambar-bumiaji/kecil-1.jpg) | deret: ulangi tapak 30 x 3 di dua sisi; tulisan papan berganti per tapak |
+| 4 | Umbul Wening | 50 x 40 | 38 x 32 | 8837 / 1472 / 145 | [kecil-1](gambar-bumiaji/kecil-1.jpg) | mengganti bentuk lama di public.ts; mata air di teras batu, empat puluh pipa biru, satu pipa kembali sendiri |
+| 4 | Wit Papan Pengumuman | 30 x 3 | 10 x 2,2 | 1766 / 458 / 124 | [kecil-1](gambar-bumiaji/kecil-1.jpg) | deret: ulangi tapak 30 x 3 di dua sisi; tulisan papan berganti per tapak |
 | 3 | Apel Terakhir | 40 x 40 | 32 x 32 | 4221 / 1492 / 36 | [kecil-3](gambar-bumiaji/kecil-3.jpg) | pohon berumur 61 di tengah kebun jeruk |
 | 3 | Balai Pandan | 60 x 40 | 48 x 34 | 2626 / 1038 / 46 | [kecil-2](gambar-bumiaji/kecil-2.jpg) | **nama tapak harus "Balai Pandan"**, bukan "Balai Desa Pandan" (nama itu tertangkap kantor desa umum) |
 | 3 | Balkon Adu Dhuwur | 26 x 14 | 21 x 10,5 | 3365 / 722 / 40 | [kecil-2](gambar-bumiaji/kecil-2.jpg) | empat rumah menempel; dinding samping bersih |
 | 3 | Dalan Ciut | 36 x 5 | 18 x 3 | 414 / 232 / 20 | [kecil-1](gambar-bumiaji/kecil-1.jpg) | deret: ulangi tapak 36 x 5, temboknya bersambung. Sisi lembah (tanah di belakang lebih dari 1 m lebih rendah) otomatis menjadi patok merah putih dan bedengan kubis |
-| 3 | Deret Nuwun Sewu | 48 x 10 | 15 x 8 | 3444 / 1196 / 144 | [kecil-1](gambar-bumiaji/kecil-1.jpg) | deret: 15 sampai 50 m per tapak, ruko 5 m; hanya satu toko menyala malam hari |
-| 3 | Gapura Mawar | 3 x 3 | 2,4 x 2,4 | 1609 / 367 / 37 | [kecil-1](gambar-bumiaji/kecil-1.jpg) | **melintang** seperti Wates Wetan; tapak 8 x 3 memberi lebar bersih 6,6 m, tinggi bersih 5,3 m |
-| 3 | Hotel Ijo Royo | 45 x 60 | 34 x 34 | 5490 / 1470 / 70 | [kecil-2](gambar-bumiaji/kecil-2.jpg) | lima lantai mundur seperti sawah; tangga luar bisa dinaiki sampai atap. Kolam renang di belakang hanya muncul kalau dalamnya di atas sekitar 53 m |
-| 3 | Kali Karet | 50 x 60 | 40 x 46 | 3399 / 1216 / 109 | [kecil-2](gambar-bumiaji/kecil-2.jpg) | prau berdiri dengan sabuk pengaman; kali ada di dalam tapak, di balik tanggul |
-| 3 | Kandang Sapi Pinggir Dalan | 20 x 14 | 17 x 11 | 2171 / 893 / 32 | [kecil-3](gambar-bumiaji/kecil-3.jpg) | enam sapi menghadap jalan, masing-masing dengan pendapat |
-| 3 | Kebon Biru | 120 x 100 | 90 x 74 | 4500 / 1461 / 101 | [kecil-3](gambar-bumiaji/kecil-3.jpg) | bukit tiga tingkat 6,8 m dibuat di dalam tapak; empat belas bingkai foto, nomor 7 pemiliknya |
+| 3 | Deret Nuwun Sewu | 48 x 10 | 15 x 8 | 3440 / 1192 / 148 | [kecil-1](gambar-bumiaji/kecil-1.jpg) | deret: 15 sampai 50 m per tapak, ruko 5 m; hanya satu toko menyala malam hari |
+| 3 | Gapura Mawar | 3 x 3 | 2,4 x 2,4 | 1601 / 367 / 37 | [kecil-1](gambar-bumiaji/kecil-1.jpg) | **melintang** seperti Wates Wetan; tapak 8 x 3 memberi lebar bersih 6,6 m, tinggi bersih 5,3 m |
+| 3 | Hotel Ijo Royo | 45 x 60 | 34 x 34 | 5512 / 1492 / 70 | [kecil-2](gambar-bumiaji/kecil-2.jpg) | lima lantai mundur seperti sawah; tangga luar bisa dinaiki sampai atap. Kolam renang di belakang hanya muncul kalau dalamnya di atas sekitar 53 m |
+| 3 | Kali Karet | 50 x 60 | 40 x 46 | 3443 / 1230 / 137 | [kecil-2](gambar-bumiaji/kecil-2.jpg) | prau berdiri dengan sabuk pengaman; kali ada di dalam tapak, di balik tanggul |
+| 3 | Kandang Sapi Pinggir Dalan | 20 x 14 | 17 x 11 | 3275 / 1421 / 32 | [kecil-3](gambar-bumiaji/kecil-3.jpg) | enam sapi menghadap jalan, masing-masing dengan pendapat |
+| 3 | Kebon Biru | 120 x 100 | 90 x 74 | 4512 / 1473 / 101 | [kecil-3](gambar-bumiaji/kecil-3.jpg) | bukit tiga tingkat 6,8 m dibuat di dalam tapak; empat belas bingkai foto, nomor 7 pemiliknya |
 | 3 | Kolam Iwak Antri | 48 x 54 | 32 x 34 | 2650 / 900 / 56 | [kecil-2](gambar-bumiaji/kecil-2.jpg) | dua puluh kolam di tanggul 0,6 m; ikan berbaris ke loket |
 | 3 | Omah Jagung Gantung | 16 x 14 | 13,8 x 11,8 | 2563 / 237 / 22 | [kecil-2](gambar-bumiaji/kecil-2.jpg) | tirai jagung di tiga sisi, kandang satu sapi |
-| 3 | Omah Rosok | 25 x 30 | 20 x 23 | 3394 / 896 / 12 | [kecil-2](gambar-bumiaji/kecil-2.jpg) | lantai bawah bisa dimasuki |
-| 3 | Pasar Kembang Anyar | 90 x 120 | 72 x 84 | 6668 / 1460 / 100 | [kecil-3](gambar-bumiaji/kecil-3.jpg) | enam lorong menghadap jalan, parkir di depan; paling berat di daftar ini |
+| 3 | Omah Rosok | 25 x 30 | 20 x 23 | 3406 / 906 / 12 | [kecil-2](gambar-bumiaji/kecil-2.jpg) | lantai bawah bisa dimasuki |
+| 3 | Pasar Kembang Anyar | 90 x 120 | 72 x 84 | 6548 / 1340 / 100 | [kecil-3](gambar-bumiaji/kecil-3.jpg) | enam lorong menghadap jalan, parkir di depan; paling berat di daftar ini |
 | 3 | Punden Wit Gede | 40 x 50 | 32 x 40 | 2018 / 777 / 61 | [kecil-3](gambar-bumiaji/kecil-3.jpg) | mengganti bentuk lama di public.ts; tenang, tanpa lelucon, makam tanpa nama |
 | 3 | Rangka Iklan Kosong | 14 x 5 | 11,5 x 4,4 | 1220 / 608 / 36 | [kecil-1](gambar-bumiaji/kecil-1.jpg) | tangga bisa dinaiki sampai jalan kucing 6,2 m; yang berdiri di situ jadi iklannya |
-| 3 | Taman Kembang Aksara | 150 x 120 | 118 x 92 | 4519 / 1472 / 262 | [kecil-3](gambar-bumiaji/kecil-3.jpg) | BAYAR DULU hanya terbaca dari atas; dari jalan terlihat pagar hijau dan bunga raksasa |
-| 3 | Warung Ngadem | 14 x 12 | 11,5 x 10 | 1176 / 310 / 16 | [kecil-3](gambar-bumiaji/kecil-3.jpg) | bisa dimasuki; kipas tua di pojok kanan depan |
-| 2 | Balai Mawar | 30 x 30 | 26 x 25 | 1662 / 676 / 26 | [kecil-2](gambar-bumiaji/kecil-2.jpg) | **nama tapak harus "Balai Mawar"**, bukan "Balai Desa Mawar" |
-| 2 | Grojogan Ondo | 40 x 50 | 30 x 36 | 2789 / 1050 / 154 | [kecil-2](gambar-bumiaji/kecil-2.jpg) | tebing di sisi belakang; tangga batunya memang kurang satu, jadi tidak bisa dipanjat sampai atas |
-| 2 | Gua Tentara | 20 x 20 | 17 x 17 | 714 / 451 / 38 | [kecil-3](gambar-bumiaji/kecil-3.jpg) | dua lubang kiri tersambung dan bisa dilewati; tanpa lelucon |
+| 3 | Taman Kembang Aksara | 150 x 120 | 118 x 92 | 4519 / 1472 / 210 | [kecil-3](gambar-bumiaji/kecil-3.jpg) | BAYAR DULU hanya terbaca dari atas; dari jalan terlihat pagar hijau dan bunga raksasa |
+| 3 | Warung Ngadem | 14 x 12 | 11,5 x 10 | 882 / 370 / 36 | [kecil-3](gambar-bumiaji/kecil-3.jpg) | bisa dimasuki; kipas tua di pojok kanan depan |
+| 2 | Balai Mawar | 30 x 30 | 26 x 25 | 1662 / 676 / 26 | [kecil-2](gambar-bumiaji/kecil-2.jpg) | nama tapak "Balai Mawar" atau "Balai Desa Mawar" |
+| 2 | Grojogan Ondo | 40 x 50 | 30 x 36 | 2976 / 1118 / 192 | [kecil-2](gambar-bumiaji/kecil-2.jpg) | tebing di sisi belakang; tangga batunya memang kurang satu, jadi tidak bisa dipanjat sampai atas |
+| 2 | Gua Tentara | 20 x 20 | 17 x 17 | 738 / 451 / 38 | [kecil-3](gambar-bumiaji/kecil-3.jpg) | dua lubang kiri tersambung dan bisa dilewati; tanpa lelucon |
 | 2 | Omah Waca | 25 x 30 | 20 x 23 | 1740 / 596 / 20 | [kecil-3](gambar-bumiaji/kecil-3.jpg) | tanpa lelucon, tidak menunjuk siapa pun |
 | 2 | Simpang Sumber Wangi | 12 x 12 | 10 x 9 | 566 / 310 / 20 | [kecil-1](gambar-bumiaji/kecil-1.jpg) | pangkalan ojek; tidak menggambar mulut gang palsu, jadi taruh tepat di sebelah cabang yang asli |
 
 Untuk tim peta:
 
 - **Gapura Tapel Wates Wetan** dan **Gapura Mawar** digambar melintang kalau lebar tapaknya lebih dari dua kali dalamnya. Pasang sebagai `atas`, bukan gerbang umum. Tiangnya berdiri 0,7 sampai 0,8 m di luar tapak supaya jalannya tetap bebas.
-- **Balai Pandan** dan **Balai Mawar** harus memakai nama persis itu.
+- **Balai Pandan** dan **Balai Mawar** sekarang juga ketemu dengan nama "Balai Desa Pandan" dan "Balai Desa Mawar".
 - Tiga deret (Wit Papan Pengumuman, Dalan Ciut, Deret Nuwun Sewu) dipecah menjadi beberapa tapak dengan nama yang sama.
 
 Sudah dicek: `npx tsc --noEmit` bersih; `cek_nama.py` 0 nama sama persis, 0 kata terlarang; uji bentuk, benda padat, dan terjebak pada 0,87, 1, dan 1,15 kali ukuran; gambar siang dan malam atau senja dari mata pengendara, semuanya saya lihat.
@@ -142,9 +142,9 @@ Sudah dicek: `npx tsc --noEmit` bersih; `cek_nama.py` 0 nama sama persis, 0 kata
 Yang masih kurang:
 
 - Lebih dari 4.000 segitiga dekat: Pasar Kembang Anyar, Hotel Ijo Royo, Taman Kembang Aksara, Kebon Biru, Apel Terakhir (angka di tabel). Semuanya masih di bawah 9.000.
-- Di atas batas: Taman Kembang Aksara 262 segitiga jauh (batas 200).
+- Di atas batas: Taman Kembang Aksara 210 segitiga jauh (batas 200).
 - Kandang Sapi: satu belang sapi bisa berkedip (2 mm dari badan). Belang itu dari alat bersama `cow()` di `house-life.ts`, yang tidak saya ubah.
-- Grojogan Ondo: di kedua ujung tebing ada beberapa titik dengan dinding padat sedikit lebih lebar dari gambarnya.
+- Grojogan Ondo dibentuk ulang tanggal 25 Desember, lihat bagian terakhir.
 - Di tapak tepi, kaki Gapura Tapel Wates Wetan dan Gapura Mawar yang jauh berdiri di seberang jalan, di luar tapak.
 - Benda yang bisa ditembus orang: kelopak hortensia di Kebon Biru, daun bunga raksasa di Taman Kembang Aksara, tirai jagung, pipa tipis dan ujung akar di Umbul Wening dan Punden Wit Gede.
 - Tiga tempat sudah ada di peta (Umbul Wening, Punden Wit Gede, Apel Terakhir). Di sana hanya `cek_rumah.mjs` yang dijalankan (29 temuan di tiga petak, termasuk rumah tim lain); belum saya lihat di game dan belum dinaiki motor. Dua puluh empat tempat lain belum punya tapak di `public/peta`.
@@ -164,3 +164,14 @@ Angka segitiga di tabel sudah angka sesudah perbaikan. Foto di atas masih foto l
 - Jembatan Kembar: lebar bersih **7,4 m**, tinggi bersih 5,3 m. Jembatan Goyang: menara oranye melintasi lajurnya, lebar bersih 3,6 m.
 - Tanda tinggi baru: Kelok Kabut (mercusuar), Kelokan Kethek, Tikungan Pitu, Mi Suwe, Punthuk Kabut, Tanjakan Kopling, Balkon Kulon, Jurang Mak Tratap, Punggung Dingin.
 - Halaman petak yang ditinggikan sekarang padat untuk roda; aturannya di `selesai-batu.md`.
+
+## Perbaikan ketiga (25 Desember)
+
+Angka segitiga di tabel sudah angka baru. Gambar: [perbaikan](gambar/perbaikan-tiga-kawasan.jpg).
+
+- **Grojogan Ondo** dibentuk ulang: tebing gelap dengan tangga batu yang dilewati air, loket di depan. **Kali Karet** punya sungai setinggi pinggang di antara dua tanggul, dan tangga ke bawah.
+- **`tebing()` dan `undak()` di `patokan-alam.ts`**: yang dirasakan kaki sekarang mengikuti rumput dan batu yang digambar (selisih biasanya di bawah 0,3 m, di beberapa titik 0,5 m; dulu sampai beberapa meter). Ikut membaik: Grojogan Nguping, Watu Ngadeg, Taman Patungan, Gunung Resik. Kelompok titik jebakan di semua rancangan lama turun dari 30 ke 14; sisanya kecil, di punggung tebing yang curam.
+- **Gua Tentara**: lorongnya lebih terang. **Hotel Ijo Royo**: hurufnya terbaca di malam hari. **Omah Rosok**: rak jajannya berdiri di lemari, tidak melayang. **Warung Ngadem**: papan kipasnya tidak tertutup lagi.
+- Pinus dan araukaria satu gaya di semua kawasan (`pinusGunung`).
+
+Untuk tim peta: tanah naik di belakang Grojogan Ondo, Gua Tentara dan Hotel Ijo Royo. Apel Terakhir: tapak `landmark`. Pintu di tengah; kalau digeser 30%, Balai Pandan, Pangkalan Prau Oren, Omah Jagung Gantung dan Taman Kembang Aksara terhalang.
