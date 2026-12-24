@@ -2,6 +2,7 @@ import type { Bus, Now, Spot, XZ } from './types'
 import type { Combat, WeaponId } from './combat'
 import { ARSENAL } from './combat'
 import { GUN } from './pistol'
+import { POP } from './petasan'
 import { SIGNS, TRADES } from './shops'
 
 /* ------------------------------------------------------------------ *
@@ -25,7 +26,7 @@ export const TUNE = {
   /** sitting on a bench: enough to get going again without a rupiah */ sit: { energy: 6, health: 6, to: 60 },
   /** sleeping or lying low, per game hour */ rest: { energy: 9, health: 7 },
   /** body strength per game day: at most this much up and down, for a day's worth of food (energy eaten) and movement (metres on foot) */ body: { up: 3.5, down: 4, food: 75, move: 3000 },
-  /** food that fits in the bag */ pocket: 3, /** weapons that fit, the pistol not counted, and only one long one */ arms: 3,
+  /** food that fits in the bag */ pocket: 3, /** weapons that fit, the pistol and the firecrackers not counted, and only one long one */ arms: 3,
   /** seconds on the ground before you wake up in hospital */ ground: 5, /** seconds nobody can hurt you after waking up */ safe: 4,
   hospital: { hours: 5, fee: 60000, share: .2, health: 65, energy: 55 }, police: { hours: 6, fine: 250000, health: 30 },
   /** always left in the pocket, for one plate of rice */ leave: 13000,
@@ -61,7 +62,7 @@ export type Count = (typeof COUNTS)[number]
 /** The record itself. Nothing but numbers, words and lists, so it can be written down and read back as it is. */
 export type Data = {
   v: 1; health: number; energy: number; strength: number; money: number
-  /** without the bare hands */ weapons: Owned[]; hand: WeaponId; rounds: { in: number; spare: number }
+  /** without the bare hands */ weapons: Owned[]; hand: WeaponId; rounds: { in: number; spare: number }; /** firecrackers left */ petasan: number
   /** wrapped food in the bag, oldest first */ food: string[]; clothes: Cloth[]; /** game hours a hot drink still lasts */ warm: number
   /** 1 is the first day */ day: number; hour: number; at: Spot & { name: string }
   /** energy eaten, metres on foot, and hours really lived through */ today: { food: number; moved: number; hours: number }; stats: Record<Count, number>
@@ -70,7 +71,7 @@ export type Data = {
 }
 /** How a bad day ended: `at` is where you wake up. */
 export type Fate = { kind: 'hospital' | 'police'; at: Spot; hours: number; cost: number; lost: WeaponId | null; why: Harm }
-export type Harm = 'pukul' | 'tembak' | 'tabrak' | 'jatuh'
+export type Harm = 'pukul' | 'tembak' | 'tabrak' | 'jatuh' | 'petasan'
 export type Change =
   | { t: 'hurt'; n: number; by: Harm; from: XZ | null }
   | { t: 'heal'; n: number }
@@ -90,15 +91,17 @@ export type Change =
   | { t: 'load' }
 
 const { abs, min, max, floor, hypot } = Math, clamp = (x: number, a = 0, b = 1) => min(b, max(a, x)), lerp = (a: number, b: number, t: number) => a + (b - a) * t
+/** Goes into a pocket: takes no place among the arms. */
+const small = (id: WeaponId) => id === 'pistol' || id === 'petasan'
 const night = (h: number) => (h > 12 ? clamp((h - 17.5) / 1.8) : 1 - clamp((h - 5) / 2.5))
-const fresh = (): Data => ({ v: 1, ...TUNE.start, weapons: [], hand: 'fists', rounds: { in: 0, spare: 0 }, food: [], clothes: ['jaket'], warm: 0, day: 1, hour: 6, at: { x: 0, z: 0, a: 0, name: '' }, today: { food: 0, moved: 0, hours: 0 }, stats: Object.fromEntries(COUNTS.map(c => [c, 0])) as Record<Count, number>, taken: {}, flags: {} })
+const fresh = (): Data => ({ v: 1, ...TUNE.start, weapons: [], hand: 'fists', rounds: { in: 0, spare: 0 }, petasan: 0, food: [], clothes: ['jaket'], warm: 0, day: 1, hour: 6, at: { x: 0, z: 0, a: 0, name: '' }, today: { food: 0, moved: 0, hours: 0 }, stats: Object.fromEntries(COUNTS.map(c => [c, 0])) as Record<Count, number>, taken: {}, flags: {} })
 
 /** Any old thing in, a usable record out: what is missing or strange gets the value of a new game. `bad` is called when something had to be mended, the way save.ts wants it. */
 export function tidy(raw: unknown, bad?: () => void): Data {
   const o = (raw && typeof raw === 'object' ? raw : {}) as Partial<Data>, f = fresh(), T = TUNE.start, num = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v), n = (v: unknown, a: number, b: number, or: number) => (num(v) ? clamp(v, a, b) : or), list = <T>(v: unknown, ok: (x: T) => boolean) => (Array.isArray(v) ? (v as T[]).filter(ok) : [])
   const map = <V>(v: unknown, ok: (x: unknown) => boolean) => Object.fromEntries(Object.entries(v && typeof v === 'object' ? v : {}).filter(e => e[0] !== '__proto__' && ok(e[1]))) as Record<string, V>, seen = new Set<string>()
   f.health = n(o.health, 0, 100, T.health); f.energy = n(o.energy, 0, 100, T.energy); f.strength = n(o.strength, 5, 100, T.strength); f.money = floor(n(o.money, 0, 1e12, T.money)); f.warm = n(o.warm, 0, 4, 0); f.day = floor(n(o.day, 1, 1e6, 1)); f.hour = n(o.hour, 0, 23.9999, f.hour)
-  f.weapons = list<Owned>(o.weapons, w => !!w && w.id in ARSENAL && w.id !== 'fists' && !seen.has(w.id) && !!seen.add(w.id)).map(w => ({ id: w.id, wear: n(w.wear, 0, .999, 0) })); f.rounds = { in: seen.has('pistol') ? floor(n(o.rounds?.in, 0, GUN.mag, 0)) : 0, spare: floor(n(o.rounds?.spare, 0, GUN.pocket, 0)) }; f.hand = o.hand && seen.has(o.hand) ? o.hand : 'fists'
+  f.weapons = list<Owned>(o.weapons, w => !!w && w.id in ARSENAL && w.id !== 'fists' && !seen.has(w.id) && !!seen.add(w.id)).map(w => ({ id: w.id, wear: n(w.wear, 0, .999, 0) })); f.rounds = { in: seen.has('pistol') ? floor(n(o.rounds?.in, 0, GUN.mag, 0)) : 0, spare: floor(n(o.rounds?.spare, 0, GUN.pocket, 0)) }; f.petasan = seen.has('petasan') ? floor(n(o.petasan, 1, POP.most, POP.pack)) : 0; f.hand = o.hand && seen.has(o.hand) ? o.hand : 'fists'
   f.food = list<string>(o.food, x => typeof x === 'string' && !!worth(x)).slice(0, TUNE.pocket); if (Array.isArray(o.clothes)) f.clothes = [...new Set(list<Cloth>(o.clothes, x => x in CLOTHES))]; f.at = { x: n(o.at?.x, -1e5, 1e5, 0), z: n(o.at?.z, -1e5, 1e5, 0), a: n(o.at?.a, -1e3, 1e3, 0), name: typeof o.at?.name === 'string' ? o.at.name : '' }
   f.today = { food: n(o.today?.food, 0, 1e4, 0), moved: n(o.today?.moved, 0, 1e6, 0), hours: n(o.today?.hours, 0, 48, 0) }; for (const c of COUNTS) f.stats[c] = n(o.stats?.[c], 0, 1e12, 0); f.taken = map(o.taken, num); f.flags = map(o.flags, x => typeof x === 'string' || typeof x === 'boolean' || num(x))
   if (bad && JSON.stringify(f) !== JSON.stringify(raw)) bad(); return f
@@ -206,20 +209,23 @@ export class State {
   /* ================= weapons and clothes ================= */
   owns(id: WeaponId) { return id === 'fists' || this.d.weapons.some(w => w.id === id) }
   /** What has to be put down before this one fits: only one long thing at a time, and no more than TUNE.arms. */
-  crowd(id: WeaponId): WeaponId | null { const l = this.d.weapons; if (this.owns(id)) return null; const o = (ARSENAL[id].big && l.find(w => ARSENAL[w.id].big)) || (id !== 'pistol' && l.filter(w => w.id !== 'pistol').length >= TUNE.arms ? l.find(w => w.id !== 'pistol') : null); return o ? o.id : null }
-  /** Yours now. `rounds` only counts for the pistol. Returns what had to be put down to make room; `hold` takes it into the hand. */
-  give(id: WeaponId, wear = 0, rounds = GUN.mag, hold = true): Owned | null {
+  crowd(id: WeaponId): WeaponId | null { const l = this.d.weapons; if (this.owns(id)) return null; const o = (ARSENAL[id].big && l.find(w => ARSENAL[w.id].big)) || (!small(id) && l.filter(w => !small(w.id)).length >= TUNE.arms ? l.find(w => !small(w.id)) : null); return o ? o.id : null }
+  /** Yours now. `rounds` only counts for the pistol and for firecrackers. Returns what had to be put down to make room; `hold` takes it into the hand. */
+  give(id: WeaponId, wear = 0, rounds = id === 'petasan' ? POP.pack : GUN.mag, hold = true): Owned | null {
     const d = this.d; if (id === 'fists') return null; wear = clamp(wear); const old = d.weapons.find(w => w.id === id); let left: Owned | null = null
     if (old) { old.wear = min(old.wear, wear); if (id === 'pistol') this.addRounds(rounds) } else {
       const out = this.crowd(id); if (out) { left = { ...d.weapons.find(w => w.id === out)! }; this.drop(out) }
       d.weapons.push({ id, wear }); if (id === 'pistol') { d.rounds.in = min(GUN.mag, rounds); this.addRounds(rounds - d.rounds.in) }
     }
+    if (id === 'petasan') d.petasan = clamp(d.petasan + floor(rounds), 1, POP.most)
     this.push = true; if (hold) this.choose(id); this.emit({ t: 'weapons' }); return left
   }
-  private drop(id: WeaponId) { const d = this.d, i = d.weapons.findIndex(w => w.id === id); if (i < 0) return false; d.weapons.splice(i, 1); if (id === 'pistol') d.rounds.in = 0; if (d.hand === id) this.choose('fists'); this.push = true; return true }
+  private drop(id: WeaponId) { const d = this.d, i = d.weapons.findIndex(w => w.id === id); if (i < 0) return false; d.weapons.splice(i, 1); if (id === 'pistol') d.rounds.in = 0; if (id === 'petasan') d.petasan = 0; if (d.hand === id) this.choose('fists'); this.push = true; return true }
   lose(id: WeaponId) { if (this.drop(id)) this.emit({ t: 'weapons' }) }
   /** Loose rounds. Returns how many fitted in the pocket. */
   addRounds(n: number) { const r = this.d.rounds, k = clamp(floor(n), 0, GUN.pocket - r.spare); if (k) { r.spare += k; this.push = true; this.emit({ t: 'weapons' }) } return k }
+  /** One firecracker has left the hand. After the last one the hand is empty. */
+  burn() { const d = this.d; if (d.petasan < 1) return; /* the hospital has already taken them */ if (--d.petasan > 0) this.emit({ t: 'weapons' }); else this.lose('petasan') }
   /** Takes it into the hand; a fight that is going on follows as soon as both hands are free. */
   choose(id: WeaponId) { const d = this.d; if (!this.owns(id)) return false; if (d.hand !== id) { d.hand = id; this.want = id; this.emit({ t: 'hand', id }) } return true }
   /** Every owned thing in the order of the strip, bare hands first. */
@@ -232,7 +238,7 @@ export class State {
   listen(bus: Bus) {
     return bus.on(e => {
       if (e.t === 'crime' && (e.what === 'steal' || e.what === 'carjack')) this.d.stats.stolen++
-      if (e.t !== 'sale' || !e.player) return; const c = (Object.keys(CLOTHES) as Cloth[]).find(k => e.item.toLowerCase().startsWith(k)); if (c) this.wear(c); else if (WRAPPED.has(e.item) && worth(e.item) && !this.pack(e.item)) this.eat(e.item)
+      if (e.t !== 'sale' || !e.player) return; if (e.item.startsWith('Petasan')) { this.give('petasan', 0, POP.pack, false); return } const c = (Object.keys(CLOTHES) as Cloth[]).find(k => e.item.toLowerCase().startsWith(k)); if (c) this.wear(c); else if (WRAPPED.has(e.item) && worth(e.item) && !this.pack(e.item)) this.eat(e.item)
     })
   }
   /** Once per frame, right after Combat.update: the fight and this record agree on body, breath and what is in the bag. Healing is ours, blows are theirs. */
@@ -244,6 +250,7 @@ export class State {
     if (this.push) { this.push = false; c.bag.length = 0; for (const w of d.weapons) { c.bag.push({ id: w.id, wear: w.wear }); if (w.id === me.hand) me.wear = w.wear } c.ammo.in = d.rounds.in; c.ammo.spare = d.rounds.spare; if (me.hand !== 'fists' && !this.owns(me.hand)) { me.hand = 'fists'; me.wear = 0 } }
     else {
       let same = c.bag.length === d.weapons.length; for (let i = 0; same && i < c.bag.length; i++) same = c.bag[i].id === d.weapons[i].id
+      if (!same && d.petasan && !c.bag.some(b => b.id === 'petasan')) { const l = c.loose.find(q => q.id === 'petasan'); if (l) l.n = d.petasan; d.petasan = 0 } // put down or lost in a fall: all of them lie there now
       if (!same) { d.weapons.length = 0; for (const w of c.bag) d.weapons.push({ id: w.id, wear: w.wear }) } else for (let i = 0; i < c.bag.length; i++) d.weapons[i].wear = c.bag[i].id === me.hand ? me.wear : c.bag[i].wear
       d.rounds.in = this.owns('pistol') ? c.ammo.in : 0; d.rounds.spare = min(GUN.pocket, c.ammo.spare); if (!same) this.emit({ t: 'weapons' })
     }

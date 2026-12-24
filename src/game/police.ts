@@ -1,6 +1,7 @@
 import * as THREE from 'three'
 import { Car, Shell, carModel, helmetGeo, scooterGeo, vmat } from '../vehicles'
 import type { Model } from '../vehicles'
+import { KULIT } from '../dinas-bodi'
 import { Person } from '../people'
 import { Actor as Cast, CastLook, underHelmet } from '../cast'
 import { casting } from './casting'
@@ -38,7 +39,9 @@ export type Help = {
   /** 0 no pistol in the player's hand, 1 in the hand, 2 fired a moment ago */ armed?(): 0 | 1 | 2
   /** a round hit the player: points out of 100, and where it came from */ hurt?(n: number, from: XZ): void
   /** one of ours fired: for flash and bang */ shot?(from: V3, to: V3): void
-  /** true when only a low fence is in the way: walk straight at it, game/vault.ts takes them over */ over?(a: Actor, x: number, z: number): boolean
+  /** true when only a low fence is in the way: walk straight at it, game/vault.ts takes them over */ over?(a: Actor, x: number, z: number): boolean; /** somebody drives with a siren on, see sirene.ts: a patrol waits until it is past */ sirene?(): { x: number; z: number; a: number } | null
+  /** like new again, for a car that goes back to the yard */ mend?(r: Ride): void
+  /** the step in front of their own door */ post?: Spot
   /** car models that are already loaded */ models?: Record<string, Model>
   /** round for the pair on foot; left out: round the square */ beat?: XZ[]
 }
@@ -59,6 +62,7 @@ export const LINES = {
   ours: ['Itu kendaraan dinas! Bensinnya patungan!', 'Mas! Itu ada nomor inventarisnya!'],
 }
 type Say = keyof typeof LINES
+const NUISANCE = ['Heh! Mobil orang itu!', 'Mas! Tangannya dijaga!', 'Lho, kok dirusak? Sini dulu!'], DUTY = ['Heh! Itu depan pos, Mas!', 'Lho! Berani-beraninya di sini!', 'Mas. Mas! Saya lagi makan ini.'], AGAIN = ['Masih juga? Sudah dibilangi, lho.', 'Saya hitung ya, Mas. Satu.', 'Mobilnya salah apa, Mas?', 'Lho, malah diterusin.']
 
 /** The knobs. Metres, seconds, metres per second. */
 export const TUNE = {
@@ -91,18 +95,22 @@ const livery = () => canvas(1024, 1024, c => {
   for (const y of [768, 512]) { c.fillStyle = SLATE; c.fillRect(0, y + 142, 1024, 46); c.fillStyle = AMBER; c.fillRect(0, y + 192, 1024, 7); c.fillStyle = CREAM; c.font = '900 40px "Trebuchet MS",Verdana,sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('REKSA KOTA', 512, y + 166); emblem(c, y === 768 ? 336 : 688, y + 164, 31) }
   c.fillStyle = SLATE; c.fillRect(0, 150, 1024, 26); emblem(c, 512, 384, 60)
 })
+/** The ones that stand parked at the station wear the same paint, see region/dinas.ts. */
+let coat: THREE.Texture | null = null; const paintOf = () => (coat ??= livery()); KULIT['reksa-mobil'] = paintOf
 const kit = () => {
   const X = v3(1, 0, 0), Y = v3(0, 1, 0), C = (s: string) => new THREE.Color(s), solid = (f: (b: Shell, box: (x: number, y: number, z: number, w: number, h: number, d: number, c: string) => void) => void) => { const b = new Shell(); f(b, (x, y, z, w, h, d, c) => { b.part(25); b.block(v3(x, y, z), X, Y, w, h, d, 'trim', C(c)) }); return b.build(1, 1, 1).trim!.geo() }
   const plain = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .6, metalness: .1 }), glow = (c: string) => [new THREE.MeshStandardMaterial({ color: c, roughness: .25, emissive: c, emissiveIntensity: .12 }), new THREE.MeshStandardMaterial({ color: c, roughness: .25, emissive: c, emissiveIntensity: 3.4 })]
   const box = new THREE.BoxGeometry(.36, .27, .34), sign = canvas(128, 96, c => { c.fillStyle = BASE; c.fillRect(0, 0, 128, 96); c.fillStyle = SLATE; c.fillRect(0, 62, 128, 16); emblem(c, 64, 44, 34) })
   return {
-    livery: livery(), plain, amber: glow(AMBER), white: glow('#f4f7ff'), box, sign: new THREE.MeshStandardMaterial({ map: sign, roughness: .55 }), helmet: helmetGeo(BASE), bike: scooterGeo(BASE, false, false),
+    livery: paintOf(), plain, amber: glow(AMBER), white: glow('#f4f7ff'), box, sign: new THREE.MeshStandardMaterial({ map: sign, roughness: .55 }), helmet: helmetGeo(BASE), bike: scooterGeo(BASE, false, false),
     /** lamps, two per vehicle, baked in vehicle space */ bar: (H: number) => ({ foot: solid((_, b) => { b(0, H + .035, .05, .98, .05, .2, '#25282b'); b(0, H + .095, .05, .16, .09, .16, '#25282b') }), left: new THREE.BoxGeometry(.38, .09, .16).translate(.28, H + .1, .05), right: new THREE.BoxGeometry(.38, .09, .16).translate(-.28, H + .1, .05) }),
     pole: { foot: solid((_, b) => { b(0, .84, -.74, .1, .05, .3, '#25282b'); b(.21, 1.14, -.84, .025, .62, .025, '#25282b'); b(-.21, 1.14, -.84, .025, .62, .025, '#25282b') }), left: new THREE.BoxGeometry(.08, .1, .08).translate(.21, 1.49, -.84), right: new THREE.BoxGeometry(.08, .1, .08).translate(-.21, 1.49, -.84) },
     trestle: solid((b, box) => { for (let i = 0; i < 6; i++) box(-.75 + i * .3, .86, 0, .3, .2, .04, i % 2 ? SLATE : CREAM); for (let i = 0; i < 6; i++) box(-.75 + i * .3, .5, 0, .3, .12, .035, i % 2 ? CREAM : SLATE); for (const x of [-.66, .66]) for (const z of [-1, 1]) { b.part(30); b.tube(v3(x, .95, 0), v3(x, .01, z * .3), .022, .022, 'trim', C('#6b5a45'), 5) } for (const x of [-.6, .6]) box(x, 1.02, 0, .09, .11, .07, AMBER) }),
   }
 }
 let K: ReturnType<typeof kit> | null = null
+/** Lamps, box and paint of the scooters, for dinas-motor.ts. */
+export const perlengkapan = () => (K ??= kit())
 
 /* ================= who and what ================= */
 type Job = 'stored' | 'taken' | 'cruise' | 'watch' | 'hunt' | 'cut' | 'seek' | 'hem' | 'guard' | 'home'
@@ -110,7 +118,7 @@ type Way = '' | 'line' | 'trail' | 'street' | 'round'
 /** One of our vehicles and whoever belongs in it. They exist once and wait far outside the town. */
 class Unit {
   ride!: Ride; size!: Size; rider!: Person; track = new Track(); near = new Things(); from = loc(); goal = loc(); job: Job = 'stored'; way: Way = ''
-  t = 0; plan = 0; thingT = 0; eyeT = 0; sees = false; saw = -99; want = 0; freeT = 0; hid = 0; idle = 0; skip = 0; nerve = 1; slot = 0; bad = -1; badT = 0; /** people inside */ crew = 0; seats = 1; swap = 0; back = 0; block: Block | null = null; home: Spot; cabin: Cabin | null = null; shown = -1
+  t = 0; plan = 0; thingT = 0; eyeT = 0; sees = false; saw = -99; want = 0; freeT = 0; hid = 0; idle = 0; skip = 0; nerve = 1; slot = 0; bad = -1; badT = 0; /** people inside */ crew = 0; seats = 1; swap = 0; back = 0; /** seconds spent waiting for a siren */ sabar = 0; block: Block | null = null; home: Spot; cabin: Cabin | null = null; shown = -1
   lumps: Solid[] = []; lamps: THREE.Mesh[] = []; dress: THREE.Group | null = null; siren = false; voice: Actor
   constructor(public car: boolean, public id: number, public wheel: Wheel) { this.home = { x: FAR + id * 30, z: FAR, a: 0 }; this.voice = { p: { g: new THREE.Object3D(), sit: 1, look: CREW[id % 6] } as unknown as Person, x: 0, z: 0, v: 0, by: 'police', brave: 1 } }
   get out() { return this.job !== 'stored' }
@@ -119,7 +127,7 @@ class Unit {
 type Role = 'beat' | 'watch' | 'chase' | 'seek' | 'aim' | 'back' | 'guard' | 'leave'
 type Arm = '' | 'grab' | 'aim' | 'point' | 'puff'
 class Officer {
-  a!: Actor; u: Unit | null = null; role: Role = 'chase'; t = 0; sees = false; saw = -99; eyeT = 0; crumb = 0; wind = 30; top = 5.5; slot = 0; gx = 0; gz = 0; hunt = 0; side = 1; sideT = 0; px = 0; pz = 0; pt = 0; jams = 0; pose: Arm = ''; last: Arm = ''; w = 0; quiet = 0; aimT = 0; shots = 0; pair = 0; seat = 0; /** the fight module has them */ lent = false; hid = 0; /** lost their hold: seconds until they are back in stride */ slip = 0; gun: Held | null = null; /** next corner on the way, when the straight line is no use */ wx = 0; wz = 0; way = false; wayT = 0
+  a!: Actor; u: Unit | null = null; role: Role = 'chase'; t = 0; sees = false; saw = -99; eyeT = 0; crumb = 0; wind = 30; top = 5.5; slot = 0; gx = 0; gz = 0; hunt = 0; side = 1; sideT = 0; px = 0; pz = 0; pt = 0; jams = 0; pose: Arm = ''; last: Arm = ''; w = 0; quiet = 0; aimT = 0; shots = 0; pair = 0; seat = 0; /** the fight module has them */ lent = false; hid = 0; /** lost their hold: seconds until they are back in stride */ slip = 0; gun: Held | null = null; /** until then they keep an eye on whoever takes cars apart */ fuss = 0; /** came out of the post, and goes back in there: gx, gz */ home = false; /** how long a parked car has been in the way */ shut = 0; /** next corner on the way, when the straight line is no use */ wx = 0; wz = 0; way = false; wayT = 0
 }
 type Block = { x: number; z: number; a: number; u: Unit; bars: Bar[]; t: number }
 type Bar = { on: boolean; up: boolean; x: number; y: number; z: number; a: number; r: number; vx: number; vy: number; vz: number; vr: number; b: Block | null; hid: number }
@@ -189,6 +197,17 @@ export class Police {
   trouble(kind: 'brawl' | 'armed' | 'shot' | 'down', x: number, z: number, loud: number) {
     if (kind === 'shot') this.shotT = 9; let near = false; for (const o of this.officers) if (hypot(o.a.x - x, o.a.z - z) < loud) near = true; for (const u of this.units) if (u.out && hypot(u.ride.x - x, u.ride.z - z) < loud) near = true; if (near || kind === 'shot') this.law.report?.(kind === 'shot' ? (near ? 4 : 3) : kind === 'armed' ? 3 : 2, x, z)
   }
+  /** Somebody takes other people's vehicles apart. An officer who sees it says so first, and comes after them at level one when it goes on: never more than that. True when it was seen. */
+  nuisance(x: number, z: number) {
+    if (this.held || this.yielded) return false; const e = { x, z }, o = this.officers.find(q => !q.lent && this.witness(q.a.x, q.a.z, q.a.p.heading, e)), u = o ? null : this.units.find(q => q.out && q.ride.driver && this.witness(q.ride.x, q.ride.z, q.ride.heading, e)); if (!o && !u) { const D = this.help.post; if (D && this.level < 2 && this.t > this.postT && hypot(D.x - x, D.z - z) < 26) { this.postT = this.t + 60; this.outT = this.t + 1.1 } /* right in front of their own door */ return false }
+    const again = this.t - this.fussT < 45; if (this.level < 2) { if (this.t > this.nagT) { this.nagT = this.t + (again ? 4.5 : 1.2); this.bus.emit({ t: 'shout', text: this.rng.pick(again ? AGAIN : NUISANCE), who: o?.a ?? u!.voice }) } for (const q of this.officers) if ((q.role === 'beat' || q.home) && hypot(q.a.x - x, q.a.z - z) < 34) { q.fuss = this.t + (again ? 10 : 8); q.jams = 0 } } // the round can wait: they stop, look, and come over
+    if (again && this.level <= 1) { this.see(); this.law.report?.(1, x, z) } this.fussT = this.told = this.t; return true
+  }
+  private fussT = -99; private nagT = -99; private told = -99; private postT = 0; private outT = 0
+  /** Whoever is on duty inside comes out to see, says so, and goes in again when it is over. */
+  private comeOut() { const D = this.help.post!, o = this.join(this.other(), { ...D }, 'leave', null), t = this.t; this.outT = 0; o.home = true; o.gx = D.x; o.gz = D.z; o.fuss = t + 9; this.fussT = this.told = t; this.nagT = t + 2; this.bus.emit({ t: 'shout', text: this.rng.pick(DUTY), who: o.a }) }
+  /** They have said what there was to say about the car, and nothing more happened: on with the round, and it may cool off. */
+  private get done() { const e = this.t - this.told; return this.level === 1 && e > 10 && e < 70 }
   /** Somebody rang them up: the level goes to n, and until the first of them is there the neighbours keep pointing. */
   call(n: 1 | 2 | 3 | 4) { const P = this.P; if (!P || this.held) return; this.law.report?.(n, P.x, P.z); this.lead = n > 1 ? 16 : 0 }
   /** Everybody goes back where they came from at once. For loading, and when the player wakes up somewhere else. */
@@ -197,7 +216,7 @@ export class Police {
 
   /* ================= what happened ================= */
   private on(e: Event) {
-    if (e.t === 'caught') { if (e.by === 'warga') this.stand(); return } if (e.t !== 'crime') return; if (e.what !== 'hit' && e.ride !== this.loot) { this.crimes++; this.loot = e.ride ?? null }
+    if (e.t === 'caught') { if (e.by === 'warga') this.stand(); return } if (e.t !== 'crime') return; this.told = -99; if (e.what !== 'hit' && e.ride !== this.loot) { this.crimes++; this.loot = e.ride ?? null }
     for (const o of this.officers) if (!o.lent && this.witness(o.a.x, o.a.z, o.a.p.heading, e)) { o.quiet = 0; this.see(); this.law.report?.(e.what === 'hit' ? 1 : 2, e.x, e.z); return } for (const u of this.units) if (u.out && u.ride.driver && this.witness(u.ride.x, u.ride.z, u.ride.heading, e)) { this.see(); this.law.report?.(e.what === 'hit' ? 1 : 2, e.x, e.z); return }
   }
   private witness(x: number, z: number, a: number, e: XZ) { const dx = e.x - x, dz = e.z - z, d = hypot(dx, dz); return d < min(30, this.range) && (d < 4 || (dx * sin(a) + dz * cos(a)) / d > .1) && this.clear(x, z, e.x, e.z) }
@@ -228,8 +247,8 @@ export class Police {
     if (this.held) { this.move(dt); this.holding(dt); return }
     if (this.yielded) { this.upT += dt; if (hypot(P.x - this.kx, P.z - this.kz) > 1.6 && this.upT > .3) this.yielded = false; else if (this.upT > 14 && (this.closest() > 45 || this.upT > 45)) { this.yielded = false; this.bus.emit({ t: 'note', text: 'Tidak ada yang datang. Tangannya boleh turun.' }) } else this.see() }
     const lit = this.night ? this.help.light?.(P.x, P.z) ?? .3 : 0, un = t - this.seenT; this.range = lerp(TUNE.day, TUNE.night, this.night * (1 - lit * .7)) * lerp(1, TUNE.rain, now.rain) * (un > 2 ? (P.person?.sit && !P.ride ? TUNE.sit : P.ride !== this.kride ? TUNE.other : 1) : 1)
-    this.watch(); const near = L > 1 ? this.closest() : 1e9
-    if (this.fresh && L) { this.law.spot?.(); this.law.cool = 0 } else if (L > 1 && this.law.cool > this.cool) this.law.cool = this.cool + (this.law.cool - this.cool) * (1 - TUNE.sniff * smooth(70, 18, near)); this.cool = this.law.cool
+    if (this.outT && t > this.outT) this.comeOut(); this.watch(); const near = L > 1 ? this.closest() : 1e9
+    if (this.fresh && L && !this.done) { this.law.spot?.(); this.law.cool = 0 } else if (L > 1 && this.law.cool > this.cool) this.law.cool = this.cool + (this.law.cool - this.cool) * (1 - TUNE.sniff * smooth(70, 18, near)); this.cool = this.law.cool
     this.alert = L > 1 && near < 1e8 ? (this.fresh ? 'seen' : 'search') : L === 1 && this.fresh ? 'look' : ''
     if ((this.rosterT -= dt) <= 0) { this.rosterT = .35; this.roster() } if ((this.cutT -= dt) <= 0) { this.cutT = 1.1; this.assign() }
     if (this.queue.length && this.made !== t) this.queue.shift()!(); this.move(dt); this.hands(dt)
@@ -284,7 +303,7 @@ export class Police {
   /** Out of sight and out of the game until the next time. */
   private store(u: Unit, gone = false) {
     this.unblock(u); for (let i = this.officers.length - 1; i >= 0; i--) if (this.officers[i].u === u) { const o = this.officers[i]; if (!gone && !this.hidden(o.a.x, o.a.z, false)) { o.u = null; o.role = this.level > 1 && !this.held ? 'seek' : 'leave'; o.hunt = 0; o.t = 0 } else this.drop(o) } if (u.cabin) { u.cabin.close(); u.cabin = null; u.shown = -1 }
-    u.job = 'stored'; u.siren = false; u.sees = false; u.swap = 0; if (this.rides.riding === u.ride) return; this.rides.put(u.ride, u.home); if (u.ride.driver !== u.rider) { if (!u.car) { u.rider.g.position.set(u.home.x, 0, u.home.z); this.scene.add(u.rider.g) } this.rides.mount(u.ride, u.rider, false) } u.crew = u.seats; this.touch(u.ride, u.lumps); this.show(u, false)
+    u.job = 'stored'; u.siren = false; u.sees = false; u.swap = 0; if (this.rides.riding === u.ride) return; this.help.mend?.(u.ride); this.rides.put(u.ride, u.home); if (u.ride.driver !== u.rider) { if (!u.car) { u.rider.g.position.set(u.home.x, 0, u.home.z); this.scene.add(u.rider.g) } this.rides.mount(u.ride, u.rider, false) } u.crew = u.seats; this.touch(u.ride, u.lumps); this.show(u, false)
   }
   private leave(u: Unit) { if (u.job === 'home' || u.job === 'taken' || !u.out) return; u.job = 'home'; u.t = u.plan = u.hid = 0; u.siren = false }
   /** It is over, for now. */
@@ -295,7 +314,7 @@ export class Police {
 
   /* ---- people ---- */
   private join(look: Look, at: Spot, role: Role, u: Unit | null) {
-    const a = this.people.add(look, at), o = this.spare.pop() ?? new Officer(), r = this.rng; a.brave = 1; this.made = this.t; o.a = a; o.u = u; o.role = role; o.t = o.hunt = o.sideT = o.jams = o.w = o.aimT = o.shots = o.hid = o.slip = o.wayT = 0; o.way = false; o.sees = false; o.saw = -99; o.eyeT = this.t + .1; o.wind = r.range(24, 34); o.top = r.range(5, 5.6); o.pose = o.last = ''; o.px = a.x; o.pz = a.z; o.pt = this.t; o.quiet = this.t + 1; o.lent = false; o.crumb = this.known; o.slot = atan2(a.x - this.P.x, a.z - this.P.z); o.gx = this.kx; o.gz = this.kz; this.people.take(a, 'police'); this.officers.push(o); return o
+    const a = this.people.add(look, at), o = this.spare.pop() ?? new Officer(), r = this.rng; a.brave = 1; this.made = this.t; o.a = a; o.u = u; o.role = role; o.t = o.hunt = o.sideT = o.jams = o.w = o.aimT = o.shots = o.hid = o.slip = o.wayT = 0; o.way = false; o.home = false; o.fuss = o.shut = 0; o.sees = false; o.saw = -99; o.eyeT = this.t + .1; o.wind = r.range(24, 34); o.top = r.range(5, 5.6); o.pose = o.last = ''; o.px = a.x; o.pz = a.z; o.pt = this.t; o.quiet = this.t + 1; o.lent = false; o.crumb = this.known; o.slot = atan2(a.x - this.P.x, a.z - this.P.z); o.gx = this.kx; o.gz = this.kz; this.people.take(a, 'police'); this.officers.push(o); return o
   }
   /** Somebody who belongs there too, but may come a frame later: making a person takes a few milliseconds. Only for places nobody can see. */
   private later(f: () => void) { this.queue.push(f) }
@@ -355,7 +374,7 @@ export class Police {
     // far away and out of sight they are worked out in bigger steps
     if (d > 110) { u.skip += dt; if (u.skip < .034) return; dt = min(.05, u.skip); u.skip = 0 }
     if ((u.thingT -= dt) <= 0) { u.thingT = .2; this.around(u) } else u.near.move(dt); if ((u.plan -= dt) <= 0) this.think(u, d)
-    let want = u.want; if (u.hunts) want = this.pace(u, d); const W = u.wheel, i = u.idle > 0 || want <= 0 ? W.halt() : W.steer(R, u.track, u.near, want, this.wet, u.hunts && this.level > 2, dt); if (u.idle > 0) u.idle -= dt; if (W.stuck > this.stats.longest) this.stats.longest = W.stuck
+    let want = u.want; if (u.hunts) want = this.pace(u, d); else if (this.minggir(u, dt)) want = 0; const W = u.wheel, i = u.idle > 0 || want <= 0 ? W.halt() : W.steer(R, u.track, u.near, want, this.wet, u.hunts && this.level > 2, dt); if (u.idle > 0) u.idle -= dt; if (W.stuck > this.stats.longest) this.stats.longest = W.stuck
     this.rides.drive(R, i, dt, this.bumpsFor(u)); this.touch(R, u.lumps)
     if (W.lost) { W.lost = false; u.plan = 0; u.bad = u.from.e; u.badT = 12; u.way = '' } if (W.stuck > 2.6 && (u.freeT -= dt) <= 0) { u.freeT = .5; if (this.hidden(R.x, R.z, true) && this.streets.locate(R.x, R.z, u.car, R.heading, L0, 60)) { this.streets.at(L0, S0); if (this.hidden(S0.x, S0.z, true) && !this.busy(S0.x, S0.z, u)) { this.put(u, S0.x, S0.z, S0.a); return } } if (W.stuck > 3.4) { this.alight(u, 9); u.idle = max(u.idle, .8) } } // nobody sees it: back on the road. Or they get out and run
     // nobody is looking: go home, or come back closer
@@ -406,6 +425,11 @@ export class Police {
   private backOut(u: Unit) {
     const S = this.streets, R = u.ride, C = this.trail, hw = u.size.hw, N = Trail.N; S.at(u.from, S0); if (corridor(this.place, R.x, R.z, S0.x, S0.z, hw)) return false; const i = C.pick(R.x, R.z, C.n, 9); if (i < 0) return false
     for (let k = 1; k < 90; k++) for (const d of [-1, 1]) { const j = i + d * k; if (j < C.from || j >= C.n || this.place.road(C.x[j % N], C.z[j % N]).d > -.6) continue; if (!S.locate(C.x[j % N], C.z[j % N], u.car, null, L0, 9)) continue; u.track.clear(false); u.track.add(R.x, R.z); for (let q = i; q !== j; q += d) u.track.add(C.x[q % N], C.z[q % N]); u.from.e = L0.e; u.from.s = L0.s; u.from.d = 0; return true } return false
+  }
+  /** On patrol and a siren comes towards us: wait behind the others, do not overtake them, or we meet in the middle of the road. */
+  private minggir(u: Unit, dt: number) {
+    const S = this.help.sirene?.(), R = u.ride; if (!S) { u.sabar = 0; return false } const dx = R.x - S.x, dz = R.z - S.z, f = dx * sin(S.a) + dz * cos(S.a), e = abs(dx * cos(S.a) - dz * sin(S.a))
+    return f > -3 && f < 60 && e < 9 && cos(R.heading - S.a) < -.5 && (u.sabar += dt) < 9
   }
   private cruise(u: Unit) {
     u.plan = .5; u.want = TUNE.top[0] * (this.level ? .8 : 1); if (u.track.n > 4 && u.way === 'street' && (u.track.left() > 22 || u.t < 1)) return; const S = this.streets, R = u.ride, P = this.P, r = this.rng; if (!S.locate(R.x, R.z, u.car, R.heading, u.from)) return
@@ -469,7 +493,7 @@ export class Police {
   /** The player rides off on it: the lamps stay on, and somebody is going to remember the number. */
   private taken(u: Unit) {
     if (u.job !== 'taken') {
-      const o = this.officers.find(q => q.u === u) ?? this.officers[0]; if (o) this.say(o.a, 'ours', true); if (u.cabin) { u.cabin.close(); u.cabin = null; u.shown = -1 } this.unblock(u); u.job = 'taken'; u.siren = true; u.swap = 0; u.sees = false; this.bus.emit({ t: 'crime', what: 'steal', x: u.ride.x, z: u.ride.z, ride: u.ride })
+      const o = this.officers.find(q => q.u === u) ?? this.officers[0]; if (o) this.say(o.a, 'ours', true); if (u.cabin) { u.cabin.close(); u.cabin = null; u.shown = -1 } this.unblock(u); u.job = 'taken'; u.siren = false /* the horn key switches it on, see sirene.ts */; u.swap = 0; u.sees = false; this.bus.emit({ t: 'crime', what: 'steal', x: u.ride.x, z: u.ride.z, ride: u.ride })
       for (const q of this.officers) if (q.u === u) { q.u = null; if (q.role === 'back' || q.role === 'guard') { q.role = this.level > 1 ? 'chase' : 'leave'; q.t = q.hunt = 0 } } }
     if (u.dress) { u.dress.position.copy(u.ride.g.position); u.dress.quaternion.copy(u.ride.g.quaternion) } this.lights(u)
   }
@@ -479,11 +503,12 @@ export class Police {
   private foot(o: Officer, dt: number) {
     const a = o.a, P = this.P, L = this.level, d = hypot(P.x - a.x, P.z - a.z), r = this.rng, t = this.t; o.t += dt; if (o.lent) { if (a.by !== null) return; if (!this.people.take(a, 'police')) return; o.lent = false; o.t = 0; o.pt = t; if (L > 1) o.role = 'chase' } if (o.pose === 'grab') o.pose = ''
     const arms = this.help.armed?.() ?? 0; if (L > 1 && (o.role === 'chase' || o.role === 'seek' || o.role === 'guard') && arms && o.sees && d < 30 && !this.yielded) { o.role = 'aim'; o.t = o.aimT = 0; this.say(a, 'gun', true) }
+    if (o.fuss > t && L < 2 && d < 40 && (o.role === 'beat' || o.home)) { o.pose = o.fuss - t > 5.5 && d < 20 ? 'point' : ''; if (!P.ride && d > (o.pair ? 4 : 2.6) && o.jams < 2 /* a car in between: from here will do */) this.walk(o, P.x, P.z, L ? 1.7 : 1.25, dt); else this.face(o, dt); return } if (o.pose === 'point' && o.role !== 'guard') o.pose = ''
     switch (o.role) {
       case 'beat': {
-        if (L > 1 && (o.sees || (d < 40 && this.fresh))) { o.role = 'chase'; o.t = 0; o.crumb = this.known; this.beatOn = false; this.say(a, 'stop'); return } const R = this.ring, n = R.length; if (L === 1 && o.sees && d < 26) { this.face(o, dt); if (d > 6 && d < 15 && !P.ride && !o.pair) this.walk(o, P.x, P.z, 1.1, dt); if (o.quiet < t && r.chance(dt * .5)) { o.quiet = t + 9; this.say(a, 'look') } return }
-        if (d > 115 || this.hour > 23.2) { if ((o.hid += dt) > 1) { o.hid = 0; if (this.hidden(a.x, a.z, false)) { this.beatS = o.crumb % n; this.drop(o); return } } } const lead = o.pair ? this.officers.find(q => q !== o && q.role === 'beat' && !q.pair) : null; if (lead) { const h = lead.a.p.heading; let x = lead.a.x + cos(h) * .72 - sin(h) * .25, z = lead.a.z - sin(h) * .72 - cos(h) * .25; Q.x = x + sin(h) * .6; Q.z = z + cos(h) * .6; if (this.place.collide(Q, .32) || this.place.road(Q.x, Q.z).d < .1) { x = lead.a.x - sin(h) * .95; z = lead.a.z - cos(h) * .95 } const e = hypot(x - a.x, z - a.z); o.crumb = lead.crumb; if (e > .25) this.travel(o, x, z, min(2.4, .5 + e * 1.4), dt); else { a.v = toward(a.v, lead.a.v, dt * 3); this.walk(o, x + sin(h), z + cos(h), lead.a.v, dt) } return }
-        const q = R[o.crumb % n]; if (hypot(q.x - a.x, q.z - a.z) < 1.3 || o.jams > 3) { o.crumb = (o.crumb + 1) % n; o.jams = 0; this.beatS = o.crumb } this.walk(o, q.x, q.z, 1.22, dt); return }
+        if (L > 1 && (o.sees || (d < 40 && this.fresh))) { o.role = 'chase'; o.t = 0; o.crumb = this.known; this.beatOn = false; this.say(a, 'stop'); return } const R = this.ring, n = R.length; if (L === 1 && o.sees && d < 26 && !this.done) { this.face(o, dt); if (d > 6 && d < 15 && !P.ride && !o.pair) this.walk(o, P.x, P.z, 1.1, dt); if (o.quiet < t && r.chance(dt * .5)) { o.quiet = t + 9; this.say(a, 'look') } return }
+        if (d > 115 || this.hour > 23.2) { if ((o.hid += dt) > 1) { o.hid = 0; if (this.hidden(a.x, a.z, false)) { this.beatS = o.crumb % n; this.drop(o); return } } } const lead = o.pair ? this.officers.find(q => q !== o && q.role === 'beat' && !q.pair) : null; if (lead) { const h = lead.a.p.heading; let x = lead.a.x + cos(h) * .72 - sin(h) * .25, z = lead.a.z - sin(h) * .72 - cos(h) * .25; Q.x = x + sin(h) * .6; Q.z = z + cos(h) * .6; if (this.rides.block(Q, .32) || this.place.collide(Q, .32) || this.place.road(Q.x, Q.z).d < .1) { x = lead.a.x - sin(h) * .95; z = lead.a.z - cos(h) * .95 } const e = hypot(x - a.x, z - a.z); o.crumb = lead.crumb; if (e > .25) this.travel(o, x, z, min(2.4, .5 + e * 1.4), dt); else { a.v = toward(a.v, lead.a.v, dt * 3); this.walk(o, x + sin(h), z + cos(h), lead.a.v, dt) } return }
+        const q = R[o.crumb % n]; if (hypot(q.x - a.x, q.z - a.z) < (o.shut > 0 ? 2.8 /* somebody parked on it */ : 1.3) || o.jams > 3) { o.crumb = (o.crumb + 1) % n; o.jams = 0; this.beatS = o.crumb } this.walk(o, q.x, q.z, 1.22, dt); return }
       case 'chase': this.chase(o, d, dt); return
       case 'seek': {
         if (this.fresh && d < 45) { o.role = 'chase'; o.hunt = 0; return } o.hunt += dt; const e = hypot(o.gx - a.x, o.gz - a.z); if (e > 1.3 && o.jams < 4) this.travel(o, o.gx, o.gz, e > 16 ? 4.6 : 3.1, dt); else { a.v = toward(a.v, 0, dt * 6); a.p.lookYaw = a.p.heading + sin(t * 2.1 + o.slot) * 1.1; if (r.chance(dt * .7)) { const w = this.ka + r.range(-1.3, 1.3), f = r.range(5, 9 + o.hunt * .6); o.gx = this.kx + sin(w) * f; o.gz = this.kz + cos(w) * f; o.jams = 0; a.p.lookYaw = null } } if (r.chance(dt * .12)) this.say(a, 'lost')
@@ -494,7 +519,7 @@ export class Police {
         const u = o.u; if (!u || !u.out || this.rides.riding === u.ride) { o.u = null; o.role = L > 1 ? 'chase' : 'leave'; o.t = o.hunt = 0; return } if (L > 1 && this.fresh && !P.ride && d < 11 && u.job !== 'home') { o.role = 'chase'; o.t = 0; return } const R = u.ride, s = sin(R.heading), c = cos(R.heading), l = u.car ? (o.seat ? 1 : -1) * (u.size.hw + .42) : .5, x = R.x + c * l, z = R.z - s * l, e = hypot(x - a.x, z - a.z), dd = hypot(R.x - a.x, R.z - a.z)
         if (e < .75 || (dd < u.size.hl + .7 && o.t > 5) || (o.t > 9 && this.hidden(a.x, a.z, false))) { this.board(o); return } if ((dd > 60 && o.t > 4) || (o.jams > 5 && o.t > 9)) { o.u = null; o.role = L > 1 ? 'seek' : 'leave'; o.hunt = 0; return } // round the car, not through it
         const rx = (a.x - R.x) * c - (a.z - R.z) * s, rz = (a.x - R.x) * s + (a.z - R.z) * c; if (u.car && rx * l < 0 && abs(rz) < u.size.hl + .3) { const q = (rz > 0 ? 1 : -1) * (u.size.hl + .7); this.walk(o, R.x + c * clamp(rx, -1.2, 1.2) + s * q, R.z - s * clamp(rx, -1.2, 1.2) + c * q, L > 1 ? 4.6 : 1.8, dt) } else this.travel(o, x, z, L > 1 ? 4.8 : 1.8, dt); return }
-      case 'leave': { if (L > 1 && o.sees && d < 40 && o.wind > 8) { o.role = 'chase'; o.t = 0; return } o.hid += dt; if (o.hid > .5) { o.hid = 0; if ((d > 28 && this.hidden(a.x, a.z, false)) || d > 240) { this.drop(o); return } if (!o.hunt || o.jams > 3 || hypot(o.gx - a.x, o.gz - a.z) < 2.5) { const S = this.streets, w = o.hunt ? a.p.heading : atan2(a.x - P.x, a.z - P.z), any = (q: Turn[]) => (q.length ? r.pick(q) : null); o.hunt = 1; o.jams = 0; if (S.locate(a.x, a.z, false, w, L0, 60)) { if (S.onward(L0, 22, false, any) > 6 && S.locate(a.x, a.z, false, w + PI, L0, 60)) S.onward(L0, 22, false, any); S.at(L0, S0); o.gx = S0.x + cos(S0.a) * 2; o.gz = S0.z - sin(S0.a) * 2 } } } o.wind = min(30, o.wind + dt * .6); this.travel(o, o.gx, o.gz, 1.5, dt) }
+      case 'leave': { if (L > 1 && o.sees && d < 40 && o.wind > 8) { o.role = 'chase'; o.t = 0; o.home = false; return } if (o.home) { if (hypot(o.gx - a.x, o.gz - a.z) < .6 || o.jams > 6) this.drop(o); else this.walk(o, o.gx, o.gz, 1.35, dt); return } o.hid += dt; if (o.hid > .5) { o.hid = 0; if ((d > 28 && this.hidden(a.x, a.z, false)) || d > 240) { this.drop(o); return } if (!o.hunt || o.jams > 3 || hypot(o.gx - a.x, o.gz - a.z) < 2.5) { const S = this.streets, w = o.hunt ? a.p.heading : atan2(a.x - P.x, a.z - P.z), any = (q: Turn[]) => (q.length ? r.pick(q) : null); o.hunt = 1; o.jams = 0; if (S.locate(a.x, a.z, false, w, L0, 60)) { if (S.onward(L0, 22, false, any) > 6 && S.locate(a.x, a.z, false, w + PI, L0, 60)) S.onward(L0, 22, false, any); S.at(L0, S0); o.gx = S0.x + cos(S0.a) * 2; o.gz = S0.z - sin(S0.a) * 2 } } } o.wind = min(30, o.wind + dt * .6); this.travel(o, o.gx, o.gz, 1.5, dt) }
     }
   }
   private chase(o: Officer, d: number, dt: number) {
@@ -530,8 +555,9 @@ export class Police {
     const a = o.a, p = a.p, P = this.P; let dx = tx - a.x, dz = tz - a.z; const L = hypot(dx, dz) || 1; dx /= L; dz /= L; for (const q of this.officers) { if (q === o) continue; const ex = a.x - q.a.x, ez = a.z - q.a.z, e = ex * ex + ez * ez; if (e < 1 && e > 1e-5) { const s = Math.sqrt(e), k = ((1 - s) * 1.3) / s; dx += ex * k; dz += ez * k } }
     let w = atan2(dx, dz); if (o.sideT > 0) { o.sideT -= dt; w += o.side * 1.25 } a.v = toward(a.v, want, dt * (want > a.v ? 4.4 : 8)); const e = wrap(w - p.heading); if (!back) { p.lookYaw = null; const k = lerp(8, 5, clamp(a.v / 6)) * dt; p.heading += clamp(e, -k, k) } const v = a.v * (back ? 1 : clamp(cos(e) + .15, .12, 1)), h = back ? w : p.heading; Q.x = a.x + sin(h) * v * dt; Q.z = a.z + cos(h) * v * dt
     // round vehicles, ours and the player's
-    for (const u of this.units) if (u.out && abs(u.ride.x - Q.x) < 3 && abs(u.ride.z - Q.z) < 3) for (const c of u.lumps) push(c.x, c.z, c.r + .2); const gx = Q.x - P.x, gz = Q.z - P.z, g = hypot(gx, gz), R = P.ride?.car ? 1.3 : this.held ? .5 : .6; if (g < R && g > .01) { Q.x = P.x + (gx / g) * R; Q.z = P.z + (gz / g) * R } this.place.collide(Q, .27); a.x = Q.x; a.z = Q.z
-    if (this.t - o.pt > .55) { const got = hypot(a.x - o.px, a.z - o.pz), T = this.t - o.pt; if (T < 1.2 && want > 1 && got < want * T * .22 && L > 1) { o.side = -o.side; o.sideT = .45 + this.rng.next() * .5; o.jams++ } else if (got > want * T * .6) o.jams = max(0, o.jams - .5); o.px = a.x; o.pz = a.z; o.pt = this.t }
+    for (const u of this.units) if (u.out && abs(u.ride.x - Q.x) < 3 && abs(u.ride.z - Q.z) < 3) for (const c of u.lumps) push(c.x, c.z, c.r + .2); const gx = Q.x - P.x, gz = Q.z - P.z, g = hypot(gx, gz), R = P.ride?.car ? 1.3 : this.held ? .5 : o.role === 'beat' ? 1.15 : .6; if (g < R && g > .01) { Q.x = P.x + (gx / g) * R; Q.z = P.z + (gz / g) * R }
+    const bx = Q.x, bz = Q.z; if (o.shut < 8 && this.rides.block(Q, .27) && want < 2) { if ((o.shut += dt) >= 8) o.shut = 12; if (o.sideT <= 0) o.side = wrap(atan2(dx, dz) - atan2(bx - Q.x, bz - Q.z)) < 0 ? -1 : 1; o.sideT = max(o.sideT, .4) } else o.shut = max(0, o.shut - dt) /* parked in the way: along it to the nearer end, then on. No way round at all: they squeeze through */; this.place.collide(Q, .27); a.x = Q.x; a.z = Q.z
+    if (this.t - o.pt > .55) { const got = hypot(a.x - o.px, a.z - o.pz), T = this.t - o.pt; if (T < 1.2 && want > 1 && got < want * T * .22 && L > 1) { if (!o.shut || o.jams > 2) o.side = -o.side; o.sideT = .45 + this.rng.next() * .5; o.jams++ } else if (got > want * T * .6) o.jams = max(0, o.jams - .5); o.px = a.x; o.pz = a.z; o.pt = this.t }
   }
 
   /* ================= caught ================= */

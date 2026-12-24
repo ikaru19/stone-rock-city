@@ -7,6 +7,7 @@ import { Person } from '../people'
 import { Batch, Frame, Rng, box, clamp, smooth, v3 } from '../util'
 import { WEAPONS, lying, weaponIcon } from './weapons'
 import { GUN } from './pistol'
+import { POP } from './petasan'
 
 /* ------------------------------------------------------------------ *
  *  PICKUPS: small things lying about. Every one of them carries a pin *
@@ -18,7 +19,7 @@ import { GUN } from './pistol'
  * ------------------------------------------------------------------ */
 export type Arm = Exclude<WeaponId, 'fists'>
 export type What = 'uang' | 'nasi' | 'apel' | 'peluru' | Arm
-/** A place in town where something turns up. n: rupiah, rounds, or wear in percent. days: game days until there is a new one. */
+/** A place in town where something turns up. n: rupiah, rounds, firecrackers, or wear in percent. days: game days until there is a new one. */
 export type Spawn = { id: string; what: What; x: number; z: number; n: number; days: number }
 type Thing = { what: What; n: number; wear: number; x: number; y: number; z: number; a: number; /** seconds it stays, for things somebody dropped */ left: number; spot: Spawn | null; /** it belongs to the fight, we only draw it */ src: Loose | null; g: THREE.Group | null; pin: THREE.Sprite | null; body: THREE.Object3D | null; grow: number; /** still has to be put where it belongs */ air: boolean }
 
@@ -36,6 +37,8 @@ export const TOWN: readonly Spawn[] = [
   at('nasi-rs', 'nasi', -230, 84, 1, 1), at('nasi-melati', 'nasi', -110, 66, 1, 1), at('nasi-kartini', 'nasi', -160, 9.5, 1, 1), at('nasi-kenanga', 'nasi', 116, 96, 1, 1), at('nasi-pos', 'nasi', 99, -62, 1, 1), at('apel-kaki', 'apel', -74, 158, 1, 1), at('apel-tengah', 'apel', -1, 224, 1, 1), at('apel-atas', 'apel', 12, 290, 1, 1), at('apel-puncak', 'apel', -26, 396, 1, 1),
   // tools and household things, each where it is used
   at('sapu-melati', 'broom', -104, 92, 10, 2), at('sandal-kenanga', 'sandal', 112, 40, 20, 1), at('helm-munif', 'helmet', -50, 34.5, 15, 2), at('kunci-bengkel', 'wrench', 24, 123.4, 10, 3), at('pipa-bengkel', 'pipe', -126, 132, 25, 3), at('balok-proyek', 'beam', 142, 131, 10, 2), at('tongkat-sudiro', 'bat', -60.1, -150, 20, 3), at('golok-kebun', 'golok', -56, 200, 15, 4), at('pisau-kuliner', 'knife', 66, 46, 20, 3),
+  // left over from somebody's party
+  at('petasan-melati', 'petasan', -118, 76, 3, 2), at('petasan-kenanga', 'petasan', 120, 84, 5, 3), at('petasan-loket', 'petasan', -30, 60, 2, 2),
   // rare, off the beaten track, and gone for a long time
   at('peluru-mawar', 'peluru', -112, -122, 4, 4), at('peluru-utara', 'peluru', -223, -196, 5, 4), at('peluru-kebun', 'peluru', -80, 338, 6, 5), at('pistol-puncak', 'pistol', -34, 403, 5, 12),
 ]
@@ -110,11 +113,11 @@ export class Pickups {
   /** One spot per frame: has its time come, and is nobody looking? */
   private grow(P: XZ) {
     const S = this.spots; if (!S.length) return; const s = S[(this.turn = (this.turn + 1) % S.length)], due = this.state.d.taken[s.id]; if (due !== undefined && this.state.hours < due) return; for (const t of this.things) if (t.spot === s) return; if (this.t > 1.5 && Math.hypot(s.x - P.x, s.z - P.z) < FIND.hide) return
-    if (due !== undefined) delete this.state.d.taken[s.id]; const arm = s.what in WEAPONS; this.things.push({ what: s.what, n: s.n, wear: arm && s.what !== 'pistol' ? s.n / 100 : 0, x: s.x, y: NaN, z: s.z, a: this.rng.range(0, 6.28), left: 0, spot: s, src: null, g: null, pin: null, body: null, grow: 0, air: false })
+    if (due !== undefined) delete this.state.d.taken[s.id]; const arm = s.what in WEAPONS; this.things.push({ what: s.what, n: s.n, wear: arm && s.what !== 'pistol' && s.what !== 'petasan' ? s.n / 100 : 0, x: s.x, y: NaN, z: s.z, a: this.rng.range(0, 6.28), left: 0, spot: s, src: null, g: null, pin: null, body: null, grow: 0, air: false })
   }
   /** What fell in a fight. Weapons stay with the fight, where others may grab them too; money becomes ours. */
   private follow() {
-    const L = this.loose, T = this.things; for (let i = L.length - 1; i >= 0; i--) { const l = L[i]; if (l.id === 'fists') continue; if (l.id === 'money') { if (!l.fly) { L.splice(i, 1); this.drop('uang', l.x, l.z, l.n) } continue } let has = false; for (const t of T) if (t.src === l) { has = true; break } if (!has) T.push({ what: l.id, n: l.n, wear: l.wear, x: l.x, y: l.y, z: l.z, a: l.a, left: 0, spot: null, src: l, g: null, pin: null, body: null, grow: 0, air: false }) }
+    const L = this.loose, T = this.things; for (let i = L.length - 1; i >= 0; i--) { const l = L[i]; if (l.id === 'fists') continue; if (l.id === 'money') { if (!l.fly) { L.splice(i, 1); this.drop('uang', l.x, l.z, l.n) } continue } if (l.id === 'petasan') { L.splice(i, 1); this.drop('petasan', l.x, l.z, l.n || 1); continue } let has = false; for (const t of T) if (t.src === l) { has = true; break } if (!has) T.push({ what: l.id, n: l.n, wear: l.wear, x: l.x, y: l.y, z: l.z, a: l.a, left: 0, spot: null, src: l, g: null, pin: null, body: null, grow: 0, air: false }) }
     for (let i = T.length - 1; i >= 0; i--) { const t = T[i], l = t.src; if (!l) continue; if (!L.includes(l)) { this.remove(i); continue } if (l.x !== t.x || l.z !== t.z) { t.x = l.x; t.z = l.z; t.air = true } }
   }
   private show(t: Thing) {
@@ -126,7 +129,7 @@ export class Pickups {
   /* ---------------- taking ---------------- */
   private get hungry() { const d = this.state.d; return d.energy < 90 || d.health < 95 }
   /** A second one is only worth the trouble when it is in better shape. */
-  private wants(t: Thing) { const s = this.state, id = t.what as Arm; return !s.owns(id) || (id === 'pistol' ? s.d.rounds.spare < GUN.pocket : t.wear < s.wearOf(id) - .05) }
+  private wants(t: Thing) { const s = this.state, id = t.what as Arm; return !s.owns(id) || (id === 'pistol' ? s.d.rounds.spare < GUN.pocket : id === 'petasan' ? s.d.petasan < POP.most : t.wear < s.wearOf(id) - .05) }
   private words(t: Thing) { if (!(t.what in WEAPONS)) return `makan ${MEAL[t.what]!.toLowerCase()} di sini`; const id = t.what as Arm, out = this.state.crowd(id), n = WEAPONS[id].name; return out ? `ambil ${n}, taruh ${WEAPONS[out].name}` : `ambil ${n}` }
   private note(text: string) { this.bus.emit({ t: 'note', text }) }
   /** Walked over it. False when it stays where it is. */
@@ -137,7 +140,7 @@ export class Pickups {
   private gone(t: Thing) { const s = this.state; s.d.stats.found++; if (t.spot) s.d.taken[t.spot.id] = s.hours + t.spot.days * 24 * this.rng.range(.8, 1.3); if (t.src) { const i = this.loose.indexOf(t.src); if (i >= 0) this.loose.splice(i, 1) } }
   /** The key was pressed. True when there was something to take: then the key means nothing else. */
   press(): boolean {
-    const t = this.close, s = this.state; if (!t || s.out || !this.things.includes(t)) return false; if (!(t.what in WEAPONS)) s.eat(MEAL[t.what]!); else { const id = t.what as Arm, left = s.give(id, t.wear, t.n); if (left) this.drop(left.id as Arm, t.x, t.z, 1, left.wear); this.note(id === 'pistol' ? `${WEAPONS[id].name}. Isinya ${t.n}. Jangan dipamerkan.` : `${WEAPONS[id].name}${t.wear > .5 ? ', sudah tidak baru' : ''}.`) }
+    const t = this.close, s = this.state; if (!t || s.out || !this.things.includes(t)) return false; if (!(t.what in WEAPONS)) s.eat(MEAL[t.what]!); else { const id = t.what as Arm, left = s.give(id, t.wear, t.n); if (left) this.drop(left.id as Arm, t.x, t.z, 1, left.wear); this.note(id === 'pistol' ? `${WEAPONS[id].name}. Isinya ${t.n}. Jangan dipamerkan.` : id === 'petasan' ? `Petasan, ${t.n} biji. Yang kaget nanti bukan kamu saja.` : `${WEAPONS[id].name}${t.wear > .5 ? ', sudah tidak baru' : ''}.`) }
     this.gone(t); this.remove(this.things.indexOf(t)); return true
   }
 }

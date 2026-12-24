@@ -10,7 +10,7 @@ import { Batch, Rng, V3, clamp, lerp, v3 } from '../util'
  *  to the tip (thumb side), +z is where the knuckles, a cutting edge  *
  *  or a barrel point, x is the thickness.                             *
  * ------------------------------------------------------------------ */
-export type WeaponId = 'fists' | 'knife' | 'golok' | 'bat' | 'beam' | 'pipe' | 'wrench' | 'broom' | 'helmet' | 'sandal' | 'pistol'
+export type WeaponId = 'fists' | 'knife' | 'golok' | 'bat' | 'beam' | 'pipe' | 'wrench' | 'broom' | 'helmet' | 'sandal' | 'pistol' | 'petasan'
 export type Weapon = {
   id: WeaponId; name: string; kind: 'fists' | 'melee' | 'pistol'
   /** two = both hands on it when fighting */ two: boolean
@@ -34,6 +34,7 @@ export const WEAPONS: Record<WeaponId, Weapon> = {
   helmet: W('helmet', 'Helm', { reach: .34, below: .02, heft: .46, tilt: 0, thick: .006, curl: 128, stow: 'hand' }),
   sandal: W('sandal', 'Sandal jepit', { reach: .2, below: .06, heft: 0, tilt: .1, thick: .009, curl: 112 }),
   pistol: W('pistol', 'Pistol', { kind: 'pistol', reach: .13, below: .07, heft: .14, tilt: 0, thick: .015, curl: 100 }),
+  petasan: W('petasan', 'Petasan', { reach: .14, below: .015, tilt: .3, thick: .012, curl: 116 }),
 }
 export const WEAPON_IDS = Object.keys(WEAPONS) as WeaponId[]
 
@@ -174,16 +175,25 @@ const MAKE: Record<Exclude<WeaponId, 'fists'>, Build> = {
   pistol: s => {
     const f = new THREE.Shape(); f.moveTo(-.035, -.068); f.lineTo(-.018, .03); f.lineTo(-.034, .045); f.lineTo(-.034, .053); f.lineTo(.108, .053); f.lineTo(.108, .036); f.lineTo(.066, .033); f.lineTo(.066, .008); f.quadraticCurveTo(.05, -.004, .033, .004); f.lineTo(.026, .004); f.lineTo(.012, -.07); f.quadraticCurveTo(-.012, -.078, -.035, -.068); const g = new THREE.Path(); g.moveTo(.03, .029); g.lineTo(.0305, .012); g.quadraticCurveTo(.045, .004, .058, .012); g.lineTo(.058, .029); g.closePath(); f.holes.push(g); s.plate(f, .0125, T.Paint, t => (t < .5 ? '#3f4a45' : '#4c5851'), .002)
     const w = new THREE.Shape(); w.moveTo(-.027, -.056); w.lineTo(-.012, .024); w.lineTo(.017, .024); w.lineTo(.006, -.058); w.closePath(); s.plate(w, .0162, T.Wood, '#8f5a30', .002); s.box(0, .017, .043, .006, .02, .005, T.Steel, '#a7b0b0', new THREE.Matrix4().makeRotationX(0)) },
+  // a red paper roll with twisted ends and our own label: a cream band with a wide-eyed face, brand Cap Kaget. 'flat' is the bundle of five the stall sells
+  petasan: (s, v) => {
+    const one = (x: number, y: number, z: number, k: number) => {
+      const R = k % 2 ? '#c8322a' : '#d13d2f', r = .0135; s.bar([[y - .052, .004, .004, x, z], [y - .045, .0075, .0075, x, z], [y - .04, r, r, x, z], [y + .058, r, r, x, z], [y + .064, .0075, .0075, x, z], [y + .071, .0045, .0045, x, z]], 8, T.Paint, t => (t < .1 || t > .9 ? '#a8231e' : R))
+      s.bar([[y - .012, r + .0007, r + .0007, x, z], [y + .034, r + .0007, r + .0007, x, z]], 8, T.Plain, '#f6ecd0', { open: true }); for (const h of [-.014, .034]) s.bar([[y + h, r + .001, r + .001, x, z], [y + h + .0035, r + .001, r + .001, x, z]], 8, T.Plain, '#e3b53c', { open: true })
+      for (const e of [-1, 1]) for (const f of [-1, 1]) { s.box(x + e * .0045, y + .016, z + f * (r + .0004), .0048, .0085, .0014, T.Plain, '#2a2320'); } for (const f of [-1, 1]) s.box(x, y + .0005, z + f * (r + .0004), .005, .007, .0014, T.Plain, '#c8322a')
+      const w = k * 1.3; s.bar([[y + .068, .0016, .0016, x, z], [y + .082, .0015, .0015, x + .002 * Math.cos(w), z + .003], [y + .096, .0014, .0014, x + .008 * Math.cos(w), z + .008 * Math.sin(w)], [y + .106, .001, .001, x + .014 * Math.cos(w), z + .013 * Math.sin(w)]], 4, T.Tape, t => (t > .85 ? '#4a4038' : '#d9cfa8')) }
+    if (v !== 'flat') { one(0, .04, 0, 0); return } // held low down, so it looks out of the fist
+    ;[[-.0275, 0], [0, 0], [.0275, 0], [-.0137, .0236], [.0137, .0236]].forEach(([z, x], i) => one(x, (i % 2) * .004, z, i)); for (const y of [-.03, .046]) s.bar([[y, .0275, .0425, .0118, 0], [y + .005, .0275, .0425, .0118, 0]], 8, T.Rough, '#8d6a3c', { open: true }) },
 }
 /** The part of the pistol that jumps back with each shot. */
 const slide: Build = s => { const f = new THREE.Shape(); f.moveTo(-.038, .053); f.lineTo(-.04, .079); f.lineTo(-.026, .089); f.lineTo(-.006, .083); f.lineTo(.094, .081); f.quadraticCurveTo(.113, .078, .112, .06); f.lineTo(.11, .053); f.closePath(); s.plate(f, .0135, T.Steel, t => (t > .7 ? '#5d6970' : '#4a555c'), .003); for (let i = 0; i < 4; i++) s.box(0, .067, -.03 + i * .0065, .029, .02, .0026, T.Steel, '#39434a'); s.bar([[.108, .0072, .0072], [.1175, .0066, .0066]], 7, T.Steel, '#22282c', { bend: p => p.set(p.x, .066 + p.z, p.y) }); s.box(0, .084, .1, .004, .007, .007, T.Plain, '#e8c25a') }
 
 const GEO = new Map<string, THREE.BufferGeometry>()
-const geometry = (id: WeaponId | 'slide', v: Variant = '') => { const k = `${id}|${v}`; let g = GEO.get(k); if (!g) { const s = new Shop(); if (id === 'slide') slide(s, ''); else if (id !== 'fists') MAKE[id](s, v); g = s.done(id === 'helmet' || id === 'slide' ? 0 : id === 'pistol' ? .08 : .24); GEO.set(k, g) } return g }
+const geometry = (id: WeaponId | 'slide', v: Variant = '') => { const k = `${id}|${v}`; let g = GEO.get(k); if (!g) { const s = new Shop(); if (id === 'slide') slide(s, ''); else if (id !== 'fists') MAKE[id](s, v); g = s.done(id === 'helmet' || id === 'slide' ? 0 : id === 'pistol' || id === 'petasan' ? .08 : .24); GEO.set(k, g) } return g }
 /** A mesh of one weapon in model space (see the top of this file). Geometry and material are shared, so throw the mesh away freely. */
 export function weaponMesh(id: Exclude<WeaponId, 'fists'>, v: Variant = '') { const m = new THREE.Mesh(geometry(id, v), weaponMaterial()); m.castShadow = m.receiveShadow = true; m.name = id; if (id === 'pistol') { const s = new THREE.Mesh(geometry('slide'), weaponMaterial()); s.castShadow = true; s.name = 'slide'; m.add(s) } return m }
 /** Build everything during loading, so the first fight does not hitch. */
-export function warmWeapons() { for (const id of WEAPON_IDS) if (id !== 'fists') geometry(id); geometry('slide'); geometry('helmet', 'flat'); for (const id of ['beam', 'broom'] as const) { geometry(id, 'broken'); geometry(id, 'piece') } for (const id of ['knife', 'golok'] as const) { geometry(id, 'sheath'); geometry(id, 'sheathed') } return weaponMaterial() }
+export function warmWeapons() { for (const id of WEAPON_IDS) if (id !== 'fists') geometry(id); geometry('slide'); geometry('helmet', 'flat'); geometry('petasan', 'flat'); for (const id of ['beam', 'broom'] as const) { geometry(id, 'broken'); geometry(id, 'piece') } for (const id of ['knife', 'golok'] as const) { geometry(id, 'sheath'); geometry(id, 'sheathed') } return weaponMaterial() }
 
 /* ------------------------------------------------------------------ *
  *  4. BODIES: how wide and deep somebody is, measured from the skin   *
@@ -256,6 +266,7 @@ const REST: Partial<Record<WeaponId, Rest>> = {
   wrench: { bone: 0, side: -1.02, y: .98, back: .25, tip: [0, .98, -.18], edge: [0, .18, .98], slip: 0 },
   sandal: { bone: 0, side: .1, y: 1.02, back: 1, tip: [.12, .99, 0], edge: [-.99, .12, 0], slip: .03 },
   pistol: { bone: 0, side: .02, y: .975, back: -1, /** barrel down in the waistband, only the grip looks out */ tip: [.8, -.55, .1], edge: [-.52, -.8, -.33], slip: 0 },
+  petasan: { bone: 0, side: .62, y: .985, back: 1, tip: [-.1, .99, 0], edge: [.99, .1, 0], v: 'flat', slip: -.01 },
 }
 /** Hangs the weapon on belt or back. Returns the object to remove later, or null when it stays in the hand. */
 export function stowed(p: Person, id: WeaponId): THREE.Object3D | null {
@@ -277,7 +288,7 @@ function cord(g: Girth) {
 
 /** The weapon lying flat; the group's origin is on the ground under the middle, so place and turn it like anything else. */
 export function lying(id: Exclude<WeaponId, 'fists'>, v: Variant = ''): THREE.Group {
-  const g = new THREE.Group(), m = weaponMesh(id, id === 'helmet' ? 'flat' : v); if (id === 'helmet') m.rotation.set(Math.PI + .16, .4, .1); else m.rotation.set(0, 0, Math.PI / 2 + (id === 'bat' ? .012 : 0)); m.updateMatrix(); const b = m.geometry.boundingBox!.clone().applyMatrix4(m.matrix); m.position.set(-(b.min.x + b.max.x) / 2, -b.min.y + .001, -(b.min.z + b.max.z) / 2); g.add(m); return g
+  const g = new THREE.Group(), m = weaponMesh(id, id === 'helmet' || id === 'petasan' ? 'flat' : v); if (id === 'helmet') m.rotation.set(Math.PI + .16, .4, .1); else m.rotation.set(0, 0, Math.PI / 2 + (id === 'bat' ? .012 : 0)); m.updateMatrix(); const b = m.geometry.boundingBox!.clone().applyMatrix4(m.matrix); m.position.set(-(b.min.x + b.max.x) / 2, -b.min.y + .001, -(b.min.z + b.max.z) / 2); g.add(m); return g
 }
 
 /* ------------------------------------------------------------------ *
@@ -299,6 +310,7 @@ const ICON: Record<WeaponId, [string, Draw]> = {
   helmet: ['#c98a1e', (c, k) => { fill(c, 'M-5.3 1.6Q-5.6-4.4 .2-4.5Q5.4-4.4 5.5.2L5.4 1L2.1 1.1Q1.6 3.4-.6 3.5H-4.3Q-5.2 3.2-5.3 1.6z', CREAM); fill(c, 'M.9-1.9L5.7-1.7Q6.3-.4 5.7.9L1.3.8Q.6-.6.9-1.9z', k); c.strokeStyle = CREAM; c.lineWidth = .8; c.stroke(new Path2D('M-3 3.4Q-2 5.8.4 5.3Q1.5 4.8 1.2 3.2')) }],
   sandal: ['#2c6fb0', along((c, k) => { fill(c, 'M-5.9 0Q-5.9-1.9-4-1.9Q-1.6-1.4.8-2Q4.6-3 6 -.9Q6.7.5 5.4 1.8Q3.6 2.9.6 2.2Q-1.8 1.5-4 1.9Q-5.9 1.9-5.9 0z', CREAM); c.strokeStyle = k; c.lineWidth = .95; c.lineCap = 'round'; c.stroke(new Path2D('M4 0Q1.6-.3-.9-1.5M4 0Q1.6.4-.9 1.6')); c.fillStyle = k; c.beginPath(); c.arc(4.1, 0, .75, 0, 7); c.fill() }, -Math.PI / 3)],
   pistol: ['#1d3a33', (c, k) => { fill(c, 'M-5.2-3.5l1.5-.7L5.7-3.6V-.6L1.8-.4Q1.8 1.5-.4 1.4L-.9 1.3-.2 4.7H-3.5L-4.3-.3-5.3-1.2z', CREAM); fill(c, 'M-.9-.2H.9Q.9.7-.3.7H-1.1z', k); c.strokeStyle = k; c.lineWidth = .5; c.stroke(new Path2D('M-4.8-1.4H5.7M-3.9-3.2v1M-3-3.3v1')) }],
+  petasan: ['#d13d2f', along((c, k) => { fill(c, 'M-6-1.1L-5-.9V-2H2.6V-.9L3.6-1.1V1.1L2.6.9V2H-5V.9L-6 1.1z', CREAM); c.fillStyle = k; c.fillRect(-3.4, -2, .8, 4); c.fillRect(.6, -2, .8, 4); c.strokeStyle = '#ffd98a'; c.lineWidth = .7; c.stroke(new Path2D('M3.6 0Q4.8-.9 5.3.4')); c.lineWidth = .6; c.stroke(new Path2D('M5.6 1.2L5.8 2.6M6.4.6L7.6.9M6.3-.3L7.3-1.1')) })],
 }
 /** Icon for the weapon display. `off` = greyed out, for something broken or empty. */
 export function weaponIcon(id: WeaponId, px = 64, off = false): HTMLCanvasElement {

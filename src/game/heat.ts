@@ -56,7 +56,7 @@ export const LINES = {
   cling: ['Eh, eh, eh! Belanjaanku masih di situ!', 'Sik! Sik! Tasku!'],
   fight: ['Enak ae! Turun!', 'Beli sendiri, Mas! Beli!'],
   know: ['Lho, iki wonge sing wingi!', 'Mukamu masih ada di HP-ku, Mas.', 'Sampeyan yang bawa kendaraanku, kan?'],
-  hit: ['Aduh! Ini gang, Mas, bukan sirkuit.', 'Lihat jalan, Mas, jangan lihat bianglala.'],
+  hit: ['Aduh! Ini gang, Mas, bukan sirkuit.', 'Lihat jalan, Mas, jangan lihat bianglala.'], /* by a fist or a firecracker, not by wheels */ blow: ['Aduh! Salahku opo, Mas?', 'Heh! Sakit, Mas!', 'Lho, lho! Kenal aja nggak!'],
 }
 type Say = keyof typeof LINES
 /** The same words when it was a car. */
@@ -121,10 +121,10 @@ export class Heat {
   /* ================= what happened ================= */
   private on(e: Event) {
     if (e.t === 'sale' && e.player) this.ate = this.t; if (e.t !== 'crime') return
-    const ride = e.ride ?? null; if (!this.level && this.t - this.last > 40) this.crimes = this.hits = 0; this.last = this.t; if (e.what === 'hit') { this.hits++; if (this.act) { if (e.victim && this.P) this.bumped(e.victim); return } } else { if (!ride || ride !== this.loot) this.crimes++; if (ride) { this.loot = ride; this.lootT = this.t } }
+    const ride = e.ride ?? null; if (!this.level && this.t - this.last > 40) this.crimes = this.hits = 0; this.last = this.t; if (e.what === 'hit') { this.hits++; if (this.act) { if (e.victim && this.P) this.bumped(e.victim, !!ride); return } } else { if (!ride || ride !== this.loot) this.crimes++; if (ride) { this.loot = ride; this.lootT = this.t } }
     if (!this.act || this.act.what !== 'carjack' || e.what === 'carjack') this.act = { what: e.what, ride, x: e.x, z: e.z, from: this.t, live: false }
     this.scanT = 0; if (e.what === 'alarm') { this.loud = this.t + 9; if (!ride || !this.asked.has(ride.id)) { if (ride) this.asked.add(ride.id); if (this.rng.chance(.8)) this.due = { t: this.t + this.rng.range(2.5, 6), ride, x: e.x, z: e.z } } }
-    if (e.victim && e.what === 'carjack') this.victims.push({ a: e.victim, ride, until: this.t + 5 }); else if (e.victim && this.P) this.bumped(e.victim)
+    if (e.victim && e.what === 'carjack') this.victims.push({ a: e.victim, ride, until: this.t + 5 }); else if (e.victim && this.P) this.bumped(e.victim, !!ride)
   }
   /** Still at it? The act lasts as long as you stand at a vehicle that is not yours, whether the theft reports once or often. */
   private busy() {
@@ -198,9 +198,9 @@ export class Heat {
   private take(m: Mind) { if (m.own) return true; if (m.a.p.sit) return false; m.own = this.people.take(m.a, 'heat'); if (m.own) { m.hx = m.a.x; m.hz = m.a.z; m.ha = m.a.p.heading; m.n = 0 } return m.own }
   private to(m: Mind, role: Role, len = 99) { if (role === 'chase') m.t0 = this.t; m.role = role; m.t = 0; m.len = len; m.pose = '' }
   /** Something is off: stop and stare. */
-  private notice(m: Mind, how: Say = 'ask') { this.take(m); this.to(m, 'look', how === 'alarm' ? 3.5 : 6); this.raise(1); m.gx = this.P.x; m.gz = this.P.z; if (how === 'alarm') { if (this.rng.chance(.3)) this.say(m, 'alarm') } else if (this.act?.what === 'hit') this.say(m, 'hit') }
+  private notice(m: Mind, how: Say = 'ask') { this.take(m); this.to(m, 'look', how === 'alarm' ? 3.5 : 6); this.raise(1); m.gx = this.P.x; m.gz = this.P.z; if (how === 'alarm') { if (this.rng.chance(.3)) this.say(m, 'alarm') } else if (this.act?.what === 'hit' && this.act.ride /* a line about driving, not for fists or firecrackers */) this.say(m, 'hit') }
   /** Somebody you ran into has an opinion about it. */
-  private bumped(a: Actor) { const m = this.know(a); if (m.sure || m.role !== 'idle') return; this.take(m); this.to(m, 'look', 3.5); this.raise(1); this.say(m, 'hit', true) }
+  private bumped(a: Actor, wheels: boolean) { const m = this.know(a); if (m.sure || m.role !== 'idle') return; this.take(m); this.to(m, 'look', 3.5); this.raise(1); this.say(m, wheels ? 'hit' : 'blow', true) }
   /** Now they know. `from`: somebody they heard it from. */
   private tell(m: Mind, from: Mind | null) { if (m.sure) return; m.sure = true; m.gen = from ? from.gen + 1 : 0; this.take(m); const d = from ? hypot(from.a.x - m.a.x, from.a.z - m.a.z) : 0; if (from) { m.gx = from.a.x; m.gz = from.a.z; m.crumb = this.nearest(m) } else this.spotted(); this.to(m, 'wait', this.rng.range(.45, 1.15) + d * .05) }
   private nearest(m: Mind) { const C = this.crumbs; let b = this.cn, e = 1e9; for (let i = max(0, this.cn - CRUMBS + 4); i < this.cn; i++) { const k = (i % CRUMBS) * 2, d = hypot(C[k] - m.a.x, C[k + 1] - m.a.z) - (this.cn - i < 6 ? 2 : 0); if (d < e) { e = d; b = i } } return b }

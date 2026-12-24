@@ -2,6 +2,7 @@ import * as THREE from 'three'
 import type { Look, Person } from '../people'
 import type { Actor, Bus, Now, People, Place, Ride, XZ } from './types'
 import { Rng, clamp, lerp } from '../util'
+import { FEEL, kindOf, swayOf, type Kind } from './blows'
 
 /* ------------------------------------------------------------------ *
  *  COMBAT: a scuffle in an alley. Heavy, clumsy and over quickly.     *
@@ -14,10 +15,10 @@ import { Rng, clamp, lerp } from '../util'
 
 /** Movements drawn by fightposes.ts. '' is plain standing and walking. */
 export type Move = '' | 'guard' | 'jab' | 'cross' | 'hook' | 'heavy' | 'kick' | 'swingR' | 'swingL' | 'overhead' | 'stab' | 'slap' | 'throw' | 'block' | 'dodgeL' | 'dodgeR' | 'hitFront' | 'hitBack' | 'hitSide' | 'stagger' | 'fallBack' | 'fallFront' | 'lie' | 'getUp' | 'standUp' | 'giveUp' | 'crawl' | 'pickUp' | 'draw' | 'holster' | 'aim' | 'fire' | 'reload' | 'aimWalk'
-export type WeaponId = 'fists' | 'knife' | 'golok' | 'bat' | 'beam' | 'pipe' | 'wrench' | 'broom' | 'helmet' | 'sandal' | 'pistol'
+export type WeaponId = 'fists' | 'knife' | 'golok' | 'bat' | 'beam' | 'pipe' | 'wrench' | 'broom' | 'helmet' | 'sandal' | 'pistol' | 'petasan'
 export type Trouble = 'brawl' | 'armed' | 'shot' | 'down'
 /** Sound events, k = 0..1 how hard. */
-export type Noise = 'swish' | 'punch' | 'slap' | 'thump' | 'clang' | 'crack' | 'snap' | 'block' | 'fall' | 'draw' | 'pick' | 'shot' | 'empty' | 'reload' | 'shell' | 'chip'
+export type Noise = 'swish' | 'punch' | 'slap' | 'thump' | 'clang' | 'crack' | 'snap' | 'block' | 'fall' | 'draw' | 'pick' | 'shot' | 'empty' | 'reload' | 'shell' | 'chip' | 'tin'
 /** Distance along a ray to the first solid thing, or `max`. Space.ray from player.ts fits as it is. */
 export type Ray = (o: THREE.Vector3, d: THREE.Vector3, max: number) => number
 
@@ -43,15 +44,16 @@ export const ARSENAL: Record<WeaponId, Weapon> = {
   helmet: w('Helm', 1.15, 1.6, [.43, .43, .52], [.36, .56, .64], [.22, .55, .13], .16, .02, 1, true, ['swingR', 'swingL', 'overhead'], 'overhead', 'thump'),
   sandal: w('Sandal jepit', .95, 1, [.38, .38, .38], [.22, .45, .45], [.035, .19, .06], 0, .05, 1, false, ['slap', 'slap', 'slap'], 'throw', 'slap', .2),
   pistol: w('Pistol', .9, .8, [.26], [.4, .57, .6], [.12, .3, .08], 1, 0, 1, false, ['cross'], 'heavy', 'punch'),
+  petasan: w('Petasan', .95, 1, [.38], [.22, .45, .45], [.035, .19, .06], 0, 0, 1, false, ['slap'], 'throw', 'slap'), // never struck with: game/petasan.ts throws it. Nobody is afraid of it in your hand
 }
 /** From how far each blow still touches the body in the drawn movement, middle to middle, measured on the bones with `__f.reachOf` in fight.html. The feet use the wind-up to get there. */
 const TOUCH: Record<WeaponId, Partial<Record<Move, number>>> = {
   fists: { jab: 1.15, cross: 1.15, hook: .88, heavy: 1.05, kick: 1.2 }, knife: { stab: 1.18, swingR: 1.12 }, golok: { swingR: 1.28, swingL: 1.05, overhead: 1.28 }, bat: { swingR: 1.38, swingL: 1.26, overhead: 1.36 }, beam: { swingR: 1.55, swingL: 1.38, overhead: 1.2 }, pipe: { swingR: 1.38, swingL: 1.2, overhead: 1.32 },
-  wrench: { swingR: 1.28, overhead: 1.28 }, broom: { swingR: 1.62, swingL: 1.55, stab: 1.48, overhead: 1.3 }, helmet: { swingR: 1.3, swingL: .92, overhead: 1.02 }, sandal: { slap: 1.15 }, pistol: { cross: 1.1, heavy: 1.05 },
+  wrench: { swingR: 1.28, overhead: 1.28 }, broom: { swingR: 1.62, swingL: 1.55, stab: 1.48, overhead: 1.3 }, helmet: { swingR: 1.3, swingL: .92, overhead: 1.02 }, sandal: { slap: 1.15 }, pistol: { cross: 1.1, heavy: 1.05 }, petasan: {},
 }
 /** The knobs. Times in seconds, distances in metres. */
 export const RULE = {
-  /** button held longer than this turns the blow into a heavy one */ hold: .2, /** a heavy blow can be kept back this long */ keep: .4, /** where the arm waits meanwhile, as a share of the wind-up; fightposes.ts has the arm all the way back there */ top: .62,
+  /** button held longer than this turns the blow into a heavy one */ hold: .19, /** a heavy blow can be kept back this long */ keep: .4, /** where the arm waits meanwhile, as a share of the wind-up; fightposes.ts has the arm all the way back there */ top: .62,
   /** body radius for reach, and how close two people may stand */ girth: .24, gap: .68, /** a blow still counts this far past TOUCH: the hand can make up that much */ slack: .15,
   /** most attackers of one person at a time, for small groups and from `many` people on */ turns: [1, 2], many: 5, pack: 5, /** most people we steer */ max: 72,
   /** what people notice */ gun: 24, see: 20, kids: 30, shot: 100, /** how far a brawl is heard */ loud: 16,
@@ -67,8 +69,11 @@ export type Help = {
   /** Places where nobody starts anything: houses of worship, the hospital. */ calm?(x: number, z: number): boolean
   /** Would `a` drop everything for `b`? Friends who step in, a child looking for its parent. */ friend?(a: Actor, b: Actor): boolean
   /** What this person has on them. undefined leaves it to chance. */ pocket?(a: Actor): WeaponId | null | undefined
-  /** Things worth hitting that are nobody: a training post, a padlock. Blows go to them when there is no person in front. */ posts?(x: number, z: number, r: number): readonly XZ[]
+  /** Things worth hitting that are nobody: a training post, a padlock. Blows go to them when there is no person in front. */ posts?(x: number, z: number, r: number, /** also what lies on the ground: asked last */ low?: boolean): readonly XZ[]
+  /** The spot on a vehicle this person would hit: at most `reach` metres away and `arc` radians to either side. */ part?(f: Fighter, reach: number, arc: number): Part | null
 }
+/** A place just under the sheet of a vehicle, `h` metres above the ground. */
+export type Part = XZ & { ride: Ride; h: number }
 /** What the player wants this frame. `struck`, `next`, `away`, `pick`, `reload`, `dodge` are true only in the frame of the key press. mx, mz: walking direction in the world, length 0 or 1. yaw: heading of the view. */
 export type FightInput = { strike: boolean; struck: boolean; guard: boolean; next: boolean; away: boolean; pick: boolean; reload: boolean; dodge: boolean; mx: number; mz: number; yaw: number }
 /** While `own` is true the fight moves the player: copy x, z and heading to the Player and do not run Player.update. */
@@ -94,6 +99,7 @@ export class Fighter {
   /** all 0..1 */ body = 1; breath = 1; poise = 0; nerve = 1; anger = 0; might = .5; skill = .5; brave = .5
   hand: WeaponId = 'fists'; wear = 0; /** something in the waistband */ pocket: WeaponId | null = null
   act: Act = 'free'; /** for fightposes.ts: movement, seconds in it, strength, and which side (1 left, -1 right) */ move: Move = ''; mt = 0; k = 1; side: 1 | -1 = 1
+  /** this blow goes to the belly, or this reaction comes from one that did */ low = false; /** 0..1 thrown through the air by a heavy blow */ flung = 0; /** metres to stumble towards (gx, gz), and the turn a hook gives them (radians) */ drift = 0; gx = 0; gz = 0; twist = 0; /** the air has been heard */ hissed = false; /** how far away they were when the button went down: decides between fist and foot */ gap = 9
   t = 0; wind = 0; len = 0; /** hit-stop */ hold = 0; combo = 0; heavy = false; charge = 0; queue = false; linger = 0; missed = false; /** the last blow that arrived, for fightposes.ts: a counter, how hard, and the direction it pushed */ readonly shake = { n: 0, k: 0, x: 0, z: 0 }; /** the guard caught it: stumbles as soon as the contact has been seen */ thrown = false; /** number of the current blow */ blow = 0; /** metres the feet may still make up during this wind-up */ lunge = 0; aim: Fighter | Actor | XZ | null = null
   /** seconds the guard has been up */ guard = 0; brace = 0; px = 0; pz = 0; /** seconds since a blow was given or taken */ quiet = 99; /** seconds since they last struck or put their guard up */ rest = 99; ko = false; lame = false
   role: Role = 'none'; rt = 0; rl = 0; next: Role = 'none'; foe: Fighter | null = null; turn = false; turnT = 0; left = 0; wait = 0; slot = 0; way: 1 | -1 = 1; saw = 0; react = 0; reactT = 0; cover = 0; /** a breather between attackers */ lull = 0; /** how many are after this one */ crowd = 0; fx = 0; fz = 0; esc = 0; escT = 0; /** the only way out leads back to the trouble */ cornered = false; /** comes after this role, for the ones that lead to another */ then: Role = 'none'; /** how many people the news has come through, and whether they only heard of it */ gen = 0; heard = false; pal: Fighter | null = null; adult: Actor | null = null; stall: XZ | null = null; paid = false; asked = false
@@ -105,7 +111,7 @@ export class Fighter {
   get safe() { return this.kid || this.felled || this.act === 'fall' || this.act === 'lie' || (this.act === 'rise' && this.move !== 'standUp' /* only getting up from a seat */) || this.role === 'plead' || this.role === 'crawl' || this.role === 'hold' || this.role === 'out' || this.role === 'help' }
   get down() { return this.act === 'fall' || this.act === 'lie' }
   clear() {
-    this.a = null; this.then = 'none'; this.gen = 0; this.heard = false; this.own = this.kid = this.heavy = this.queue = this.cornered = this.thrown = this.missed = this.ko = this.lame = this.turn = this.paid = this.asked = false; this.body = this.breath = this.nerve = this.k = this.side = this.way = 1; this.poise = this.anger = this.wear = this.mt = this.t = this.hold = this.combo = this.guard = this.brace = this.px = this.pz = this.v = this.vx = this.vz = this.saw = this.react = this.cover = this.sideT = this.jams = this.ct = this.n = this.mute = this.age = this.linger = this.lunge = this.rt = this.rl = this.wait = this.escT = this.lull = this.crowd = 0
+    this.a = null; this.then = 'none'; this.gen = 0; this.heard = false; this.low = this.hissed = false; this.flung = this.drift = this.twist = 0; this.own = this.kid = this.heavy = this.queue = this.cornered = this.thrown = this.missed = this.ko = this.lame = this.turn = this.paid = this.asked = false; this.body = this.breath = this.nerve = this.k = this.side = this.way = 1; this.poise = this.anger = this.wear = this.mt = this.t = this.hold = this.combo = this.guard = this.brace = this.px = this.pz = this.v = this.vx = this.vz = this.saw = this.react = this.cover = this.sideT = this.jams = this.ct = this.n = this.mute = this.age = this.linger = this.lunge = this.rt = this.rl = this.wait = this.escT = this.lull = this.crowd = 0
     this.hand = 'fists'; this.pocket = null; this.act = 'free'; this.move = ''; this.quiet = this.rest = 99; this.role = this.next = 'none'; this.foe = this.pal = null; this.aim = this.adult = null; this.stall = null; return this
   }
 }
@@ -134,19 +140,19 @@ export class Combat {
   /** Set by pistol.ts. */ aiming = false
   /** Dents per vehicle id, 0..1. Nothing uses them yet. */ readonly dents = new Map<number, number>()
   /** The one place where police and neighbours hear about it. loud: metres it carries. */ onTrouble: ((kind: Trouble, x: number, z: number, loud: number) => void) | null = null
-  onNoise: ((n: Noise, x: number, z: number, k: number) => void) | null = null
-  /** A jolt for the camera, 0..1 */ onJolt: ((k: number) => void) | null = null
+  /** how: which blow made it. who: the person it comes from, for the voice. */ onNoise: ((n: Noise, x: number, z: number, k: number, how?: Kind, who?: Fighter) => void) | null = null
+  /** A jolt for the camera, 0..1. x, z: which way the blow goes, lift: up or down; without them it only shakes. */ onJolt: ((k: number, x?: number, z?: number, lift?: number) => void) | null = null
   onMoney: ((rupiah: number) => void) | null = null
   /** The player went down for good. Move them to the hospital, let the hours pass, take the money, then call `recover`. */ onBeaten: ((b: Bill) => void) | null = null
   /** Nobody nearby helps: send an ambulance here, some day. */ onMedic: ((a: Actor) => void) | null = null
   /** A beam or broom broke in somebody's hands: Held.snap shows the pieces. */ onSnap: ((f: Fighter, id: WeaponId) => void) | null = null
   /** Every blow that lands, in the frame of contact: on a person, or on a wall or post (q = null). pain and shock are what arrived, after a guard took its share. */
   onHit: ((f: Fighter, q: Fighter | null, pain: number, shock: number, x: number, z: number) => void) | null = null
-  onDent: ((r: Ride, much: number, x: number, z: number) => void) | null = null
+  /** A blow on a vehicle, in the frame of contact: smash.ts decides what gives way. */ onDent: ((r: Ride, much: number, x: number, z: number, f: Fighter, at: Part | null) => void) | null = null
   /** seconds since the last blow, shot or drawn blade */ still = 99
   stats = { blows: 0, landed: 0, blocked: 0, dodged: 0 }
   private of = new Map<Actor, Fighter>(); private spare: Fighter[] = []; private P!: Now['player']; private heldT = 0; private scanT = 0; private blows = 0; private peace = 0; private spot = { x: 0, z: 0 }; private last: Record<Trouble, number> = { brawl: -99, armed: -99, shot: -99, down: -99 }
-  private seen = new Map<Actor, number>(); private beaten = new WeakMap<Actor, number>(); private struck: Actor[] = []; private q: XZ = { x: 0, z: 0 }; private sayT = 0; private told = false; private jail = 0; private hit = { pain: 0, shock: 0 }; /** pressed again before the last blow had landed: no rhythm, slower chain */ private rushed = false; /** X pressed while the hands were busy */ private sorry = 0; private gawks = 0; private nextCrime = 0; private dt = 0; private hushT = 0
+  private seen = new Map<Actor, number>(); private beaten = new WeakMap<Actor, number>(); private struck: Actor[] = []; private q: XZ = { x: 0, z: 0 }; private sayT = 0; private told = false; private jail = 0; private hit = { pain: 0, shock: 0 }; /** the button that began this blow is still down: only then does holding it make it a heavy one */ private firm = false; /** X pressed while the hands were busy */ private sorry = 0; private gawks = 0; private nextCrime = 0; private dt = 0; private hushT = 0
 
   constructor(private place: Place, readonly people: People, private bus: Bus, private ray: Ray, private rng: Rng, private help: Help = {}) { this.me.me = true; this.me.role = 'none'; this.me.skill = .6 }
 
@@ -172,12 +178,12 @@ export class Combat {
 
   /* ================= the player ================= */
   private control(dt: number, inp: FightInput) {
-    const me = this.me, gun = me.hand === 'pistol'; this.heldT = inp.strike ? this.heldT + dt : 0; if (inp.struck) this.heldT = max(this.heldT, .001)
+    const me = this.me, gun = me.hand === 'pistol' || me.hand === 'petasan' /* both do their own aiming */; this.heldT = inp.strike ? this.heldT + dt : 0; if (inp.struck) this.heldT = max(this.heldT, .001)
     if (me.act === 'fall' || me.act === 'lie' || me.act === 'rise') { me.guard = 0; this.lock = null; return }
     const calm = this.help.calm?.(me.x, me.z) ?? false; if (calm && me.hand !== 'fists') { this.sheathe(); this.note('Jangan di sini.') }
     this.lock = gun ? null : this.pickLock(inp)
     me.guard = inp.guard && !gun && !calm && (me.act === 'free' || me.move === 'block') ? me.guard + dt : 0
-    if (inp.struck && !gun) { if (calm) { if (!this.told) this.note('Jangan di sini.'); this.told = true } else if (me.act === 'free') this.begin(me, me.linger > 0 ? me.combo : 0, false); else if (me.act === 'hit' || me.act === 'rest' || (me.act === 'busy' && me.move === 'draw')) me.queue = true; else if (me.act === 'wind' && me.t > .04) this.rushed = true } if (!calm) this.told = false; this.sorry = inp.away ? .9 : inp.struck ? 0 : this.sorry - dt
+    if (inp.struck && !gun) { if (calm) { if (!this.told) this.note('Jangan di sini.'); this.told = true } else if (me.act === 'free') this.begin(me, me.linger > 0 ? me.combo : 0, false); else if (me.act === 'hit' || me.act === 'rest' || me.act === 'wind' || (me.act === 'busy' && me.move === 'draw')) { me.queue = true; this.firm = false } } if (!calm) this.told = false; this.sorry = inp.away ? .9 : inp.struck ? 0 : this.sorry - dt
     if (inp.next && me.act === 'busy' && (me.move === 'draw' || me.move === 'holster')) this.swap() // leafing through quickly
     else if (me.act === 'free') {
       if (inp.dodge && inp.guard && !gun) this.dodge(me, inp.mx, inp.mz)
@@ -190,15 +196,19 @@ export class Combat {
     me.vx = lerp(me.vx, inp.mx * top * tired, k); me.vz = lerp(me.vz, inp.mz * top * tired, k); me.v = hypot(me.vx, me.vz); if (me.act !== 'dodge') this.shift(me, me.vx * dt, me.vz * dt)
     if (me.act === 'free' || me.act === 'wind' || me.move === 'block') { const L = me.act === 'wind' ? me.aim : this.lock, to = this.aiming ? inp.yaw : L ? atan2(L.x - me.x, L.z - me.z) : me.act === 'wind' && !(inp.mx || inp.mz) ? me.heading : me.act === 'wind' ? atan2(inp.mx, inp.mz) : inp.yaw; me.heading += clamp(wrap(to - me.heading), -dt * 11, dt * 11) }
   }
+  /** On the run a blow is begun from further away: the legs carry it the rest of the way. Metres. */
+  private get rush() { return this.me.act === 'free' || this.me.act === 'wind' ? clamp((this.me.v - 2) * .3, 0, .95) : 0 }
   private threat(l: Fighter | Actor) { const f = l instanceof Fighter ? l : this.of.get(l); return !!f && f.role === 'fight' && f.foe === this.me }
+  /** the last blow on a vehicle, and where the player looked: somebody who walks past does not get the next one */ private sheet = { t: -99, a: 0, yaw: 0 }
+  private get onSheet() { return this.t - this.sheet.t < 1.4 && abs(wrap(this.sheet.yaw - this.sheet.a)) < .5 }
   /** Nearest threat in front. Without one, somebody right in front of your nose, and never a child or a person who gave up. */
   private pickLock(inp: FightInput): Fighter | Actor | null {
-    const me = this.me, go = inp.mx || inp.mz ? atan2(inp.mx, inp.mz) : NaN, W = ARSENAL[me.hand]; let best: Fighter | Actor | null = null, b = 1e9
+    const me = this.me, go = inp.mx || inp.mz ? atan2(inp.mx, inp.mz) : NaN, W = ARSENAL[me.hand]; let best: Fighter | Actor | null = null, b = 1e9; this.sheet.yaw = inp.yaw; const car = this.onSheet
     for (const f of this.folk) {
-      if (f.safe) continue; const dx = f.x - me.x, dz = f.z - me.z, d = hypot(dx, dz), foe = f.role === 'fight' && f.foe === me; if (d > (foe ? W.reach + 3 : W.reach + .5)) continue; const a = atan2(dx, dz), e = min(abs(wrap(a - inp.yaw)), Number.isNaN(go) ? abs(wrap(a - me.heading)) : abs(wrap(a - go))); const now = foe && inp.guard && f.act === 'wind' && d < 3 /* whoever is about to hit is the one to look at */; if (e > (now ? 4 : foe ? 1.5 : .6)) continue
+      if (f.safe || (car && !(f.role === 'fight' && f.foe === me))) continue; const dx = f.x - me.x, dz = f.z - me.z, d = hypot(dx, dz), foe = f.role === 'fight' && f.foe === me; if (d > (foe ? W.reach + 3 : W.reach + .5 + (inp.struck ? this.rush : 0))) continue; const a = atan2(dx, dz), e = min(abs(wrap(a - inp.yaw)), Number.isNaN(go) ? abs(wrap(a - me.heading)) : abs(wrap(a - go))); const now = foe && inp.guard && f.act === 'wind' && d < 3 /* whoever is about to hit is the one to look at */; if (e > (now ? 4 : foe ? 1.5 : .6)) continue
       const s = d + (now ? -2.5 : e * 1.3) - (foe ? 1.5 : 0) - (f === this.lock || f.a === this.lock ? .5 : 0); if (s < b) { b = s; best = f }
     }
-    if (!best && (inp.strike || inp.struck)) { let c = W.reach + .55; for (const a of this.people.near(me.x, me.z, c, true)) { if (isChild(a.p.look) || this.of.get(a)?.safe) continue; const d = hypot(a.x - me.x, a.z - me.z), e = abs(wrap(atan2(a.x - me.x, a.z - me.z) - me.heading)); if (e < .7 && d + e * .5 < c) { c = d + e * .5; best = a } } }
+    if (!best && !car && (inp.strike || inp.struck)) { let c = W.reach + .55 + this.rush; for (const a of this.people.near(me.x, me.z, c, true)) { if (isChild(a.p.look) || this.of.get(a)?.safe) continue; const d = hypot(a.x - me.x, a.z - me.z), e = abs(wrap(atan2(a.x - me.x, a.z - me.z) - me.heading)); if (e < .7 && d + e * .5 < c) { c = d + e * .5; best = a } } }
     return best
   }
   /** Q: next thing in the bag, bare hands at the end of the round. */
@@ -228,12 +238,12 @@ export class Combat {
 
   /* ================= blows ================= */
   private begin(f: Fighter, combo: number, heavy: boolean) {
-    if (this.minor(f)) { f.queue = false; f.turn = false; f.wait = .6; if (f.me) this.hush(); return }
-    const W = ARSENAL[f.hand], T = f.aim = f.me ? this.lock ?? this.post(f, W.reach * f.size + .6, 1.8) : f.foe, d = T ? hypot(T.x - f.x, T.z - f.z) : 9
+    if (this.minor(f) || (!f.me && this.help.calm?.(f.x, f.z)) /* nobody swings in a quiet place, not at you either */) { f.queue = false; f.turn = false; f.wait = .6; if (f.me) this.hush(); return }
+    const W = ARSENAL[f.hand], T = f.aim = f.me ? this.lock ?? this.thing(f, W.reach * f.size + .6 + this.rush) : f.foe, d = T ? hypot(T.x - f.x, T.z - f.z) : 9
     f.queue = false; f.combo = combo % W.combo.length; f.heavy = heavy; f.charge = 0; f.missed = f.thrown = false; f.blow = ++this.blows; f.guard = 0; f.linger = 0; f.rest = 0; if (f.me) this.peace = 0
-    this.set(f, 'wind', heavy ? this.big(f, d) : W.combo[f.combo], 0, heavy ? 1.3 : 1); if (f.me) this.rushed = false; f.wind = this.windOf(f); f.side = f.move === 'swingL' || f.move === 'jab' ? 1 : -1
+    this.set(f, 'wind', heavy ? this.big(f, d) : f.me && this.low && f.aim !== this.lock && f.hand === 'fists' ? 'kick' : W.combo[f.combo], 0, heavy ? 1.3 : 1); f.low = f.hand === 'fists' && f.move === 'cross' && !(T && 'ride' in T && (T as Part).h > 1) /* a window is not a belly */; if (f.me) this.firm = true; f.hissed = false; f.wind = this.windOf(f); f.side = f.move === 'swingL' || f.move === 'jab' ? 1 : -1
     // a short step to get there, never a leap
-    f.lunge = heavy ? .85 : .6; this.spend(f, W.breath * (heavy ? 1.7 : 1))
+    f.gap = d; f.lunge = (heavy ? .85 : .6) + (f.me ? this.rush : 0); this.spend(f, W.breath * (heavy ? 1.7 : 1))
   }
   /** A child inside the sweep of the arm, or of what is in it: then nobody swings, however angry. */
   private minor(f: Fighter) {
@@ -243,29 +253,32 @@ export class Combat {
   /** Direction a, bent so that something flying that way goes past every child. */
   private past(x: number, z: number, a: number, r: number) { for (const q of this.people.near(x, z, r)) { if (!isChild(q.p.look)) continue; const dx = q.x - x, dz = q.z - z, d = hypot(dx, dz) || .01, e = wrap(a - atan2(dx, dz)), half = d < .6 ? 1.6 : Math.asin(min(1, .6 / d)); if (abs(e) < half) a += (e < 0 ? -1 : 1) * (half - abs(e)) } return a }
   /** The nearest post in front, within reach and half of `arc` to either side. */
-  private post(f: Fighter, reach: number, arc: number): XZ | null { let b: XZ | null = null, c = 1e9; for (const p of this.help.posts?.(f.x, f.z, reach + 1) ?? []) { const s = this.gauge(f, p.x, p.z, reach, arc / 2); if (s >= 0 && s < c) { c = s; b = p } } return b }
+  private post(f: Fighter, reach: number, arc: number, low = false): XZ | null { let b: XZ | null = null, c = 1e9; for (const p of this.help.posts?.(f.x, f.z, reach + 1, low) ?? []) { const s = this.gauge(f, p.x, p.z, reach, arc / 2); if (s >= 0 && s < c) { c = s; b = p } } return b }
+  /** Nobody there: a loose thing or a vehicle, whichever is nearer, and last of all what lies on the ground. That takes a foot. */
+  private thing(f: Fighter, reach: number): XZ | null { const p = this.post(f, reach, 1.8), v = this.help.part?.(f, reach + RULE.girth, 1.35) ?? null, T = p && v ? (hypot(p.x - f.x, p.z - f.z) < hypot(v.x - f.x, v.z - f.z) ? p : v) : p ?? v, o = T ?? this.post(f, reach, 1.8, true); this.low = !!o && (!T || (o === v && v.h < .4)); return o }
+  private low = false
   /** What a blow would do to somebody who just stands there. */
   private power(f: Fighter, share: number) {
     const W = ARSENAL[f.hand], kick = f.move === 'kick', force = share * (f.breath < .15 ? .7 : 1) * (f.heavy ? 1.7 + f.charge * .3 : f.combo === W.combo.length - 1 ? 1.15 : 1) * this.rng.range(.9, 1.1), blunt = f.wear > .7 ? .85 : 1, o = this.hit
     o.pain = (kick ? .13 : W.pain) * force * blunt * lerp(.8, 1.25, f.might) * (f.me ? 1 : .95); o.shock = (kick ? .42 : W.shock) * (f.heavy ? force * (f.hand === 'fists' && !kick ? 1.18 : .88) : force) /* a real haymaker sends them stumbling */ * lerp(.85, 1.15, f.might); return o
   }
-  private big(f: Fighter, d: number): Move { return f.hand === 'fists' && d > 1.12 && d < 2.2 ? 'kick' : ARSENAL[f.hand].heavy }
-  private windOf(f: Fighter) { const W = ARSENAL[f.hand]; return (f.move === 'kick' ? .42 : f.heavy ? W.hWind : W.wind[f.combo]) * (f.me ? 1 : 1.36 - f.skill * .3) * (f.breath < .22 ? 1.3 : 1) * lerp(1.12, 1, clamp(f.might * 1.6)) }
+  private big(f: Fighter, d: number): Move { return f.hand === 'fists' && ((d > 1.12 && d < 2.2) || (f.aim && 'ride' in f.aim) || (f.me && !!f.aim && f.aim !== this.lock && (this.low || (f.aim as { kind?: string }).kind === 'sepeda'))) /* sheet metal, a bicycle and what lies on the ground get the sole, not the knuckles */ ? 'kick' : ARSENAL[f.hand].heavy }
+  private windOf(f: Fighter) { const W = ARSENAL[f.hand]; return (f.move === 'kick' ? .42 : f.heavy ? W.hWind : W.wind[f.combo]) * (f.me ? FEEL[kindOf(f)].snap : 1.36 - f.skill * .3) * (f.breath < .22 ? 1.3 : 1) * lerp(1.12, 1, clamp(f.might * 1.6)) }
   private spend(f: Fighter, b: number) { b *= lerp(1.2, .8, f.might); f.breath = max(0, f.breath - b); if (f.me) this.effort += b }
   /** The moment of contact: reach, angle, and nothing solid in between. */
   private contact(f: Fighter) {
-    const W = ARSENAL[f.hand], kick = f.move === 'kick', reach = this.reachOf(f), line = f.move === 'stab' || f.move === 'overhead', arc = (line ? min(.6, W.arc) : kick ? .9 : W.arc) / 2; /* a thrust or a blow from above goes one way and meets one person */ f.act = 'hit'; f.t = 0; f.len = .07; this.stats.blows += f.me ? 1 : 0; this.noise('swish', f, f.heavy ? 1 : .5)
-    if (f.move === 'throw') { this.toss(f); return } let left = kick || line ? 1 : W.many, got = 0; const S = this.struck; S.length = 0
+    const W = ARSENAL[f.hand], kick = f.move === 'kick', reach = this.reachOf(f), line = f.move === 'stab' || f.move === 'overhead', arc = (line ? min(.6, W.arc) : kick ? .9 : W.arc) / 2; /* a thrust or a blow from above goes one way and meets one person */ f.act = 'hit'; f.t = 0; f.len = .07; this.stats.blows += f.me ? 1 : 0
+    if (f.move === 'throw') { this.noise('swish', f, 1); this.toss(f); return } let left = kick || line ? 1 : W.many, got = 0; const S = this.struck; S.length = 0
     if (f.me) {
-      const near = this.people.near(f.x, f.z, reach + .6, f.me), L = this.lock instanceof Fighter ? this.lock.a : this.lock
-      while (left-- > 0) { let b: Actor | null = null, c = 1e9; for (const a of near) { if (isChild(a.p.look) || S.includes(a) || this.of.get(a)?.safe) continue; const s = this.gauge(f, a.x, a.z, reach, arc); if (s < 0) continue; const e = s - (a === L ? 2 : 0); if (e < c) { c = e; b = a } } if (!b) break; S.push(b); const q = this.of.get(b) ?? this.enlist(b); if (q) { if (this.land(f, q, got ? .6 : 1)) got++; else f.missed = true } }
+      const T = this.onSheet && f.aim && 'ride' in f.aim ? hypot(f.aim.x - f.x, f.aim.z - f.z) - .1 : 9 /* at a car: only whoever stands in between */, near = this.people.near(f.x, f.z, reach + .6, f.me).filter(a => T > 8 || hypot(a.x - f.x, a.z - f.z) < T || this.threat(a)), L = this.lock instanceof Fighter ? this.lock.a : this.lock
+      while (left-- > 0) { let b: Actor | null = null, c = 1e9; for (const a of near) { if (isChild(a.p.look) || S.includes(a) || this.of.get(a)?.safe) continue; const s = this.gauge(f, a.x, a.z, reach, arc); if (s < 0) continue; const e = s - (a === L ? 2 : 0); if (e < c) { c = e; b = a } } if (!b) break; S.push(b); const q = this.of.get(b) ?? this.enlist(b); if (q) { f.aim ??= q /* swung at nothing and somebody was there: the hand goes to them */; if (this.land(f, q, got ? .6 : 1)) got++; else f.missed = true } }
     } else if (f.foe && !f.foe.safe && this.gauge(f, f.foe.x, f.foe.z, reach, arc) >= 0) { S.push(f.foe.a!); if (this.land(f, f.foe, 1)) got = 1; else f.missed = true }
     if (got) { if (f.me) this.stats.landed++; this.wearOut(f, W.wear * (f.heavy ? 1.6 : 1)); return } if (S.length) return
-    if (f.me && this.dent(f, reach)) return
-    const T = f.me ? this.post(f, reach, arc * 2) : null; if (T) { const p = this.power(f, 1), k = clamp(p.shock); f.hold = lerp(.022, .075, k); this.noise(f.hand === 'fists' || kick ? 'thump' : W.sound, f, clamp(.35 + p.shock * .7)); this.onJolt?.(clamp(.1 + p.shock * .5)); this.wearOut(f, W.wear * (f.heavy ? 1.6 : 1)); this.onHit?.(f, null, p.pain, p.shock, T.x, T.z); return }
+    if (f.me && this.dent(f, reach, arc)) return
+    const T = f.me ? this.post(f, reach, arc * 2) ?? this.post(f, reach, arc * 2, true) : null; if (T) { const p = this.power(f, 1), B = FEEL[kindOf(f)]; f.hold = B.stop * .8; this.noise(f.hand === 'fists' || kick ? 'thump' : W.sound, T /* no person there, so no voice */, clamp(.35 + p.shock * .7), kindOf(f)); this.onJolt?.(B.cam * .7, sin(f.heading), cos(f.heading), B.lift); this.wearOut(f, W.wear * (f.heavy ? 1.6 : 1)); this.onHit?.(f, null, p.pain, p.shock, T.x, T.z); return }
     O.set(f.x, this.place.h(f.x, f.z) + 1.15 * f.size, f.z); D.set(sin(f.heading), 0, cos(f.heading)); const r = reach * .82
-    if (this.ray(O, D, r) < r - .02) { this.noise(f.hand === 'fists' ? 'thump' : W.sound, f, .7); f.hold = .05; f.missed = true; this.wearOut(f, W.wear * 2); if (f.me) this.onJolt?.(.35); if (this.onHit) { const p = this.power(f, 1); this.onHit(f, null, p.pain, p.shock, f.x + D.x * r, f.z + D.z * r) } return } // a wall
-    f.missed = true; f.px += sin(f.heading) * 1.5; f.pz += cos(f.heading) * 1.5; this.spend(f, .025) // nothing there: the swing pulls you along
+    if (this.ray(O, D, r) < r - .02) { this.noise(f.hand === 'fists' ? 'thump' : W.sound, f, .7); f.hold = .05; f.missed = true; this.wearOut(f, W.wear * 2); if (f.me) this.onJolt?.(.4, -D.x, -D.z); if (this.onHit) { const p = this.power(f, 1); this.onHit(f, null, p.pain, p.shock, f.x + D.x * r, f.z + D.z * r) } return } // a wall
+    f.missed = true; { const v = f.heavy ? 3.1 : f.move === 'hook' ? 2.2 : 1.6; f.px += sin(f.heading) * v; f.pz += cos(f.heading) * v } this.spend(f, .025) // nothing there: the swing pulls you along
   }
   /** Metres past which this blow does not touch a body any more: what the rules allow, and never further than what is drawn. */
   reachOf(f: Fighter) { const W = ARSENAL[f.hand], kick = f.move === 'kick', far = TOUCH[f.hand][f.move as Move]; return min((kick ? 1.15 : W.reach) * f.size + (f.heavy ? .06 : 0), far ? far * f.size - RULE.girth + RULE.slack : 9) }
@@ -276,26 +289,26 @@ export class Combat {
   }
   /** False when they got out of the way. */
   private land(f: Fighter, q: Fighter, share: number): boolean {
-    const W = ARSENAL[f.hand], kick = f.move === 'kick', dx = q.x - f.x, dz = q.z - f.z, d = hypot(dx, dz) || 1, from = wrap(atan2(-dx, -dz) - q.heading), r = this.rng
+    const W = ARSENAL[f.hand], kick = f.move === 'kick', dx = q.x - f.x, dz = q.z - f.z, d = hypot(dx, dz) || 1, from = wrap(atan2(-dx, -dz) - q.heading), r = this.rng, how = kindOf(f), B = FEEL[how], go = atan2(dx, dz) + B.aside * swayOf(f.move), ux = sin(go), uz = cos(go) /* where the force goes: a hook sends the head sideways */
     if (q.act === 'dodge' && q.t > .03 && q.t < .32) { this.stats.dodged++; return false }
     let { pain, shock } = this.power(f, share); this.fuss(f, q)
     if (q.guard > 0 && abs(from) < 1.2) {
       const bare = ARSENAL[q.hand].reach < 1 && f.hand !== 'fists' && f.hand !== 'sandal', fresh = q.guard < .22; let leak = (bare ? .45 : .16) + (f.heavy ? .14 : 0); if (fresh) leak *= .35; q.breath -= shock * (fresh ? .06 : .24); this.stats.blocked++; this.wearOut(q, ARSENAL[q.hand].wear * .6)
-      if (q.breath > 0) { pain *= leak; shock *= leak; this.noise('block', q, clamp(.4 + shock)); f.hold = q.hold = .035; q.quiet = f.quiet = 0; q.body = max(.02, q.body - pain); q.poise += shock; q.px += (dx / d) * shock * 3; q.pz += (dz / d) * shock * 3; const g = q.guard; this.jar(q, clamp(.15 + shock * .5), dx / d, dz / d); this.set(q, 'reel', 'block', .2, clamp(.5 + shock)); q.guard = g; f.thrown = fresh; if (f.me || q.me) this.onJolt?.(.2); this.onHit?.(f, q, pain, shock, q.x, q.z); return true } // caught just in time: the attacker stumbles
+      if (q.breath > 0) { pain *= leak; shock *= leak; this.noise('block', q, clamp(.4 + shock), how); f.hold = q.hold = max(.035, B.stop * .6); q.quiet = f.quiet = 0; q.body = max(.02, q.body - pain); q.poise += shock; q.px += (dx / d) * shock * 3; q.pz += (dz / d) * shock * 3; const g = q.guard; this.jar(q, clamp(.15 + shock * .5), dx / d, dz / d); this.set(q, 'reel', 'block', .2, clamp(.5 + shock)); q.guard = g; f.thrown = fresh; if (f.me || q.me) this.onJolt?.(.16 + B.cam * .22, ux, uz); this.onHit?.(f, q, pain, shock, q.x, q.z); return true } // caught just in time: the attacker stumbles
       q.breath = 0; q.guard = 0; pain *= .75 // guard broken
     }
-    const stop = lerp(.022, .075, clamp(shock)); f.hold = stop; this.noise(kick ? 'thump' : W.sound, q, clamp(.35 + shock * .7)); if (f.me || q.me) this.onJolt?.(clamp(.15 + shock * .6)); f.quiet = 0
-    this.hurt(q, pain, shock, from, dx / d, dz / d, f, W.shame, 1.4 + shock * 2.6 + (kick ? 1.6 : 0)); q.hold = stop; this.onHit?.(f, q, pain, shock, q.x, q.z); if (f.me && q.a) { this.crime(q); if (shock > .2) for (const o of this.folk) if (o !== q && o.role === 'fight' && o.foe === f && o.act === 'free') { o.wait = max(o.wait, shock * RULE.awe); if (o.turn && hypot(o.x - f.x, o.z - f.z) > 1.8) o.turn = false } }
+    const stop = B.stop * lerp(.75, 1.2, clamp(shock)); f.hold = stop; this.noise(kick ? 'thump' : W.sound, q, clamp(.35 + shock * .7), how); if (f.me || q.me) this.onJolt?.(clamp(B.cam * (q.me ? 1.15 : 1) * lerp(.85, 1.15, clamp(shock))), ux, uz, B.lift); f.quiet = 0; f.px += (dx / d) * B.on * 7; f.pz += (dz / d) * B.on * 7
+    this.hurt(q, pain, shock, from, dx / d, dz / d, f, W.shame, (how === 'gut' ? .9 : 1.4) + shock * (how === 'jab' ? 1.4 : 2.6) + (kick ? 1.6 : 0), how, ux, uz); q.hold = stop; this.onHit?.(f, q, pain, shock, q.x, q.z); if (f.me && q.a) { this.crime(q); if (shock > .2) for (const o of this.folk) if (o !== q && o.role === 'fight' && o.foe === f && o.act === 'free') { o.wait = max(o.wait, shock * RULE.awe); if (o.turn && hypot(o.x - f.x, o.z - f.z) > 1.8) o.turn = false } }
     if (f.hand === 'sandal' && r.chance(.1)) this.toss(f, true); return true
   }
   /** Everything that hurts ends up here. from: where it came from as the victim sees it, 0 is the front. */
-  private hurt(q: Fighter, pain: number, shock: number, from: number, dx: number, dz: number, by: Fighter | null, shame: number, push: number) {
-    this.jar(q, clamp(.3 + shock * .9), dx, dz); const open = q.act === 'rest' || q.act === 'wind' ? 1.12 : 1; q.quiet = 0; this.still = 0; q.body -= pain * open * lerp(1.12, .82, q.might); q.poise += shock * open * lerp(1.12, .9, q.might); q.px += dx * push; q.pz += dz * push; q.side = from > 0 ? 1 : -1; q.cover = 0; q.react = 0
+  private hurt(q: Fighter, pain: number, shock: number, from: number, dx: number, dz: number, by: Fighter | null, shame: number, push: number, how: Kind = 'slap', ux = dx, uz = dz) {
+    const mine = !!by?.me && !q.me, front = abs(from) < 1.57, fling = mine && by!.heavy && how !== 'poke' && how !== 'kick' && shock > .42 /* the big one takes them off their feet */, reels = mine && (how === 'hook' || how === 'kick'); this.jar(q, clamp(.3 + shock * .9), ux, uz); const open = q.act === 'rest' || q.act === 'wind' ? 1.12 : 1; q.quiet = 0; this.still = 0; q.body -= pain * open * lerp(1.12, .82, q.might); q.poise += shock * open * lerp(1.12, .9, q.might); q.px += dx * push; q.pz += dz * push; q.side = from > 0 ? 1 : -1; q.cover = 0; q.react = 0
     if (!q.me) { q.nerve -= pain * .95 + shock * .17 + shame * (1.25 - q.brave) + (by ? ARSENAL[by.hand].fear * .1 : 0); q.anger = min(1, q.anger + .1 + shame * q.brave) }
-    if (q.body <= 0 || q.poise >= 1) { this.floor(q, q.body <= 0, abs(from) < 1.57); return }
-    if (shock >= .5 || q.poise > .74) { this.set(q, 'reel', 'stagger', lerp(.7, 1.1, clamp(shock)), clamp(shock, .5, 1)); q.brace = .7; return }
+    if (q.body <= 0 || q.poise >= 1 || fling) { this.floor(q, q.body <= 0, front); if (mine && q.a && by!.hand !== 'fists' && by!.hand !== 'sandal') this.scatter(q.x, q.z, 8, [q.a]); if (front && (fling || how === 'heavy')) q.flung = clamp(.6 + shock * .4); const v = fling ? 5.5 : how === 'hook' || how === 'kick' ? 1.6 : 0, w = v ? this.past(q.x, q.z, atan2(dx, dz), 3.4) /* nobody lands on a child */ : 0; if (v) { q.px += sin(w) * v; q.pz += cos(w) * v } return }
+    if (shock >= .5 || q.poise > .74 || reels) { this.set(q, 'reel', 'stagger', lerp(.7, 1.1, clamp(shock)), clamp(shock, .5, 1)); q.brace = .7; q.low = (how === 'kick' || how === 'gut') && front; if (by) { q.drift = lerp(.45, .85, clamp(shock)); q.gx = dx * .8 + ux * .35; q.gz = dz * .8 + uz * .35; if (how === 'hook') q.twist = (front ? 1 : -1) * .5 } return }
     if (q.act === 'wind' && (q.brace > 0 || (ARSENAL[q.hand].big && shock < .4 && q.t > q.wind * .45))) return // too worked up to be stopped twice in a row, and a long thing that is already coming round is not stopped by a fist
-    q.brace = .55; this.set(q, 'reel', abs(from) < .8 ? 'hitFront' : abs(from) > 2.2 ? 'hitBack' : 'hitSide', .26 + shock * .3, clamp(.4 + shock, 0, 1))
+    q.brace = .55; this.set(q, 'reel', abs(from) < .8 ? 'hitFront' : abs(from) > 2.2 ? 'hitBack' : 'hitSide', (mine ? how === 'gut' ? .42 : .34 : .26) + shock * .3 /* long enough for the next one to find them */, clamp(.4 + shock, 0, 1)); q.low = how === 'gut' && front
   }
   private jar(q: Fighter, k: number, x: number, z: number) { const s = q.shake; s.n++; s.k = k; s.x = x; s.z = z }
   /** Seeing a friend go down takes the fun out of it. */
@@ -327,16 +340,24 @@ export class Combat {
   }
   /** Puts something on the ground: a broom next to a stall, a pipe in an alley. */
   lay(id: Loose['id'], x: number, z: number, wear = 0, n = 0): Loose { const q = this.q; q.x = x; q.z = z; this.place.collide(q, .15); const l: Loose = { id, n, wear, x: q.x, y: this.place.h(q.x, q.z) + .03, z: q.z, a: this.rng.range(0, TAU), vx: 0, vy: 0, vz: 0, fly: false, t: 0, from: null }; this.loose.push(l); if (this.loose.length > 30) this.loose.shift(); return l }
-  private dent(f: Fighter, reach: number) {
+  private dent(f: Fighter, reach: number, arc: number) {
+    if (this.help.part) {
+      const T = this.help.part(f, reach + RULE.girth, max(arc, .6)); if (!T) return false; const dx = T.x - f.x, dz = T.z - f.z, d = hypot(dx, dz) || .01, p = this.post(f, reach, arc * 2); if (p && hypot(p.x - f.x, p.z - f.z) < d - .15) return false
+      O.set(f.x, this.place.h(f.x, f.z) + 1.15 * f.size, f.z); D.set(dx / d, 0, dz / d); if (d > .5 && this.ray(O, D, d) < d - .3) return false // a wall in between
+      const W = ARSENAL[f.hand], bare = f.hand === 'fists', k = W.pain * (f.heavy ? 1.7 : 1) * (bare ? .1 : .3) * lerp(.8, 1.2, f.might), hard = clamp(this.power(f, 1).shock); this.dents.set(T.ride.id, min(1, (this.dents.get(T.ride.id) ?? 0) + k)); const how = kindOf(f), B = FEEL[how], go = atan2(dx, dz) + B.aside * .5 * swayOf(f.move); this.noise(bare ? 'tin' : 'clang', T, clamp(.45 + hard * .6), how); f.hold = B.stop * lerp(.8, 1.1, hard); if (f.me) { this.sheet.t = this.t; this.sheet.a = this.sheet.yaw } this.onJolt?.(clamp(B.cam * lerp(.75, 1, hard)), sin(go), cos(go), B.lift); this.stats.landed++; this.onDent?.(T.ride, k, T.x, T.z, f, T); this.wearOut(f, W.wear * 1.5); this.still = min(this.still, 3) /* no brawl: those who look up are smash.ts's */; return true
+    }
     const L = this.help.rides?.(f.x, f.z, reach + 3); if (!L) return false; const x = f.x + sin(f.heading) * reach * .85, z = f.z + cos(f.heading) * reach * .85
-    for (const r of L) { const s = sin(r.heading), c = cos(r.heading), dx = x - r.x, dz = z - r.z, car = r.kind === 'car'; if (abs(dx * s + dz * c) > (car ? 2.15 : .95) || abs(dx * c - dz * s) > (car ? .9 : .4)) continue; const W = ARSENAL[f.hand], k = W.pain * (f.heavy ? 1.7 : 1) * (f.hand === 'fists' ? .1 : .3) * lerp(.8, 1.2, f.might); this.dents.set(r.id, min(1, (this.dents.get(r.id) ?? 0) + k)); this.onDent?.(r, k, x, z); this.noise('clang', f, .8); f.hold = .05; this.onJolt?.(.3); this.wearOut(f, W.wear * 1.5); this.still = 0; return true } return false
+    for (const r of L) { const s = sin(r.heading), c = cos(r.heading), dx = x - r.x, dz = z - r.z, car = r.kind === 'car'; if (abs(dx * s + dz * c) > (car ? 2.15 : .95) || abs(dx * c - dz * s) > (car ? .9 : .4)) continue; const W = ARSENAL[f.hand], k = W.pain * (f.heavy ? 1.7 : 1) * (f.hand === 'fists' ? .1 : .3) * lerp(.8, 1.2, f.might); this.dents.set(r.id, min(1, (this.dents.get(r.id) ?? 0) + k)); this.onDent?.(r, k, x, z, f, null); this.noise('clang', f, .8); f.hold = .05; this.onJolt?.(.3); this.wearOut(f, W.wear * 1.5); this.still = 0; return true } return false
   }
   private dodge(f: Fighter, mx: number, mz: number) {
     if (f.breath < .1) return; let x = mx, z = mz; if (!x && !z) { x = -sin(f.heading); z = -cos(f.heading) } const left = x * cos(f.heading) - z * sin(f.heading); this.set(f, 'dodge', left >= 0 ? 'dodgeL' : 'dodgeR', .5); f.side = left >= 0 ? 1 : -1; f.px = x * 6.4; f.pz = z * 6.4; f.guard = 0; this.spend(f, .11); this.noise('swish', f, .3)
   }
 
+  /** Something heavy comes down: a hop back, about `far` metres, whatever the arms were doing. */
+  leap(f: Fighter, x: number, z: number, far = .55) { if (f.act === 'fall' || f.act === 'lie' || f.act === 'rise' || f.felled) return; this.set(f, 'dodge', x * cos(f.heading) - z * sin(f.heading) >= 0 ? 'dodgeL' : 'dodgeR', .45); f.px = x * far * 7; f.pz = z * far * 7 }
+
   /* ================= the body, one clock for everybody ================= */
-  private set(f: Fighter, act: Act, move: Move, len: number, k = 1) { f.act = act; f.move = move; f.t = f.mt = 0; f.len = len; f.k = k; if (act !== 'wind') f.queue = false }
+  private set(f: Fighter, act: Act, move: Move, len: number, k = 1) { f.act = act; f.move = move; f.t = f.mt = 0; f.len = len; f.k = k; f.low = false; f.flung = f.drift = f.twist = 0; if (act !== 'wind') f.queue = false }
   private pose(f: Fighter, m: Move, k = 1) { f.k = k; if (f.move !== m) { f.move = m; f.mt = 0 } }
   private step(f: Fighter, dt: number) {
     if (f.hold > 0) { const h = min(dt, f.hold); f.hold -= h; dt -= h; if (dt <= 1e-6) return }
@@ -346,18 +367,18 @@ export class Combat {
     switch (f.act) {
       case 'wind': {
         const T = f.aim, top = f.wind * RULE.top; if (this.minor(f)) { this.set(f, 'free', 'guard', 0, .5); f.turn = false; f.wait = .6; if (f.me) this.hush(); return }
-        if (f.me && this.heldT > 0) { // still pressed: this is going to be a big one
-          if (!f.heavy && this.heldT >= RULE.hold && f.t - dt <= top + 1e-6) { const W = ARSENAL[f.hand], d = T ? hypot(T.x - f.x, T.z - f.z) : 9; f.heavy = true; this.set(f, 'wind', this.big(f, d), 0, 1.3); f.wind = this.windOf(f); f.lunge = .8; this.spend(f, W.breath * .7); return }
+        if (f.me && this.heldT > 0 && this.firm) { // still pressed: this is going to be a big one
+          if (!f.heavy && this.heldT >= RULE.hold && f.t - dt <= top + 1e-6) { const W = ARSENAL[f.hand]; f.heavy = true; this.set(f, 'wind', this.big(f, f.gap), 0, 1.3); f.wind = this.windOf(f); f.lunge = .8; this.spend(f, W.breath * .7); return }
           if (f.t >= top && f.t - dt <= top + 1e-6 && f.charge < 1) { if (f.heavy) f.charge = min(1, f.charge + dt / RULE.keep); f.t = top; return }
         }
-        if (!f.me && T) f.heading += clamp(wrap(atan2(T.x - f.x, T.z - f.z) - f.heading), -dt * 5, dt * 5); this.close(f, T, dt); if (f.t < f.wind) return; this.contact(f); return }
-      case 'hit': if (f.thrown && f.t >= .03) { f.thrown = false; this.set(f, 'reel', 'stagger', .5, .6); return } if (f.t >= f.len) { const W = ARSENAL[f.hand], tired = f.breath < .15 ? 1.3 : 1; f.act = 'rest'; f.t = 0; f.len = (f.heavy ? W.hRest : W.rest * (f.combo === W.combo.length - 1 ? 1.45 : 1)) * (f.missed ? 1.5 : 1) * tired * (f.me ? 1 : 1.15) } return
+        if (!f.me && T) f.heading += clamp(wrap(atan2(T.x - f.x, T.z - f.z) - f.heading), -dt * 5, dt * 5); if (!f.hissed && f.t > top && f.move !== 'throw') { f.hissed = true; this.noise('swish', f, f.heavy ? 1 : f.move === 'hook' ? .75 : .5, kindOf(f)) } this.close(f, T, dt); if (f.t < f.wind) return; this.contact(f); return }
+      case 'hit': if (f.thrown && f.t >= .03) { f.thrown = false; this.set(f, 'reel', 'stagger', .5, .6); return } if (f.t >= f.len) { const W = ARSENAL[f.hand], tired = f.breath < .15 ? 1.3 : 1; f.act = 'rest'; f.t = 0; f.len = (f.heavy ? W.hRest : W.rest * (f.combo === W.combo.length - 1 ? (f.me ? 1.2 : 1.45) : 1)) * (f.missed ? (f.me && !f.heavy ? 1.25 : 1.5) : 1) * tired * (f.me ? 1 : 1.15) } return
       case 'rest': {
-        const last = f.heavy || f.combo === ARSENAL[f.hand].combo.length - 1; if (f.me && f.queue && !last && f.t > f.len * (this.rushed ? .95 : .42) && f.breath > .02) { this.begin(f, f.combo + 1, false); return }
-        if (f.t < f.len) return; f.combo = last ? 0 : f.combo + 1; f.linger = last ? 0 : .22; f.act = 'free'; f.move = ''; f.mt = f.t = 0; if (f.me && f.queue && last) { f.queue = false; this.begin(f, 0, false) } return }
-      case 'dodge': case 'reel': if (f.t >= f.len) { f.act = 'free'; f.t = 0 } return
+        const last = f.heavy || f.combo === ARSENAL[f.hand].combo.length - 1; if (f.me && f.queue && !last && f.t > f.len * .3 && f.breath > .02) { this.begin(f, f.combo + 1, false); return }
+        if (f.t < f.len) return; f.combo = last ? 0 : f.combo + 1; f.linger = last ? 0 : .32; f.act = 'free'; f.move = ''; f.mt = f.t = 0; if (f.me && f.queue && last) { f.queue = false; this.begin(f, 0, false) } return }
+      case 'dodge': case 'reel': if (f.drift && f.t < f.len) { const u = f.t / f.len, v = (f.drift / f.len) * 1.57 * abs(sin(u * TAU)) * (1.25 - u * .5) * dt; this.shift(f, f.gx * v, f.gz * v) /* two steps, the second one shorter */; if (f.twist) { const e = f.twist * min(1, dt * 9); f.twist -= e; f.heading += e } } if (f.t >= f.len) { f.act = 'free'; f.t = 0 } return
       case 'busy': if (f.move === 'pickUp' && !f.queue && f.t > .42) { f.queue = true; this.grab(f) } if (f.t >= f.len) { const go = f.me && f.queue && f.move === 'draw'; f.act = 'free'; f.t = 0; f.queue = false; if (go) this.begin(f, 0, false) } return
-      case 'fall': if (!f.queue && f.t > .55) { f.queue = true; this.noise('fall', f, f.ko ? 1 : .8) } if (f.t >= f.len) { this.set(f, 'lie', 'lie', f.ko ? this.rng.range(RULE.out[0], RULE.out[1]) : f.me ? .5 : this.rng.range(RULE.down[0], RULE.down[1])); f.v = 0; if (f.me && f.ko) this.jail = 0 } return
+      case 'fall': if (!f.queue && f.t > (f.flung ? .44 : .55)) { f.queue = true; this.noise('fall', f, f.ko ? 1 : .8) } if (f.t >= f.len) { this.set(f, 'lie', 'lie', f.ko ? this.rng.range(RULE.out[0], RULE.out[1]) : f.me ? .5 : this.rng.range(RULE.down[0], RULE.down[1])); f.v = 0; if (f.me && f.ko) this.jail = 0 } return
       case 'lie': if (f.me && f.ko) { if (f.t > 2.4 && !this.jail) { this.jail = 1; const r = this.rng; this.onBeaten?.({ hours: r.int(3, 7), fee: 60000, share: r.range(.15, .3) }) } if (f.t > 7) this.recover(.5) /* no host answered: never leave the player on the ground */ } else if (f.t >= f.len) this.wake(f); return
       case 'rise': if (f.move === 'standUp' && f.t > .2 && f.t < .7) this.shift(f, sin(f.heading) * dt * .55, cos(f.heading) * dt * .55) // over the feet
         if (f.t >= f.len) { f.act = 'free'; f.t = 0; f.move = ''; f.mt = 0 }
@@ -366,7 +387,7 @@ export class Combat {
   /** The feet bring the blow to the body: a step in, or half a step back to make room. Never more than `lunge` metres, so it is no leap. */
   private close(f: Fighter, T: XZ | null, dt: number) {
     if (!T) { const v = f.heavy ? 1 : .5; this.shift(f, sin(f.heading) * v * dt, cos(f.heading) * v * dt); return } const dx = T.x - f.x, dz = T.z - f.z, d = hypot(dx, dz); if (d < .3 || f.lunge <= 0) return
-    const far = (TOUCH[f.hand][f.move as Move] ?? .9) * f.size, near = max(RULE.gap, far - .42), miss = d > far ? min(d - far, f.lunge) : max(d - near, -.22); if (!miss || (miss < 0 && d >= near)) return; const v = clamp(miss / max(dt, f.wind - f.t), -.8, 2.4) * dt; f.lunge -= abs(v); this.shift(f, (dx / d) * v, (dz / d) * v)
+    const far = (TOUCH[f.hand][f.move as Move] ?? .9) * f.size, near = max(RULE.gap, FEEL[kindOf(f)].stand * f.size || far - .42), miss = d > far ? min(d - (f.me ? near : far), f.lunge) : max(d - near, -.22); if (!miss || (miss < 0 && d >= near)) return; const v = clamp(miss / max(dt, f.wind - f.t), f.me ? -1.4 : -.8, f.me ? max(3.4, f.lunge * 5) : 2.4) * dt; f.lunge -= abs(v); this.shift(f, (dx / d) * v, (dz / d) * v)
   }
   private grab(f: Fighter) {
     const l = this.closest(f, f.me ? 1.7 : 1.2); if (!l || (!f.me && l.id === 'money')) return; this.loose.splice(this.loose.indexOf(l), 1); this.noise('pick', f, .5)
@@ -507,6 +528,22 @@ export class Combat {
     else { q.body = zone === 'chest' ? 0 : min(q.body, .4); q.px += dx * 2; q.pz += dz * 2; q.lame = zone === 'leg'; this.floor(q, zone === 'chest', back); this.to(q, zone === 'chest' ? 'out' : 'hold') } this.crime(q)
   }
 
+  /**
+   * A firecracker went off right beside `hit`: down they go, it counts as a beating, and only now do the people around run.
+   * petasan.ts decides who was close enough and never calls this when nobody was. Returns how many went down.
+   */
+  burst(hit: readonly Actor[], x: number, z: number) {
+    let n = 0; for (const a of hit) {
+      if (isChild(a.p.look)) continue; const q = this.enlist(a); if (!q || q.safe) continue; const dx = a.x - x, dz = a.z - z, d = hypot(dx, dz) || 1; this.fuss(this.me, q); q.body = max(.15, q.body - .18); q.nerve -= .5; q.quiet = 0; q.side = this.rng.chance(.5) ? 1 : -1; q.px += (dx / d) * 2.4; q.pz += (dz / d) * 2.4; this.floor(q, false, cos(wrap(atan2(-dx, -dz) - q.heading)) > 0); this.crime(q); n++ }
+    if (n) this.scatter(x, z, RULE.loud, hit); return n
+  }
+  /** They saw it from close by and take to their heels, the nearest first. Children, uniforms and whoever is in it already stay out of this. */
+  private scatter(x: number, z: number, r: number, hit: readonly Actor[]) {
+    let said = 0; for (const a of this.people.near(x, z, r)) {
+      const d = hypot(a.x - x, a.z - z); if (hit.includes(a) || isChild(a.p.look) || a.by === 'police' || a.by === 'heat' || a.by === 'jatuh' || a.by === 'jack' || (d > 7 && !this.open(a.x, a.z, x, z, d))) continue; const f = this.enlist(a); if (!f?.own || f.safe || f.stall || f.act !== 'free' || f.role === 'fight' || f.role === 'run') continue
+      f.foe = null; f.fx = x; f.fz = z; f.next = 'run'; this.to(f, 'wait', this.rng.range(.08, .3) + d * .02); if (said < 3) { said++; this.say(f, 'run', true) } }
+  }
+
   /** Who may step in, and where everybody stands. One at a time, two when there are many. */
   private turns(dt: number) {
     const F = this.folk; for (let i = 0; i < F.length; i++) {
@@ -621,13 +658,13 @@ export class Combat {
   }
   /** As if nothing ever happened: for loading a saved game, or the next round in the test ring. Bag and rounds are emptied too. */
   reset() {
-    for (let i = this.folk.length - 1; i >= 0; i--) { const f = this.folk[i]; f.act = 'free'; this.release(f) } const me = this.me; me.clear(); me.v = 0; this.bag.length = this.loose.length = 0; this.ammo.in = this.ammo.spare = 0; this.lock = null; this.aiming = this.drive.own = this.told = this.rushed = false; this.still = 99; this.heldT = this.jail = this.sorry = this.peace = this.scanT = this.effort = 0
+    for (let i = this.folk.length - 1; i >= 0; i--) { const f = this.folk[i]; f.act = 'free'; this.release(f) } const me = this.me; me.clear(); me.v = 0; this.bag.length = this.loose.length = 0; this.ammo.in = this.ammo.spare = 0; this.lock = null; this.aiming = this.drive.own = this.told = this.firm = false; this.still = 99; this.heldT = this.jail = this.sorry = this.peace = this.scanT = this.effort = 0
     this.seen.clear(); this.beaten = new WeakMap(); this.dents.clear(); for (const k of Object.keys(this.last) as Trouble[]) this.last[k] = -99
   }
   /** What was called out last: nobody repeats it in the next breath. */ private lately: string[] = []
   private say(f: Fighter, how: Say, must = false) { if (f.kid || !f.a || f.mute > this.t || (!must && this.sayT > this.t) || hypot(f.x - this.me.x, f.z - this.me.z) > 45) return; f.mute = this.t + this.rng.range(3, 6); this.sayT = this.t + .6; const all: readonly string[] = LINES[how], left = all.filter(q => !this.lately.includes(q)), L = this.rng.pick(left.length ? left : all), to = how === 'help' ? f.pal : f.foe; this.lately.push(L); if (this.lately.length > 5) this.lately.shift(); this.bus.emit({ t: 'shout', text: to?.p?.look.female ? L.replace(/\bMas\b/g, 'Mbak') : L, who: f.a }) }
   private note(text: string) { this.bus.emit({ t: 'note', text }) }
-  noise(n: Noise, at: XZ, k: number) { this.onNoise?.(n, at.x, at.z, k) }
+  noise(n: Noise, at: XZ, k: number, how?: Kind) { this.onNoise?.(n, at.x, at.z, k, how, at instanceof Fighter ? at : undefined) }
 }
 
 /** The actions a key table has to know; `Keys` from keys.ts fits as it is. */

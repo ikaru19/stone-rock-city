@@ -54,11 +54,11 @@ export class Gunfire {
   private put(r: Ride, t: number, who: Aim['who'], zone: Aim['zone'], n = 0) { const h = this.hit; h.ride = r; h.t = t; h.who = who; h.zone = zone; h.n = n }
   private car(r: Ride, from: number) {
     const s = r.car!.m.spec, h = this.hit, hw = s.W / 2, L = s.L / 2, metal = box(-hw, hw, s.sill - .1, s.belt, -L, L), door = box(-hw, hw, s.sill - .1, s.belt - .13, -L, L), glass = box(-hw + .1, hw - .1, s.belt, s.H, (s.g[0] + s.g[2]) / 2, (s.g[1] + s.g[3]) / 2)
-    if (s.bed && glass > 1e8 && metal > 1e8) return; const cab = cabinOf(r.car!); let t = 1e9, n = -1, zone: Aim['zone'] = 'chest'
+    const load = s.box ? box(-hw, hw, ...s.box) : 1e9; if (s.bed && glass > 1e8 && metal > 1e8 && load > 1e8) return; const cab = cabinOf(r.car!); let t = 1e9, n = -1, zone: Aim['zone'] = 'chest'
     if (this.manned.has(r) || cab?.driver) { const p = seatOf(r.car!), k = this.sitter(p.x, p.y, p.z, 1, -.1); if (k < min(door, 1e8)) { t = k; zone = this.off > .2 ? 'arm' : 'chest' } }
     if (cab) { const off = cab.driver ? 1 : 0; for (let i = off; i < cab.people.length; i++) { const p = cab.people[i]; if (isChild(p.look) || limp.people.has(p)) continue; const q = p.g.position, k = this.sitter(q.x, q.y + .93 * p.look.height, q.z, p.look.height, -.1); if (k < min(t, door)) { t = k; n = i; zone = this.off > .2 ? 'arm' : 'chest' } } }
     if (t < 1e8) { if (t > from && t < h.t) this.put(r, t, n < 0 ? 'driver' : 'passenger', zone, n); return }
-    const b = min(metal, glass); if (b > from && b < h.t) this.put(r, b, 'body', 'chest')
+    const b = min(metal, glass, load); if (b > from && b < h.t) this.put(r, b, 'body', 'chest')
   }
   private bike(r: Ride, from: number) {
     const h = this.hit, p = r.driver; if (p && !isChild(p.look)) { const k = this.sitter(0, SCOOTER.seat, -.3, p.look.height, -.4); if (k > from && k < h.t) { this.put(r, k, 'driver', this.up < .04 ? 'leg' : this.off > .2 ? 'arm' : 'chest'); return } }

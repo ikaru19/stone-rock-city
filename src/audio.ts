@@ -1,6 +1,7 @@
 import { clamp, lerp } from './util'
 import { BANGS, type Bang } from './game/crash'
 import { NOISES, type Noise } from './game/props'
+import { FightSound } from './game/fightsound'
 /** How much of each part of town you can hear, 0..1. */
 export type Area = { square: number; food: number; kampung: number; orchard: number; field: number; traffic: number }
 type Now = { night: number; rain: number; speed: number; car: boolean; /** a small engine without gears */ bike?: boolean; /** tyres sliding, 0 to 1 */ skid?: number; throttle: number; area: Area }
@@ -8,6 +9,7 @@ type Now = { night: number; rain: number; speed: number; car: boolean; /** a sma
 export class Sound {
   c?: AudioContext; private box?: AudioContext; private g: Record<string, GainNode> = {}; private eng?: OscillatorNode[]; private ef?: BiquadFilterNode; private out!: GainNode; private noise!: AudioBuffer; private t = 0; private due: Record<string, number> = {}; private rest = 0; private made = false; muted = false
   /** 0 to 1, from the settings. */ volume = 1
+  /** blows, weapons and bodies: combat.onNoise */ readonly fight: FightSound = new FightSound(() => ({ c: this.c, out: this.out, noise: this.noise }))
   /** Pause: everything fades out and then the sound stands still too. Afterwards `update` fades it in again. */
   hush(on: boolean) { const c = this.c; clearTimeout(this.rest); if (!c) return; if (on) { this.out.gain.cancelScheduledValues(c.currentTime); this.out.gain.setTargetAtTime(0, c.currentTime, .09); this.rest = window.setTimeout(() => void c.suspend(), 500) } else void c.resume() }
   start() { if (!this.made) this.prepare(); this.c = this.box; void this.c!.resume() }

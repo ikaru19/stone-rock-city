@@ -62,10 +62,11 @@ export class Ends {
   /** Is this one of the four places? */
   has(x: number, z: number) { return this.at.some(s => hyp(s.x - x, s.z - z) < 260) }
   private strike(id: string, v: Live) { for (const [r] of v.lent) this.back(r); v.group.removeFromParent(); v.group.traverse(o => { const m = o as THREE.Mesh; if (!m.isMesh) return; m.geometry.dispose(); if (m.material !== this.mat) { const q = m.material as THREE.MeshBasicMaterial; q.map?.dispose(); q.dispose() } }); this.live.delete(id); this.R.held.more = [...this.live.values()]; this.walks() }
+  /** Before a car goes there: like new, whatever happened to it in town. */ lend: ((r: Ride) => void) | null = null
   private back(r: Ride) { const h = this.homes.get(r); if (h && !r.driver && r !== this.rides.riding) this.rides.put(r, h) }
   /** Cars of the old town stand in the queue: that is four kilometres away and nobody sees them missing. */
   private fill(v: Live, x: number, z: number) {
-    for (const [r, s] of v.lent) if (r.driver || r === this.rides.riding || hyp(r.x - s.x, r.z - s.z) > 2.5) v.lent.delete(r); let n = 2; const used = new Set([...v.lent.values()]); for (const s of v.S.cars) { if (!n || used.has(s)) continue; const d = hyp(s.x - x, s.z - z); if (d < 170 && !(d > 40 && this.hidden(s.x, s.z))) continue; for (const [r, h] of this.homes) { if (!r.car || r.owner !== 'someone' || r.driver || r === this.rides.riding || (s.family && !(r.car.m.spec.W === 1.72 && r.car.m.spec.H === 1.7)) || hyp(h.x - x, h.z - z) < 900 || hyp(r.x - h.x, r.z - h.z) > .8) continue; this.rides.put(r, s); v.lent.set(r, s); n--; break } }
+    for (const [r, s] of v.lent) if (r.driver || r === this.rides.riding || hyp(r.x - s.x, r.z - s.z) > 2.5) v.lent.delete(r); let n = 2; const used = new Set([...v.lent.values()]); for (const s of v.S.cars) { if (!n || used.has(s)) continue; const d = hyp(s.x - x, s.z - z); if (d < 170 && !(d > 40 && this.hidden(s.x, s.z))) continue; for (const [r, h] of this.homes) { if (!r.car || r.owner !== 'someone' || r.driver || r === this.rides.riding || (s.family && !(r.car.m.spec.W === 1.72 && r.car.m.spec.H === 1.7)) || hyp(h.x - x, h.z - z) < 900 || hyp(r.x - h.x, r.z - h.z) > .8) continue; this.lend?.(r); this.rides.put(r, s); v.lent.set(r, s); n--; break } }
   }
 }
 /** A painted board on its own legs, or on a wall. `old` = lines that were painted over. */

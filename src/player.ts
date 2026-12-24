@@ -136,7 +136,16 @@ export class Rig {
   /** A mouse that only trembles under a resting hand does not count as looking round. */
   turn(dx: number, dy: number) { this.yaw -= dx; this.pitch = clamp(this.pitch + dy, -.45, 1.25); if ((this.hand += Math.abs(dx) + Math.abs(dy)) > .03) this.idle = 0 }
   zoom(k: number) { this.dist = clamp(this.dist + k, 1.7, 11) }
-  bump(k: number) { this.kick = Math.max(this.kick, k) }
+  /** A landing or a crash: one dip. With a direction in the world (x, z) it is a blow: the picture is knocked the way the blow goes, `lift` up or down, and swings back once. */
+  bump(k: number, x = 0, z = 0, lift = 0) {
+    if (!x && !z) { this.kick = Math.max(this.kick, k); return } if (k <= 0) return; const c = Math.cos(this.yaw), s = Math.sin(this.yaw), r = x * c - z * s, f = -(x * s + z * c), P = this.knock, V = this.knockV
+    const to = [(lift * .011 - Math.max(0, f) * .007) * k, -r * .03 * k, -r * .024 * k, Math.max(-.45, f) * .2 * k]; for (let i = 0; i < 4; i++) { P[i] = clamp(P[i] * .4 + to[i] * .6, -.2, .2); V[i] = to[i] * 26 }
+  }
+  /** tilt, turn, roll (radians) and metres towards the picture, each on a spring */ private knock = [0, 0, 0, 0]; private knockV = [0, 0, 0, 0]
+  private sway(dt: number) {
+    const P = this.knock, V = this.knockV; let on = 0; for (let i = 0; i < 4; i++) on += Math.abs(P[i]) + Math.abs(V[i]) * .02; if (on < 1e-4) return; const n = Math.max(1, Math.ceil(dt / .008)), h = dt / n; for (let i = 0; i < 4; i++) for (let q = 0; q < n; q++) { V[i] += (-P[i] * 520 - V[i] * 21) * h; P[i] += V[i] * h }
+    this.cam.translateZ(-P[3]); this.cam.rotateX(P[0]); this.cam.rotateY(P[1]); this.cam.rotateZ(P[2])
+  }
   snap() { this.first = true }
   private blocked(o: V3, d: V3, max: number) { // five parallel feelers; one thin pole alone does not count
     const n = Math.hypot(d.x, d.z) || 1e-6, rx = -d.z / n, rz = d.x / n, ux = -d.y * rz, uy = d.x * rz - d.z * rx, uz = d.y * rx, s = FEEL, one = (i: number, a: number, b: number) => (s[i] = this.space.ray(FROM.set(o.x + rx * a + ux * b, o.y + uy * b, o.z + rz * a + uz * b), d, max))
@@ -158,7 +167,7 @@ export class Rig {
     // do not stop inside leaves: come closer until the view is clear
     for (let i = 0; i < 24 && free > .6 && this.space.leaves(at.x + D.x * free, at.y + D.y * free, at.z + D.z * free); i++) free -= .3
     if (snap) { this.d = free; this.shut = this.tight = 0 } else if (free < this.d) { this.shut += dt; if (this.shut > .06 || o.ride === undefined) this.d = Math.max(free, this.d - Math.max((this.d - free) * (1 - Math.exp(-dt * (o.ride === undefined ? 20 : 13))), dt * 2)) } else { this.shut = 0; this.d = Math.min(free, lerp(this.d, free, 1 - Math.exp(-dt * 3.2))) } // quickly in, but never in one jump: a pot or a post that only flies past does not count
-    { const t = smooth(2.5, 1.3, this.d) * .5; this.tight = lerp(this.tight, t, 1 - Math.exp(-dt * (t > this.tight ? 4 : 1))) } /* no room behind: over the shoulder from above, not against the back */ const c = this.cam.position.copy(at).addScaledVector(D, this.d); c.y = Math.max(c.y, this.h(c.x, c.z) + .4, this.space.floor(c.x, c.z, Math.min(c.y + .35, at.y - .6)) + .25); this.up = lerp(this.up, Math.max(0, Math.min(2.2, this.over(c.x, c.z) - c.y)), 1 - Math.exp(-dt * 7)); c.y += this.up; this.cam.lookAt(at)
+    { const t = smooth(2.5, 1.3, this.d) * .5; this.tight = lerp(this.tight, t, 1 - Math.exp(-dt * (t > this.tight ? 4 : 1))) } /* no room behind: over the shoulder from above, not against the back */ const c = this.cam.position.copy(at).addScaledVector(D, this.d); c.y = Math.max(c.y, this.h(c.x, c.z) + .4, this.space.floor(c.x, c.z, Math.min(c.y + .35, at.y - .6)) + .25); this.up = lerp(this.up, Math.max(0, Math.min(2.2, this.over(c.x, c.z) - c.y)), 1 - Math.exp(-dt * 7)); c.y += this.up; this.cam.lookAt(at); this.sway(dt)
     const fov = 57 + smooth(3.8, 6.5, o.speed) * 5; if (Math.abs(this.cam.fov - fov) > .02) { this.cam.fov = lerp(this.cam.fov, fov, 1 - Math.exp(-dt * 3)); this.cam.updateProjectionMatrix() }
   }
 }
@@ -184,7 +193,7 @@ export class Player {
   constructor(public me: Person, private space: Space, private h: (x: number, z: number) => number, private walls: Walls) { this.find = new Finder(space, this.ground, walls) }
   /** Ground under a point: the highest thing you could step onto from height `near`. */
   ground = (x: number, z: number, near: number, up = STEP) => { let g = this.space.floor(x, z, near + up); if (this.cars?.any) { const c = this.cars.at(x, z); if (c > g && c <= near + up) g = c } const n = this.h(x, z); return g > n - .6 ? g : n }
-  put(x: number, z: number, heading: number) { this.door = null; this.drop(); this.x = x; this.z = z; this.y = this.ground(x, z, this.h(x, z) + .3); this.me.heading = heading; this.speed = this.vx = this.vz = this.vy = 0; this.state = 'ground'; this.me.air = false; this.me.do('', 1, .01); this.me.reset(); this.sync() }
+  put(x: number, z: number, heading: number, /** where the body lay: a floor above the land counts too */ y = -Infinity) { this.door = null; this.drop(); this.x = x; this.z = z; this.y = this.ground(x, z, Math.max(y, this.h(x, z)) + .3); this.me.heading = heading; this.speed = this.vx = this.vz = this.vy = 0; this.state = 'ground'; this.me.air = false; this.me.do('', 1, .01); this.me.reset(); this.sync() }
   jump() { this.buffer = .16 }
   get busy() { return this.state === 'door' || this.state === 'stagger' || this.state === 'vault' }
   private fits(x: number, z: number, tall: number) { return this.space.ray(HEAD.set(x, this.y + .75, z), SKY, tall - .75) > tall - .81 }

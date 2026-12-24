@@ -32,6 +32,15 @@ export function putOut(props: Props, shops: readonly Stall[], w: Town, ways: rea
     for (const q of spots) if (Math.hypot(q.x - x, q.z - z) < q.r + r) return false; for (const q of taken) if (Math.hypot(q.x - x, q.z - z) < q.r + r + .12) return false
     for (const l of ways) { const band = Math.max(0, ...l.offs) + .28 + r; for (let i = 1; i < l.p.length; i++) { const a = l.p[i - 1], b = l.p[i]; if (Math.min(Math.abs(a[0] - x), Math.abs(b[0] - x)) > 14 || Math.min(Math.abs(a[1] - z), Math.abs(b[1] - z)) > 14) continue; if (segDist(x, z, a, b).d < band) return false } } return true
   }
+  // who came for the snack carts by bicycle: one row where most carts stand, wheels to the road. Less room, fewer bicycles; no carts, none
+  { const carts = shops.filter(s => s.kind === 'gerobak' && s.serve).map(s => s.serve), many = (q: XZ) => carts.filter(o => Math.hypot(o.x - q.x, o.z - q.z) < 14).length, D = (x: number, z: number) => w.road(x, z).d
+    const find = (n: number) => {
+      for (const c of carts.map(q => ({ q, n: many(q) })).sort((a, b) => b.n - a.n).slice(0, 8)) for (let r = 3; r < 9; r += .75) for (let i = 0; i < 16; i++) {
+        const x = c.q.x + Math.sin(i * .3927) * r, z = c.q.z + Math.cos(i * .3927) * r, d = D(x, z); if (d < 1.9 || d > 5) continue; const a = Math.atan2(D(x - .4, z) - D(x + .4, z), D(x, z - .4) - D(x, z + .4)), y = w.h(x, z); let ok = true
+        for (let k = 0; ok && k < n; k++) { const o = (k - (n - 1) / 2) * .62; for (const t of [0, -.6, .6]) if (!clear(x + Math.cos(a) * o + Math.sin(a) * t, z - Math.sin(a) * o + Math.cos(a) * t, .3, y, false)) { ok = false; break } } if (ok) return { x, z, a }
+      } return null
+    }
+    for (const n of [7, 5]) { const p = find(n); if (!p) continue; count += props.row('sepeda', p, n, .62).length; for (let k = 0; k < n; k++) { const o = (k - (n - 1) / 2) * .62; taken.push({ x: p.x + Math.cos(p.a) * o, z: p.z - Math.sin(p.a) * o, r: .6 }) } break } }
   shops.forEach((s, id) => {
     if (s.kind === 'gerobak' || !s.front) return; const F = s.front, sn = Math.sin(F.a), cs = Math.cos(F.a), y = w.h(F.x + sn * .6, F.z + cs * .6), list = [...(s.kind === 'warung' ? FOOD : WISH.find(q => q[0].test(s.name))?.[1] ?? []), ...(id % 4 === 1 ? [{ kind: 'tong', r: .28 } as Wish] : [])]
     for (const g of list) {

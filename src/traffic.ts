@@ -121,7 +121,7 @@ class Net {
 export type Mover = {
   /** Model for cars, or the scooter group with its rider. */ car?: Car; g: THREE.Object3D; rider?: Person; name: string
   v: number; heading: number; len: number; half: number; max: number
-  path: Lane | Conn; s: number; next: Conn | null; front: number; back: number; wb: number; rx: number; rz: number; fx: number; fz: number; lat: number; home: number; dodge: number
+  path: Lane | Conn; s: number; next: Conn | null; front: number; back: number; wb: number; rx: number; rz: number; fx: number; fz: number; lat: number; home: number; dodge: number; /** where we stand aside for a siren, and when to look for room again */ kerb?: number; kerbT?: number; kerbW?: number
   /** the thing we are driving round */ past: { x: number; z: number } | null; pastT: number; /** how long stuck behind something */ jam: number; /** time spent waiting for people to cross */ held: number; wait: number; block: number; stop: number; pause: number; lean: number; wheels: THREE.Mesh[]; detail: THREE.Object3D[]; far: boolean; tint: number; look?: Look; busAt: number
   /** seconds until the driver sees that something happened right in front of them */ numb?: number; /** stands still: somebody is at the door */ kept?: boolean; /** seconds left of hurrying away */ rush?: number
 }
@@ -227,6 +227,14 @@ export class Traffic {
     for (const m of M) this.think(m, dt, seen); for (const m of M) this.move(m, dt)
     this.folk.begin(); for (const m of M) this.draw(m, dt); this.folk.end()
   }
+  /** A vehicle with its siren on, see game/sirene.ts: everybody close by makes room. */ sirene: (At & { a: number }) | null = null
+  /** Over to our own kerb and wait there until it is past. Whoever has no room there drives on. Gives the highest speed for now. */
+  private yieldTo(m: Mover, S: At & { a: number }, dt: number) {
+    const dx = m.fx - S.x, dz = m.fz - S.z, s = Math.sin(S.a), c = Math.cos(S.a), f = dx * s + dz * c, e = Math.abs(dx * c - dz * s), same = Math.cos(m.heading - S.a), P = m.path; if (f < -5 || f > 48 || e > 10 || Math.abs(same) < .6 || isConn(P) || P.ring || P.road.kind === 'lane') { m.kerb = 0; if (f < -5 || f > 60) m.kerbW = 0; return 99 } if ((m.kerbW ?? 0) > 9) return 99 // waited long enough for somebody who does not come
+    if (!m.kerb && (m.kerbT = (m.kerbT ?? 0) - dt) <= 0) { m.kerbT = .35; m.kerb = [2, 1.6, 1.2, .9, .6].find(l => l > m.lat + .25 && this.free(m, l, m.front + 3)) ?? 0 } if (!m.kerb) return 99
+    m.past = null; m.dodge = m.kerb; if (same > 0 && (m.kerb < 1.15 || e <= m.half + 1)) { m.rush = Math.max(m.rush ?? 0, .4); return 99 } // a narrow road, or right in front: keep left and hurry, standing still would only be in the way
+    if (m.v < .3) m.kerbW = (m.kerbW ?? 0) + dt; return Math.abs(m.lat - m.kerb) < .3 && e > m.half + 1 ? (f < 34 ? 0 : 3) : same > 0 ? 2.6 : 2.2
+  }
   private think(m: Mover, dt: number, seen: At[]) {
     const P = m.path, conn = isConn(P), onto = conn ? P.b : P, hot = m.rush ? 1.6 : 1, lim = Math.min(15, m.max * hot * (onto.ring ? .7 : onto.fast ?? 1), conn ? (P.a.ring && P.b.ring ? 5.5 : P.b.road.kind === 'lane' ? 3.4 : 6.5) * (m.rush ? 1.25 : 1) : P.vmax * hot * (m.car ? 1 : 1.08)); let want = Math.min(lim, capAt(P, m.s)), hard = false, yields = false
     // whoever drives in front
@@ -259,7 +267,7 @@ export class Traffic {
       find: for (const gap of alley ? [.16] : big ? [.55, .3, .2] : [.55]) { const need = m.half + gap, opt = [lo - need, hi + need].filter(o => Math.abs(o) < (!conn && P.road.oneway ? 6.2 /* the next lane goes our way */ : big || m.jam > 8 ? 3.6 : m.car ? 2.3 : 2.8) && (!m.past || o * m.dodge > 0 || Math.abs(m.lat) < .5 || stop > 1.6 || (!big && m.jam > 6 && m.jam % 16 > 12)) /* no changing sides halfway along a car, and past a small thing only now and then: whoever doubts all the time never gets by */).sort((a, b) => Math.abs(a) + (m.past && a * m.dodge < 0 ? 9 : 0) - Math.abs(b) - (m.past && b * m.dodge < 0 ? 9 : 0)); for (const o of opt) if (this.free(m, o, stop + m.front, (lo + hi) / 2)) { m.dodge = o; m.past = { x: end.x, z: end.z }; m.pastT = 0; break find } } }
     // and back to our own side as soon as it is behind us
     else if (!who && m.past) { const dx = m.past.x - m.fx, dz = m.past.z - m.fz; m.pastT += dt; if (dx * Math.sin(m.heading) + dz * Math.cos(m.heading) < -m.wb - .5 || hyp(dx, dz) > 16 || m.pastT > 9) { m.past = null; m.block = 0 } }
-    if (!m.past) m.dodge = 0
+    if (!m.past) m.dodge = 0; if (this.sirene) want = Math.min(want, this.yieldTo(m, this.sirene, dt)); else m.kerb = 0
     // an angkot pulls over now and then to let people in and out
     if (m.name === 'angkot' && !conn && !m.car!.m.spec.bed) { if (m.rush) m.pause = 0; if (m.pause > 0) { m.pause -= dt; want = 0 } else if ((m.busAt -= dt) < 0 && P.rank >= 3 && !P.ring && m.s > 16 && P.len - m.s > 24) { m.pause = this.rng.range(2.5, 4.5); m.busAt = this.rng.range(28, 70) } }
     if (m.rush) m.rush = Math.max(0, m.rush - dt); if (m.kept) { want = 0; hard = m.v > 2 } if (m.numb) { m.numb = Math.max(0, m.numb - dt); if (kid >= m.v && !yields) { want = Math.max(want, m.v); hard = false } }

@@ -32,7 +32,7 @@ type Row = { head: string; does: Btn[] }
 
 const HOURS: [string, number][] = [['Subuh', 4.6], ['Pagi', 7.2], ['Siang', 12], ['Sore', 17.2], ['Malam', 21]]
 const FLY: [string, number][] = [['Pelan', 1], ['Cepat', 4], ['Kilat', 14]]
-const ARMS: [string, WeaponId][] = [['Pistol', 'pistol'], ['Golok', 'golok'], ['Pisau', 'knife'], ['Pemukul', 'bat'], ['Balok', 'beam'], ['Pipa', 'pipe'], ['Kunci', 'wrench']]
+const ARMS: [string, WeaponId][] = [['Pistol', 'pistol'], ['Golok', 'golok'], ['Pisau', 'knife'], ['Pemukul', 'bat'], ['Balok', 'beam'], ['Pipa', 'pipe'], ['Kunci', 'wrench'], ['Petasan', 'petasan']]
 /** Places all over the map. The nearest road decides where exactly. */
 const PLACES: [string, number, number][] = [
   ['Alun-alun', -14, 42], ['Bank Arga', -236, -46], ['Jalan Bromocorah', -90, -166], ['Rumah sakit', -244, 60], ['Pasar', 950, 150], ['Balai kota', -960, 20], ['Jembatan Berantas', -238, -600], ['Jalan Kembang', 190, -1450],

@@ -2,6 +2,7 @@ import type { Change, Fate, Harm, State } from './state'
 import type { WeaponId } from './combat'
 import { WEAPONS, weaponIcon } from './weapons'
 import { GUN } from './pistol'
+import { POP } from './petasan'
 import { clamp } from '../util'
 
 /* ------------------------------------------------------------------ *
@@ -17,7 +18,7 @@ export type Mode = 'foot' | 'fight' | 'aim' | 'ride'
 /** The two keys of this display. `Keys` from keys.ts fits as soon as it knows `snack`; without it they are Q and V. */
 export type Caps = { is(a: 'next' | 'snack', code: string): boolean; name(a: 'next' | 'snack'): string; /** a menu is open */ readonly off?: boolean }
 const PLAIN: Caps = { is: (a, c) => c === (a === 'next' ? 'KeyQ' : 'KeyV'), name: a => (a === 'next' ? 'Q' : 'V') }
-const COMPLAINT: Record<Harm, string> = { pukul: 'Memar di tempat yang tidak mau disebutkan', tembak: 'Kena tembak, katanya salah paham', tabrak: 'Ditabrak atau menabrak. Versinya ada dua', jatuh: 'Turun lewat jalur yang tidak ada tangganya' }
+const COMPLAINT: Record<Harm, string> = { pukul: 'Memar di tempat yang tidak mau disebutkan', tembak: 'Kena tembak, katanya salah paham', tabrak: 'Ditabrak atau menabrak. Versinya ada dua', jatuh: 'Turun lewat jalur yang tidak ada tangganya', petasan: 'Petasan di tangan sendiri. Jarinya lengkap, wibawanya kurang satu' }
 const ADVICE = ['Kurangi ribut, perbanyak sayur.', 'Istirahat tiga hari. Kami tahu tidak akan.', 'Kalau pusing, duduk. Kalau tidak pusing, duduk juga.', 'Jaketnya dicuci. Bukan saran medis.']
 const rp = (n: number) => `Rp ${Math.round(n).toLocaleString('id-ID')}`
 const el = (cls: string, html = '', tag = 'div') => { const e = document.createElement(tag); e.className = cls; e.innerHTML = html; return e }
@@ -119,9 +120,9 @@ export class Vitals {
   private drink() { const e = this.en; this.enAt = e; this.tea.setAttribute('transform', `translate(0 ${(46.5 - e * .32).toFixed(1)})`); this.glass.classList.toggle('warm', e > 30); this.glass.classList.toggle('low', e < 22); this.label() }
   private label() { const t = `Nyawa ${Math.ceil(this.hp / 5) * 5}, tenaga ${Math.ceil(this.en / 5) * 5}`; if (t !== this.tag) { this.tag = t; this.plate.setAttribute('aria-label', t) } }
   private weapon() {
-    const d = this.s.d, r = d.rounds, gun = d.hand === 'pistol'; let wear = 0; for (const w of d.weapons) if (w.id === d.hand) wear = w.wear; const left = d.hand === 'fists' ? 0 : gun ? r.in / GUN.mag : 1 - wear
+    const d = this.s.d, r = d.rounds, gun = d.hand === 'pistol', pop = d.hand === 'petasan'; let wear = 0; for (const w of d.weapons) if (w.id === d.hand) wear = w.wear; const left = d.hand === 'fists' ? 0 : gun ? r.in / GUN.mag : pop ? Math.min(1, d.petasan / POP.pack) : 1 - wear
     if (Math.abs(left - this.wearAt) > .004) { this.wearAt = left; this.ring.style.strokeDashoffset = String(RING * (1 - left)); this.ring.style.visibility = left > .01 ? '' : 'hidden'; this.ring.style.setProperty('--w', left < .3 ? '#ff8a6b' : '#f4f1e6'); (this.ring.parentNode as SVGElement).style.display = d.hand === 'fists' ? 'none' : '' }
-    if (gun ? r.in !== this.inAt || r.spare !== this.spareAt : this.inAt !== -2) { this.inAt = gun ? r.in : -2; this.spareAt = r.spare; this.rounds.textContent = ''; if (gun) { this.rounds.append(String(r.in), el('', `+${r.spare}`, 'i')) } this.rounds.classList.toggle('none', gun && !r.in) }
+    if (gun ? r.in !== this.inAt || r.spare !== this.spareAt : this.inAt !== (pop ? d.petasan : -2)) { this.inAt = gun ? r.in : pop ? d.petasan : -2; this.spareAt = r.spare; this.rounds.textContent = pop ? String(d.petasan) : ''; if (gun) { this.rounds.append(String(r.in), el('', `+${r.spare}`, 'i')) } this.rounds.classList.toggle('none', gun && !r.in) }
   }
 
   /* ================= choosing a weapon ================= */
@@ -154,7 +155,7 @@ export class Vitals {
   private stand() { const w = this.strip.offsetWidth, S = this.strip.style, x = Math.max((innerWidth - w) / 2, this.plate.offsetLeft + this.plate.offsetWidth + 12), fits = x + w + 8 <= innerWidth; S.left = fits ? `${x + w / 2}px` : ''; S.bottom = fits ? '' : `${innerHeight - this.plate.offsetTop + 46}px` }
   private mark() {
     const n = this.list.children.length; this.sel = Math.min(this.sel, n - 1); for (let i = 0; i < n; i++) this.list.children[i].classList.toggle('on', i === this.sel); const id = this.s.slot(this.sel) ?? 'fists', w = this.s.wearOf(id), r = this.s.d.rounds
-    this.name.textContent = WEAPONS[id].name + (id === 'fists' ? '' : id === 'pistol' ? (r.in + r.spare ? `, ${r.in + r.spare} peluru` : ', kosong') : w > .7 ? ', hampir rusak' : w > .35 ? ', sudah sering dipakai' : '')
+    this.name.textContent = WEAPONS[id].name + (id === 'fists' ? '' : id === 'pistol' ? (r.in + r.spare ? `, ${r.in + r.spare} peluru` : ', kosong') : id === 'petasan' ? `, ${this.s.d.petasan} biji` : w > .7 ? ', hampir rusak' : w > .35 ? ', sudah sering dipakai' : '')
   }
   private eat() { const n = this.s.d.food[0], r = this.s.snack(); this.say(r === 'ok' ? `${n}. Lumayan.` : r === 'empty' ? 'Tidak ada bekal.' : r === 'full' ? 'Masih kenyang.' : 'Nanti dulu, lagi ribut.') }
 
