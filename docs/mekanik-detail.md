@@ -50,6 +50,26 @@ Bukan tombol jual. Orang yang kerjanya menilai barang.
 - Baju kotor habis jatuh ke got atau tanah, bersih lagi waktu hujan.
 - Tetangga menyapa kalau kamu sering lewat gang yang sama.
 
+### Cara membuatnya (25 Des 07.00, dua tim, satu workflow: cunramor-detail)
+Aturan untuk semuanya: **terjadi di dunia, bukan di layar.** Tidak ada tombol baru, tidak ada pesan penjelasan. Orang menemukan sendiri lalu cerita ke temannya. Jarang tapi pas lebih bagus daripada sering. Tiap detail punya awal, tengah, akhir, dan berhenti rapi kalau dipotong (polisi, tembakan, pemain pergi). Tidak ada yang menghalangi jalan atau misi. Anak-anak tidak ikut dalam yang kasar. Yang sudah ada dipakai, bukan dibuat dua kali.
+
+**Tim orang**
+1. **Juru parkir.** Waktu kendaraan dititip di depan toko atau di deretan parkir, tidak ada siapa-siapa. Waktu kamu naik lagi, peluit bunyi dan dia sudah berdiri di belakang memberi aba-aba mundur ("Terus, terus, kiri dikit, yak!"). Dia datang jalan kaki dari balik sesuatu, tidak pernah muncul dari udara. Diam sebentar atau pelan di dekatnya = dua ribu dibayar. Langsung pergi = dia geleng, dan orang yang sama mengingatnya lain kali ("Yang kemarin belum, Mas."). Sudah bayar: lain kali motormu dijaga, kardus ditaruh di jok biar tidak panas.
+2. **Uang jatuh.** Orang yang lewat melihat, berhenti, tengok kiri kanan. Sebagian mengambil lalu jalan cepat. Sebagian mengejarmu: "Mas, uangnya jatuh!" dan mengembalikan utuh. Kalau kamu mendekati yang kabur, dia pura-pura menelepon.
+3. **Senggol jajan.** Sebagian orang memang membawa jajan (tusukan, gelas es, kresek). Ditabrak sambil lari: jatuh ke tanah dan tetap di situ sebentar. Dia lihat jajannya dulu, baru lihat kamu. Berhenti di dekatnya = ganti lima ribu dan dia beli lagi di gerobak yang sama. Pergi = diomeli.
+4. **Warung ingat.** Penjual ingat pesanan terakhirmu dan menawarkannya duluan ("Rawon lagi, Mas? Nggak pakai kecambah, ya."). Berubah pesanan dikomentari. Tersimpan.
+5. **Tetangga.** Lewat gang yang sama beberapa hari: mula-mula dilihat, lalu diangguki, lalu disapa. Pernah bikin ribut di gang itu: pintu ditutup.
+6. **Pemilik motor.** Motornya kamu bawa di depan matanya: dia lari mengejar, dan kalau sudah tidak terkejar, sandalnya dilempar. Kena punggung cuma bunyi plak, tidak sakit. Dia pulang pakai sandal sebelah.
+
+**Tim benda**
+1. **Klakson.** Di gang: orang minggir ke tembok sambil ngomel, motor yang diparkir melintang digeser yang punya. Klakson pendek sekali waktu pelan: dibalas "Monggo". Klakson terus-terusan: ada yang keluar rumah.
+2. **Mesin.** Baru dimatikan sesudah jalan jauh: bunyi tik-tik yang makin jarang, sekitar 20 detik. Pagi dingin: knalpot berasap tipis, napas orang juga.
+3. **Kucing.** Tidur di kap mobil yang mesinnya masih hangat atau di jok motor yang kena matahari. Didekati: angkat kepala. Kamu naik atau mesinnya nyala: lompat turun, jalan dengan muka kesal. Tidak pernah terluka, tidak bisa dipukul atau ditabrak.
+4. **Baju kotor.** Jatuh di tanah atau rumput, kecipratan genangan: ada bekasnya di jaket dan celana. Penjual melirik, ada yang komentar sekali. Bersih karena hujan, tidur, atau ganti hari.
+5. **Hujan.** Yang jalan kaki lari ke emperan terdekat dan menunggu berjejer di sana, sebagian membuka payung, sebagian menutup kepala pakai kresek. Penjual menurunkan terpal. Hujan reda: yang di emperan keluar satu per satu sambil lihat langit.
+6. **Pengendara dan pistol.** Motor atau mobil yang berhenti di dekatmu waktu kamu memegang pistol: lihat, lalu pura-pura tidak lihat, lalu jalan pelan-pelan, atau putar balik. Tidak lagi cuek.
+7. **Helm.** Naik motor lewat depan petugas tanpa helm: dia menunjuk kepalanya sendiri dan geleng, paling banyak sekali sehari. Tidak ada denda, tidak ada tingkat.
+
 ## 4. Kerja sampingan dan menyerang dari atas motor (menyusul)
 - **Ojek:** pakai motor apa saja plus jaket. Penumpang komentar soal caramu nyetir, dan itu menentukan bayarannya.
 - **Ambulans, damkar, mobil Reksa:** naik kendaraannya, nyalakan sirene, dapat panggilan.
