@@ -118,6 +118,13 @@ export class Smash {
   /** What is broken, for a price or a test. */
   state(r: Ride) { const w = this.of.get(r.g); return { doors: w?.doors.map(d => d.step) ?? [], panes: w ? Object.fromEntries([...w.panes].map(([k, p]) => [k, +p.k.toFixed(2)])) : {}, lamps: w?.lamps.map(k => k >= 1) ?? [], mirrors: w?.mirrors.map(k => k >= 1) ?? [], alarm: w ? w.alarm > 0 : false, fallen: w?.fallen.length ?? 0, blows: w?.n ?? 0 } }
   private dead = (r: Ride) => this.h.matter.crash.damage(r)
+  /** What is missing or broken, for whoever looks the car over. `at`: metres to its left, forward and up. */
+  wear(r: Ride) {
+    const w = this.of.get(r.g), o: { what: 'lepas' | 'gantung' | 'kaca' | 'spion'; side: number; at: [number, number, number] }[] = []; if (!w || !r.car) return o; const S = r.car.m.spec, D = doorsOf(r.car.m), gone = D.filter((_, i) => w.doors[i]?.step >= 3)
+    D.forEach((d, i) => { const n = w.doors[i]?.step ?? 0; if (n >= 2) o.push({ what: n >= 3 ? 'lepas' : 'gantung', side: d.side, at: [d.side * S.W / 2, (d.z0 + d.z1) / 2, S.belt * .7] }) })
+    for (const p of w.panes.values()) if (p.k >= 1 && !gone.some(d => d.side * p.x > .3 && p.z > min(d.z0, d.z1) - .1 && p.z < max(d.z0, d.z1) + .1)) o.push({ what: 'kaca', side: Math.sign(p.x), at: [p.x, p.z, p.y] })
+    w.mirrors.forEach((k, i) => { if (k >= 1) o.push({ what: 'spion', side: i ? -1 : 1, at: [(i ? -1 : 1) * S.W / 2, S.g[1], S.belt] }) }); return o
+  }
   private wound(r: Ride): Wound { let w = this.of.get(r.g); if (!w) this.of.set(r.g, (w = { r, car: r.car ?? null, doors: r.car ? doorsOf(r.car.m).map(() => ({ k: 0, step: 0, v: 0, was: 0, turn: r.heading })) : [], panes: new Map(), lamps: [0, 0, 0, 0], mirrors: [0, 0], spots: [], glaze: new Map(), fallen: [], n: 0, push: 0, pushT: 0, alarm: 0, roused: -99, told: false, lost: 0, away: 0 })); w.r = r; return w }
   private heal(g: THREE.Object3D) {
     const w = this.of.get(g); if (!w) return; this.of.delete(g); for (const m of w.glaze.values()) { m.removeFromParent(); m.geometry.dispose() } if (w.car) { healDoors(w.car); this.h.matter.fx.dents.mend(w.car) } this.sweep(w.fallen.filter(q => hypot(q.t.x - this.eye.x, q.t.z - this.eye.z) > 45 || !this.stray.push(q))) // traffic makes an old car new again somewhere else: its door stays lying in front of the player
