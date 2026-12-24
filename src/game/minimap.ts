@@ -24,7 +24,7 @@ const ICON: Record<string, [string, Draw]> = {
 }
 
 export class Minimap {
-  pins: Pin[] = []; wide = false; /** the ten kilometres around the town */ chart: Chart | null = null
+  pins: Pin[] = []; /** signs that other modules bring, on both maps; before the first look at `sheet` */ more: { x: number; z: number; label: string; color: string; draw: Draw }[] = []; wide = false; /** the ten kilometres around the town */ chart: Chart | null = null
   private box = document.createElement('div'); private cv = document.createElement('canvas'); private g = this.cv.getContext('2d')!; private base = document.createElement('canvas')
   private r = 62; private odd = false; private t = 0; private size = 0; private marks = SITES.map(s => ({ id: s.id, x: s.id === 'square' ? -14 : s.p.reduce((a, p) => a + p[0], 0) / s.p.length, z: s.id === 'square' ? -8 : s.p.reduce((a, p) => a + p[1], 0) / s.p.length }))
 
@@ -37,7 +37,7 @@ export class Minimap {
   }
 
   /** The same sheet and signs for the big map. */
-  get sheet() { const B = this.chart ? HALF : 0; return { image: this.base, x0: B ? -B : X0, z0: B ? -B : Z0, x1: B || X1, z1: B || Z1, town: { x0: X0, z0: Z0, x1: X1, z1: Z1 }, marks: this.marks.filter(m => ICON[m.id]).map(m => ({ x: m.x, z: m.z, label: SITES.find(s => s.id === m.id)!.label, color: ICON[m.id][0], draw: ICON[m.id][1] })), under: this.chart } }
+  get sheet() { const B = this.chart ? HALF : 0; return { image: this.base, x0: B ? -B : X0, z0: B ? -B : Z0, x1: B || X1, z1: B || Z1, town: { x0: X0, z0: Z0, x1: X1, z1: Z1 }, marks: this.marks.filter(m => ICON[m.id]).map(m => ({ x: m.x, z: m.z, label: SITES.find(s => s.id === m.id)!.label, color: ICON[m.id][0], draw: ICON[m.id][1] })).concat(this.more), under: this.chart } }
 
   /** The whole town once, on a sheet of paper. */
   private paint(world: World) {
@@ -64,6 +64,7 @@ export class Minimap {
     const put = (x: number, z: number, pin: boolean, m: number) => { let a = ((x - o.x) * C - (z - o.z) * S) * k, b = ((x - o.x) * S + (z - o.z) * C) * k + cy - h; const d = Math.hypot(a, b), R = h - m * u; if (d > R) { if (!pin) return false; a *= R / d; b *= R / d } c.setTransform(u, 0, 0, u, h + a, h + b); return true }
     for (const p of this.pins) if (put(p.x, p.z, !!p.far, 25)) { if (p.draw) { p.draw(c, this.t); continue } if (p.pulse) { const q = (this.t * 1.3) % 1; c.globalAlpha = 1 - q; c.strokeStyle = p.color; c.lineWidth = 2; c.beginPath(); c.arc(0, 0, 5 + q * 11, 0, TAU); c.stroke(); c.globalAlpha = 1 } c.fillStyle = p.color; c.strokeStyle = '#fffaf0'; c.lineWidth = 1.6; c.beginPath(); c.arc(0, 0, 4.6, 0, TAU); c.fill(); c.stroke() }
     for (const m of this.marks) { const [col, draw] = ICON[m.id] ?? []; if (!draw || !put(m.x, m.z, m.id === 'square', 30)) continue; c.fillStyle = col!; c.strokeStyle = '#fffaf0'; c.lineWidth = 1.5; c.beginPath(); c.arc(0, 0, 9.5, 0, TAU); c.fill(); c.stroke(); c.fillStyle = c.strokeStyle = '#fffaf0'; c.lineCap = 'round'; draw(c) }
+    for (const m of this.more) { if (!put(m.x, m.z, false, 30)) continue; c.fillStyle = m.color; c.strokeStyle = '#fffaf0'; c.lineWidth = 1.5; c.beginPath(); c.arc(0, 0, 9.5, 0, TAU); c.fill(); c.stroke(); c.fillStyle = c.strokeStyle = '#fffaf0'; c.lineCap = 'round'; m.draw(c) }
     // you
     c.setTransform(u, 0, 0, u, h, cy); c.rotate(-(o.face - o.view)); c.fillStyle = '#d8432f'; c.strokeStyle = '#fffaf0'; c.lineWidth = 2; c.lineJoin = 'round'; c.beginPath(); c.moveTo(0, -10); c.lineTo(7, 7.5); c.lineTo(0, 3.6); c.lineTo(-7, 7.5); c.closePath(); c.fill(); c.stroke()
     // north

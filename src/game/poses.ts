@@ -50,7 +50,7 @@ const BASE = new Float32Array(NC); for (const [k, v] of Object.entries({ a: -3, 
 
 type Say = (t: number, T: number) => number
 const WEIGHT = new Set([A.v, A.i, A.c, A.m, A.q, A.u])
-type Clip = {
+export type Clip = {
   k: [number, Spec][]; /** starts again at the end */ loop?: boolean; /** trunk is set outright instead of added to what Person does */ own?: boolean; /** feet are placed by the clip */ feet?: boolean
   /** how much of Person's own head movement stays */ calm?: number; /** blend in, seconds */ in?: number; /** object in the left / right hand, with the seconds it is there */ L?: [Prop, number, number]; R?: [Prop, number, number]
   /** how far the mouth is open */ say?: Say; /** hands work on a surface: heights move with it */ top?: number; fn?: (p: Poser, c: Float32Array, t: number, dt: number) => void
@@ -236,6 +236,8 @@ const CLIPS: Record<PoseName, Clip> = {
     [0, { sp: 2, cp: 0, ...hand('R', .16, 1.12, .3, [-.2, .3, 1], [-.5, .7, 0]), gR: 14, ...hand('L', .13, 1.085, .3, [-.25, -.1, 1], [0, -1, 0]), gL: 30 }], [.5, { xR: .24, yR: 1.2, zR: .33, bxR: 0, byR: 1, cy: -5, nr: 3 }], [.85, { xR: .15, yR: 1.13, gR: 26 }], [1.2, { xR: .2, yR: 1.24, zR: .36, gR: 8, cy: 3, np: -5 }], [1.6, { yR: 1.17, sp: 5 }], [2.1, { xL: .16, yL: 1.18, zL: .34, byL: .8, gL: 12, xR: .22, yR: 1.18, sp: 7, cp: 3, nr: -3 }], [2.6, { yL: 1.24, yR: 1.24, u: 2, np: -4 }], [3.0, { yL: 1.17, yR: 1.17, u: 0 }],
     [3.6, { ...hand('L', .13, 1.085, .3, [-.25, -.1, 1], [0, -1, 0]), ...hand('R', .13, 1.085, .3, [-.25, -.1, 1], [0, -1, 0]), g: 30, sp: 1, cp: 0, np: 0, nr: 0, cy: 0 }], [4.7, { np: 4 }], [5.05, { sp: -6, cp: -7, np: -12, u: 1.5 }], [5.3, { sp: -3, cp: -4, np: -6 }], [5.5, { sp: -7, cp: -7, np: -13 }], [5.75, { sp: 2, yR: 1.16, zR: .26 }], [5.95, { sp: 6, cp: 5, np: 4, yR: 1.085, zR: .32, u: 0 }], [6.6, { sp: 2, np: 0 }], [7.4, {}]] },
 }
+/** Movements that only one module needs (penadah.ts). Call it before anybody strikes them. */
+export const morePoses = (more: Record<string, Clip>) => void Object.assign(CLIPS, more)
 const baked = new Map<PoseName, Baked>(), get = (n: PoseName) => { let b = baked.get(n); if (!b) baked.set(n, (b = bake(CLIPS[n]))); return b }
 export const POSES = Object.keys(CLIPS) as PoseName[]
 /** Length in seconds at normal pace; Infinity for the ones that go on until you change them. */

@@ -69,6 +69,8 @@ export type Help = {
   /** Places where nobody starts anything: houses of worship, the hospital. */ calm?(x: number, z: number): boolean
   /** Would `a` drop everything for `b`? Friends who step in, a child looking for its parent. */ friend?(a: Actor, b: Actor): boolean
   /** What this person has on them. undefined leaves it to chance. */ pocket?(a: Actor): WeaponId | null | undefined
+  /** Somebody at work who has seen worse: a weapon in a hand or a brawl down the road does not take them from it. Pointed at them it still does. */ tough?(a: Actor): boolean
+  /** Rupiah that fall out of this person's pocket, 0 for nothing. undefined leaves it to chance. */ purse?(a: Actor): number | undefined
   /** Things worth hitting that are nobody: a training post, a padlock. Blows go to them when there is no person in front. */ posts?(x: number, z: number, r: number, /** also what lies on the ground: asked last */ low?: boolean): readonly XZ[]
   /** The spot on a vehicle this person would hit: at most `reach` metres away and `arc` radians to either side. */ part?(f: Fighter, reach: number, arc: number): Part | null
 }
@@ -320,7 +322,7 @@ export class Combat {
   }
   private disarm(q: Fighter) { if (q.hand === 'fists') return; const s = this.rng.range(0, TAU); this.lay(q.hand, q.x + sin(s) * .7, q.z + cos(s) * .7, q.wear); q.hand = 'fists'; q.wear = 0; this.noise('fall', q, .4) }
   /** Pocket money. Once per person. */
-  private spill(q: Fighter) { if (q.paid || !q.a) return; q.paid = true; const n = Math.round(this.rng.range(8, 95)) * 1000, s = this.rng.range(0, TAU), l = this.lay('money', q.x + sin(s) * .6, q.z + cos(s) * .6); l.n = n }
+  private spill(q: Fighter) { if (q.paid || !q.a) return; q.paid = true; const n = this.help.purse?.(q.a) ?? Math.round(this.rng.range(8, 95)) * 1000; if (!n) return; const s = this.rng.range(0, TAU), l = this.lay('money', q.x + sin(s) * .6, q.z + cos(s) * .6); l.n = n }
   private wearOut(f: Fighter, k: number) {
     if (f.hand === 'fists' || f.hand === 'pistol' || !k) return; const was = f.wear, W = ARSENAL[f.hand]; f.wear += k; if (was < .7 && f.wear >= .7 && W.wear > .06) { this.noise('crack', f, .5); if (f.me) this.note(`${W.name} mulai retak.`) }
     if (f.wear < 1) return; if (f.hand === 'sandal') { this.toss(f, true); return } this.noise('snap', f, 1); this.onSnap?.(f, f.hand); if (f.me) { this.note(`${W.name} patah.`); this.lose(f.hand) } else { f.hand = 'fists'; f.wear = 0 }
@@ -459,13 +461,13 @@ export class Combat {
     // a weapon in the open
     if (me.hand === 'pistol') { if (!this.P.ride) this.gunSeen() } else if (W.fear > .1 && !this.P.ride) {
       const R = 5 + W.fear * 9; let any = false; S.x = me.x; S.z = me.z; for (const a of this.people.near(me.x, me.z, R)) {
-        if (this.of.has(a) || (this.seen.get(a) ?? 0) > this.t) continue; const d = hypot(a.x - me.x, a.z - me.z), c = cos(wrap(atan2(me.x - a.x, me.z - a.z) - a.p.heading)); if (c < -.2 && d > 2.5) continue; if (!this.open(a.x, a.z, me.x, me.z, d)) continue; any = true; this.seen.set(a, this.t + r.range(4, 8)); if (isChild(a.p.look)) { this.kid(a); continue }
+        if (this.of.has(a) || (this.seen.get(a) ?? 0) > this.t || this.help.tough?.(a)) continue; const d = hypot(a.x - me.x, a.z - me.z), c = cos(wrap(atan2(me.x - a.x, me.z - a.z) - a.p.heading)); if (c < -.2 && d > 2.5) continue; if (!this.open(a.x, a.z, me.x, me.z, d)) continue; any = true; this.seen.set(a, this.t + r.range(4, 8)); if (isChild(a.p.look)) { this.kid(a); continue }
         if (r.next() > W.fear * 1.25 * (1.15 - d / R)) continue; const f = this.enlist(a); if (!f) continue; f.fx = me.x; f.fz = me.z; if (f.stall) this.decide(f, me, false); else { const b = f.brave + r.range(-.15, .15); this.to(f, b < .35 ? 'run' : b < .5 ? 'freeze' : 'gawk', r.range(3, 7)); if (W.fear > .6) this.say(f, 'blade') } }
       if (any) { this.still = min(this.still, 1); this.tell('armed', me.x, me.z, R, 6) }
     }
     this.spread(); if (this.still < 3 && me.hand !== 'pistol' && this.t - this.last.shot > 20) { // something is going on over there
       this.gawks = 0; for (const f of this.folk) if (f.role === 'gawk') this.gawks++
-      for (const a of this.people.near(S.x, S.z, RULE.see)) { if (this.of.has(a) || isChild(a.p.look) || (this.seen.get(a) ?? 0) > this.t) continue; this.seen.set(a, this.t + 7); const d = hypot(a.x - S.x, a.z - S.z), st = this.help.stall?.(a); if (st) { if (hypot(st.x - S.x, st.z - S.z) < 4.5) { const f = this.enlist(a), foe = this.instigator(); if (f && foe) this.decide(f, foe, false) } continue } if (d > 14 || (a.p.sit && d > 3.2) || r.chance(.35)) continue; /* whoever sits watches from there */ const b = a.brave ?? .5, f = this.enlist(a); if (!f) break; f.fx = S.x; f.fz = S.z; if (b < .3) this.to(f, 'run', r.range(3, 6)); else if (this.gawks++ < 8) { this.to(f, 'gawk', r.range(5, 10)); if (r.chance(.4)) this.say(f, 'gawk') } else this.release(f) }
+      for (const a of this.people.near(S.x, S.z, RULE.see)) { if (this.of.has(a) || isChild(a.p.look) || (this.seen.get(a) ?? 0) > this.t || this.help.tough?.(a)) continue; this.seen.set(a, this.t + 7); const d = hypot(a.x - S.x, a.z - S.z), st = this.help.stall?.(a); if (st) { if (hypot(st.x - S.x, st.z - S.z) < 4.5) { const f = this.enlist(a), foe = this.instigator(); if (f && foe) this.decide(f, foe, false) } continue } if (d > 14 || (a.p.sit && d > 3.2) || r.chance(.35)) continue; /* whoever sits watches from there */ const b = a.brave ?? .5, f = this.enlist(a); if (!f) break; f.fx = S.x; f.fz = S.z; if (b < .3) this.to(f, 'run', r.range(3, 6)); else if (this.gawks++ < 8) { this.to(f, 'gawk', r.range(5, 10)); if (r.chance(.4)) this.say(f, 'gawk') } else this.release(f) }
       for (const a of this.people.near(S.x, S.z, RULE.kids)) if (isChild(a.p.look) && !this.of.has(a)) this.kid(a)
     }
     for (const q of this.folk) if (q.act === 'lie' && (q.ko || q.lame) && q.t > RULE.help) this.rescue(q)
@@ -475,7 +477,7 @@ export class Combat {
   /** One after the other they notice it: those close by and facing you at once, others after a while, some not at all. */
   private gunSeen() {
     const me = this.me, r = this.rng, up = this.raised, R = RULE.gun, S = this.spot; let any = false; for (const a of this.people.near(me.x, me.z, R, true)) {
-      if ((this.seen.get(a) ?? 0) > this.t) continue; const old = this.of.get(a); if (old && old.role !== 'home' && !(up && (old.role === 'slip' || old.role === 'gawk' || old.role === 'back') && old.rt > .8)) continue
+      if ((this.seen.get(a) ?? 0) > this.t || (!up && this.help.tough?.(a))) continue; const old = this.of.get(a); if (old && old.role !== 'home' && !(up && (old.role === 'slip' || old.role === 'gawk' || old.role === 'back') && old.rt > .8)) continue
       const d = hypot(a.x - me.x, a.z - me.z), c = cos(wrap(atan2(me.x - a.x, me.z - a.z) - a.p.heading)); if (c < -.2 && d > 2.5) continue
       if (!r.chance(clamp(1.12 - d / R) * (up ? .8 : .42) * (c > .5 ? 1 : .55) * (a.p.sit ? .6 : 1)) || !this.open(a.x, a.z, me.x, me.z, d)) continue
       this.seen.set(a, this.t + r.range(5, 9)); any = true; if (isChild(a.p.look)) { S.x = me.x; S.z = me.z; this.kid(a); continue } const f = old ?? this.enlist(a); if (!f?.own) continue; f.foe = me; f.fx = me.x; f.fz = me.z; f.gen = 0; f.heard = false; this.to(f, 'see', (old ? .1 : .3) + d * (up ? .025 : .045) + r.range(0, .4))
