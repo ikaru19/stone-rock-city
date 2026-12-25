@@ -2,6 +2,7 @@ import * as THREE from 'three'
 import { V3, v3 } from '../util'
 import { GLOW, SHEET, Skin } from './mould'
 import { Made, make } from './loom'
+import { HEMAT } from '../engine/hemat'
 import { CAST, KINDS, Kind, VARIANTS } from './kinds'
 
 /* ------------------------------------------------------------------ *
@@ -10,7 +11,7 @@ import { CAST, KINDS, Kind, VARIANTS } from './kinds'
  *  person of a type. Whoever is not drawn for a while loses the big   *
  *  version and keeps the small one, which needs no texture.           *
  * ------------------------------------------------------------------ */
-const MB = 1048576, sizeOf = (px: number) => Math.round((px * px * 16) / 3), PASSER = 416, SMALL = 256, /** enough paint for the version that is only seen from far away: made in 15 ms instead of 40 */ THIN = 128, HANDS = (globalThis.navigator?.hardwareConcurrency ?? 4) > 7 ? 2 : 1
+const MB = 1048576, sizeOf = (px: number) => Math.round((px * px * 16) / 3), PASSER = HEMAT ? 288 : 416, SMALL = HEMAT ? 192 : 256, /** enough paint for the version that is only seen from far away: made in 15 ms instead of 40 */ THIN = 128, HANDS = (globalThis.navigator?.hardwareConcurrency ?? 4) > 7 && !HEMAT ? 2 : 1
 export type Wearer = { wear(o: Outfit): void }
 /** Paint time and size of what was made, for checks. */
 export const costs: Record<string, { shape: number; paint: number; tris: number; verts: number; far: number }> = {}
@@ -42,7 +43,7 @@ export class Outfit {
 }
 class Wardrobe {
   /** Textures of people never take more than this. */
-  limit = 62 * MB
+  limit = (HEMAT ? 26 : 62) * MB
   /** false = whoever is needed is made on the spot (loading, test pages). true = made beside the game, and shown when ready. Set it when play begins. */
   live = false
   /** Loading: whatever the worker has finished goes into the cupboard at once instead of one person for each frame. */

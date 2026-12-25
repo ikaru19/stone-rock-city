@@ -16,6 +16,7 @@ User 25 Des 14.27: "suruh percepat join, check sama drive matiin dulu, checknya 
   - Selesai kalau: datang ke tiap tempat wisata jam 10 dan jam 15 langsung terlihat minimal 8 orang, jam 23 hampir kosong, dan fps tidak turun di bawah 50.
 - [x] Warung Sidak, 25 Des 15.50: Bu Ipa, pembeli, pintu tutup 17.00 (`src/game/warung-sidak.ts`, `src/region/sidak-denah.ts`). User: "warung sudah oke gitu aja sementara", jadi tesnya dihentikan di tengah. Sisa: ada pembeli yang kadang nyangkut di pojokan luar waktu datang atau pulang; pemeriksaan kedua belum pernah jalan.
 - [x] Parkir di jalan yang punya pembatas tengah (Jalan Sultan) sekarang di tepi yang benar: `tengah` di `src/region/streets.ts`, dipakai `src/region/parkplan.ts`.
+- [ ] Tombol HP cuma muncul kalau kepakai (25 Des 16.45, sesudah user menunjukkan game kota 3D lain yang versi HP-nya jelek: layarnya penuh 13 tombol): Ambil dan Pakai kalau ada yang bisa diambil atau dipakai, Tangkis dan Senjata kalau lagi berantem atau pegang senjata. Gambar kecil, bukan tulisan. Tengah layar selalu kosong. Dikerjakan sesudah versi ringan HP jadi, di `src/game/sentuh.ts`.
 - [ ] Layar HP dipaksa rebah waktu HP berdiri: belum selesai, disimpan di cabang `kerja/layar-hp` (user 25 Des: "biarin hp"). Yang belum: tes sesudah ukuran CSS ditukar.
 - [ ] Deploy: `.vercelignore` dan `vercel.json` mengatur isinya. Selalu dari salinan bersih (`git archive`), jangan `vercel build` di folder proyek. Alamat id di file peta masih memuat sebagian nama jalan asli (tidak tampil di layar).
 

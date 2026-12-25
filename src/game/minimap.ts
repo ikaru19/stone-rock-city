@@ -2,11 +2,12 @@ import type { World } from '../world'
 import type { P2 } from '../util'
 import { BLOCKS as CORE, QUARTERS, SITES } from '../layout'
 import { Chart } from '../region/chart'
+import { HEMAT } from '../engine/hemat'
 import { HALF, TOWN_BOX } from '../region/land'
 
 /** Round map in the corner, drawn like the free paper map a tourist office hands out. It turns with the view; up is where you look. */
 export type Pin = { x: number; z: number; color: string; /** stays on the rim when out of range */ far?: boolean; pulse?: boolean; /** draws its own sign around 0,0 instead of a dot */ draw?(c: CanvasRenderingContext2D, t: number): void }
-const X0 = -480, X1 = 420, Z0 = -320, Z1 = 520, K = 2.5, TAU = Math.PI * 2
+const X0 = -480, X1 = 420, Z0 = -320, Z1 = 520, K = HEMAT ? 1.4 : 2.5, TAU = Math.PI * 2
 const LAND = { kampung: '#ead9b8', rumah: '#e6ddba', ruko: '#ecd2ad', kuliner: '#f0c99a', kebun: '#b5cf86', sawah: '#d3de94' } as Record<string, string>
 const SITE: Record<string, string> = { square: '#93c572', klenteng: '#eab3a0', bank: '#bcd0dc', hospital: '#c9e2d8', mosque: '#cfe0b4', plaza: '#e3c6d6', police: '#b9cbe2', monument: '#93c572' }
 type Draw = (c: CanvasRenderingContext2D) => void

@@ -1,6 +1,7 @@
 import * as THREE from 'three'
 import { type Caster, type SunSight, casters } from '../engine/shadows'
 import { Sight } from '../engine/sight'
+import { HEMAT, lepasKanvas } from '../engine/hemat'
 import { patch as lamplit } from '../nightlight'
 import { ROOMS, type TexSet } from '../textures'
 import { evenLeaves, wind, windAmt } from '../trees'
@@ -22,15 +23,15 @@ export const FINE_TO = 45, NEAR_TO = 90, MID_TO = 240
 type Mats = Record<MatName, THREE.MeshStandardMaterial>
 type U = { hsMap: { value: THREE.Texture }; hsSkin: { value: THREE.Vector4[] }; /** windows, shops, lamps, how late it is */ hsGlow: { value: THREE.Vector4 } }
 
-const TILE = 256
+const TILE = HEMAT ? 192 : 256
 /** The painted surfaces of the town, stacked into one picture with a layer each. The fourth value says where light shines through. */
 function stack(t: TexSet, names: readonly string[], leafy: boolean) {
   const data = new Uint8Array(TILE * TILE * 4 * names.length), e = document.createElement('canvas'); e.width = e.height = TILE; const c = e.getContext('2d', { willReadFrequently: true })!, cv = (x: THREE.Texture) => x.image as HTMLCanvasElement
-  const room = (k: (typeof ROOMS)[number]): [HTMLCanvasElement, number, number, number, number] => { const i = ROOMS.indexOf(k); return [cv(t.rooms), (i % 5) * 256, Math.floor(i / 5) * 256, 256, 256] }
+  const room = (k: (typeof ROOMS)[number]): [HTMLCanvasElement, number, number, number, number] => { const i = ROOMS.indexOf(k); return [cv(t.rooms), (i % 5) * S, Math.floor(i / 5) * S, S, S] }, S = cv(t.rooms).width / 5 /* half as large on a phone */
   const from: Partial<Record<Skin, HTMLCanvasElement | [HTMLCanvasElement, number, number, number, number]>> = { plaster: cv(t.plaster), plasterOld: cv(t.plasterOld), tile: cv(t.tile), zinc: cv(t.zinc), concrete: cv(t.concrete), wood: cv(t.wood), stone: cv(t.stone), brick: cv(t.brick), weave: cv(t.weave), shutter: cv(t.shutter), glass: cv(t.glass), glassLit: cv(t.glassLit), louver: cv(t.louver), roster: cv(t.roster), ceramic: cv(t.ceramic), slab: cv(t.slab), ground: cv(t.ground), grass: cv(t.grass), rows: cv(t.rows), paddy: cv(t.paddy), water: cv(t.ripple), far: cv(t.far), goods: cv(t.goods), tarp: cv(t.tarp), bark: cv(t.bark), paving: cv(t.paving), kitchen: room('kitchen'), workshop: room('workshop'), snacks: room('snacks') }
   const own: Partial<Record<Leaf, (c: CanvasRenderingContext2D) => void>> = { net: netting, blade, rice: blades(150, 5, 78), corn: stalks, petal: petals, mesh }
   names.forEach((n, i) => {
-    c.globalCompositeOperation = 'source-over'; c.clearRect(0, 0, TILE, TILE); const f = from[n as Skin]; if (leafy) { const l = t.leaf[n as keyof TexSet['leaf']]; l ? c.drawImage(cv(l), 0, 0, TILE, TILE) : own[n as Leaf]!(c) } else if (!f) { c.fillStyle = '#fff'; c.fillRect(0, 0, TILE, TILE) } else Array.isArray(f) ? c.drawImage(f[0], f[1], f[2], f[3], f[4], 0, 0, TILE, TILE) : c.drawImage(f, 0, 0, TILE, TILE)
+    c.globalCompositeOperation = 'source-over'; c.clearRect(0, 0, TILE, TILE); const f = from[n as Skin]; if (leafy) { const l = t.leaf[n as keyof TexSet['leaf']]; l ? c.drawImage(cv(l), 0, 0, TILE, TILE) : (c.save(), c.scale(TILE / 256, TILE / 256), own[n as Leaf]!(c), c.restore()) } else if (!f) { c.fillStyle = '#fff'; c.fillRect(0, 0, TILE, TILE) } else Array.isArray(f) ? c.drawImage(f[0], f[1], f[2], f[3], f[4], 0, 0, TILE, TILE) : c.drawImage(f, 0, 0, TILE, TILE)
     const px = c.getImageData(0, 0, TILE, TILE).data; let mask: Uint8ClampedArray | null = null; if (n === 'glassLit' || n === 'far') { c.drawImage(cv(n === 'far' ? t.farLit : t.lit), 0, 0, TILE, TILE); mask = c.getImageData(0, 0, TILE, TILE).data }
     // pictures start at the bottom, canvases at the top
     for (let y = 0; y < TILE; y++) for (let x = 0; x < TILE; x++) { const a = (y * TILE + x) * 4, b = (i * TILE * TILE + (TILE - 1 - y) * TILE + x) * 4; data[b] = px[a]; data[b + 1] = px[a + 1]; data[b + 2] = px[a + 2]; data[b + 3] = leafy ? px[a + 3] : mask ? Math.max(mask[a], mask[a + 1], mask[a + 2]) : 255 }
@@ -78,23 +79,26 @@ function signMaterial(map: THREE.Texture, high: number, glow: { value: number })
 
 type Run = { start: Int32Array; count: Int32Array; n: number }
 const SOLID = new THREE.MeshBasicMaterial()
+type Tempat = { x: number; y: number; z: number; reach: number }
 /** One buffer with all pieces of a square; the ones that are wanted go out together in one call. */
 class Sheet {
   mesh: THREE.Mesh; shade: THREE.Mesh; tris = 0; private run: Run; private dark: Run; private p: Float32Array; private box: Float32Array; private n: number; private far: [number, number]
-  constructor(d: HouseData, g: Mesh, mat: THREE.Material, depth?: THREE.Material) {
+  /** `jenis`: 0 walls, 1 leaves, 2 signs. `jauh`: only the simple forms are in it, see `jarang` */
+  constructor(d: Tempat, g: Mesh, mat: THREE.Material, readonly jenis: number, private jauh = false, depth?: THREE.Material) {
     this.p = g.pieces; this.n = g.pieces.length / P; this.far = g.far; this.box = new Float32Array(this.n * 6); for (let i = 0; i < this.n; i++) for (let e = 0; e < 6; e++) this.box[i * 6 + e] = g.pieces[i * P + e]; const list = (n: number): Run => ({ start: new Int32Array(n + 1), count: new Int32Array(n + 1), n: 0 }); this.run = list(this.n); this.dark = list(this.n * 2)
     const G = new THREE.BufferGeometry(), at = (a: Int16Array | Int8Array | Uint8Array | Uint32Array, k: number) => { const x = new THREE.BufferAttribute(a, k, !(a instanceof Uint32Array)); x.onUpload(free); return x }, nor = at(g.nor, 4), col = at(g.col, 4); G.setAttribute('position', at(g.pos, 4)); G.setAttribute('normal', nor); G.setAttribute('hsN', nor); G.setAttribute('hsC', col); G.setAttribute('hsUv', at(g.uv, 2)); G.setIndex(at(g.idx, 1)); G.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 2)
-    const make = (m: THREE.Material, r: Run, before: 'onBeforeRender' | 'onBeforeShadow', after: 'onAfterRender' | 'onAfterShadow') => { const o = new THREE.Mesh(G, m); o.position.set(d.x, d.y, d.z); o.scale.setScalar(d.reach); o.updateMatrix(); o.updateMatrixWorld(true); o.matrixAutoUpdate = false; o.frustumCulled = false; o.raycast = () => {}; hook(o, r, before, after); return o }
+    const make = (m: THREE.Material, r: Run, before: 'onBeforeRender' | 'onBeforeShadow', after: 'onAfterRender' | 'onAfterShadow') => { const o = new THREE.Mesh(G, m); o.position.set(d.x, d.y, d.z); o.scale.setScalar(d.reach); o.updateMatrix(); o.updateMatrixWorld(true); o.matrixAutoUpdate = false; o.frustumCulled = false; o.raycast = TEMBUS /* a function made here would hold on to `d` with all its lists, long after the graphics card has them */; hook(o, r, before, after); return o }
     this.mesh = make(mat, this.run, 'onBeforeRender', 'onAfterRender'); this.mesh.receiveShadow = true; this.shade = make(depth ? mat : SOLID, this.dark, 'onBeforeShadow', 'onAfterShadow'); this.shade.castShadow = true; if (depth) this.shade.customDepthMaterial = depth
   }
   /** Chooses the form of every piece in the picture. `whole`: the square is so far away that one block is enough. */
   view(s: Sight, f: number, whole: boolean) {
     const { p, box, run } = this; run.n = 0; this.tris = 0; const put = (a: number, c: number) => { if (c) { run.start[run.n] = a * 4; run.count[run.n++] = c; this.tris += c / 3 } }
-    if (whole) put(this.far[0], this.far[1]); else for (let i = 0; i < this.n; i++) { if (!s.box(box, i)) continue; const d = s.gap(box, i) / f, o = i * P; if (d < NEAR_TO) put(p[o + 6], p[o + 7] + (d < FINE_TO ? p[o + 9] : 0)); else put(p[o + 10], p[o + 11]) } this.mesh.layers.mask = run.n ? 1 : 0
+    if (whole) put(this.far[0], this.far[1]); else for (let i = 0; i < this.n; i++) { if (!s.box(box, i)) continue; const d = s.gap(box, i) / f, o = i * P; if (d < NEAR_TO && !this.jauh) put(p[o + 6], p[o + 7] + (d < FINE_TO ? p[o + 9] : 0)); else put(p[o + 10], p[o + 11]) } this.mesh.layers.mask = run.n ? 1 : 0
   }
   shadow(s: SunSight) { const { p, box, dark } = this; dark.n = 0; let c = 0; const put = (a: number, n: number) => { if (n) { dark.start[dark.n] = a * 4; dark.count[dark.n++] = n; c += n / 3 } }; for (let i = 0; i < this.n; i++) { const o = i * P, b = i * 6; if (!p[o + 7] || !s.box(box, i)) continue; const d = Math.hypot(Math.max(box[b] - s.cx, 0, s.cx - box[b + 3]), Math.max(box[b + 2] - s.cz, 0, s.cz - box[b + 5])), fine = d < 24 ? p[o + 9] : 0; if (p[o + 12] === p[o + 7]) put(p[o + 6], p[o + 7] + fine); else { put(p[o + 6], p[o + 12]); put(p[o + 8], fine) } /* the wires in between are left out */ } this.shade.userData.cost = c; return dark.n ? this.shade : null }
   dispose() { this.mesh.geometry.dispose() }
 }
+const TEMBUS = () => {}
 function free(this: THREE.BufferAttribute) { this.array = new (this.array.constructor as new (n: number) => Uint8Array<ArrayBuffer>)(0) }
 /** The first piece goes through three.js, which sets everything up; the others follow with the same settings in one call. */
 function hook(m: THREE.Mesh, r: Run, before: 'onBeforeRender' | 'onBeforeShadow', after: 'onAfterRender' | 'onAfterShadow') {
@@ -109,15 +113,21 @@ export class HouseView extends THREE.LOD {
   static BASE = 100; blocks: Blocks; sheets: Sheet[] = []; private sight = new Sight(); private caster: Caster; private edge = new Float32Array(6); private sheet: THREE.Texture | null = null; private paint: THREE.Material | null = null; data: Omit<HouseData, 'solid' | 'leaf' | 'signs' | 'boards'>
   constructor(d: HouseData, maker: HouseMaker, sheet: ImageBitmap | HTMLCanvasElement | null) {
     super(); this.name = 'rumah ' + d.key; this.addLevel(new THREE.Object3D(), 0); this.addLevel(new THREE.Object3D(), HouseView.BASE * maker.detail); this.blocks = new Blocks(d.blocks, d.flat); const { solid, leaf, signs, boards, ...rest } = d; void boards; this.data = rest; this.edge.set([d.x - 125, d.y - 60, d.z - 125, d.x + 125, d.y + 60, d.z + 125]); for (let i = 0; i < solid.pieces.length; i += P) for (let e = 0; e < 3; e++) { this.edge[e] = Math.min(this.edge[e], solid.pieces[i + e]); this.edge[e + 3] = Math.max(this.edge[e + 3], solid.pieces[i + e + 3]) }
-    if (solid.idx.length) this.sheets.push(new Sheet(d, solid, maker.solid)); if (leaf.idx.length) this.sheets.push(new Sheet(d, leaf, maker.leaf.m, maker.leaf.d)); if (signs.idx.length && sheet) { const t = (this.sheet = new THREE.Texture(sheet)); t.flipY = false; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; t.needsUpdate = true; this.paint = signMaterial(t, d.sheet, maker.signGlow); this.sheets.push(new Sheet(d, signs, this.paint)) }
-    for (const s of this.sheets) this.add(s.mesh); this.updateMatrixWorld(true); this.traverse(o => { o.matrixAutoUpdate = false }); this.caster = { owner: this, version: 1, still: s => (s.box(this.edge, 0) ? this.sheets.slice(0, 2).map(q => q.shadow(s)).filter((q): q is THREE.Mesh => !!q) : []) }
-    this.maker = maker
+    if (solid.idx.length) this.sheets.push(new Sheet(d, solid, maker.solid, 0, HEMAT)); if (leaf.idx.length) this.sheets.push(new Sheet(d, leaf, maker.leaf.m, 1, HEMAT, maker.leaf.d)); if (signs.idx.length && sheet) { const t = (this.sheet = new THREE.Texture(sheet)); t.flipY = false; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; t.needsUpdate = true; lepasKanvas(t); this.paint = signMaterial(t, d.sheet, maker.signGlow); this.sheets.push(new Sheet(d, signs, this.paint, 2)) }
+    for (const s of this.sheets) this.add(s.mesh); this.updateMatrixWorld(true); this.traverse(o => { o.matrixAutoUpdate = false }); this.caster = this.bayang(); this.maker = maker
   }
+  /** Apart from the constructor, or this small function would keep every list of the square. */
+  private bayang(): Caster { return { owner: this, version: 1, still: s => (s.box(this.edge, 0) ? (this.dekat ?? this.sheets).filter(q => q.jenis < 2).map(q => q.shadow(s)).filter((q): q is THREE.Mesh => !!q) : []) } }
+  /** On a phone: walls and leaves with everything, only for squares that are near. The simple ones stay and take over again when these go. */
+  dekat: Sheet[] | null = null; private umur = 0
+  mendekat(m: { solid: Mesh; leaf: Mesh }) { this.menjauh(); const q: Sheet[] = []; if (m.solid.idx.length) q.push(new Sheet(this.data, m.solid, this.maker.solid, 0)); if (m.leaf.idx.length) q.push(new Sheet(this.data, m.leaf, this.maker.leaf.m, 1, false, this.maker.leaf.d)); for (const s of q) { this.add(s.mesh); s.mesh.layers.mask = 0 } this.dekat = q; this.umur = 0; this.caster.version++ }
+  menjauh() { for (const s of this.dekat ?? []) { this.remove(s.mesh); s.dispose() } this.dekat = null; this.caster.version++ }
   private maker: HouseMaker; /** pictures since it came: walls, leaves and signs go to the graphics card in three different ones */ private age = 0
   /** Triangles in the last picture. */
-  get tris() { return this.sheets.reduce((s, q) => s + (q.mesh.layers.mask ? q.tris : 0), 0) }
-  override update(cam: THREE.Camera) { this.maker.tune(); const s = this.sight.from(cam), f = this.levels[1].distance / HouseView.BASE, whole = s.gap(this.edge, 0) / f > MID_TO, seen = s.box(this.edge, 0); if (this.age < 9 && ++this.age === 3) casters.add(this.caster); this.sheets.forEach((q, i) => { if (!seen || (whole && i) || i >= this.age) { q.mesh.layers.mask = 0; q.tris = 0 } else q.view(s, f, whole) }) }
-  dispose() { casters.delete(this.caster); for (const s of this.sheets) s.dispose(); this.paint?.dispose(); if (this.sheet) { (this.sheet.image as ImageBitmap).close?.(); this.sheet.dispose() } this.removeFromParent() }
+  get tris() { return [...this.sheets, ...(this.dekat ?? [])].reduce((s, q) => s + (q.mesh.layers.mask ? q.tris : 0), 0) }
+  override update(cam: THREE.Camera) { this.maker.tune(); const s = this.sight.from(cam), f = this.levels[1].distance / HouseView.BASE, whole = s.gap(this.edge, 0) / f > MID_TO, seen = s.box(this.edge, 0); if (this.age < 9 && ++this.age === 3) casters.add(this.caster); const D = this.dekat; if (D && this.umur < 3) this.umur++; const tampil = (q: Sheet, ada: boolean) => { if (!seen || (whole && q.jenis) || !ada) { q.mesh.layers.mask = 0; q.tris = 0 } else q.view(s, f, whole) }
+    this.sheets.forEach((q, i) => tampil(q, i < this.age && !(D && q.jenis < 2 && this.umur > q.jenis))); if (D) for (const q of D) tampil(q, this.umur > q.jenis) }
+  dispose() { casters.delete(this.caster); for (const s of [...this.sheets, ...(this.dekat ?? [])]) s.dispose(); this.dekat = null; this.paint?.dispose(); if (this.sheet) { (this.sheet.image as ImageBitmap).close?.(); this.sheet.dispose() } this.removeFromParent() }
 }
 
 /** Makes views. One for the whole game: it owns the pictures, the materials and the worker. */
@@ -131,8 +141,8 @@ export class HouseMaker {
   setGlow(x: number, y: number, z: number, w = -1) { this.u.hsGlow.value.set(x, y, z, w) }
   private worker() { if (this.crew) return this.crew; const w = (this.crew = new Worker(new URL('./house-worker.ts', import.meta.url), { type: 'module' })); w.onmessage = (e: MessageEvent<Reply>) => { const q = this.wait.get(e.data.id); this.wait.delete(e.data.id); if (e.data.error) q?.no(new Error(e.data.error)); else q?.ok(e.data) }; w.onerror = e => { for (const q of this.wait.values()) q.no(new Error(e.message)); this.wait.clear() }; return w }
   /** Everything of one square, worked out beside the game. */
-  async build(sq: Square, net: Net) { const id = ++this.n, o: Order = { id, sq, net }; return new Promise<Reply>((ok, no) => { this.wait.set(id, { ok, no }); this.worker().postMessage(o) }) }
-  async make(sq: Square, net: Net) { const r = await this.build(sq, net); return this.show(r.data!, r.sheet ?? null) }
+  async build(sq: Square, net: Net, kecil?: Order['kecil']) { const id = ++this.n, o: Order = { id, sq, net, kecil }; return new Promise<Reply>((ok, no) => { this.wait.set(id, { ok, no }); this.worker().postMessage(o) }) }
+  async make(sq: Square, net: Net, kecil?: Order['kecil']) { const r = await this.build(sq, net, kecil), v = this.show(r.data!, r.sheet ?? null); if (r.dekat) v.mendekat(r.dekat); return v }
   show(d: HouseData, sheet: ImageBitmap | null) { let s: ImageBitmap | HTMLCanvasElement | null = sheet; if (!s && d.boards.length) { const c = document.createElement('canvas'); c.width = SHEET; c.height = d.sheet; paintSigns(c.getContext('2d')!, d.boards); s = c } return new HouseView(d, this, s) }
   /** The same without a worker, a few milliseconds per call of `step`. */
   slow(sq: Square, net: Net) { const g = buildSteps(sq, netHeight(net)); return { step: (ms = 3): HouseView | null => { const t = performance.now(); do { const r = g.next(); if (r.done) return this.show(r.value, null) } while (performance.now() - t < ms); return null } } }

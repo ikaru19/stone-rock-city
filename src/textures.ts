@@ -1,5 +1,6 @@
 import * as THREE from 'three'
 import { Rng, clamp } from './util'
+import { HEMAT, hematGambar, lepasKanvas } from './engine/hemat'
 // Every texture is painted here in code: small, grainy, hand-made on purpose.
 type Ctx = CanvasRenderingContext2D
 export function canvas(w: number, h: number, draw: (c: Ctx, w: number, h: number) => void) {
@@ -10,7 +11,7 @@ export function tex(cv: HTMLCanvasElement, repeat = true, srgb = true) {
   const t = new THREE.CanvasTexture(cv)
   if (repeat) t.wrapS = t.wrapT = THREE.RepeatWrapping
   if (srgb) t.colorSpace = THREE.SRGBColorSpace
-  t.anisotropy = 8; return t
+  t.anisotropy = 8; return hematGambar(t)
 }
 const r = new Rng(77)
 function grain(c: Ctx, w: number, h: number, amt: number) {
@@ -52,7 +53,7 @@ const FACES: Record<BoardStyle, string[]> = { box: ['Arial Black, Arial', 'Verda
 const dark = (c: string) => { const n = parseInt(c.slice(1), 16); return c.length === 7 && ((n >> 16) * .3 + ((n >> 8) & 255) * .59 + (n & 255) * .11) < 130 }
 /** Height of that sheet. It was 2048 and full: whatever came last, the street names on the corners, stayed blank. */ const BOARDS_H = 3072
 export class Boards {
-  cv = canvas(4096, BOARDS_H, (c, w, h) => fill(c, w, h, '#b9b4a8')); tex = tex(this.cv, false)
+  /** on a phone everything is painted at three eighths of the size, and the canvas goes when the town is up */ cv = canvas(HEMAT ? 1536 : 4096, HEMAT ? BOARDS_H * .375 : BOARDS_H, (c, w, h) => { fill(c, w, h, '#b9b4a8'); if (HEMAT) c.scale(.375, .375) }); tex = (() => { const t = new THREE.CanvasTexture(this.cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return HEMAT ? lepasKanvas(t) : t })()
   private c = this.cv.getContext('2d')!; private y = 0; private rows = new Map<number, { x: number; y: number }>(); private map = new Map<string, UV>()
   /** Paint one board and get its place on the sheet. `aspect` = width / height of the board in the world. */
   add(text: string, style: BoardStyle = 'box', aspect = 4, bg = '#b3211d', fg = '#fff4d6', sub = '', icon = ''): UV {

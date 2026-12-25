@@ -3,13 +3,14 @@ import { Lights, PALE, QUAD, WARM, haloMat, nightUniforms as U, phase } from '..
 import { Rng, clamp } from '../util'
 import { FLOOR, ROUND, STRIDE } from './blocks.ts'
 import type { Homes } from './homes'
+import { HEMAT } from '../engine/hemat'
 import type { Region } from './region'
 /* ------------------------------------------------------------------ *
  *  LAMPS: the light of street lamps and front doors outside the old   *
  *  town. A second light map, eight hundred metres wide, goes along    *
  *  with the player; it is worked out a little in every frame.         *
  * ------------------------------------------------------------------ */
-const N = 400, CELL = 2, WIDE = N * CELL, STEP = 100, LAYERS = 4, GN = 101, GC = 8
+/** On a phone six hundred metres, a little coarser. */ const N = HEMAT ? 250 : 400, CELL = HEMAT ? 2.4 : 2, WIDE = N * CELL, STEP = 100, LAYERS = 4, GN = 101, GC = 8
 type Lamp = { x: number; y: number; z: number; /** no bulb to be seen: light, no halo */ bare?: boolean }
 export class Lamps {
   group = new THREE.Group(); private halos = new Lights(...QUAD, 5200); private job: Generator<void> | null = null; private cx = 1e9; private cz = 1e9; private seen = -1; private wait = 0; private tex: THREE.DataArrayTexture[] = []; private turn = 0; private c = new THREE.Color()
@@ -43,7 +44,7 @@ export class Lamps {
       }
     }
     // two sheets take turns: one is drawn while the other is written
-    let tex = this.tex[this.turn]; if (!tex) { tex = this.tex[this.turn] = new THREE.DataArrayTexture(new Uint16Array(N * N * 4 * LAYERS), N, N, LAYERS); tex.type = THREE.HalfFloatType; tex.minFilter = tex.magFilter = THREE.LinearFilter } this.turn ^= 1
+    let tex = this.tex[this.turn]; if (!tex) { tex = this.tex[this.turn] = new THREE.DataArrayTexture((HEMAT && this.tex[this.turn ^ 1]?.image.data as Uint16Array<ArrayBuffer> /* the other one is on the graphics card long since */) || new Uint16Array(N * N * 4 * LAYERS), N, N, LAYERS); tex.type = THREE.HalfFloatType; tex.minFilter = tex.magFilter = THREE.LinearFilter } this.turn ^= 1
     const data = tex.image.data as unknown as Uint16Array, hf = THREE.DataUtils.toHalfFloat, n = N * N, half = hf(.5); for (let j = 0; j < N; j++) { for (let i = 0; i < N; i++) { const k = j * N + i, v = hw[k], a = k * 4, b = (n + k) * 4, d = (2 * n + k) * 4, y = ground(x0 + (i + .5) * CELL, z0 + (j + .5) * CELL); if (v > 1e-9) { data[a] = hf(sum[k * 3]); data[a + 1] = hf(sum[k * 3 + 1]); data[a + 2] = hf(sum[k * 3 + 2]); data[a + 3] = hf(hy[k] / v); for (let s = 0; s < 4; s++) data[b + s] = hf(side[k * 4 + s]); data[d + 1] = hf(ph[k] / v) } else { data[a] = data[a + 1] = data[a + 2] = data[b] = data[b + 1] = data[b + 2] = data[b + 3] = 0; data[a + 3] = hf(y + 6); data[d + 1] = half } data[d] = hf(y); data[d + 2] = wall[k] ? 15360 : 0 } if (j % 8 === 7) yield }
     tex.needsUpdate = true; U.nlMapB.value = tex; U.nlBoxB.value.set(x0, z0, 1 / WIDE, 1 / WIDE); H0.done(); this.near = near; this.stats.lamps = all.length; this.stats.bakes++
   }

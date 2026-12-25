@@ -1,5 +1,6 @@
 import * as THREE from 'three'
 import { V3, clamp, lerp, smooth, v3 } from './util'
+import { HEMAT, lepas } from './engine/hemat'
 import { Person } from './people'
 import { Finder, PERCH, STEP, Tops, Vault, Walls } from './game/vault'
 import type { Outside } from './region/outside'
@@ -18,14 +19,21 @@ const CHUNK = 12, CELL = 1, STRIDE = 10
 const AIR = .28
 /** A body going over something on its hands needs this much room above it. */
 const ROOM = .95, SPANS = new Float32Array(2048), CUT0 = new Float32Array(32), CUT1 = new Float32Array(32), ONE = new Float32Array(9), EDGE = v3()
+type Deret = number[] | Uint32Array | Float64Array
 type Part = { p: THREE.BufferAttribute | THREE.InterleavedBufferAttribute; i: THREE.BufferAttribute | null; m: THREE.Matrix4 | null; wet?: boolean }
 type Crown = { x: number; y: number; z: number; rx: number; ry: number }
 export class Space {
   /** The land around the old town answers the same questions. */ out: Outside | null = null
-  private parts: Part[] = []; private sorted = new Map<number, number[]>(); private done = new Map<number, (Float32Array | null)[] | null>(); private crowns = new Map<number, Crown[]>(); private leafy = new Map<number, number[]>(); private ponds = new Map<number, Float32Array>(); count = 0
+  private parts: Part[] = []; private sorted = new Map<number, Deret>(); private done = new Map<number, (Float32Array | null)[] | null>(); private crowns = new Map<number, Crown[]>(); private leafy = new Map<number, Deret>(); private ponds = new Map<number, Float32Array>(); count = 0
   /** `skip`: moving things. `ghost`: materials nobody bumps into (cables, leaves). `glass`: see-through but solid. `h`: terrain height, to tell the ground itself from things standing on it. `leaf`: hedges, which nobody bumps into either, but which do have a height. */
   constructor(root: THREE.Object3D, skip: Set<THREE.Object3D>, private ghost: Set<THREE.Material>, private glass: Set<THREE.Material>, private h: (x: number, z: number) => number, private leaf: Set<THREE.Material> = new Set()) {
     root.updateMatrixWorld(true); const visit = (o: THREE.Object3D) => { if (skip.has(o) || !o.visible || o.userData.dynamic) return; if ((o as THREE.Mesh).isMesh && !(o as THREE.SkinnedMesh).isSkinnedMesh) this.take(o as THREE.Mesh); for (const c of o.children) visit(c) }; visit(root)
+    for (const l of [this.sorted, this.leafy]) for (const [k, a] of l) l.set(k, this.parts.length < 1024 ? Uint32Array.from(a) : Float64Array.from(a)) // complete: from here on they are only read
+  }
+  /** On a phone the big town meshes are kept here in 16 bits (steps of a centimetre or two, heights finer), and the long numbers go as soon as the graphics card has them. */
+  private kemas(g: THREE.BufferGeometry, m: THREE.Matrix4): Part | null {
+    const p = g.attributes.position as THREE.BufferAttribute; if (!HEMAT || p.count < 20000 || !(p.array instanceof Float32Array) || (p as unknown as { isInterleavedBufferAttribute?: true }).isInterleavedBufferAttribute) return null; g.computeBoundingBox(); g.computeBoundingSphere(); const b = g.boundingBox!, a = p.array, o = new Uint16Array(a.length), lo = b.min.toArray(), k = b.max.toArray().map((v, e) => (v - lo[e]) / 65535 || 1e-9)
+    for (let i = 0; i < a.length; i++) o[i] = Math.round((a[i] - lo[i % 3]) / k[i % 3]); lepas(p); return { p: new THREE.BufferAttribute(o, 3), i: g.index, m: new THREE.Matrix4().makeScale(k[0], k[1], k[2]).setPosition(lo[0], lo[1], lo[2]).premultiply(m) }
   }
   private take(o: THREE.Mesh) {
     const mat = (Array.isArray(o.material) ? o.material[0] : o.material) as THREE.MeshStandardMaterial, inst = o as THREE.InstancedMesh, g = o.geometry, p = g.attributes.position as THREE.BufferAttribute; if (!p || !mat || (mat as unknown as THREE.ShaderMaterial).isShaderMaterial || o.userData.ghost) return
@@ -38,15 +46,15 @@ export class Space {
       }
       if (n * inst.count > 400000) return; for (let i = 0; i < inst.count; i++) { inst.getMatrixAt(i, M); this.sort({ p, i: g.index, m: M.clone().premultiply(o.matrixWorld) }, n) } return
     }
-    if (this.leaf.has(mat)) return this.sort({ p, i: g.index, m: o.matrixWorld.equals(new THREE.Matrix4()) ? null : o.matrixWorld.clone() }, n, this.leafy)
-    if (this.ghost.has(mat) || (!this.glass.has(mat) && (mat.transparent || mat.alphaTest > 0))) return; this.sort({ p, i: g.index, m: o.matrixWorld.equals(new THREE.Matrix4()) ? null : o.matrixWorld.clone(), wet: !!o.userData.water }, n)
+    const leafy = this.leaf.has(mat); if (!leafy && (this.ghost.has(mat) || (!this.glass.has(mat) && (mat.transparent || mat.alphaTest > 0)))) return
+    const part = this.kemas(g, o.matrixWorld) ?? { p, i: g.index, m: o.matrixWorld.equals(new THREE.Matrix4()) ? null : o.matrixWorld.clone() }; if (leafy) this.sort(part, n, this.leafy); else this.sort({ ...part, wet: !!o.userData.water }, n)
   }
   private key(x: number, z: number) { return (x + 2048) * 4096 + z + 2048 }
   private sort(part: Part, n: number, into = this.sorted) {
     const id = this.parts.push(part) - 1, { p, i, m } = part, q = v3(); if (n > 4e6) return; for (let t = 0; t < n; t++) {
       let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9; for (let e = 0; e < 3; e++) { const k = i ? i.getX(t * 3 + e) : t * 3 + e; let x = p.getX(k), z = p.getZ(k); if (m) { q.set(x, p.getY(k), z).applyMatrix4(m); x = q.x; z = q.z } if (x < x0) x0 = x; if (x > x1) x1 = x; if (z < z0) z0 = z; if (z > z1) z1 = z }
       const X0 = Math.floor(x0 / CHUNK), X1 = Math.floor(x1 / CHUNK), Z0 = Math.floor(z0 / CHUNK), Z1 = Math.floor(z1 / CHUNK); if ((X1 - X0 + 1) * (Z1 - Z0 + 1) > 400) continue; const v = id * 4194304 + t; this.count++
-      for (let X = X0; X <= X1; X++) for (let Z = Z0; Z <= Z1; Z++) { const k = this.key(X, Z), a = into.get(k); a ? a.push(v) : into.set(k, [v]) } }
+      for (let X = X0; X <= X1; X++) for (let Z = Z0; Z <= Z1; Z++) { const k = this.key(X, Z), a = into.get(k) as number[] | undefined; a ? a.push(v) : into.set(k, [v]) } }
   }
   private make(X: number, Z: number) {
     const k = this.key(X, Z), old = this.done.get(k); if (old !== undefined) return old; const list = this.sorted.get(k); if (!list) { this.done.set(k, null); return null } const N = CHUNK / CELL, out: number[][] = Array.from({ length: N * N }, () => []), a = v3(), b = v3(), c = v3(), u = v3(), w = v3()
@@ -62,7 +70,7 @@ export class Space {
   ready(x: number, z: number) { return this.out && !this.out.inTown(x, z) ? this.out.ready(x, z) : this.done.has(this.key(Math.floor(x / CHUNK), Math.floor(z / CHUNK))) }
   /** Prepare one nearby chunk per call, so walking never hitches, and forget the ones left far behind. */
   warm(x: number, z: number) {
-    if (this.done.size > 420) for (const k of this.done.keys()) { const X = Math.floor(k / 4096) - 2048, Z = (k % 4096) - 2048; if (Math.hypot(X * CHUNK - x, Z * CHUNK - z) > 110) this.done.delete(k) }
+    if (this.done.size > (HEMAT ? 110 : 420)) for (const k of this.done.keys()) { const X = Math.floor(k / 4096) - 2048, Z = (k % 4096) - 2048; if (Math.hypot(X * CHUNK - x, Z * CHUNK - z) > (HEMAT ? 60 : 110)) this.done.delete(k) }
     const X = Math.floor(x / CHUNK), Z = Math.floor(z / CHUNK); for (let r = 0; r <= 2; r++) for (let i = -r; i <= r; i++) for (let j = -r; j <= r; j++) if (!this.done.has(this.key(X + i, Z + j))) { this.make(X + i, Z + j); return } }
   /** Surface of the water in a basin on this spot, or -Infinity. */
   water(x: number, z: number) {

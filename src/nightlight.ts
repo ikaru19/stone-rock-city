@@ -1,6 +1,7 @@
 import * as THREE from 'three'
 import { Rng, clamp, lerp, smooth, v3 } from './util'
 import { World } from './world'
+import { HEMAT } from './engine/hemat'
 import { vmat } from './vehicles'
 import { letakLampu } from './kendaraan/lampu-motor'
 
@@ -14,7 +15,7 @@ import { letakLampu } from './kendaraan/lampu-motor'
  *   2  r = height of the walkable surface, g = switch-on moment (0..1), b = building here, a = how wet it can get (road 1, paving .8)
  *   3  rgb = coloured light spilling out of shops, signs and the big wheel, a = height of that source (world y)
  */
-const CELL = 1, MAX = 1024, LAYERS = 4, SWITCH = .06
+const CELL = HEMAT ? 1.4 : 1, MAX = 1024, LAYERS = 4, SWITCH = .06
 /** Dusk and dawn switching in game hours. Each lamp has its own small fixed delay inside this window. */
 const ON = 17.5, ON_LEN = .5, OFF = 5.25, OFF_LEN = .4
 const WARM = new THREE.Color('#ffae57'), PALE = new THREE.Color('#ffd49a')
@@ -212,7 +213,7 @@ export function installNightLight(scene: THREE.Scene, world: World): NightLight 
     const cell = Math.max(CELL, (x1 - x0) / MAX, (z1 - z0) / MAX), w = Math.ceil((x1 - x0) / cell), h = Math.ceil((z1 - z0) / cell), n = w * h, wall = new Uint8Array(n), gnd = new Float32Array(n), surf = new Float32Array(n), wet = new Float32Array(n)
     box = { x0, z0, w: w * cell, h: h * cell }; const at = (x: number, z: number) => { const i = Math.floor((x - x0) / cell), j = Math.floor((z - z0) / cell); return i < 0 || j < 0 || i >= w || j >= h ? -1 : j * w + i }
     for (let j = 0, k = 0; j < h; j++) for (let i = 0; i < w; i++, k++) { const x = x0 + (i + .5) * cell, z = z0 + (j + .5) * cell; surf[k] = gnd[k] = world.h(x, z); if (world.inside(x, z)) wall[k] = 1 }
-    const meshes: THREE.Mesh[] = []; scene.traverse(o => { const m = o as THREE.Mesh; if (m.isMesh && !(m as THREE.InstancedMesh).isInstancedMesh && !Array.isArray(m.material)) meshes.push(m) })
+    const meshes: THREE.Mesh[] = []; scene.traverse(o => { const m = o as THREE.Mesh; if (m.isMesh && !(m as THREE.InstancedMesh).isInstancedMesh && !Array.isArray(m.material) && m.geometry.attributes.position?.array.length /* gone to the graphics card */) meshes.push(m) })
     // the real road and pavement surface: height for the reflections, and what gets wet
     const M = world.mats as unknown as Record<string, THREE.MeshStandardMaterial>, soak = new Map<THREE.Material, number>(); for (const k of Object.keys(M)) { if (/asphalt|road/i.test(k)) soak.set(M[k], 1); else if (/paving|walk|kerb|brick/i.test(k)) soak.set(M[k], .8) }
     for (const m of meshes) { const s = soak.get(m.material as THREE.Material); if (s) raster(m, (k, y) => { if (y >= surf[k] - .02) { surf[k] = Math.max(surf[k], y); wet[k] = s } }) }
@@ -262,7 +263,7 @@ export function installNightLight(scene: THREE.Scene, world: World): NightLight 
     const data = new Uint16Array(n * 4 * LAYERS), hf = THREE.DataUtils.toHalfFloat, put = (l: number, k: number, a: number, b: number, d: number, e: number) => { const o = (l * n + k) * 4; if (a) data[o] = hf(a); if (b) data[o + 1] = hf(b); if (d) data[o + 2] = hf(d); if (e) data[o + 3] = hf(e) }
     const soft = (a: Float32Array, i: number) => 1.7 * (1 - Math.exp(-a[i] / 1.7)) // many shops side by side must not burn out the pavement
     for (let k = 0; k < n; k++) { const q = hw[k]; put(0, k, sum[k * 3], sum[k * 3 + 1], sum[k * 3 + 2], q > 1e-9 ? hy[k] / q : gnd[k] + 6); put(1, k, side[k * 4], side[k * 4 + 1], side[k * 4 + 2], side[k * 4 + 3]); put(2, k, surf[k], q > 1e-9 ? ph[k] / q : .5, wall[k], wet[k]); put(3, k, soft(sp, k * 3), soft(sp, k * 3 + 1), soft(sp, k * 3 + 2), sw[k] > 1e-6 ? sy[k] / sw[k] : gnd[k] + 2) }
-    const tex = new THREE.DataArrayTexture(data, w, h, LAYERS); tex.type = THREE.HalfFloatType; tex.minFilter = tex.magFilter = THREE.LinearFilter; tex.needsUpdate = true; U.nlMap.value.dispose(); U.nlMap.value = tex; U.nlBox.value.set(x0, z0, 1 / box.w, 1 / box.h)
+    const tex = new THREE.DataArrayTexture(data, w, h, LAYERS); tex.type = THREE.HalfFloatType; tex.minFilter = tex.magFilter = THREE.LinearFilter; tex.needsUpdate = true; tex.onUpdate = () => { tex.image.data = null as unknown as Uint16Array<ArrayBuffer>; tex.onUpdate = null } /* the graphics card has it now */; U.nlMap.value.dispose(); U.nlMap.value = tex; U.nlBox.value.set(x0, z0, 1 / box.w, 1 / box.h)
     out.ms = Math.round(performance.now() - t0); out.stats = `${lamps.length} lampu, ${em.length} sumber toko, ${streaks.n} pantulan, peta ${w}x${h}, ${out.ms} ms`
   }
 
