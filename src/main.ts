@@ -1,3 +1,4 @@
+import './game/rebah'
 import * as THREE from 'three'
 import { Picture } from './engine/picture'
 import { softEnd } from './engine/shadows'

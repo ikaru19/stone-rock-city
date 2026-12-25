@@ -1,0 +1,9 @@
+{
+ "name": "CunRaMor",
+ "short_name": "CunRaMor",
+ "start_url": "/",
+ "display": "fullscreen",
+ "orientation": "landscape",
+ "background_color": "#9cc7dc",
+ "theme_color": "#14604a"
+}
