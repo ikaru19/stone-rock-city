@@ -63,6 +63,7 @@ import { ICON, Minimap, Pin } from './game/minimap'
 import { Combat, Pad, Vantage } from './game/combat'
 import { Pistol, SHOULDER } from './game/pistol'
 import { Petasan, quietPlaces } from './game/petasan'
+import { Sentuh } from './game/sentuh'
 import { Seragam, Tempat, carer, heart, peaceful, temper, unarmed } from './game/seragam'
 import { FightView, warmFight } from './game/fightposes'
 import { warmWeapons } from './game/weapons'
@@ -265,7 +266,9 @@ async function boot() {
   /* ---- keys and mouse ---- */
   addEventListener('keydown', e => { if (!menu.open && !hud.busy && e.code === 'Escape' && (hands.on || take.step === 'walk' || take.step === 'tug')) { stop(); e.preventDefault(); e.stopImmediatePropagation(); return } if (!menu.open && missions.key(e.code, keys.is('use', e.code))) { e.preventDefault(); e.stopImmediatePropagation() } }, true)
   keys.listen(el); keys.on('use', use); keys.on('horn', () => { snd.horn(1, driving ? klakson(driving) : undefined); penadah.klakson(); benda.tekan() }); keys.on('choose', () => { if (!driving && !frozen()) life.browse() }); keys.on('jump', () => { if (!free && !frozen() && !state.out && !qte.active && !hands.on && !take.active && !life.busy && !combat.drive.own && spill <= 0) hero.jump() }); keys.on('jog', () => (jog = !jog)); keys.on('radar', () => (mini.wide = !mini.wide)); keys.on('hide', () => document.body.classList.toggle('clean'))
-  el.addEventListener('pointerdown', () => { snd.start(); drag = true }); addEventListener('pointerup', () => (drag = false)); addEventListener('pointermove', e => { if (!menu.open && (drag || document.pointerLockElement === el)) rig.turn(e.movementX * .0029 * set.mouse, e.movementY * .0023 * set.mouse) }); addEventListener('wheel', e => { if (!menu.open) rig.zoom(e.deltaY * .004) }, { passive: true })
+  el.addEventListener('pointerdown', () => { snd.start(); drag = true }); addEventListener('pointerup', () => (drag = false)); addEventListener('pointermove', e => { if (e.pointerType !== 'touch' && !menu.open && (drag || document.pointerLockElement === el)) rig.turn(e.movementX * .0029 * set.mouse, e.movementY * .0023 * set.mouse) }); addEventListener('wheel', e => { if (!menu.open) rig.zoom(e.deltaY * .004) }, { passive: true })
+
+  const sentuh = new Sentuh({ keys, canvas: el, turn: (x, y) => { if (!menu.open) rig.turn(x * set.mouse, y * set.mouse) }, zoom: d => { if (!menu.open) rig.zoom(d) }, mulai: () => snd.start(), driving: () => !!driving, pilih: () => !driving && !!life.near(), aim: () => combat.me.hand === 'pistol' })
 
   /* ---- the picture ---- */
   // a soft dark patch under every shoe nearby: the sun's shadow alone leaves people hovering a little
@@ -360,7 +363,7 @@ async function boot() {
   const beside = (r: Ride, side: 1 | -1 = r.car ? -1 : 1) => { const s2 = sin(r.heading), c = cos(r.heading), l = side * ((r.car ? r.car.m.spec.W / 2 : .36) + .6); place({ x: r.x + c * l, z: r.z - s2 * l, a: r.heading - side * PI / 2 }) }
   const hit = (type: string, code: string) => (document.activeElement ?? document.body).dispatchEvent(new KeyboardEvent(type, { code, bubbles: true, cancelable: true }))
   Object.assign(window, { __c: {
-    world, region, ends, walks, pembeli, rest, ramai, parking, unseen, dinas, sirene, veil, space, scene, cam, renderer, sky, snd, hero, me, rig, pos, now, bus, rides, traffic, crowd, folk, drivers, heat, pol, combat, pistol, view, state, vitals, pickups, keys, hud, mini, missions, missionView, penadah, orang, benda, seragam, tempat, casting, qte, hands, hang, matter, smash, petasan, motorHidup, roads, saves, set, menu, mine, cost, use, place, beside, settle, solid, life, take, shops, turned, hops, cabins, comp, puller, strays, homes, see, off, fleet: Fleet.of(scene), loaded: round(performance.now() - t0),
+    world, region, ends, walks, pembeli, rest, ramai, parking, unseen, dinas, sirene, veil, space, scene, cam, renderer, sky, snd, hero, me, rig, pos, now, bus, rides, traffic, crowd, folk, drivers, heat, pol, combat, pistol, view, state, vitals, pickups, keys, hud, mini, missions, missionView, penadah, orang, benda, seragam, tempat, casting, qte, hands, hang, sentuh, matter, smash, petasan, motorHidup, roads, saves, set, menu, mine, cost, use, place, beside, settle, solid, life, take, shops, turned, hops, cabins, comp, puller, strays, homes, see, off, fleet: Fleet.of(scene), loaded: round(performance.now() - t0),
     /** the page's own clock on or off */ live: (on: boolean) => { live = on; prev = performance.now() }, frame, draw,
     /** runs this many seconds in steps of 1/60 and draws the last one; `each` may end it with false */ run: (sec: number, each?: (i: number) => unknown) => { live = false; const n = round(sec * 60); let i = 0; for (; i < n; i++) { if (each?.(i) === false) break; frame(1 / 60, false) } draw(); return i / 60 },
     press: (code: string) => { hit('keydown', code); hit('keyup', code) }, down: (code: string) => hit('keydown', code), up: (code: string) => hit('keyup', code),

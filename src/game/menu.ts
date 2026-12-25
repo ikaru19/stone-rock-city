@@ -128,7 +128,7 @@ export class Menu {
   /** Takes the mouse for the camera. Browsers refuse for a second after Esc, so it tries a few times. */
   private grab() {
     const c = this.h.canvas, again = () => { if (this.open || document.pointerLockElement) return; if (++this.tries < 5) setTimeout(() => this.grab(), 380); else { this.tries = 0; if (this.told++ < 2) this.say('Klik layar untuk memutar kamera.', 5) } }
-    if (document.pointerLockElement || this.open) return; try { const p = c.requestPointerLock() as unknown as Promise<void> | undefined; p?.catch?.(again) } catch { again() }
+    if (document.pointerLockElement || this.open || document.body.classList.contains('sentuh') /* fingers turn the camera */) return; try { const p = c.requestPointerLock() as unknown as Promise<void> | undefined; p?.catch?.(again) } catch { again() }
   }
   private release() { if (!document.pointerLockElement) return; this.letting = true; document.exitPointerLock() }
 

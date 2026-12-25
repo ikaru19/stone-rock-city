@@ -91,6 +91,7 @@ export class Keys {
   /** Guard and aim: press once for on, once more for off. */ latch = false
   /** True while the mouse belongs to the game, so that the click that catches the mouse is not a punch. */ caught: () => boolean = () => !!document.pointerLockElement
   /** Hears every key first, already turned into the standard key of its action. True: it was for somebody else, for example a conversation. */ first: ((code: string) => boolean) | null = null
+  /** Names of the buttons on a touch screen, while there are any: sentuh.ts */ sebut: Partial<Record<Action, string>> | null = null
   private on2 = false; private asleep = false; private bound = {} as Record<Action, Bound>; private by = new Map<string, Action[]>(); private fresh = new Set<Action>(); private ears = new Map<Action, (() => void)[]>()
   constructor(saved?: unknown) { this.restore(saved) }
 
@@ -130,7 +131,7 @@ export class Keys {
 
   /* ---------------- names for hints ---------------- */
   /** Cap of the first key that is set: keys.name('use') is 'E'. */
-  name(a: Action) { const b = this.bound[a]; return cap(b[0] || b[1] || b[2]) }
+  name(a: Action) { const s = this.sebut?.[a]; if (s) return s; const b = this.bound[a]; return cap(b[0] || b[1] || b[2]) }
   /** For texts that still say the key itself: turns the cap from the standard table into the one the player chose. */
   swap(c: string) { for (const a of ALL) if (A[a].where.includes(this.where) && cap(A[a].keys[0]) === c) return this.name(a); return c }
   /** The other way round, for modules that listen for a standard key: what the player pressed as the key it would be in the standard table. '' when that key means nothing any more. */
