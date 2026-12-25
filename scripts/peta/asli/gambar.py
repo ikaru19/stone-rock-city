@@ -1,10 +1,10 @@
 from muat import *; from lipat import ke; from PIL import Image,ImageDraw,ImageFont
-import re,json,sys
+import re,json,sys,os
 BOX=[[-381.25,-84.375,-306.25,159.375],[-306.25,-125,187.5,146.875],[-237.5,-212.5,187.5,-125],[187.5,-59.375,331.25,18.75],[187.5,81.25,331.25,146.875]]
 inn=lambda x,z:any(a<x<c and b<z<d for a,b,c,d in BOX)
 W=[w for w in jalan() if w['h'] not in('footway','track','service','path')]
 for w in W: w['q']=[tuple(map(float,p)) for p in ke(w['p'])]
-T=open('/Users/syafrizal/Projects/rock-stone-city/src/layout.ts').read(); OLD=[(m[1],m[2],json.loads(m[3])) for m in re.finditer(r"\{ id: '\w+', name: '([^']+)', kind: '(\w+)'.*?pts: (\[\[.*?\]\])",T)]
+T=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../../src/layout.ts')).read(); OLD=[(m[1],m[2],json.loads(m[3])) for m in re.finditer(r"\{ id: '\w+', name: '([^']+)', kind: '(\w+)'.*?pts: (\[\[.*?\]\])",T)]
 big=('trunk','primary','primary_link'); mid=('secondary','tertiary','secondary_link')
 def peta(fn,x0,z0,x1,z1,size,f=1,label=()):
     w=int(size*(x1-x0)/(z1-z0)); im=Image.new('RGB',(w,size),'#eef0dc'); d=ImageDraw.Draw(im); k=size/(z1-z0); X=lambda p:((p[0]-x0)*k,(p[1]-z0)*k)
