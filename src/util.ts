@@ -1,4 +1,5 @@
 import * as THREE from 'three'
+import { HEMAT, Kolom } from './engine/hemat'
 export type V3 = THREE.Vector3
 export const v3 = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z)
 export const clamp = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x))
@@ -25,14 +26,14 @@ export class Rng {
 const WHITE = new THREE.Color(1, 1, 1)
 /** Collects many small faces into one mesh, so a whole street is only a few draw calls. */
 export class Batch {
-  pos: number[] = []; nor: number[] = []; uv: number[] = []; col: number[] = []; idx: number[] = []
+  pos = new Kolom(Float32Array); nor = HEMAT ? new Kolom(Int8Array, 127) : new Kolom(Float32Array); uv = new Kolom(Float32Array); col = HEMAT ? new Kolom(Uint8ClampedArray, 255) : new Kolom(Float32Array); idx = new Kolom(Uint32Array)
   /** Pairs: from this place in `idx` on, everything belongs to something this wide (metres). The engine leaves out what would be thinner than a pixel. */
   wide: number[] = []
   /** Says how wide the next thing is. Call `close` when it is done: whatever has no width is always drawn. */
   open(w: number) { const n = this.wide.length; if (n && this.wide[n - 2] === this.idx.length) this.wide[n - 1] = w; else this.wide.push(this.idx.length, w) }
   close() { this.open(Infinity) }
   vert(p: V3, n: V3, u: number, v: number, c: THREE.Color) {
-    this.pos.push(p.x, p.y, p.z); this.nor.push(n.x, n.y, n.z); this.uv.push(u, v); this.col.push(c.r, c.g, c.b)
+    this.pos.put3(p.x, p.y, p.z); this.nor.put3(n.x, n.y, n.z); this.uv.put2(u, v); this.col.put3(c.r, c.g, c.b)
     return this.pos.length / 3 - 1
   }
   /** a,b,c,d = bottom-left, bottom-right, top-right, top-left, seen from outside. */
@@ -42,12 +43,12 @@ export class Batch {
     n.normalize()
     const i = this.vert(a, n, uv[0], uv[1], col)
     this.vert(b, n, uv[2], uv[1], col); this.vert(c, n, uv[2], uv[3], colTop); this.vert(d, n, uv[0], uv[3], colTop)
-    this.idx.push(i, i + 1, i + 2, i, i + 2, i + 3)
+    this.idx.put3(i, i + 1, i + 2); this.idx.put3(i, i + 2, i + 3)
   }
   tri(a: V3, b: V3, c: V3, ua: number[], ub: number[], uc: number[], col = WHITE) {
     const n = v3().subVectors(b, a).cross(v3().subVectors(c, a)).normalize()
     const i = this.vert(a, n, ua[0], ua[1], col); this.vert(b, n, ub[0], ub[1], col); this.vert(c, n, uc[0], uc[1], col)
-    this.idx.push(i, i + 1, i + 2)
+    this.idx.put3(i, i + 1, i + 2)
   }
   geom(g: THREE.BufferGeometry, m: THREE.Matrix4, tint = WHITE) {
     const base = this.pos.length / 3, p = g.attributes.position, n = g.attributes.normal, u = g.attributes.uv, c = g.attributes.color
@@ -63,13 +64,12 @@ export class Batch {
   }
   build() {
     const g = new THREE.BufferGeometry()
-    g.setAttribute('position', new THREE.Float32BufferAttribute(this.pos, 3))
-    g.setAttribute('normal', new THREE.Float32BufferAttribute(this.nor, 3))
-    g.setAttribute('uv', new THREE.Float32BufferAttribute(this.uv, 2))
-    g.setAttribute('color', new THREE.Float32BufferAttribute(this.col, 3))
-    g.setIndex(this.idx)
+    g.setAttribute('position', new THREE.BufferAttribute(this.pos.floats(), 3)); g.setAttribute('normal', new THREE.BufferAttribute(this.nor.floats(), 3)); g.setAttribute('uv', new THREE.BufferAttribute(this.uv.floats(), 2)); g.setAttribute('color', new THREE.BufferAttribute(this.col.floats(), 3))
+    g.setIndex(new THREE.BufferAttribute(this.idx.salin(this.pos.length / 3 > 65534 ? new Uint32Array(this.idx.length) : new Uint16Array(this.idx.length)) as Uint32Array, 1))
     return g
   }
+  /** All of it has gone somewhere else: gives the memory back, even when somebody still holds this. */
+  kosong() { this.pos = new Kolom(Float32Array); this.nor = new Kolom(Float32Array); this.uv = new Kolom(Float32Array); this.col = new Kolom(Float32Array); this.idx = new Kolom(Uint32Array); this.wide = [] }
 }
 /** Wall-local space: u = along the wall to the right, y = up, d = outwards. */
 export class Frame {
@@ -78,10 +78,16 @@ export class Frame {
     return v3(this.o.x + this.r.x * u + this.n.x * d, this.o.y + y, this.o.z + this.r.z * u + this.n.z * d)
   }
 }
+/** The faces of such a bar: front, right, left, back, top, bottom. */
+const BATANG = [4, 5, 7, 4, 7, 6, 5, 1, 3, 5, 3, 7, 0, 4, 6, 0, 6, 2, 1, 0, 2, 1, 2, 3, 6, 7, 3, 6, 3, 2, 0, 1, 5, 0, 5, 4]
 export function box(b: Batch, f: Frame, u0: number, u1: number, y0: number, y1: number, d0: number, d1: number, c = WHITE, s = 1, bottom = true) {
   const P = (u: number, y: number, d: number) => f.p(u, y, d)
   const w = (u1 - u0) * s, h = (y1 - y0) * s, k = (d1 - d0) * s, A = Math.abs(u1 - u0), B = Math.abs(y1 - y0), D = Math.abs(d1 - d0)
-  b.open(A + B + D - Math.min(A, B, D) - Math.max(A, B, D))
+  const thick = A + B + D - Math.min(A, B, D) - Math.max(A, B, D); b.open(thick)
+  if (HEMAT && thick < .12) { // a bar on a phone: eight corners that belong to all faces instead of twenty-four
+    const base = b.pos.length / 3, n = v3(), a = Math.sign(u1 - u0), e = Math.sign(y1 - y0), g = Math.sign(d1 - d0); for (let i = 0; i < 8; i++) { const U = i & 1 ? 1 : -1, Y = i & 2 ? 1 : -1, V = i & 4 ? 1 : -1; n.copy(f.r).multiplyScalar(U * a).addScaledVector(f.n, V * g * 1.4); n.y += Y * e; b.vert(P(i & 1 ? u1 : u0, i & 2 ? y1 : y0, i & 4 ? d1 : d0), n.normalize(), i & 1 ? w : 0, i & 2 ? h : 0, c) }
+    for (let i = 0; i < (bottom ? BATANG.length : BATANG.length - 6); i += 3) b.idx.put3(base + BATANG[i], base + BATANG[i + 1], base + BATANG[i + 2]); return b.close()
+  }
   b.quad(P(u0, y0, d1), P(u1, y0, d1), P(u1, y1, d1), P(u0, y1, d1), [0, 0, w, h], c)
   b.quad(P(u1, y0, d1), P(u1, y0, d0), P(u1, y1, d0), P(u1, y1, d1), [0, 0, k, h], c)
   b.quad(P(u0, y0, d0), P(u0, y0, d1), P(u0, y1, d1), P(u0, y1, d0), [0, 0, k, h], c)
@@ -169,11 +175,11 @@ export function overlap(a: P2[], b: P2[]) {
 /** One mesh per map square, each with its own small vertex list around its own centre, so far squares can be left out. */
 export function chunks(b: Batch, size: number) {
   const cells = new Map<string, number[]>(), P = b.pos
-  for (let i = 0; i < b.idx.length; i += 3) { const a = b.idx[i] * 3, k = Math.floor(P[a] / size) + '|' + Math.floor(P[a + 2] / size); let c = cells.get(k); if (!c) cells.set(k, (c = [])); c.push(b.idx[i], b.idx[i + 1], b.idx[i + 2]) }
+  for (let i = 0; i < b.idx.length; i += 3) { const a = b.idx.at(i) * 3, k = Math.floor(P.at(a) / size) + '|' + Math.floor(P.at(a + 2) / size); let c = cells.get(k); if (!c) cells.set(k, (c = [])); c.push(b.idx.at(i), b.idx.at(i + 1), b.idx.at(i + 2)) }
   return [...cells].map(([k, ix]) => {
     const [i, j] = k.split('|').map(Number), cx = (i + .5) * size, cz = (j + .5) * size, id = new Map<number, number>(), out = new Uint32Array(ix.length), src: number[] = []
     ix.forEach((v, q) => { let n = id.get(v); if (n === undefined) { id.set(v, (n = src.length)); src.push(v) } out[q] = n })
-    const pick = (a: number[], n: number) => { const o = new Float32Array(src.length * n); src.forEach((v, q) => { for (let e = 0; e < n; e++) o[q * n + e] = a[v * n + e] }); return o }
+    const pick = (a: Kolom, n: number) => { const o = new Float32Array(src.length * n); src.forEach((v, q) => { for (let e = 0; e < n; e++) o[q * n + e] = a.at(v * n + e) }); return o }
     const pos = pick(b.pos, 3); for (let q = 0; q < pos.length; q += 3) { pos[q] -= cx; pos[q + 2] -= cz }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(pick(b.nor, 3), 3)); g.setAttribute('uv', new THREE.BufferAttribute(pick(b.uv, 2), 2)); g.setAttribute('color', new THREE.BufferAttribute(pick(b.col, 3), 3)); g.setIndex(new THREE.BufferAttribute(out, 1)); g.computeBoundingSphere()
     return { key: k, x: cx, z: cz, g }

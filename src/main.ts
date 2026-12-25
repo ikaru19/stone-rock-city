@@ -1,3 +1,4 @@
+import { HEMAT } from './engine/hemat'
 import * as THREE from 'three'
 import { Picture } from './engine/picture'
 import { softEnd } from './engine/shadows'
@@ -76,6 +77,7 @@ import { Keys } from './game/keys'
 import { Menu } from './game/menu'
 import { Saves, memory, num, part, raw, rec } from './game/save'
 import { Settings, dress } from './game/settings'
+import { jagaGambar } from './engine/hilang'
 import { FocusPuller } from './game/focus'
 import { MissionView, Missions } from './game/mission'
 import { bekasPukulan, Penadah } from './game/penadah'
@@ -99,7 +101,7 @@ const $ = (s: string) => document.querySelector<HTMLElement>(s)!; softEnd()
 
 async function boot() {
   let stepN = 0; const step = async (s: string) => { $('#step').textContent = s; $('#fill').style.width = `${round((1 - .88 ** ++stepN) * 100)}%`; await new Promise(r => setTimeout(r, 4)) }
-  const t0 = performance.now(), renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: 'high-performance' }); renderer.setPixelRatio(1); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.toneMapping = THREE.ACESFilmicToneMapping; $('#app').append(renderer.domElement)
+  const t0 = performance.now(), renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: 'high-performance' }); renderer.setPixelRatio(1); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.toneMapping = THREE.ACESFilmicToneMapping; $('#app').append(renderer.domElement); let titip = () => {}; jagaGambar(renderer.domElement, () => titip())
   const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(57, 1, .12, 24000), el = renderer.domElement
   wardrobe.finish = m => void lamplit(m); casting.hour = HOUR; void casting.warm(); Cast.throng = new Throng(cam); scene.add(Cast.throng) // people are cut and painted beside the page while the town is built
   await step('Membuka peta Kota Steenberg'); const [map, region]: [MapData, Region] = await Promise.all([fetch(MAP + 'terrain.json').then(r => (r.ok ? r : fetch('/terrain.json'))).then(r => r.json()).catch(() => fetch('/terrain.json').then(r => r.json())) /* every map brings the mountains around it */, Region.load(MAP)]), tex = makeTextures(), world = new World(map, tex, scene, region); await world.build(step)
@@ -357,7 +359,7 @@ async function boot() {
     menu.update(raw); const still = menu.paused; if (still) { if (!menu.redraw()) return } suit(); if (!still && raw > 0) tick(min(raw, .05)); if (show) draw()
   }
   // a quick look round town behind the curtain: whatever is drawn for the first time costs a moment, and that moment belongs here and not in the game
-  await step('Menjahit baju warga'); await wardrobe.dressed(); suit(); comp.prepare(); for (const at of TOUR) { await step('Keliling kota sebentar'); place(at); for (let i = 0; i < 4; i++) { rig.yaw += PI / 2; rig.snap(); tick(1 / 60); draw() } }
+  await step('Menjahit baju warga'); await wardrobe.dressed(); suit(); comp.prepare(); for (const at of HEMAT ? [] : TOUR) { await step('Keliling kota sebentar'); place(at); for (let i = 0; i < 4; i++) { rig.yaw += PI / 2; rig.snap(); tick(1 / 60); draw() } }
   snd.prepare(); { const away = [...pol.away(), ...smallThings(), new THREE.Mesh(PHONE.g, PHONE.m)]; for (const g of away) scene.add(g); const old = rides.all.find(r => r.car && r.owner === 'someone' && !r.dinas); if (old) smash.warm(old); sky.update(0, cam.position, v3(pos.x, hero.y, pos.z)); comp.sweep(); for (const g of away) g.removeFromParent(); smash.clear() }
   await step('Menyalakan matahari'); sky.time = 17.05; place(START); sky.update(0, cam.position, v3(pos.x, hero.y, pos.z)); hud.money = state.d.money; $('#fill').style.width = '100%'; menu.start(new URLSearchParams(location.search).has('langsung')); frame(1 / 60); vitals.fit()
   away = true; veil.note = s => hud.note(s); wardrobe.rush = false; casting.spare(); let live = true; const loop = (t: number) => { requestAnimationFrame(loop); const r = (t - prev) / 1000; prev = t; if (!live) return; if (r > 0) { fps = lerp(fps, 1 / r, .05); if (!menu.paused) set.tick(r) } frame(r) }
@@ -373,6 +375,7 @@ async function boot() {
     eyeAt: (p: number[] | null, t?: number[]) => { fixed = p ? { p, t: t! } : null }, look: () => ({ pos: { x: +pos.x.toFixed(1), z: +pos.z.toFixed(1) }, hour: +hourNow().toFixed(2), ride: driving?.name ?? null, hero: hero.state, level: heat.level, held: held(), hp: round(state.d.health), en: round(state.d.energy), money: state.d.money, out: state.out, take: take.step, grip: take.grip, qte: qte.active, sit: life.busy, hand: state.d.hand, mission: missions.running, step: missions.step, aim: missions.aim.teks, talk: missions.talk.baris?.teks ?? null, card: missions.card, hint: document.querySelector('.gh-hint.on')?.textContent ?? '', note: document.querySelector('.gh-note.on')?.textContent ?? '', page: menu.open ? menu.title ? 'judul' : 'menu' : '', fps: round(fps), tris: renderer.info.render.triangles, calls: renderer.info.render.calls }),
   } })
   { const c = (window as unknown as { __c: Record<string, unknown> }).__c; Object.assign(window, { __g: { ...c, view: c.eyeAt, step: (n = 1) => { for (let i = 0; i < n; i++) frame(1 / 60, false); draw() } } }) } // the names used in README.md and docs/menulis-misi.md
+  titip = () => menu.keep()
   document.body.classList.add('ready'); requestAnimationFrame(t => { prev = t; loop(t) })
 }
 boot().catch(e => { console.error(e); $('#step').textContent = 'Gagal memuat: ' + e.message })

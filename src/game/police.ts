@@ -16,6 +16,7 @@ import type { Bill } from './heat'
 import type { Bump, Rides, Solid } from './rides'
 import type { Actor, Bus, Drivers, Event, Now, People, Place, Ride, Spot, XZ } from './types'
 import { Held } from './weapons'
+import { hematGambar } from '../engine/hemat'
 import { Streets, Things, Track, Trail, Wheel, corridor, loc, sight, sizeOf, straight, wayOut, wrap } from './chase'
 import type { Edge, Loc, Size, Turn } from './chase'
 
@@ -88,7 +89,7 @@ function emblem(c: Pen, x: number, y: number, r: number) {
   c.fillStyle = '#5f8f7a'; c.beginPath(); c.moveTo(-41, 14); c.lineTo(-24, -4); c.lineTo(-14, 5); c.lineTo(4, -13); c.lineTo(19, 3); c.lineTo(28, -4); c.lineTo(41, 13); c.arc(0, 0, 43, .31, PI - .31); c.fill()
   c.fillStyle = SLATE; c.beginPath(); c.arc(-9, 14, 15, 0, TAU); c.fill(); c.fillRect(-9, -1, 38, 11); c.fillStyle = CREAM; c.beginPath(); c.arc(-9, 14, 5.5, 0, TAU); c.fill(); c.fillStyle = SLATE; c.fillRect(2, -8, 6, 8); c.strokeStyle = AMBER; c.lineWidth = 4; c.lineCap = 'round'; for (const a of [-.55, 0, .55]) { c.beginPath(); c.moveTo(5 + sin(a) * 12, -11 - cos(a) * 7); c.lineTo(5 + sin(a) * 23, -11 - cos(a) * 17); c.stroke() } c.restore()
 }
-const canvas = (w: number, h: number, f: (c: Pen) => void) => { const e = document.createElement('canvas'); e.width = w; e.height = h; f(e.getContext('2d')!); const t = new THREE.CanvasTexture(e); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t }
+const canvas = (w: number, h: number, f: (c: Pen) => void) => { const e = document.createElement('canvas'); e.width = w; e.height = h; f(e.getContext('2d')!); const t = new THREE.CanvasTexture(e); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return hematGambar(t) }
 /** Paint for a whole car, laid out as in PAINT_UV: left, right, top, then front and back side by side. */
 const livery = () => canvas(1024, 1024, c => {
   c.fillStyle = BASE; c.fillRect(0, 0, 1024, 1024)

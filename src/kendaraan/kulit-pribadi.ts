@@ -2,6 +2,7 @@ import * as THREE from 'three'
 import type { Spec } from '../vehicles'
 import { Cat, tulis } from '../dinas-bodi'
 import { Rng } from '../util'
+import { hematGambar } from '../engine/hemat'
 /* ------------------------------------------------------------------ *
  *  WHAT THE YEARS LEFT on the cars of the people: road dust along the *
  *  sills, mud behind the wheels, rust where the paint gave up, and    *
@@ -18,7 +19,7 @@ const usang = (o: Usia) => (s: Spec) => {
     for (const z of [s.zf, s.zr]) { const n = Math.round(60 * (o.lumpur ?? o.debu * .5)); for (let i = 0; i < n; i++) { const a = r.next(), d = s.R + .06 + a * a * .42, t = r.range(-.25, 1.15), e = r.range(.006, .03) * (1 - a * .6); c.fillStyle = `rgba(${108 + r.int(-10, 14)},${84 + r.int(-8, 10)},${56 + r.int(-8, 8)},${(.75 - a * .5) * Math.min(1, .5 + (o.lumpur ?? 0))})`; const Z = z - Math.cos(t) * d, Yy = s.R + Math.sin(t) * d; c.beginPath(); c.ellipse(-Z * sisi, -Yy, e * 1.7, e, 0, 0, 7); c.fill() } }
     for (let i = 0; i < (o.karat ?? 0); i++) { const depan = r.chance(.5), roda = r.chance(.6), z = roda ? (depan ? s.zf : s.zr) : r.range(s.zr + .5, s.zf - .5), t = r.range(.25, 2.9), d = s.R + .1, Z = roda ? z + Math.cos(t) * d : z, Yy = roda ? s.R + Math.sin(t) * d : s.sill + r.range(.06, .13), e = r.range(.012, .034); for (let k = 0; k < 6; k++) { c.fillStyle = `rgba(${r.int(98, 132)},${r.int(48, 66)},${r.int(24, 38)},${r.range(.45, .85)})`; c.beginPath(); c.ellipse(-Z * sisi + r.range(-e, e) * 1.3, -Yy + r.range(-e, e), e * r.range(.3, .8), e * r.range(.25, .7), r.next() * 3, 0, 7); c.fill() } c.fillStyle = 'rgba(122,70,36,.2)'; c.fillRect(-Z * sisi - e * .4, -Yy, e * .8, r.range(.05, .14)) }
   })
-  const e = document.createElement('canvas'); e.width = e.height = 512; const q = e.getContext('2d')!; q.imageSmoothingQuality = 'high'; q.drawImage(p.e, 0, 0, 512, 512); const t = new THREE.CanvasTexture(e); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t
+  const e = document.createElement('canvas'); e.width = e.height = 512; const q = e.getContext('2d')!; q.imageSmoothingQuality = 'high'; q.drawImage(p.e, 0, 0, 512, 512); const t = new THREE.CanvasTexture(e); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return hematGambar(t)
 }
 export const KULIT_PRIBADI: Record<string, (s: Spec) => THREE.Texture> = {
   /** half of it grey, three lines that run up to the tail, and on the cover of the spare wheel what it is for */
