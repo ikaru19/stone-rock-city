@@ -80,7 +80,7 @@ const bapakHead: HeadShape = { wide: 1.11, long: .95, jaw: 1.17, skull: .95, chi
 const bapakMarks = (q: Paints) => { const L = shapeHead(alike(bapakHead, q)); L.c14 = [0, 21.4, 7.9]; L.h1 = [4.4, 21.8, 6.4]; L.h2 = [7, 19.6, 3.8]; return L }
 export const bapak: Recipe = {
   label: 'Bapak-bapak', note: 'Sebentar lagi berangkat, katanya, satu jam yang lalu.', female: false, age: .62, height: [.93, .98], ax: .177, head: 'short', outfit: 'polo',
-  group: 'Pendatang', hours: [[7, 21]], places: ['alun-alun', 'wisata', 'kafe', 'pasar', 'jalan'], brave: .45, keeps: ['kelontong', 'pulsa', 'kopi', 'oleh'], share: .08, air: AIR.bapak,
+  group: 'Pendatang', hours: [[7, 21]], places: ['alun-alun', 'wisata', 'kafe', 'pasar', 'jalan'], brave: .45, keeps: ['kelontong', 'pulsa', 'kopi', 'oleh'], share: .04, air: AIR.bapak,
   paints: [{ skin: '#c18a60', hair: '#2b2421', a: '#23958f', b: '#f2e6c6', c: '#a48c63', d: '#e0a030', shoe: '#6b4027', print: 0, cut: 0 }],
   more: { skin: ['#c18a60', '#b0774e', '#cd9a70', '#996643'], hair: ['#25201d', '#4a4542', '#7d7873'], a: ['#1f8f8c', '#c9502f', '#3c5fa3', '#d9a02c', '#7a2f4c', '#e8e2d2'], b: ['#f2e6c6', '#26324a', '#e8d9a8'], c: ['#a48c63', '#4b4a4d', '#5f6b52', '#3a4256'], d: ['#e0a030', '#c94f33', '#2c4a7a'], shoe: ['#6b4027', '#2e2723'], prints: 3, cuts: 2 },
   style: { stride: .9, arms: 1.05, sway: 1.5, stoop: -3, wide: .034, bounce: .9, toe: 19, crouch: 0 },

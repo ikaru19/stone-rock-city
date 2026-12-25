@@ -37,7 +37,7 @@ export type Drivers = { near(x: number, z: number, r: number): Ride[]; detach(r:
 export type Crime = 'steal' | 'carjack' | 'alarm' | 'hit'
 export type Event =
   | { t: 'crime'; what: Crime; x: number; z: number; ride?: Ride; victim?: Actor }
-  | { t: 'shout'; text: string; who: Actor }
+  | { t: 'shout'; text: string; who: Actor; /** only said: nobody turns round */ soft?: boolean }
   | { t: 'heat'; level: number }
   | { t: 'caught'; by: 'warga' | 'polisi' }
   | { t: 'escaped' }
