@@ -3,7 +3,7 @@ import { P2, Rng, clamp, lerp } from '../util'
 import { Look, Person } from '../people'
 import { Actor as Cast, CAST, CastLook } from '../cast'
 import { Crowd, Mover, Traffic, Walker } from '../traffic'
-import { SCOOTER } from '../vehicles'
+import { motor, nama } from '../kendaraan/daftar'
 import { poseTime, strike } from './poses'
 import { LANDING, aloft } from './vault'
 import type { Actor, Drivers, People, Place, Ride, Spot, XZ } from './types'
@@ -78,14 +78,13 @@ function gone(p: Person) { p.g.removeFromParent(); if (p instanceof Cast && p.ki
  *  2. ROADS: the vehicles of traffic.ts as `Drivers`.                 *
  * ================================================================== */
 /** The same names as in rides.ts. */
-const CALLED: Record<string, string> = { angkot: 'Angkot', mpv: 'Arisan', hatch: 'Kutilang', sedan: 'Pejabat', pickup: 'Juragan' }
 export class Roads implements Drivers {
   /** Cars with somebody at the wheel, for the cabins. */ readonly cars: Mover['car'][] = []
   private of = new Map<Mover, Ride>(); private back = new Map<Ride, Mover>(); private ids = 50000
   constructor(private traffic: Traffic) {}
   private ride(m: Mover): Ride {
-    let q = this.of.get(m); if (!q) { const id = this.ids++; q = { id, kind: m.car ? 'car' : 'scooter', name: m.car ? CALLED[m.name] ?? 'Mobil' : m.tint % 2 ? 'Belalang 125' : 'Capung 110', g: m.g, car: m.car, x: 0, z: 0, heading: 0, speed: 0, lean: 0, owner: 'someone', hard: .1 + ((id * 37) % 85) / 100, on: true, driver: m.rider ?? null }; this.of.set(m, q); this.back.set(q, m) }
-    const zf = m.car ? m.car.m.spec.zf : SCOOTER.zf; q.x = m.fx - sin(m.heading) * zf; q.z = m.fz - cos(m.heading) * zf; q.heading = m.heading; q.speed = m.v; q.lean = m.lean; return q
+    let q = this.of.get(m); if (!q) { const id = this.ids++; q = { id, kind: m.car ? 'car' : 'scooter', name: nama(m.jenis), jenis: m.car ? undefined : m.jenis, muat: m.car?.muatan?.kg, g: m.g, car: m.car, x: 0, z: 0, heading: 0, speed: 0, lean: 0, owner: 'someone', hard: .1 + ((id * 37) % 85) / 100, on: true, driver: m.rider ?? null }; this.of.set(m, q); this.back.set(q, m) }
+    const zf = m.car ? m.car.m.spec.zf : motor(m.jenis).roda.zf; q.x = m.fx - sin(m.heading) * zf; q.z = m.fz - cos(m.heading) * zf; q.heading = m.heading; q.speed = m.v; q.lean = m.lean; return q
   }
   /** After the traffic has moved: whoever holds on to a vehicle sees where it is now. */
   update() { for (const m of this.of.keys()) this.ride(m); this.cars.length = 0; for (const m of this.traffic.movers) if (m.car) this.cars.push(m.car) }

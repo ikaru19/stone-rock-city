@@ -3,9 +3,10 @@ import { Look, Person } from '../people'
 import { Actor } from '../cast'
 import { casting } from './casting'
 import { Car, Model, SPECS, Shell, vmat } from '../vehicles'
+import { Tukang, bentuk, kunci } from '../kendaraan/daftar'
+import type { Lay } from '../kendaraan/jenis'
 import { P2, Rng, V3, clamp, lerp, smooth, v3 } from '../util'
 import { Poser, STAND } from './poses'
-import { DINAS } from '../dinas-data'
 import type { Spot } from './types'
 
 /* ------------------------------------------------------------------ *
@@ -13,22 +14,14 @@ import type { Spot } from './types'
  *  an opened car gets see-through glass, an inside, and people.       *
  *  Car space: left is +x, so the driver (right-hand drive) sits at -x. *
  * ------------------------------------------------------------------ */
-/** hz, hy = hips of the driver; rec = how far the seat leans back (degrees); wz, wy = steering wheel seen from the hips; pedal = heels ahead of the hips; rows = hips of the seats behind. */
-type Lay = { hz: number; hy: number; rec: number; wz: number; wy: number; tilt: number; r: number; pedal: number; rows: number[]; bench?: boolean; cloth: string; insert: string; card: string; dash: string }
-const LAY: Record<string, Lay> = {
-  mpv: { hz: .22, hy: .67, rec: 17, wz: .42, wy: .32, tilt: .45, r: .185, pedal: .76, rows: [-.66, -1.33], cloth: '#6d6557', insert: '#8a806d', card: '#7a7160', dash: '#34322f' },
-  hatch: { hz: .1, hy: .555, rec: 21, wz: .43, wy: .32, tilt: .42, r: .18, pedal: .8, rows: [-.68], cloth: '#3a3d42', insert: '#7a2f2c', card: '#45484d', dash: '#26282b' },
-  sedan: { hz: .06, hy: .49, rec: 25, wz: .44, wy: .325, tilt: .4, r: .185, pedal: .84, rows: [-.72], cloth: '#7b654c', insert: '#94795a', card: '#806a52', dash: '#2c2826' },
-  angkot: { hz: .92, hy: .8, rec: 7, wz: .37, wy: .3, tilt: .72, r: .2, pedal: .56, rows: [], bench: true, cloth: '#7b2f35', insert: '#8d3b40', card: '#6d6257', dash: '#3a3734' },
-  pickup: { hz: .5, hy: .73, rec: 10, wz: .4, wy: .31, tilt: .55, r: .2, pedal: .68, rows: [], cloth: '#4a4640', insert: '#5d584f', card: '#5a564e', dash: '#2f2e2c' },
-}
-for (const k in DINAS) LAY[k] = DINAS[k].lay ?? LAY[SPECS[k].like ?? 'mpv']
+/** Seats and dashboard of every model, from kendaraan/daftar.ts. */
+const LAY: Record<string, Lay> = {}; for (const k in SPECS) LAY[k] = bentuk(k).lay!
 const SX = .37, HIP = .93, hw = (m: Model) => m.spec.W / 2
 /** Hips of the driver in car space. */
-export const seatOf = (q: string | Car) => { const l = LAY[typeof q === 'string' ? q : nameOf(q.m)] ?? LAY.mpv; return v3(-SX, l.hy, l.hz) }
+export const seatOf = (q: string | Car) => { const l = LAY[typeof q === 'string' ? kunci(q) : q.m.id] ?? LAY.mpv; return v3(-SX, l.hy, l.hz) }
 /** Shot where they sat: cars whose driver hangs over the wheel, and passengers who do not look up any more. */
 export const limp = { cars: new Set<Car>(), people: new Set<Person>() }
-const nameOf = (m: Model) => { for (const k in SPECS) if (SPECS[k] === m.spec) return k; return 'mpv' }
+const nameOf = (m: Model) => m.id
 const col = (s: string, m = 1) => new THREE.Color(s).multiplyScalar(m), X = v3(1, 0, 0), Y = v3(0, 1, 0), D = Math.PI / 180
 
 /* ---- materials, shared by every opened car ---- */
@@ -53,7 +46,7 @@ type Sheets = Record<'paint' | 'trim' | 'glass', THREE.BufferGeometry>
 /** The doors of a model: z where they begin and end, and the hinge. 0 is the driver's, 1 the one across, 2 and 3 are behind them. */
 export type Door = { side: 1 | -1; z0: number; z1: number; hinge: V3; /** its own faces, `lining` is the inside */ look(): Sheets & { lining: THREE.BufferGeometry } }
 type Made = { doors: Door[]; /** the body without some of its doors, one bit each */ bare(mask: number): Sheets & { main: THREE.BufferGeometry }; main: THREE.BufferGeometry; door: THREE.BufferGeometry; wheel: THREE.BufferGeometry; trim: THREE.BufferGeometry; split: Record<'paint' | 'trim' | 'glass', [THREE.BufferGeometry, THREE.BufferGeometry]> | null; ceil: (x: number, z: number, r: number) => number; floor: number; hinge: V3 }
-const made = new Map<string, Made>()
+/** By body and seats: what only borrows both shares the work too. */ const made = new WeakMap<THREE.BufferGeometry, Map<Lay, Made>>()
 const oval = (c: V3, x: V3, y: V3, rx: number, ry: number, n = 12, sq = 3.2) => { const e = 2 / sq; return Array.from({ length: n }, (_, i) => { const t = ((i + .5) / n) * Math.PI * 2, a = Math.cos(t), b = Math.sin(t); return c.clone().addScaledVector(x, Math.sign(a) * Math.pow(Math.abs(a), e) * rx).addScaledVector(y, Math.sign(b) * Math.pow(Math.abs(b), e) * ry) }) }
 /** Closed shape with the same outline [z, y] all along x. */
 function prism(b: Shell, p: P2[], x0: number, x1: number, c: THREE.Color, deg = 32) { let a = 0; p.forEach((q, i) => { const r = p[(i + 1) % p.length]; a += q[1] * r[0] - r[1] * q[0] }); const o = a > 0 ? p : [...p].reverse(); b.part(deg); b.loft([x0, x1].map(x => o.map(([z, y]) => v3(x, y, z))), 'trim', c) }
@@ -76,8 +69,8 @@ function part(g: THREE.BufferGeometry, keep: (a: V3, b: V3, c: V3, i: number) =>
 function follow(o: THREE.BufferGeometry) { const g = o.userData.from as THREE.BufferGeometry | undefined; if (g) for (const k in g.attributes) if (o.attributes[k] !== g.attributes[k]) o.setAttribute(k, g.attributes[k]); if (g && !o.boundingSphere) { if (!g.boundingSphere) g.computeBoundingSphere(); o.boundingSphere = g.boundingSphere!.clone() } }
 
 function make(m: Model): Made {
-  const name = nameOf(m), old = made.get(name); if (old) return old
-  const s = m.spec, l = LAY[name], h = s.L / 2, W = hw(m), [b0, b1, r0, r1] = s.g, hatch = !s.boot && !s.bed, floor = s.sill + .05, xc = W - .085, van = !!s.van, open = name === 'angkot' /* its side door */, zb = -(h - .045 - s.rlb), zBack = s.bed ? b0 + .02 : s.boot ? -1.12 : zb + .06
+  const name = nameOf(m), l = LAY[name], old = made.get(m.paint)?.get(l); if (old) return old; const D = bentuk(name), rias = D.rias ?? {}
+  const s = m.spec, h = s.L / 2, W = hw(m), [b0, b1, r0, r1] = s.g, hatch = !s.boot && !s.bed, floor = s.sill + .05, xc = W - .085, van = !!s.van, open = !!rias.pintuBuka, zb = -(h - .045 - s.rlb), zBack = s.bed ? b0 + .02 : s.boot ? -1.12 : zb + .06
   const squeeze = (z: number) => 1 - (s.van || s.bed ? .025 : .055) * Math.pow(clamp((Math.abs(z) - h * .3) / (h * .7)), 2), top = (z: number) => { if (s.bed) return s.belt; const t = clamp((b1 - z) / (b1 - (hatch ? zb : b0))); return lerp(s.belt, s.boot ? lerp(s.belt, s.tail, .6) : s.tail, t * t) }
   // the angkot has a closed box behind its side door; it makes way for a real passenger space
   const T = m.trim.attributes.color, boxy = ['#6d6257', '#3b3a38', '#4a4540', '#7b2f35', '#17181a', '#c4c8cb'].map(k => new THREE.Color(k)), inBox = (a: V3, b: V3, c: V3, i: number) => { const e = m.trim.index!.getX(i); return [a, b, c].every(p => p.x > -.3 && p.x < .82 && p.z > -.34 && p.z < .52 && p.y > .3) && boxy.some((q, n) => Math.abs(q.r - T.getX(e)) + Math.abs(q.g - T.getY(e)) + Math.abs(q.b - T.getZ(e)) < .004 && (n < 4 || Math.max(a.x, b.x, c.x) < .68)) }
@@ -119,13 +112,13 @@ function make(m: Model): Made {
   red.part(20); red.block(v3(-SX, gy - .036, dz - .044), X, Y, .012, .006, .003, 'trim', col('#401010')); if (!van && !s.bed) { block(b, .02, dy + .03, dz + .02, .24, .13, .02, dark); screen.part(20); screen.block(v3(.02, dy + .03, dz + .008), X, Y, .21, .105, .004, 'trim', col('#2c3d46')); gauge.part(20); for (const [x, y, w, h] of [[-.03, .0, .01, .1], [.02, .018, .1, .006], [.045, -.016, .05, .006]]) gauge.block(v3(.02 + x, dy + .03 + y, dz + .004), X, Y, w, h, .003, 'trim', col('#c9b98c')) } else { block(b, .02, dy - .1, dz - .006, .2, .06, .02, dark); screen.part(20); screen.block(v3(.035, dy - .095, dz - .018), X, Y, .07, .018, .003, 'trim', col('#24343a')) }
   for (const x of [-xd + .07, -.14, .18, xd - .07]) { block(b, x, dy - .085, dz - .008, .1, .05, .014, dark); for (const o of [-.012, .004]) block(b, x, dy - .085 + o, dz - .016, .09, .004, .006, col('#3c3e41')) } block(b, SX, dy - fall * .62, dz - .004, .34, .006, .01, dark)
   // little things people keep on the dashboard
-  if (name === 'mpv') { block(b, .3, dy + .05, dz + .15, .2, .075, .11, col('#4f8f86')); block(b, .3, dy + .09, dz + .15, .08, .03, .03, col('#f1efe6')) } if (van) { block(b, .22, dy + .022, dz + .1, .3, .02, .12, col('#d9b04a')); block(b, .26, dy + .036, dz + .1, .2, .014, .11, col('#c9432f')) } if (s.bed) block(b, .16, dy + .02, dz + .14, .2, .012, .15, col('#e6e2d2'))
+  if (rias.tisu) { block(b, .3, dy + .05, dz + .15, .2, .075, .11, col('#4f8f86')); block(b, .3, dy + .09, dz + .15, .08, .03, .03, col('#f1efe6')) } if (van) { block(b, .22, dy + .022, dz + .1, .3, .02, .12, col('#d9b04a')); block(b, .26, dy + .036, dz + .1, .2, .014, .11, col('#c9432f')) } if (s.bed) block(b, .16, dy + .02, dz + .14, .2, .012, .15, col('#e6e2d2'))
   // column, stalks, gear lever, hand brake, pedals
   const wc = v3(-SX, l.hy + l.wy, l.hz + l.wz), wn = v3(0, Math.sin(l.tilt), -Math.cos(l.tilt)); b.part(45); b.tube(wc.clone().addScaledVector(wn, -.03), wc.clone().addScaledVector(wn, -.24), .036, .048, 'trim', dark, 8); for (const x of [-1, 1]) { b.part(30); b.tube(wc.clone().addScaledVector(wn, -.055), wc.clone().addScaledVector(wn, -.05).add(v3(x * .15, .03, 0)), .008, .006, 'trim', dark, 5) }
   const gz = l.hz + .3, gyy = van || s.bed ? floor + .02 : floor + .16; if (!van && !s.bed) prism(b, [[dz + .06, floor], [dz + .03, dy - fall + .04], [gz + .12, gyy + .06], [gz - .1, gyy], [l.hz - .22, gyy], [l.hz - .24, floor]], -.095, .095, dash); b.part(40); b.tube(v3(van ? -.08 : 0, gyy, gz + .03), v3(van ? -.1 : -.01, l.hy + .05, gz - .02), .011, .008, 'trim', steel, 6); b.part(50); b.lens(v3(van ? -.1 : -.01, l.hy + .06, gz - .02), Y, .026, .03, 'trim', dark, 8)
   for (const [x, w] of [[-SX - .1, .05], [-SX + .02, .07], [-SX + .13, .06]]) { b.part(20); b.block(v3(x, floor + .13, l.hz + l.pedal + .14), X, v3(0, .8, .6), w, .075, .014, 'trim', dark) }
   // seats
-  const row = (z: number, rec: number, y: number) => { const w = xc * 2 * squeeze(z) - .06; seat(b, 0, y, z, w, rec, l, true, .44) }
+  const row = (z: number, rec: number, y: number) => { const w = Math.min(xc * 2 * squeeze(z) - .06, [-.3, -.1, .1, .3].some(d => arch(z + d)) ? xi * 2 - .02 : 9) /* between the wheels it is narrower, or it looks out of the arches */; seat(b, 0, y, z, w, rec, l, true, .44) }
   if (van || s.bed) { seat(b, -SX, l.hy, l.hz, .44, l.rec, l, false, .4); seat(b, .3, l.hy, l.hz, .7, l.rec, l, false, .4) } else for (const x of [-SX, SX]) seat(b, x, l.hy, l.hz, .5, l.rec, l)
   for (const z of l.rows) row(z, l.rec + 3, l.hy + .02)
   if (l.bench) { // two long benches facing each other, a rail along the roof, the partition behind the driver
@@ -135,7 +128,8 @@ function make(m: Model): Made {
   if (name === 'ambulans') { // behind the driver: a wall with a hatch, a stretcher, a bench for whoever comes along, a cupboard and a bottle
     block(b, 0, l.hy + .02, l.hz - .36, xc * 2 - .1, .72, .03, card); const e = col('#e9ecea'), m = col('#4f8590'); block(b, .42, floor + .46, -.95, .56, .09, 1.85, m); block(b, .42, floor + .53, -1.72, .4, .07, .26, e); block(b, .42, floor + .4, -.95, .6, .03, 1.9, steel); for (const z of [-1.7, -.2]) for (const x of [.2, .64]) block(b, x, floor + .2, z, .04, .4, .04, steel); block(b, -.52, floor + .36, -1, .4, .08, 1.4, m); block(b, -.6, floor + .16, -1, .22, .32, 1.36, card); block(b, -.62, s.belt + .42, -1.1, .3, .42, 1.3, e); b.part(45); b.tube(v3(.66, floor + .05, .2), v3(.66, floor + .75, .2), .07, .07, 'trim', col('#e9ecea'), 9) }
   if (s.bed) prism(b, [[b0 + .01, floor], [b0 + .01, s.belt + .02], [b0 + .05, s.belt], [b0 + .06, floor]], -xc, xc, card)
-  if (s.boot) { const z = l.rows[0] - .33; prism(b, [[z, l.hy + .3], [z, s.belt + .015], [b0 - .02, s.tail - .0], [b0 - .02, l.hy + .3]], -xc, xc, col('#2a2725')); block(b, .3, s.belt + .05, z - .16, .2, .07, .1, col('#c9b48a')) } else if (name === 'hatch') prism(b, [[-1.02, s.belt - .04], [-1.02, s.belt - .02], [zb - .05, s.belt], [zb - .05, s.belt - .03]], -xc, xc, dark)
+  if (s.boot) { const z = l.rows[0] - .33; prism(b, [[z, l.hy + .3], [z, s.belt + .015], [b0 - .02, s.tail - .0], [b0 - .02, l.hy + .3]], -xc, xc, col('#2a2725')); block(b, .3, s.belt + .05, z - .16, .2, .07, .1, col('#c9b48a')) } else if (rias.rak) prism(b, [[-1.02, s.belt - .04], [-1.02, s.belt - .02], [zb - .05, s.belt], [zb - .05, s.belt - .03]], -xc, xc, dark)
+  b.s = 0; D.isi?.(new Tukang(b), s, l)
   // ---- overhead: mirror with a small charm, visors, grab handles; everything hangs from the measured roof
   const ceil = roof(m, trim), yv = ceil(0, r1 - .03, .05) - .02, glassAt = (y: number) => lerp(b1, r1, clamp((y - s.belt) / (s.H - .06 - s.belt))), mz = Math.min(r1 + .07, glassAt(yv - .04) - .05); block(b, 0, yv - .075, mz, .2, .055, .02, dark); b.part(20); b.block(v3(0, yv - .075, mz - .012), X, Y, .18, .042, .003, 'trim', col('#8fa0a6')); b.part(30); b.tube(v3(0, yv - .05, mz), v3(0, ceil(0, mz - .05, .015) - .004, mz - .05), .007, .007, 'trim', dark, 4); b.part(30); b.tube(v3(0, yv - .1, mz), v3(0, yv - .16, mz), .0025, .0025, 'trim', col('#c9432f'), 4); block(b, 0, yv - .175, mz, .026, .034, .012, col('#d9b04a'))
   for (const x of [-SX, SX]) { const y = Math.min(ceil(x, r1 - .08, .1), ceil(x, r1 - .02, .06)) - .012; b.part(20); b.block(v3(x, y - .012, r1 - .08), X, v3(0, .25, .97).normalize(), .34, .13, .014, 'trim', col('#5a554d')) }
@@ -147,13 +141,13 @@ function make(m: Model): Made {
   const splitOf = (q: THREE.BufferGeometry): [THREE.BufferGeometry, THREE.BufferGeometry] => [part(q, (a, c, d) => !ofDoor(a, c, d)), part(q, (a, c, d) => ofDoor(a, c, d))]
   // ---- the other doors are cut out only when somebody breaks them: the same faces, and what is behind them on the inside
   const main = join(list), lining = join([line(true), { g: g(dr)! }]), split = { paint: splitOf(m.paint), trim: splitOf(trim), glass: splitOf(m.glass) }, blk = col('#121213'), tone = main.attributes.color, arched = (i: number) => { const e = main.index!.getX(i); return Math.abs(tone.getX(e) - blk.r) + Math.abs(tone.getY(e) - blk.g) + Math.abs(tone.getZ(e) - blk.b) < .003 }
-  const doors = (van || s.bed ? [0, 1] : [0, 1, 2, 3]).map((i): Door & { mine: typeof ofDoor } => {
+  const doors = (van || s.bed || s.gaps.length < 3 /* two doors */ ? [0, 1] : [0, 1, 2, 3]).map((i): Door & { mine: typeof ofDoor } => {
     const side = i % 2 ? 1 : -1, n = i >> 1, z0 = s.gaps[n], z1 = s.gaps[n + 1], w = s.win[n]; let own: (Sheets & { lining: THREE.BufferGeometry }) | null = null
     const mine: typeof ofDoor = i ? (a, b, c) => { const x = side * (a.x + b.x + c.x) / 3, y = (a.y + b.y + c.y) / 3, z = zMid(a, b, c); if (x < W * .7 || y < s.sill + .07) return false; if (Math.max(side * a.x, side * b.x, side * c.x) > W + .02) return z < z0 + (n ? -.02 : .3) && z > z1 + .05 && y > s.belt - .3; const t = top(z); if (y < t + .004) return z < z0 - .004 && z > z1 + .004; const f = (y - t) / (s.H - .075 - t); return f < .95 && z < lerp(w[0] + .015, lean(w[0] + .014), f) && z > lerp(w[1] - .015, lean(w[1] - .014), f) } : ofDoor
     return { side, z0, z1, hinge: v3(side * (W * squeeze(z0) - .02), 0, z0), mine, look: () => (own ??= i ? { paint: part(m.paint, mine), trim: part(trim, mine), glass: part(m.glass, mine), lining: part(main, (a, b, c, e) => mine(a, b, c) && !arched(e)) } : { paint: split.paint[1], trim: split.trim[1], glass: split.glass[1], lining }) } })
   const cuts = new Map<number, Sheets & { main: THREE.BufferGeometry }>(), bare = (mask: number) => { let q = cuts.get(mask); if (q) return q; const L = doors.filter((_, i) => mask >> i & 1), keep = (a: V3, b: V3, c: V3) => !L.some(d => d.mine(a, b, c)); q = mask > 1 ? { paint: part(m.paint, keep), trim: part(trim, keep), glass: part(m.glass, keep), main: part(main, (a, b, c, i) => keep(a, b, c) || arched(i)) } : mask ? { paint: split.paint[0], trim: split.trim[0], glass: split.glass[0], main } : { paint: m.paint, trim, glass: m.glass, main }; cuts.set(mask, q); return q }
   const o: Made = { doors, bare, main, door: lining, wheel: join([{ g: g(wh)! }]), trim, split, ceil, floor, hinge: v3(-W * squeeze(g0) + .02, 0, g0) }
-  made.set(name, o); return o
+  const all = made.get(m.paint) ?? new Map<Lay, Made>(); all.set(l, o); made.set(m.paint, all); return o
 }
 export const doorsOf = (m: Model): readonly Door[] => make(m).doors
 /** A door that has been hit too often: how far it hangs open (as in Cabin.door), how far it sags in radians, or gone. Smash.ts decides, this file only draws it, whoever sits in the car and whether or not one can look inside. */
@@ -294,7 +288,7 @@ export class Cabins {
     for (let i = L.length - 1; i >= 0; i--) { const c = L[i].car, d = far(c); if (c !== this.hold && (d > this.range + 5 || !c.g.parent || cabinOf(c) !== L[i])) { L[i].close(); L.splice(i, 1); this.hot.delete(c); worst = -1; wd = 0; room++; continue } if (c !== this.hold && d > wd) { wd = d; worst = i } }
     let best: Car | null = null, bd = this.range, empty = false; for (const q of [cars, parked]) for (const c of q) { if (this.hot.has(c) || open.has(c)) continue; const d = far(c) + (q === parked ? 6 : 0); if (d < bd) { bd = d; best = c; empty = q === parked } }
     if (best && room <= 0 && worst >= 0 && worst < L.length && bd < wd - 4) { this.hot.delete(L[worst].car); L[worst].close(); L.splice(worst, 1); room++ }
-    if (best && room > 0) { const id = best.g.id * 7, n = nameOf(best.m); L.push(openCabin(best, { seed: id, empty, passengers: empty ? 0 : n === 'angkot' ? id % 5 : id % 3 === 0 ? 1 + (id % 2) : 0 })); this.hot.add(best) }
+    if (best && room > 0) { const id = best.g.id * 7, n = nameOf(best.m); L.push(openCabin(best, { seed: id, empty, passengers: empty ? 0 : LAY[n].bench ? id % 5 : id % 3 === 0 ? 1 + (id % 2) : 0 })); this.hot.add(best) }
     this.mine?.update(dt, { steer: this.mine.car.st, speed: this.mine.car.speed, player: null, night: now.night, rain: now.rain })
     for (const c of L) c.update(dt, { steer: c.car.st, speed: c.car.speed, player: now.player, night: now.night, rain: now.rain })
   }

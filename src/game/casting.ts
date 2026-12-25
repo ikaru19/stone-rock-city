@@ -1,3 +1,4 @@
+import { bentuk, motor } from '../kendaraan/daftar'
 import { Rng, inPoly } from '../util'
 import { BLOCKS, ROADS, SITES, SQUARE } from '../layout'
 import { CAST, CastLook, Crowd, KINDS, Kind, PLAYER, VARIANTS, castAs, castLook, isOut, together, underHelmet, wardrobe, whoFits } from '../cast'
@@ -23,11 +24,8 @@ const BUSY = new Set<Kind>(['bakso', 'jagung', 'mart', 'polisi', 'bocah', 'kelua
 const DUTY: Partial<Record<Kind, readonly string[]>> = { medis: ['hospital'], perawat: ['hospital', 'ay', 'br', 'kt'], damkar: ['kampung', 'hospital', 'ay'], pns: ['ay', 'bank', 'hospital', 'mn', 'gm', 'kt', 'kuliner'], satpam: ['plaza', 'bank', 'hospital', 'gm', 'klenteng'], tertib: ['square', 'sd', 'gm', 'mn'], ronda: ['kampung', 'g1', 'g2', 'g3', 'pd'], tukang: ['kampung', 'g1', 'g2', 'pd', 'sp', 'kt', 'rumah'], montir: ['sp', 'pd', 'as'], petani: ['kebun', 'sawah', 'kb', 'sp', 'kampung'], angkot: ['gm', 'as', 'sp', 'ay', 'sd'], calon: ['square', 'gm', 'kampung', 'kuliner'], pengawal: ['square', 'gm', 'kuliner', 'plaza'] }
 /** On a scooter, and how often. Skirts, trays and tall loads stay on foot. */
 const RIDERS: readonly (readonly [Kind, number])[] = [['ojol', 7], ['kurir', 3], ['bapak', 3], ['mahasiswa', 3], ['tongkrong', 3], ['anakbuah', 1.5], ['montir', 1.5], ['tukang', 2], ['pns', 2], ['petani', 1.5], ['pasangan', 2], ['angkot', 1], ['jawara', .8]]
-const WHEEL: Record<string, readonly Kind[]> = { angkot: ['angkot'], pickup: ['petani', 'tukang', 'montir', 'angkot'], sedan: ['calon', 'bandar', 'bapak', 'pns', 'pengawal'], hatch: ['mahasiswa', 'pasangan', 'wisata', 'bapak', 'pns', 'tongkrong'], mpv: ['keluarga', 'bapak', 'keluarga', 'wisata', 'pasangan', 'bapak'] }
 /** They ride in what they always wear: the helmet of the company, of the building site, the straw hat of the field. */
 export const OWN_HAT = new Set<string>(['ojol', 'tukang', 'petani'])
-/** Who sits next to them or in the back. */
-const BACK: Record<string, readonly Kind[]> = { angkot: ['ibu', 'mahasiswa', 'pasar', 'bapak', 'kakek', 'ibu', 'pns', 'nenek'], pickup: ['tukang', 'petani'], sedan: ['pengawal', 'bapak', 'calon'], hatch: ['pasangan', 'mahasiswa', 'wisata'], mpv: ['keluarga', 'ibu', 'wisata', 'pasangan'] }
 /** The regular customers of the town's shops. */
 const REGULARS: readonly Kind[] = ['bapak', 'ibu', 'mahasiswa', 'tongkrong', 'pasangan', 'pasangan', 'keluarga', 'keluarga', 'wisata', 'ojol', 'tukang', 'pns', 'kurir', 'sarung', 'kakek', 'nenek', 'angkot', 'rombongan', 'montir', 'wisata', 'anakbuah', 'pendaki', 'ibu', 'bapak', 'sma', 'bocah']
 
@@ -67,11 +65,11 @@ export class Casting {
   private fixed = new Map<string, CastLook>()
   private keep(id: string, make: () => CastLook) { let k = this.fixed.get(id); if (!k) this.fixed.set(id, (k = { ...make(), carry: 'none' })); return k }
   /** Somebody on a scooter; with `helmet` their own hat stays at home. */
-  rider(helmet = false): CastLook { const k = this.mounted(); return helmet && !OWN_HAT.has(k.kind) ? underHelmet(k) : k }
-  private mounted(): CastLook { let q = this.r.next() * RIDERS.reduce((s, p) => s + p[1], 0); for (const [k, w] of RIDERS) if ((q -= w) < 0) return this.one(k); return this.one('ojol') }
+  rider(helmet = false, jenis = 'capung'): CastLook { const k = this.mounted(motor(jenis).naik ?? RIDERS); return helmet && !OWN_HAT.has(k.kind) ? underHelmet(k) : k }
+  private mounted(L: readonly (readonly [Kind, number])[]): CastLook { let q = this.r.next() * L.reduce((s, p) => s + p[1], 0); for (const [k, w] of L) if ((q -= w) < 0) return this.one(k); return this.one('ojol') }
   /** Who drives this car, or sits in it. `seed` = the car. */
   driver(seed: number, car = 'mpv', back = false): CastLook {
-    const n = Math.abs(Math.floor(seed)) % 24, list = (back ? BACK : WHEEL)[car] ?? WHEEL.mpv; return this.keep(`${car}${+back}${n}`, () => { const k = list[n % list.length]; return castAs(k, 1 + (n * 5 + (back ? 3 : 0)) % (VARIANTS - 1), 700 + n * 13 + (back ? 7 : 0), (n * 7 % 10) / 10) })
+    const n = Math.abs(Math.floor(seed)) % 24, list = bentuk(car)[back ? 'ikut' : 'sopir']; return this.keep(`${car}${+back}${n}`, () => { const k = list[n % list.length]; return castAs(k, 1 + (n * 5 + (back ? 3 : 0)) % (VARIANTS - 1), 700 + n * 13 + (back ? 7 : 0), (n * 7 % 10) / 10) })
   }
   /** Behind the counter: somebody who knows the trade, a man or a woman, old or not, as the sign says. */
   keeper(trade: Trade, boss: { female?: boolean; old?: boolean } | undefined, id: number): CastLook {

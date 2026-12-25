@@ -1,6 +1,6 @@
 import * as THREE from 'three'
 import { Person } from '../people'
-import { SCOOTER } from '../vehicles'
+import { motor } from '../kendaraan/daftar'
 import { support } from './fightposes'
 import { Rng, V3, clamp, lerp, smooth, v3 } from '../util'
 
@@ -291,7 +291,7 @@ const LEFT = [J.ShL, J.ElL, J.HaL, J.FiL], RIGHT = [J.ShR, J.ElR, J.HaR, J.FiR],
 export class Poser {
   name: PoseName | null = null; target: V3 | null = null; t = 0; v = 0; seed: number
   /** For 'ride': speed in m/s (null = measured from how far the vehicle moved), and how far the scooter leans, radians. */
-  move: number | null = null; tilt = 0
+  move: number | null = null; tilt = 0; /** the motorbike it sits on, see kendaraan/motor.ts */ jenis = 'capung'
   /** For 'drive' and 'passenger'; the cabin fills this in. */
   seat: Seat = { wheel: null, r: .185, tilt: .45, turn: 0, floor: 0, pedal: .8, recline: 18, gas: 0, yaw: 0, pitch: 0, phone: 0, sing: 0, tap: 0, side: 0, sway: 0 }
   /** The host draws plates, glasses and bags itself. */ bare = false
@@ -426,14 +426,14 @@ export class Poser {
   /* ---- movements that depend on more than time ---- */
   /** Hands on the grips, feet on the board; a foot goes down when the scooter stops. */
   riding(c: Float32Array, dt: number) {
-    const g = this.p.g, k = g.scale.y || 1, on = !!g.parent && g.parent.type !== 'Scene', gy = on ? g.position.y : SCOOTER.seat - .93 * k, gz = on ? g.position.z : -.3, v = Math.abs(this.move ?? this.v), t = this.t, lean = this.tilt / D
+    const M = motor(this.jenis), g = this.p.g, k = g.scale.y || 1, on = !!g.parent && g.parent.type !== 'Scene', gy = on ? g.position.y : M.duduk.y - .93 * k, gz = on ? g.position.z : M.duduk.z, v = Math.abs(this.move ?? this.v), t = this.t, lean = this.tilt / D
     this.down = clamp(this.down + (v < .7 ? dt * 2.6 : v > 1.3 || this.down < 1 ? -dt * 2.4 : 0)); const d = this.down, fast = smooth(6, 13, v), shake = smooth(1, 9, v) * (Math.sin(t * 23) + Math.sin(t * 37 + 1)) * .0016
-    c[C.py] = (.79 + .1 * k - gy) / k - .93 + shake; c[C.pz] = .02 - fast * .02; c[C.px] = d * .028; c[C.hp] = 2 + fast * 4; c[C.sp] = 9 + fast * 7; c[C.cp] = 7 + fast * 3; c[C.hr] = -lean * .15 - d * 2; c[C.sr] = -lean * .3 + d * 3; c[C.nr] = -lean * .45
-    const q = this.gaze(dt, clamp(-lean * 2.1, -40, 40) + (d > .5 ? drift(t * .9, this.seed) * 46 : drift(t * .6, this.seed) * 12)); c[C.ny] = q * .8; c[C.cy] = q * .12; c[C.np] = -14 - fast * 7
-    for (const o of [AL, ARR]) { c[o] = 1; c[o + A.i] = 1; c[o + A.x] = (SCOOTER.grip[0] + .012) / k; c[o + A.y] = (SCOOTER.grip[1] + .034 - gy) / k; c[o + A.z] = (SCOOTER.grip[2] - .078 - gz) / k; c[o + A.fx] = .1; c[o + A.fy] = -.3; c[o + A.fz] = 1; c[o + A.bx] = -.12; c[o + A.by] = -1; c[o + A.bz] = -.2; c[o + A.g] = 66; c[o + A.p] = 34 + fast * 12; c[o + A.r] = 1 }
+    c[C.py] = (M.duduk.y - .03 + .1 * k - gy) / k - .93 + shake; c[C.pz] = .02 - fast * .02; c[C.px] = d * .028; c[C.hp] = 2 + fast * 4; const bow = (M.duduk.tunduk ?? 0) / D; c[C.hp] += bow * .35; c[C.sp] = 9 + fast * 7 + bow * .4; c[C.cp] = 7 + fast * 3 + bow * .25; c[C.hr] = -lean * .15 - d * 2; c[C.sr] = -lean * .3 + d * 3; c[C.nr] = -lean * .45
+    const q = this.gaze(dt, clamp(-lean * 2.1, -40, 40) + (d > .5 ? drift(t * .9, this.seed) * 46 : drift(t * .6, this.seed) * 12)); c[C.ny] = q * .8; c[C.cy] = q * .12; c[C.np] = -14 - fast * 7 - bow * .85
+    for (const o of [AL, ARR]) { c[o] = 1; c[o + A.i] = 1; c[o + A.x] = (M.setang.tangan[0] + .012) / k; c[o + A.y] = (M.setang.tangan[1] + .034 - gy) / k; c[o + A.z] = (M.setang.tangan[2] - .078 - gz) / k; c[o + A.fx] = .1; c[o + A.fy] = -.3; c[o + A.fz] = 1; c[o + A.bx] = -.12; c[o + A.by] = -1; c[o + A.bz] = -.2; c[o + A.g] = 66; c[o + A.p] = 34 + fast * 12; c[o + A.r] = 1 }
     if (this.r && d > .9 && drift(t * .35, this.seed * 3) > .62) { c[ARR + A.g] = 40; c[ARR + A.fy] = -.1 } // fingers loosen while waiting
-    const board = (.336 - gy) / k, ground = -gy / k; for (const o of [LL, LR]) { c[o + G.X] = .1 / k; c[o + G.Y] = board; c[o + G.Z] = (.06 - gz) / k; c[o + G.P] = 0; c[o + G.W] = 5; c[o + G.S] = 3 }
-    const out = smooth(0, .55, d), low = smooth(.3, 1, d); c[LL + G.X] = lerp(.1, .3, out) / k; c[LL + G.Y] = lerp(board, ground, low) + Math.sin(Math.PI * d) * .03; c[LL + G.Z] = lerp(.06, .0, out) / k - gz / k; c[LL + G.P] = -8 * low; c[LL + G.W] = 5 + 14 * low; c[LL + G.S] = 10 * out
+    const [bx, by, bz] = M.kaki.pijak, [fx, fz] = M.kaki.turun, board = (by + .001 - gy) / k, ground = -gy / k; for (const o of [LL, LR]) { c[o + G.X] = bx / k; c[o + G.Y] = board; c[o + G.Z] = (bz - .06 - gz) / k; c[o + G.P] = 0; c[o + G.W] = 5; c[o + G.S] = 3 }
+    const out = smooth(0, .55, d), low = smooth(.3, 1, d); c[LL + G.X] = lerp(bx, fx + .01, out) / k; c[LL + G.Y] = lerp(board, ground, low) + Math.sin(Math.PI * d) * .03; c[LL + G.Z] = lerp(bz - .06, fz + .1, out) / k - gz / k; c[LL + G.P] = -8 * low; c[LL + G.W] = 5 + 14 * low; c[LL + G.S] = 10 * out
   }
   private gaze(dt: number, to: number) { this.yaw = lerp(this.yaw, to, 1 - Math.exp(-dt * 5)); return this.yaw }
   /** In a car: hands go round with the wheel and take a new hold when they come too far. */
@@ -452,15 +452,15 @@ export class Poser {
   }
   /** 0 = standing on the left of the scooter, 1 = sitting on it with the left foot still down. */
   mounting(c: Float32Array, u: number) {
-    const g = this.p.g, k = g.scale.y || 1, on = !!g.parent && g.parent.type !== 'Scene', gy = on ? g.position.y : SCOOTER.seat - .93 * k, gz = on ? g.position.z : -.3; u = clamp(u); this.down = 1; const T = this.t; this.riding(c, 0); this.t = T
+    const M = motor(this.jenis), g = this.p.g, k = g.scale.y || 1, on = !!g.parent && g.parent.type !== 'Scene', gy = on ? g.position.y : M.duduk.y - .93 * k, gz = on ? g.position.z : M.duduk.z; u = clamp(u); this.down = 1; const T = this.t; this.riding(c, 0); this.t = T
     const G0 = -gy / k, side = STAND.scooter / k, w = (a: number, b: number) => smooth(a, b, u), hip = w(.3, .86), sit = w(.62, .97), over = w(.3, .74)
     // the weight goes to the left leg, the body leans over the bars, the right leg comes through the step
     const px = c[C.px], py = c[C.py], stand = G0, dip = Math.sin(Math.PI * w(.12, .9)); c[C.px] = lerp(side, px, hip) + Math.sin(Math.PI * w(.0, .55)) * .03; c[C.py] = lerp(stand, py, sit) - dip * .05 + Math.sin(Math.PI * over) * .045; c[C.pz] = lerp(.02, c[C.pz], sit)
     c[C.hp] = lerp(1, c[C.hp], sit) + dip * 11; c[C.sp] = lerp(2, c[C.sp], sit) + dip * 9; c[C.cp] = lerp(3, c[C.cp], sit) + dip * 3; c[C.np] = lerp(-3, c[C.np], sit) - dip * 4 + Math.sin(Math.PI * w(.05, .7)) * 12; c[C.hr] += -Math.sin(Math.PI * over) * 13; c[C.sr] += Math.sin(Math.PI * over) * 9; c[C.hy] = -Math.sin(Math.PI * w(.1, .8)) * 10; c[C.ny] = -Math.sin(Math.PI * w(0, .6)) * 14; c[C.cy] = 0
     c[AL + A.i] = w(.03, .26); c[ARR + A.i] = w(.3, .56); for (const o of [AL, ARR]) { const i = c[o + A.i]; c[o + A.a] = -3 + dip * 16; c[o + A.o] = 9 + (1 - i) * dip * 14; c[o + A.e] = 16 + dip * 16; c[o + A.t] = 8; c[o + A.w] = 2; if (i < .5) c[o + A.g] = 26 } // left grip first, the right one as soon as it is in reach
     c[LL + G.X] = side - .1; c[LL + G.Y] = G0; c[LL + G.Z] = lerp(0, c[LL + G.Z], .4); c[LL + G.P] = -18 * w(.62, .95); c[LL + G.W] = 8; const lx = c[LL + G.X], lz = c[LL + G.Z], rx = .27 / k, q = Math.sin(Math.PI * over) // the left foot never leaves its spot
-    c[LL + G.X] = lerp(lx, .3 / k, w(.86, 1)); c[LL + G.Z] = lerp(lz, -gz / k, w(.86, 1)); c[LL + G.Y] = G0 + Math.sin(Math.PI * w(.86, 1)) * .035
-    const board = (.336 - gy) / k; c[LR + G.X] = lerp(-(side + .1), -.0, w(.3, .5)); c[LR + G.X] = lerp(c[LR + G.X], .1 / k, w(.5, .76)); c[LR + G.Y] = lerp(G0, board, w(.3, .72)) + q * .16; c[LR + G.Z] = lerp(0, (.1 - gz) / k, w(.28, .6)); c[LR + G.Z] = lerp(c[LR + G.Z], (.06 - gz) / k, w(.6, .8)); c[LR + G.P] = -34 * Math.sin(Math.PI * w(.24, .62)); c[LR + G.W] = 5; void rx
+    const [bx, by, bz] = M.kaki.pijak, [fx, fz] = M.kaki.turun; c[LL + G.X] = lerp(lx, (fx + .01) / k, w(.86, 1)); c[LL + G.Z] = lerp(lz, (fz + .1 - gz) / k, w(.86, 1)); c[LL + G.Y] = G0 + Math.sin(Math.PI * w(.86, 1)) * .035
+    const board = (by + .001 - gy) / k; c[LR + G.X] = lerp(-(side + .1), -.0, w(.3, .5)); c[LR + G.X] = lerp(c[LR + G.X], bx / k, w(.5, .76)); c[LR + G.Y] = lerp(G0, board, w(.3, .72)) + q * .16; c[LR + G.Z] = lerp(0, (bz - .02 - gz) / k, w(.28, .6)); c[LR + G.Z] = lerp(c[LR + G.Z], (bz - .06 - gz) / k, w(.6, .8)); c[LR + G.P] = -34 * Math.sin(Math.PI * w(.24, .62)); c[LR + G.W] = 5; void rx
   }
   /** Out of the seat, over the sill, and down on the road. The person's place is where they end up, facing away from the car; the target is the seat, hip height. */
   dragged(c: Float32Array, t: number) {

@@ -29,6 +29,7 @@ Capung 110 dan Belalang 125 **dibiarkan**.
 | `mia` | Mia 160 | Honda Vario atau Beat | matic, dek rata, **paling banyak di jalan** |
 | `tawon` | Tawon Klasik | Vespa klasik tahun 70 sampai 80-an | bodi besi, setang dengan lampu bulat, ban serep |
 | `tawon-lawas` | Tawon Lawas | Vespa tahun 50 sampai 60-an | lebih bulat, jok dua terpisah, lampu kecil, asap tipis |
+| `tawon-metik` | Tawon Metik | Vespa matic (Sprint, Primavera, LX) | **tambahan user 25 Des 10.00 ("vesmet?"), wajib ada.** Bodi besi membulat dan mengilap, dek rata, buntut gendut, lampu depan bulat atau kotak, velg palang, warna pastel dan warna mencolok. Sering parkir berderet di depan kafe, dinaiki anak muda yang rapi. Suara matic halus. Berat, mantap, tidak secepat Mia, harganya paling tinggi di antara yang matic di tempat Cak Karat. Dikerjakan tim motor tepat sesudah `mia`. Kalau dasar belum punya kunci ini, tim motor menambahkannya sendiri di semua tempat yang disebut SERAH.md |
 | `jangkrik` | Jangkrik | motor cross | tinggi, ban tahu, spatbor tinggi, jago tanah dan tanjakan, berisik |
 | `siluman` | Siluman 250 | motor sport berfairing | paling kencang, badan merunduk, susah pelan |
 | `menang` | Menang 100 | Honda Win 100 | motor laki kecil, tangki kotak, jok panjang, kuat nanjak, bau pak lurah |
@@ -38,7 +39,7 @@ Tiap kendaraan punya angka sendiri di satu tabel (`src/kendaraan/angka.ts`): kec
 - Truk dan bis: lambat, susah berhenti, menang kalau tabrakan. Kutilang dan Arisan GT: lincah, ringan, cepat ringsek. Arogan: berat dan kencang, rem panjang. Arisan (lawas): pelan, tapi hampir tidak bisa rusak. Wedhus: pelan di jalan rata, juara di tanjakan. Angkot: seperti kotak beroda.
 - Siluman paling kencang, Jangkrik paling jago tanah, Tawon Lawas paling pelan, Menang kecil tapi tidak kenal menyerah di tanjakan. Mia gampang dan cepat dari berhenti.
 - Muatan bak menambah berat dan memperlambat. Benturan antar kendaraan memakai berat masing-masing.
-- Urutan kencang mobil: Arogan, Pejabat, Reborn, Kutilang, GT, Arisan, Juragan, Kopdes, Karib, Wedhus, MBG, Angkot, Bis, Truk. Motor: Siluman, Mia, Belalang, Jangkrik, Capung, Menang, Tawon, Tawon Lawas.
+- Urutan kencang mobil: Arogan, Pejabat, Reborn, Kutilang, GT, Arisan, Juragan, Kopdes, Karib, Wedhus, MBG, Angkot, Bis, Truk. Motor: Siluman, Mia, Belalang, Jangkrik, Tawon Metik, Capung, Menang, Tawon, Tawon Lawas.
 
 ## Yang harus ikut
 Pintu, kaca, spion, lampu yang bisa rusak (`smash.ts`, `cabin.ts`); isi kabin dan posisi duduk; pose pengendara tiap motor; suara mesin beda (matic, dua tak, bebek, sport, diesel); harga dan kalimat Cak Karat (`penadah.ts`); mobil Reksa dan dinas; tempat parkir dan lalu lintas dengan campuran yang masuk akal untuk Batu; simpanan lama tetap bisa dimuat. Truk dan bis tidak masuk gang.

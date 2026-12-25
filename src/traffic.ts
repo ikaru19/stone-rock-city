@@ -1,7 +1,13 @@
 import * as THREE from 'three'
 import { P2, Rng, V3, clamp, inPoly, lerp, lineLen, pointOn, resample, segDist, smooth, smoothLine, v3 } from './util'
 import { ROADS, ROUNDABOUT, RoadKind, SITES, SQUARE } from './layout'
-import { Car, Model, SCOOTER, SPECS, Shell, helmetGeo, scooterGeo, scooterWheel, sharedModel, vmat } from './vehicles'
+import { Car, SPECS, Shell, helmetGeo, sharedModel, vmat } from './vehicles'
+import { KUNCI_MOTOR, angka, bentuk, motor, tenang } from './kendaraan/daftar'
+import { ancang, jalanBesar } from './kendaraan/berat'
+import { bodyOf, plain, poros } from './kendaraan/badan-motor'
+import { buatMobil } from './kendaraan/buat'
+import { boncengkan, dudukkan } from './kendaraan/duduk'
+import { Tempat, WAKTU, bobot, dekatRapi, pilihMobil, pilihMotor } from './kendaraan/campur'
 import { Look, Person } from './people'
 import { Actor as Cast, CastLook } from './cast'
 import { OWN_HAT, casting } from './game/casting'
@@ -119,36 +125,37 @@ class Net {
 
 // ------------------------------------------------------------------ vehicles on the road
 export type Mover = {
-  /** Model for cars, or the scooter group with its rider. */ car?: Car; g: THREE.Object3D; rider?: Person; name: string
+  /** Model for cars, or the scooter group with its rider. */ car?: Car; g: THREE.Object3D; rider?: Person; /** sits behind them */ belakang?: Person | null; name: string; /** key in the vehicle list, for bikes too, and its paint */ jenis: string; cat: string
   v: number; heading: number; len: number; half: number; max: number
   path: Lane | Conn; s: number; next: Conn | null; front: number; back: number; wb: number; rx: number; rz: number; fx: number; fz: number; lat: number; home: number; dodge: number; /** where we stand aside for a siren, and when to look for room again */ kerb?: number; kerbT?: number; kerbW?: number
   /** the thing we are driving round */ past: { x: number; z: number } | null; pastT: number; /** how long stuck behind something */ jam: number; /** time spent waiting for people to cross */ held: number; wait: number; block: number; stop: number; pause: number; lean: number; wheels: THREE.Mesh[]; detail: THREE.Object3D[]; far: boolean; tint: number; look?: Look; busAt: number
   /** seconds until the driver sees that something happened right in front of them */ numb?: number; /** stands still: somebody is at the door */ kept?: boolean; /** seconds left of hurrying away */ rush?: number
+  /** how close it follows, how it pulls away, and how much hills slow it down (0 = not at all) */ mepet: number; gas: number; berat: number; hill: number; hillT: number
 }
 const isConn = (p: Lane | Conn): p is Conn => (p as Conn).clash !== undefined
-const PAINT = ['#e9ebea', '#2b2e33', '#a8adb0', '#8e1f1f', '#1f3f73', '#d9d4c6', '#5d6a55', '#c96a26', '#7f8a92', '#3f5c4c'], BUS = ['#2f8f7a', '#e0762a', '#2d6fb0'], BIKES = ['#8f2620', '#232528', '#34557f', '#e4e2da', '#6f7a78', '#a5641f']
 const LIDS = ['#e8e6df', '#2a2c30', '#b32d28', '#2b5d9a', '#d8a13a', '#3b7d62', '#8a8f94', '#d9688a']
 const Q: Pt = { x: 0, z: 0, tx: 0, tz: 1 }
 
 export class Traffic {
-  movers: Mover[] = []; net: Net
+  movers: Mover[] = []; net: Net; /** motorbikes with somebody sitting behind, see kendaraan/duduk.ts */ readonly berdua: Mover[] = []
   /** Things left standing on the road that drivers must see, e.g. a car the player has parked. main.ts may fill this. */
   obstacles: At[] = []
   /** All children about, wherever they are and whoever steers them. main.ts keeps the list up to date. */ kids: readonly Actor[] = []; /** how often the last resort had to stop somebody for a child, for tests */ saves = 0
   /** pieces of lane round the player */ about: About; /** out of the player's sight */ hidden: ((x: number, z: number) => boolean) | null = null
   private folk: Folk; private t = 0; private idle = 0; private player: At = { x: 1e9, z: 0 }
   constructor(world: object, scene: THREE.Scene, private rng: Rng, count = { cars: 20, scooters: 26 }) {
-    this.w = world as Ground; this.net = new Net(roadsOf(this.w), this.w); if (this.w.region) extend(this.net, this.w.region, { makePath, shift, cutLine }); this.about = new About(this.net.lanes, () => casting.busy()); const r = rng, models: Record<string, Model> = {}, kinds = ['mpv', 'angkot', 'hatch', 'mpv', 'pickup', 'angkot', 'sedan', 'mpv', 'hatch', 'angkot']
-    for (const k of Object.keys(SPECS)) models[k] = sharedModel(k); const bikes = BIKES.map((c, i) => scooterGeo(c, i % 2 > 0, false)), wheel = scooterWheel(), helmets = LIDS.map(helmetGeo)
-    const fleet = Fleet.of(scene); this.folk = new Folk(scene, Math.max(40, count.scooters))
-    const add = (m: Partial<Mover> & { g: THREE.Object3D; name: string }, wb: number, front: number, back: number, half: number) => { const q = { v: 0, heading: 0, len: front + wb + back, half, max: 9, path: this.net.lanes[0], s: 0, next: null, front, back: wb + back, wb, rx: 0, rz: 0, fx: 0, fz: 0, lat: 0, home: 0, dodge: 0, wait: 0, block: 0, past: null, pastT: 0, jam: 0, held: 0, stop: 0, pause: 0, lean: 0, wheels: [], detail: [], far: false, tint: 0, busAt: r.range(12, 40), ...m } as Mover; scene.add(q.g); this.movers.push(q); return q }
-    let nc = 0, nb = 0; const looks: CastLook[] = [], car = () => { const i = nc++, n = kinds[i % kinds.length], c = r.pick(n === 'angkot' ? BUS : PAINT), car = new Car(models[n], c), s = models[n].spec; const m = add({ car, g: car.g, name: n, max: r.range(6.8, 9.6), home: r.range(-.12, .18), tint: new THREE.Color(c).getHex() }, s.zf - s.zr, s.L / 2 - s.zf, s.L / 2 + s.zr, s.W / 2); fleet.addCar(car); return m }
-    const bike = () => { // after the first round the same people ride again, so that nothing new has to be made for them
-      const i = nb++, g = new THREE.Group(), body = new THREE.Mesh(bikes[i % 6], vmat.bike), lid = (i % 40) % 7 === 3 ? -1 : i % LIDS.length, look = (looks[i % 40] ??= casting.rider(lid >= 0)); body.castShadow = body.receiveShadow = true
-      const p = new Cast(look); p.sit = 1; p.g.position.set(0, SCOOTER.seat - .93 * look.height, -.3); p.update(0); cull(p); const hat = lid >= 0 && !OWN_HAT.has(look.kind); if (hat) { const e = new THREE.Mesh(helmets[lid], vmat.trim), k = look.head === 'hijab' ? 1.15 : 1.1; e.position.set(0, .088, .006); e.scale.setScalar(k); e.name = 'lid'; e.castShadow = true; p.bones[4]?.add(e) } const wheels = [SCOOTER.zf, SCOOTER.zr].map(z => { const w = new THREE.Mesh(wheel, vmat.trim), h = new THREE.Group(); w.castShadow = true; h.position.set(0, SCOOTER.R, z); h.add(w); g.add(h); return w }); g.add(body, p.g); hold(g, p)
-      const m = add({ g, rider: p, name: 'scooter', max: r.range(6.5, 10.5), home: r.range(-.35, .75), wheels, detail: [p.g], tint: i % 6, look: hat ? { ...look, head: 'short', hair: LIDS[lid] } : look }, SCOOTER.zf - SCOOTER.zr, .33, .4, .38); fleet.addBike(g, body, wheels, BIKES[i % 6], i % 2 > 0); return m
+    this.w = world as Ground; this.net = new Net(roadsOf(this.w), this.w); if (this.w.region) extend(this.net, this.w.region, { makePath, shift, cutLine }); this.about = new About(this.net.lanes, () => casting.busy()); const r = rng
+    for (const k of Object.keys(SPECS)) sharedModel(k); for (const k of KUNCI_MOTOR) plain(k); const helmets = LIDS.map(helmetGeo) /* everything is ready before anybody drives */
+    const fleet = Fleet.of(scene); this.folk = new Folk(scene, Math.max(40, count.scooters * 2))
+    const add = (m: Partial<Mover> & { g: THREE.Object3D; name: string }, wb: number, front: number, back: number, half: number) => { const q = { v: 0, heading: 0, len: front + wb + back, half, max: 9, path: this.net.lanes[0], s: 0, next: null, front, back: wb + back, wb, rx: 0, rz: 0, fx: 0, fz: 0, lat: 0, home: 0, dodge: 0, wait: 0, block: 0, past: null, pastT: 0, jam: 0, held: 0, stop: 0, pause: 0, lean: 0, mepet: 1, gas: 2.1, berat: 0, hill: 0, hillT: 0, wheels: [], detail: [], far: false, tint: 0, busAt: r.range(12, 40), ...m } as Mover; scene.add(q.g); this.movers.push(q); return q }
+    let nb = 0; const looks = new Map<string, CastLook>(), laju = (k: string) => clamp(.8 + (angka(k).puncak - 24) / 90, .78, 1.12), gas = (k: string) => clamp(angka(k).tarik / 5.4, .5, 1.2), car = (k: string) => { const D = bentuk(k), c = r.pick(D.cat), car = buatMobil(k, c, D.muatan ? r.next() : undefined), s = car.m.spec; const m = add({ car, g: car.g, name: k, jenis: k, cat: c, max: r.range(6.8, 9.6) * laju(k), home: r.range(-.12, .18) * (s.W > 1.85 ? .5 : 1), tint: new THREE.Color(c).getHex(), mepet: D.mepet ?? 1, gas: 2.1 * gas(k), berat: Math.max(0, angka(k).tanjak * (car.muatan ? 1.25 : 1) - 1.1) }, s.zf - s.zr, s.L / 2 - s.zf, s.L / 2 + s.zr, s.W / 2); fleet.addCar(car); return m }
+    const bike = (k: string) => { // after the first round the same people ride again, so that nothing new has to be made for them
+      const D = motor(k), A = angka(k), R = D.roda, c = r.pick(D.cat), i = nb++, g = new THREE.Group(), body = new THREE.Mesh(bodyOf(k, c), vmat.bike), lid = (i % 40) % 7 === 3 ? -1 : i % LIDS.length, id = D.naik ? k + (i % 6) + (lid < 0) : `${i % 40}`; let look = looks.get(id); if (!look) looks.set(id, (look = casting.rider(lid >= 0, k))); body.castShadow = body.receiveShadow = true
+      const p = new Cast(look); p.sit = 1; p.g.position.set(0, D.duduk.y - .93 * look.height, D.duduk.z); p.update(0); cull(p); const hat = lid >= 0 && !OWN_HAT.has(look.kind); if (hat) { const e = new THREE.Mesh(helmets[lid], vmat.trim), k = look.head === 'hijab' ? 1.15 : 1.1; e.position.set(0, .088, .006); e.scale.setScalar(k); e.name = 'lid'; e.castShadow = true; p.bones[4]?.add(e) } const wheels = [0, 1].map(b => { const w = new THREE.Mesh(poros(k).wheel, vmat.trim), h = new THREE.Group(), e = b ? poros(k).belakang : 1; w.castShadow = true; w.scale.set(1, e, e); h.position.set(0, b ? R.Rb ?? R.R : R.R, b ? R.zr : R.zf); h.add(w); g.add(h); return w }); g.add(body, p.g); if (D.badan) dudukkan(p, D); else hold(g, p, D.setang.tangan)
+      let two: Cast | null = null; if (D.bonceng && ((i * 37 + 11) % 100) / 100 < D.bonceng.sering) { const id = 'dua' + (i % 9); let l = looks.get(id); if (!l) looks.set(id, (l = casting.rider(false, i % 3 ? 'tawon-metik' : 'mia'))); if (!l.kid) { two = new Cast(l); two.sit = 1; g.add(two.g); two.update(0); boncengkan(two, D, D.bonceng, i); cull(two) } } // somebody behind them
+      const m = add({ g, rider: p, belakang: two, name: 'scooter', jenis: k, cat: c, max: r.range(6.5, 10.5) * clamp(.85 + (A.puncak - 14) / 46, .8, 1.25), home: r.range(-.35, .75), wheels, detail: two ? [p.g, two.g] : [p.g], tint: i, look: hat ? { ...look, head: 'short', hair: LIDS[lid] } : look, mepet: D.lama ? .85 : 1, gas: 2.9 * clamp(A.tarik / 7, .6, 1.35) }, R.zf - R.zr, .33, .4, .38); fleet.addBike(g, body, wheels, c, k); if (two) this.berdua.push(m); return m
     }
-    this.make = c => (c ? car() : bike()); for (let i = 0; i < count.cars; i++) car(); for (let i = 0; i < count.scooters; i++) bike()
+    this.make = (c, k) => (c ? car(k) : bike(k)); const noon: Tempat = { jalan: 'street' }; for (let i = 0; i < count.cars; i++) car(pilihMobil(noon, r.next())); for (let i = 0; i < count.scooters; i++) bike(pilihMotor(noon, r.next()))
     drivers = this.movers; for (const m of this.movers) this.place(m, 0)
   }
   /** Knocked out of their lane: aftermath.ts looks after them. They still count as being about, so nobody new is sent for them. */ readonly astray: Mover[] = []
@@ -169,7 +176,7 @@ export class Traffic {
   }
   /** Takes back a vehicle that rolls at (x, z), exactly as it is there. False: the lane is too far off, goes another way, or somebody is there. */
   rejoin(m: Mover, x: number, z: number, a: number, v: number, l0: unknown) {
-    const l = l0 as Lane, s = Math.sin(a), c = Math.cos(a), zf = m.car ? m.car.m.spec.zf : SCOOTER.zf, fx = x + s * zf, fz = z + c * zf; if (!l || !this.net.lanes.includes(l)) return false; let d = 1e9, i = 0; for (let j = 0; j < l.x.length; j++) { const e = hyp(l.x[j] - fx, l.z[j] - fz); if (e < d) { d = e; i = j } }
+    const l = l0 as Lane, s = Math.sin(a), c = Math.cos(a), zf = m.car ? m.car.m.spec.zf : motor(m.jenis).roda.zf, fx = x + s * zf, fz = z + c * zf; if (!l || !this.net.lanes.includes(l)) return false; let d = 1e9, i = 0; for (let j = 0; j < l.x.length; j++) { const e = hyp(l.x[j] - fx, l.z[j] - fz); if (e < d) { d = e; i = j } }
     const S = i * l.ds, off = (fx - l.x[i]) * l.tz[i] - (fz - l.z[i]) * l.tx[i]; if (l.tx[i] * s + l.tz[i] * c < .86 || Math.abs(off) > (m.car ? 1.1 : 1.6) + Math.abs(m.home) || S > l.len - m.front - 2.5 || S < .5) return false
     for (const o of l.q) { const g = o.s - S; if (g > 0 ? g < o.back + m.front + .6 : -g < m.back + o.front + 1.2 + o.v * .9) return false } for (const z of l.zebra) if (S + m.front > z.s0 && S - m.back < z.s1) return false
     const j = this.astray.indexOf(m); if (j >= 0) this.astray.splice(j, 1); m.path = l; m.s = S; m.lat = off; m.fx = fx; m.fz = fz; m.rx = fx - s * m.wb; m.rz = fz - c * m.wb; m.heading = a; m.v = v; m.dodge = m.wait = m.block = m.stop = m.pause = m.jam = m.held = m.lean = 0; m.numb = 0; m.kept = false; m.past = null; m.next = null; l.q.push(m); this.movers.push(m); this.choose(m); return true
@@ -179,28 +186,43 @@ export class Traffic {
   /** Gone for good: somebody keeps it. */
   lost(m: Mover) { const j = this.astray.indexOf(m); if (j >= 0) this.astray.splice(j, 1) }
   /** Everything that stands parked or was left somewhere, near a point. */ standing: ((x: number, z: number, r: number, into: At[]) => unknown) | null = null
-  private w: Ground; private rest: Mover[] = []; private make: (car: boolean) => Mover
+  private w: Ground; private rest: Mover[] = []; private make: (car: boolean, jenis: string) => Mover; /** a new one takes a moment to make: one at a time, and only so many */ private madeAt = -9
   /** How much is on the road, from the settings; whoever lost their vehicle to the player is replaced too. Vehicles come and go only where the player does not see it. Call it now and then. */
   limit(cars: number, scooters: number) {
+    if (WAKTU.rusuh) for (const m of [...this.movers]) if (m.car && tenang(m.jenis) && (m.far || (hyp(m.fx - this.player.x, m.fz - this.player.z) > 30 && this.hidden?.(m.fx, m.fz)))) { this.drop(m); this.shelve(m) }
     const M = this.movers, P = this.player, out = !!this.w.region && P.x < 1e8 && !inTown(P.x, P.z); if (out) { this.about.near(P.x, P.z); [cars, scooters] = this.about.wanted(cars, scooters) } for (const car of [true, false]) {
       const max = car ? cars : scooters; let n = 0; for (const L of [M, this.astray]) for (const m of L) if (!!m.car === car) n++
       for (let i = M.length; i-- > 0 && n > max;) { const m = M[i]; if (!!m.car !== car || !m.far || hyp(m.fx - P.x, m.fz - P.z) < 100 || (out && this.seen(m.fx, m.fz))) continue; for (const k of this.net.nodes) k.held.delete(m); const q = m.path.q.indexOf(m); if (q >= 0) m.path.q.splice(q, 1); M.splice(i, 1); m.g.visible = false; this.rest.push(m); n-- }
-      while (n < max) { let i = this.rest.findIndex(m => !!m.car === car); if (i < 0) { this.rest.push(this.make(car)); M.pop(); i = this.rest.length - 1; this.rest[i].g.visible = false; if (!this.place(this.rest[i], 100)) break; this.rest[i].g.visible = true; M.push(this.rest.splice(i, 1)[0]); break /* a new one takes a moment to make: one at a time */ } if (!this.place(this.rest[i], 100)) break; this.rest[i].g.visible = true; M.push(this.rest.splice(i, 1)[0]); n++ }
+      while (n < max) { const b = this.spot(car, 100); if (!b) break; const m = this.siapa(car, b); if (!m) break; this.set(m, b, 100); m.g.visible = true; M.push(m); n++ }
     }
   }
   /** Would the player notice something that comes or goes here? */
   private seen(x: number, z: number) { return hyp(x - this.player.x, z - this.player.z) < 330 && !!this.hidden && !this.hidden(x, z) }
-  private carOk = (m: Mover, l: Lane) => m.car ? l.car : true
+  /** Lorries and coaches stay on roads where they can turn and pass each other. */
+  private besar: Set<unknown> | null = null
+  private carOk = (m: Mover, l: Lane) => m.car ? l.car && (m.half < .94 && m.len < 5.6 || (this.besar ??= jalanBesar(this.net.lanes)).has(l)) : true
+  private tempat(l: Lane): Tempat { const r = l.road as RoadLine & { district?: string; farm?: boolean }; return { jalan: l.ring ? 'main' : r.farm ? 'farm' : r.kind, daerah: r.district ?? 'Alun-Alun' /* the streets of the old plan are the middle of town */, dekat: dekatRapi(l, this.w.region?.names.places ?? []) } }
+  /** Who drives here now: a kind that the mix draws for this road and hour, one that rests or a new one. `m`: whoever was to go there, and may if it is the same or nothing better can be had. */
+  private siapa(car: boolean, b: { l: Lane; s: number }, m?: Mover): Mover | null {
+    const t = this.tempat(b.l), k = (car ? pilihMobil : pilihMotor)(t, this.rng.next()); if (m?.jenis === k) return m; const R = this.rest, fits = (o: Mover) => this.carOk(o, b.l) && b.l.len > o.len + 7; let i = R.findIndex(o => o.jenis === k && fits(o))
+    if (i < 0) { let all = R.length; for (const L of [this.movers, this.astray]) all += L.length; if (this.t - this.madeAt > .25 && all < 170) { this.madeAt = this.t; const o = this.make(car, k); this.movers.pop(); o.g.visible = false; if (fits(o)) return o; R.push(o) } if (m && bobot(m.jenis, t) > 0 && fits(m)) return m; i = R.findIndex(o => !!o.car === car && bobot(o.jenis, t) > 0 && fits(o)) } return i < 0 ? null : R.splice(i, 1)[0]
+  }
   private pull(l: Lane) { const e = l.to.kind === 'exit' ? .3 : 1, k = l.road.id === 'gm' ? 3.4 : l.road.kind === 'main' ? 2 : l.road.kind === 'street' ? 1.6 : .3; return k * e }
   /** Puts a vehicle on some lane. After the start only out of sight of the player: far away, or driving in from the edge of town. */
   private place(m: Mover, min: number) {
-    const r = this.rng, p = this.player, known = p.x < 1e8, L = this.about.near(known ? p.x : 0, known ? p.z : 0); if (!L.length) return false; const wide = !!this.w.region && known && !inTown(p.x, p.z); let best: { l: Lane; s: number; w: number } | null = null
-    for (let i = 0; i < 40; i++) { const bit = r.pick(L), l = bit.l as unknown as Lane; if (l.ring || !this.carOk(m, l) || l.len < m.len + 6) continue; const s = clamp(r.range(bit.s0, bit.s1), m.back + .5, l.len - 6), q = at(l, s, Q), d = hyp(q.x - p.x, q.z - p.z); if (d < min || (min > 0 && wide && this.seen(q.x, q.z)) || l.q.some(o => Math.abs(o.s - s) < o.len + m.len + 5) || l.zebra.some(z => s > z.s0 - 12 && s < z.s1 + m.back + 1) || [...onRoad].some(o => hyp(o.x - q.x, o.z - q.z) < 12) || this.kids.some(o => hyp(o.x - q.x, o.z - q.z) < 14)) continue; const to = (p.x - q.x) * q.tx + (p.z - q.z) * q.tz > 0, w = this.pull(l) * (min ? Math.exp(-Math.abs(d - min - 20) / (wide ? 140 : 45)) * (to ? 2.4 : 1) : Math.exp(-hyp(q.x + 14, q.z) / 170)) * r.next(); if (!best || w > best.w) best = { l, s, w } }
-    if (!best) return false; if (min) this.onFresh?.(m); for (const n of this.net.nodes) n.held.delete(m); const i = m.path.q.indexOf(m); if (i >= 0) m.path.q.splice(i, 1); m.path = best.l; m.s = best.s; best.l.q.push(m); m.lat = best.l.road.kind === 'lane' || best.l.road.oneway ? 0 : m.home; m.dodge = m.wait = m.block = m.stop = m.pause = 0; m.v = Math.min(m.max, best.l.vmax, capAt(best.l, m.s)) * .7
-    const q = at(m.path, m.s, Q); m.fx = q.x + q.tz * m.lat; m.fz = q.z - q.tx * m.lat; m.rx = m.fx - q.tx * m.wb; m.rz = m.fz - q.tz * m.wb; m.heading = Math.atan2(q.tx, q.tz); m.past = null; m.jam = 0; this.choose(m); return true
+    const b = this.spot(!!m.car, min, m); if (!b) return false; let o: Mover | null = m; if (min || !(bobot(m.jenis, this.tempat(b.l)) > 0)) { o = this.siapa(!!m.car, b, m); if (!o) return false } if (o !== m) { for (const n of this.net.nodes) n.held.delete(m); const q = m.path.q.indexOf(m); if (q >= 0) m.path.q.splice(q, 1); this.movers[this.movers.indexOf(m)] = o; m.g.visible = false; o.g.visible = true; this.rest.push(m) } this.set(o, b, min); return true
+  }
+  private spot(car: boolean, min: number, m?: Mover) {
+    const r = this.rng, p = this.player, known = p.x < 1e8, L = this.about.near(known ? p.x : 0, known ? p.z : 0); if (!L.length) return null; const back = m?.back ?? (car ? 3.3 : 1.6), len = m?.len ?? (car ? 4.6 : 2), wide = !!this.w.region && known && !inTown(p.x, p.z); let best: { l: Lane; s: number; w: number } | null = null
+    for (let i = 0; i < 40; i++) { const bit = r.pick(L), l = bit.l as unknown as Lane; if (l.ring || (car && !l.car) || l.len < len + 6) continue; const s = clamp(r.range(bit.s0, bit.s1), back + .5, l.len - 6), q = at(l, s, Q), d = hyp(q.x - p.x, q.z - p.z); if (d < min || (min > 0 && wide && this.seen(q.x, q.z)) || l.q.some(o => Math.abs(o.s - s) < o.len + len + 5) || l.zebra.some(z => s > z.s0 - 12 && s < z.s1 + back + 1) || [...onRoad].some(o => hyp(o.x - q.x, o.z - q.z) < 12) || this.kids.some(o => hyp(o.x - q.x, o.z - q.z) < 14)) continue; const to = (p.x - q.x) * q.tx + (p.z - q.z) * q.tz > 0, w = this.pull(l) * (min ? Math.exp(-Math.abs(d - min - 20) / (wide ? 140 : 45)) * (to ? 2.4 : 1) : Math.exp(-hyp(q.x + 14, q.z) / 170)) * r.next(); if (!best || w > best.w) best = { l, s, w } }
+    return best
+  }
+  private set(m: Mover, best: { l: Lane; s: number }, min: number) {
+    best.s = Math.max(best.s, m.back + .5); if (min) this.onFresh?.(m); for (const n of this.net.nodes) n.held.delete(m); const i = m.path.q.indexOf(m); if (i >= 0) m.path.q.splice(i, 1); m.path = best.l; m.s = best.s; best.l.q.push(m); m.lat = best.l.road.kind === 'lane' || best.l.road.oneway ? 0 : m.home; m.dodge = m.wait = m.block = m.stop = m.pause = 0; m.v = Math.min(m.max, best.l.vmax, capAt(best.l, m.s)) * .7
+    const q = at(m.path, m.s, Q); m.fx = q.x + q.tz * m.lat; m.fz = q.z - q.tx * m.lat; m.rx = m.fx - q.tx * m.wb; m.rz = m.fz - q.tz * m.wb; m.heading = Math.atan2(q.tx, q.tz); m.past = null; m.jam = 0; this.choose(m)
   }
   private choose(m: Mover) {
-    const l = m.path as Lane, r = this.rng; let sum = 0; const o = l.outs.filter(c => this.carOk(m, c.b)); const p = this.player, w = o.map(c => { const e = c.b.x.length - 1, d0 = hyp(l.x[0] - p.x, l.z[0] - p.z), d1 = hyp(c.b.x[e] - p.x, c.b.z[e] - p.z), k = this.pull(c.b) * (d1 < d0 ? 1.5 : 1) * (c.b.ring && l.ring ? 1.2 : 1); sum += k; return k }); let q = r.next() * sum; m.next = null; for (let i = 0; i < o.length; i++) { m.next = o[i]; if ((q -= w[i]) <= 0) break }
+    const l = m.path as Lane, r = this.rng; let sum = 0; let o = l.outs.filter(c => this.carOk(m, c.b)); if (!o.length) o = l.outs.filter(c => !m.car || c.b.car) /* better a narrow street than nowhere */; const p = this.player, w = o.map(c => { const e = c.b.x.length - 1, d0 = hyp(l.x[0] - p.x, l.z[0] - p.z), d1 = hyp(c.b.x[e] - p.x, c.b.z[e] - p.z), k = this.pull(c.b) * (d1 < d0 ? 1.5 : 1) * (c.b.ring && l.ring ? 1.2 : 1); sum += k; return k }); let q = r.next() * sum; m.next = null; for (let i = 0; i < o.length; i++) { m.next = o[i]; if ((q -= w[i]) <= 0) break }
   }
   /** Walk along the way ahead: d metres in front of the vehicle's front axle. */
   private ahead(m: Mover, d: number, o: Pt) { let s = m.s + d, P: Lane | Conn = m.path; if (s > P.len) { const c = isConn(P) ? null : m.next; if (c) { s -= P.len; P = c } if (isConn(P) && s > P.len) { s -= P.len; P = P.b } } return at(P, s, o) }
@@ -236,12 +258,13 @@ export class Traffic {
     if (m.v < .3) m.kerbW = (m.kerbW ?? 0) + dt; return Math.abs(m.lat - m.kerb) < .3 && e > m.half + 1 ? (f < 34 ? 0 : 3) : same > 0 ? 2.6 : 2.2
   }
   private think(m: Mover, dt: number, seen: At[]) {
-    const P = m.path, conn = isConn(P), onto = conn ? P.b : P, hot = m.rush ? 1.6 : 1, lim = Math.min(15, m.max * hot * (onto.ring ? .7 : onto.fast ?? 1), conn ? (P.a.ring && P.b.ring ? 5.5 : P.b.road.kind === 'lane' ? 3.4 : 6.5) * (m.rush ? 1.25 : 1) : P.vmax * hot * (m.car ? 1 : 1.08)); let want = Math.min(lim, capAt(P, m.s)), hard = false, yields = false
+    const P = m.path, conn = isConn(P), onto = conn ? P.b : P, hot = m.rush ? 1.6 : 1, lim = Math.min(15, m.max * hot * (onto.ring ? .7 : onto.fast ?? 1), conn ? (P.a.ring && P.b.ring ? 5.5 : P.b.road.kind === 'lane' ? 3.4 : m.half < .94 ? 6.5 : 5.2) * (m.rush ? 1.25 : 1) : P.vmax * hot * (m.car ? 1 : 1.08)); let want = Math.min(lim, capAt(P, m.s)), hard = false, yields = false
+    if (m.berat) { if ((m.hillT -= dt) < 0) { m.hillT = .6; m.hill = clamp((this.w.h(m.fx, m.fz) - this.w.h(m.rx, m.rz)) / m.wb, 0, .25) } want *= 1 - clamp(m.hill * 3.2 * m.berat, 0, .62) } // loaded and uphill: everybody behind it has time to look at the view
     // whoever drives in front
     let [gap, lv] = this.leader(m); const aside = this.aside(m); for (const o of this.movers) if (o !== m && (aside || this.aside(o))) { // or drifts across from the lane next door
       const dx = o.fx - m.fx, dz = o.fz - m.fz; if (dx * dx + dz * dz > 1000 || Math.cos(o.heading - m.heading) < .5) continue; const s = Math.sin(m.heading), c = Math.cos(m.heading), f = dx * s + dz * c, g = f - o.back - m.front; if (f > 0 && g > -.6 && g < gap && Math.abs(dx * c - dz * s) < m.half + o.half + .2) { gap = Math.max(g, .1); lv = o.v }
     }
-    if (gap < 40) { const free = gap - (m.car ? 1.5 : 1.1) - m.v * .25; want = Math.min(want, free <= 0 ? Math.max(0, lv - 1.2) * (gap > .4 ? 1 : 0) : Math.sqrt(lv * lv + 2 * 3 * free)); if (gap < .7) hard = true }
+    if (gap < 40) { const free = gap - (m.car ? 1.5 : 1.1) * m.mepet - m.v * .25 * m.mepet; want = Math.min(want, free <= 0 ? Math.max(0, lv - 1.2) * (gap > .4 ? 1 : 0) : Math.sqrt(lv * lv + 2 * 3 * free)); if (gap < .7) hard = true }
     // the junction ahead
     if (!conn) {
       const d = P.len - m.s - m.front - (P.to.kind === 'turn' ? 1.6 : 0), c = m.next; if (c) want = Math.min(want, Math.sqrt(c.cap[0] ** 2 + 2 * 2.4 * Math.max(0, P.len - m.s)))
@@ -271,7 +294,7 @@ export class Traffic {
     // an angkot pulls over now and then to let people in and out
     if (m.name === 'angkot' && !conn && !m.car!.m.spec.bed) { if (m.rush) m.pause = 0; if (m.pause > 0) { m.pause -= dt; want = 0 } else if ((m.busAt -= dt) < 0 && P.rank >= 3 && !P.ring && m.s > 16 && P.len - m.s > 24) { m.pause = this.rng.range(2.5, 4.5); m.busAt = this.rng.range(28, 70) } }
     if (m.rush) m.rush = Math.max(0, m.rush - dt); if (m.kept) { want = 0; hard = m.v > 2 } if (m.numb) { m.numb = Math.max(0, m.numb - dt); if (kid >= m.v && !yields) { want = Math.max(want, m.v); hard = false } }
-    m.stop = hard ? 1 : 0; m.v = Math.max(0, m.v + clamp(want - m.v, -(hard ? 11 : 6.5) * dt, (m.car ? 2.1 : 2.9) * (m.rush ? 1.9 : 1) * dt)); if (want < .05 && m.v < .12) m.v = 0
+    m.stop = hard ? 1 : 0; m.v = Math.max(0, m.v + clamp(want - m.v, -(hard ? 11 : 6.5) * dt, m.gas * (m.rush ? 1.9 : 1) * dt)); if (want < .05 && m.v < .12) m.v = 0
     // something ahead has been standing for a while on the wide one-way road: take the lane next to it in good time
     m.held = m.v > 1.5 ? 0 : m.v < .3 && (yields || who?.soft) && gap > 3 ? m.held + dt : Math.max(0, m.held - dt * 3)
     m.jam = m.v < .3 && (who || kid < .5 || m.pause > 0 || (gap < 4 && this.lead && this.lead.jam > .5)) ? m.jam + dt : 0; if (!conn && P.road.oneway && !P.ring && m.v > 1 && ((this.lead && this.lead.jam > 1.5 && gap > 6 && gap < 32) || (who && !who.soft && this.idle > 2 && stop > 5)) && this.rng.chance(dt * 5)) this.sidelane(m, P)
@@ -309,7 +332,7 @@ export class Traffic {
       if (isConn(P)) { go(P.b); this.choose(m) } else if (m.next) go(m.next); else { if (!this.place(m, 70)) { m.s = P.len; m.v = 0 } return } // edge of town: drive in again somewhere else
     }
     for (const n of isConn(P) ? [] : [(P as Lane).from]) if (n.held.has(m) && m.s - m.back > -.2) n.held.delete(m)
-    const slim = isConn(P) || P.ring ? .5 : P.road.kind === 'lane' || !P.car ? .1 : 1, home = !isConn(P) && P.road.oneway ? clamp(m.home, -.3, .1) : m.home * slim; const to = near < ARM + .15 ? 0 : (m.dodge || home) - m.lat, sg = Math.sign(to); if (Math.abs(to) < .25 || !this.movers.some(o => { if (o === m) return false; const dx = o.fx - m.fx, dz = o.fz - m.fz; if (dx * dx + dz * dz > 80) return false; const s = Math.sin(m.heading), c = Math.cos(m.heading), f = dx * s + dz * c, e = (dx * c - dz * s) * sg; return e > 0 && e < m.half + o.half + .3 && f > -m.back - o.front - .4 && f < m.front + o.back + .4 })) m.lat += clamp(to * 1.8, -1, 1) * Math.min(1, dt * (m.dodge ? .5 : .15) + dt * m.v * .2); if (m.pause > 0 && m.v > .2) m.lat += .35 * dt
+    const slim = isConn(P) || P.ring ? .5 : P.road.kind === 'lane' || !P.car ? .1 : 1, home = (!isConn(P) && P.road.oneway ? clamp(m.home, -.3, .1) : m.home * slim) + (m.car && m.half >= .94 ? ancang(m.half, P, m.s, isConn(P) ? null : m.next) : 0); const to = near < ARM + .15 ? 0 : (m.dodge || home) - m.lat, sg = Math.sign(to); if (Math.abs(to) < .25 || !this.movers.some(o => { if (o === m) return false; const dx = o.fx - m.fx, dz = o.fz - m.fz; if (dx * dx + dz * dz > 80) return false; const s = Math.sin(m.heading), c = Math.cos(m.heading), f = dx * s + dz * c, e = (dx * c - dz * s) * sg; return e > 0 && e < m.half + o.half + .3 && f > -m.back - o.front - .4 && f < m.front + o.back + .4 })) m.lat += clamp(to * 1.8, -1, 1) * Math.min(1, dt * (m.dodge ? .5 : .15) + dt * m.v * .2); if (m.pause > 0 && m.v > .2) m.lat += .35 * dt
     const q = at(P, m.s, Q); m.fx = q.x + q.tz * m.lat; m.fz = q.z - q.tx * m.lat; const dx = m.fx - m.rx, dz = m.fz - m.rz, l = hyp(dx, dz) || 1; m.rx = m.fx - (dx / l) * m.wb; m.rz = m.fz - (dz / l) * m.wb
     const a = Math.atan2(dx, dz), turn = wrap(a - m.heading); m.heading = a; if (m.car) { m.car.heading = a; m.car.speed = m.v; m.car.st = lerp(m.car.st, clamp(wrap(Math.atan2(q.tx, q.tz) - a), -.6, .6), Math.min(1, dt * 8)) } else m.lean = lerp(m.lean, clamp(-Math.atan((m.v * turn) / Math.max(dt, 1e-3) / 9.8) * .9, -.42, .42), Math.min(1, dt * 6))
     // far from the player and unseen: come back closer, so the streets around you never run empty
@@ -318,15 +341,15 @@ export class Traffic {
   /** Road surface: the exact one near the player, the plain ground further off. */
   private close = false; private y = (x: number, z: number) => this.close && this.w.floor ? this.w.floor(x, z) : this.w.h(x, z) + (this.w.lift?.(x, z, .1) ?? .1)
   private draw(m: Mover, dt: number) {
-    const zf = m.car ? m.car.m.spec.zf : SCOOTER.zf, s = Math.sin(m.heading), c = Math.cos(m.heading), x = m.fx - s * zf, z = m.fz - c * zf, d = hyp(x - this.player.x, z - this.player.z), far = d > (m.far ? 88 : 95); this.close = d < 60
-    if (m.car) m.car.pose(x, z, this.y, dt); else { const yf = this.y(m.fx, m.fz), yr = this.y(m.rx, m.rz); m.g.position.set(x, lerp(yr, yf, -SCOOTER.zr / m.wb), z); m.g.rotation.set(-Math.atan2(yf - yr, m.wb), m.heading, m.lean, 'YXZ'); for (const w of m.wheels) w.rotation.x += (m.v * dt) / SCOOTER.R }
-    if (far !== m.far) { m.far = far; for (const o of m.detail) o.visible = !far } if (!far && m.rider) (m.rider as Cast).dressed(); if (far) { m.g.updateMatrix(); if (m.look) this.folk.add(m.g.matrix, m.look, true, SCOOTER.seat - .93 * m.look.height, -.3) }
+    const D = m.car ? null : motor(m.jenis), zf = m.car ? m.car.m.spec.zf : D!.roda.zf, s = Math.sin(m.heading), c = Math.cos(m.heading), x = m.fx - s * zf, z = m.fz - c * zf, d = hyp(x - this.player.x, z - this.player.z), far = d > (m.far ? 88 : 95); this.close = d < 60
+    if (m.car) m.car.pose(x, z, this.y, dt); else { const yf = this.y(m.fx, m.fz), yr = this.y(m.rx, m.rz); m.g.position.set(x, lerp(yr, yf, -D!.roda.zr / m.wb), z); m.g.rotation.set(-Math.atan2(yf - yr, m.wb), m.heading, m.lean, 'YXZ'); for (const w of m.wheels) w.rotation.x += (m.v * dt) / (D!.roda.R * w.scale.y) }
+    if (far !== m.far) { m.far = far; for (const o of m.detail) o.visible = !far } if (!far && m.rider) (m.rider as Cast).dressed(); if (!far && m.belakang) (m.belakang as Cast).dressed(); if (far) { m.g.updateMatrix(); if (m.look) this.folk.add(m.g.matrix, m.look, true, D!.duduk.y - .93 * m.look.height, D!.duduk.z); if (m.belakang) { const l = m.belakang.look, b = D!.bonceng!; this.folk.add(m.g.matrix, l, true, b.y - .93 * l.height, b.z) } }
   }
 }
 /** Both hands on the grips: bends shoulder and elbow so the wrist reaches the handlebar. */
-function hold(g: THREE.Object3D, p: Person) {
+function hold(g: THREE.Object3D, p: Person, [gx, gy, gz]: readonly [number, number, number]) {
   g.updateMatrixWorld(true); const inv = g.matrixWorld.clone().invert(), at = (o: THREE.Object3D) => o.getWorldPosition(v3()).applyMatrix4(inv), qw = new THREE.Quaternion(), aim = (b: THREE.Object3D, d: V3, fwd: V3) => { const y = d.clone().negate().normalize(), x = v3().crossVectors(y, fwd).normalize(), z = v3().crossVectors(x, y), q = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z)); b.parent!.getWorldQuaternion(qw); b.quaternion.copy(qw.invert().multiply(q)); b.updateMatrixWorld(true) }
-  for (const [i, s] of [[5, 1], [8, -1]]) { const [sh, el, ha] = [p.bones[i], p.bones[i + 1], p.bones[i + 2]]; if (!ha) return; const S = at(sh), k = p.g.scale.x, a = el.position.length() * k, c = ha.position.length() * k, T = v3(s * SCOOTER.grip[0], SCOOTER.grip[1] + .035, SCOOTER.grip[2] - .075), D = T.clone().sub(S), d = Math.min(D.length(), (a + c) * .995), u = D.normalize(), t = (a * a - c * c + d * d) / (2 * d), hgt = Math.sqrt(Math.max(0, a * a - t * t)), pole = v3(s * .55, -1, -.25); pole.addScaledVector(u, -pole.dot(u)).normalize(); const E = S.clone().addScaledVector(u, t).addScaledVector(pole, hgt), F = v3(0, 0, 1); aim(sh, E.clone().sub(S), F); aim(el, S.clone().addScaledVector(u, d).sub(E), v3(0, 1, .2)); aim(ha, v3(-s * .05, -.35, 1), v3(0, 1, .3)) }
+  for (const [i, s] of [[5, 1], [8, -1]]) { const [sh, el, ha] = [p.bones[i], p.bones[i + 1], p.bones[i + 2]]; if (!ha) return; const S = at(sh), k = p.g.scale.x, a = el.position.length() * k, c = ha.position.length() * k, T = v3(s * gx, gy + .035, gz - .075), D = T.clone().sub(S), d = Math.min(D.length(), (a + c) * .995), u = D.normalize(), t = (a * a - c * c + d * d) / (2 * d), hgt = Math.sqrt(Math.max(0, a * a - t * t)), pole = v3(s * .55, -1, -.25); pole.addScaledVector(u, -pole.dot(u)).normalize(); const E = S.clone().addScaledVector(u, t).addScaledVector(pole, hgt), F = v3(0, 0, 1); aim(sh, E.clone().sub(S), F); aim(el, S.clone().addScaledVector(u, d).sub(E), v3(0, 1, .2)); aim(ha, v3(-s * .05, -.35, 1), v3(0, 1, .3)) }
 }
 /** Let the engine skip people who are off screen. */
 function cull(p: Person) { p.g.traverse(o => { const m = o as THREE.SkinnedMesh; if (m.isSkinnedMesh) { m.frustumCulled = true; m.boundingSphere = new THREE.Sphere(v3(0, .9, 0), 1.35) } }) }

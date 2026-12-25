@@ -1,6 +1,8 @@
 import * as THREE from 'three'
 import type { Car, Model } from '../vehicles'
-import { PAINT_UV, SCOOTER, scooterGeo, scooterWheel, vmat } from '../vehicles'
+import { PAINT_UV, motorGeo, motorWheel, vmat } from '../vehicles'
+import { TERANG, jenisLampu } from '../kendaraan/lampu-motor'
+import { motor } from '../kendaraan/daftar'
 import { Caster, SunSight, casters } from './shadows'
 import { Sight } from './sight'
 import { Shape, simplify } from './simplify'
@@ -34,13 +36,13 @@ const FROM = [0, 15, 34, 72, 140], OFF = [0, .02, .055, .12, .26], LAST = FROM.l
 /** The same for what throws the shadow. Near the player it must be close to the real shape, or a wheel lies in the shadow of its own simple copy. */
 const DARK = [0, 14, 30]
 
-type Part = { g: THREE.BufferGeometry; m?: THREE.Matrix4; look: [number, number, number, number]; color?: THREE.Color; /** the colour that stands for the paint in this part */ key?: THREE.Color }
+type Part = { g: THREE.BufferGeometry; m?: THREE.Matrix4; look: [number, number, number, number]; color?: THREE.Color; /** the colour that stands for the paint in this part */ key?: THREE.Color; /** its lamps are known by their colour, and they are on */ lampu?: boolean }
 /** Joins parts into one shape with its material written on every corner. */
 function join(parts: Part[]) {
   const pos: number[] = [], nor: number[] = [], col: number[] = [], mat: number[] = [], ix: number[] = [], p = new THREE.Vector3(), n = new THREE.Vector3(), nm = new THREE.Matrix3(), id = new THREE.Matrix4()
-  for (const { g, m = id, look, color, key } of parts) {
+  for (const { g, m = id, look, color, key, lampu } of parts) {
     const b = pos.length / 3, P = g.attributes.position, N = g.attributes.normal, C = g.attributes.color, I = g.index!, flip = m.determinant() < 0; nm.getNormalMatrix(m)
-    for (let i = 0; i < P.count; i++) { p.fromBufferAttribute(P, i).applyMatrix4(m); n.fromBufferAttribute(N, i).applyMatrix3(nm).normalize(); pos.push(p.x, p.y, p.z); nor.push(n.x, n.y, n.z); const c = color ? [color.r, color.g, color.b] : C ? [C.getX(i), C.getY(i), C.getZ(i)] : [1, 1, 1]; let t = look[2]; if (key) { const k = c[0] / key.r; if (k > .3 && Math.abs(c[1] / key.g - k) < .02 && Math.abs(c[2] / key.b - k) < .02) t = k } col.push(...c); mat.push(look[0], look[1], t, look[3]) }
+    for (let i = 0; i < P.count; i++) { p.fromBufferAttribute(P, i).applyMatrix4(m); n.fromBufferAttribute(N, i).applyMatrix3(nm).normalize(); pos.push(p.x, p.y, p.z); nor.push(n.x, n.y, n.z); const c = color ? [color.r, color.g, color.b] : C ? [C.getX(i), C.getY(i), C.getZ(i)] : [1, 1, 1]; let t = look[2]; if (key) { const k = c[0] / key.r; if (k > .3 && Math.abs(c[1] / key.g - k) < .02 && Math.abs(c[2] / key.b - k) < .02) t = k } col.push(...c); mat.push(look[0], look[1], t, lampu ? jenisLampu(c) : look[3]) }
     for (let i = 0; i < I.count; i += 3) ix.push(b + I.getX(i), b + I.getX(i + (flip ? 2 : 1)), b + I.getX(i + (flip ? 1 : 2)))
   }
   const o = new THREE.BufferGeometry(); o.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); o.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); o.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); o.setAttribute('aMat', new THREE.Float32BufferAttribute(mat, 4)); o.setIndex(ix); return o
@@ -85,9 +87,9 @@ class Kind {
   }
 }
 /** A parked scooter. Set `on` to false when somebody rides off with it, then call `fleet.changed()`. */
-export type Parked = { x: number; y: number; z: number; a: number; color: THREE.Color; sport: boolean; on: boolean; m: THREE.Matrix4 }
-type Ride = { g: THREE.Object3D; kind: Kind; r: number; car: Car | null; parts: THREE.Mesh[]; wheels: THREE.Mesh[]; color: THREE.Color; count: number; own: boolean; moves: boolean; /** is it part of the kept shadows, and of the ones being made? */ kept: boolean; next: boolean; quiet: number; x: number; z: number; a: number; steady: boolean }
-const flat = (g: THREE.BufferGeometry): Part => ({ g, look: [.5, .3, 0, 0] }), KEY = '#c08040'
+export type Parked = { x: number; y: number; z: number; a: number; color: THREE.Color; /** which motorbike, see kendaraan/motor.ts */ jenis: string; on: boolean; m: THREE.Matrix4 }
+type Ride = { g: THREE.Object3D; /** a load: the vehicle it lies on */ on?: THREE.Object3D; kind: Kind; r: number; car: Car | null; parts: THREE.Mesh[]; wheels: THREE.Mesh[]; color: THREE.Color; count: number; own: boolean; moves: boolean; /** is it part of the kept shadows, and of the ones being made? */ kept: boolean; next: boolean; quiet: number; x: number; z: number; a: number; steady: boolean }
+const WHITE = new THREE.Color('#fff'), flat = (g: THREE.BufferGeometry): Part => ({ g, look: [.5, .3, 0, 0] }), KEY = '#c08040'
 
 /**
  * Draws all cars and scooters of a scene. The objects of the game stay as they are, with their groups, wheels and materials: this class reads where they are and what colour they have,
@@ -96,7 +98,7 @@ const flat = (g: THREE.BufferGeometry): Part => ({ g, look: [.5, .3, 0, 0] }), K
 export class Fleet extends THREE.LOD {
   private static made = new WeakMap<THREE.Object3D, Fleet>()
   static of(scene: THREE.Object3D) { let f = this.made.get(scene); if (!f) { this.made.set(scene, (f = new Fleet())); scene.add(f); scene.children.unshift(scene.children.pop()!) } return f } // first in line, so the meshes it hides are hidden in the same picture
-  /** Distances of the levels, for tests. */ static FROM = FROM; parked: Parked[] = []; private rides: Ride[] = []; private cars = new Map<Model, Kind>(); private bikes = new Map<string, Kind>(); private sight = new Sight(); private caster: Caster
+  /** Distances of the levels, for tests. */ static FROM = FROM; parked: Parked[] = []; private rides: Ride[] = []; private cars = new Map<string, Kind>(); private bikes = new Map<string, Kind>(); private loads = new Map<THREE.BufferGeometry, Kind>(); private sight = new Sight(); private caster: Caster
   constructor() {
     super(); this.addLevel(new THREE.Object3D(), 0); this.addLevel(new THREE.Object3D(), 100); this.matrixAutoUpdate = false; this.userData.dynamic = true
     this.caster = { owner: this, version: 1, still: s => this.shade(s), kept: () => { for (const r of this.rides) r.kept = r.next }, moving: (_, seen) => this.shade(null, seen) }; casters.add(this.caster)
@@ -104,46 +106,48 @@ export class Fleet extends THREE.LOD {
   /** True once all simpler shapes are there. Before that the full ones are drawn. */ get complete() { return !helper.open.size }
   /** Something that stands still was moved, added or taken away. */
   changed() { this.caster.version++ }
-  private kinds() { return [...this.cars.values(), ...this.bikes.values()] }
+  private kinds() { return [...this.cars.values(), ...this.bikes.values(), ...this.loads.values()] }
   private keep(k: Kind) { for (const h of k.all) this.add(h.mesh); this.parent?.dispatchEvent({ type: 'childadded', child: this } as never); return k }
   private carKind(m: Model) {
-    let k = this.cars.get(m); if (k) return k; const s = m.spec, at: THREE.Matrix4[] = []; for (const z of [s.zf, s.zr]) for (const x of [1, -1]) at.push(new THREE.Matrix4().makeTranslation(x * (s.W / 2 - m.track), s.R, z).multiply(new THREE.Matrix4().makeScale(x, 1, 1)))
-    k = new Kind([{ g: m.paint, look: [.34, .25, 1, 1] }, flat(m.trim), { g: m.glass, look: [.1, .85, 0, 0], color: vmat.glass.color }, { g: m.head, look: [.15, .3, 0, 2], color: vmat.head.color }, { g: m.tail, look: [.25, 0, 0, 3] }], flat(m.wheel), at, true, () => this.changed(), m.skin ? m : undefined); this.cars.set(m, k); return this.keep(k)
+    const id = m.paint.id + '|' + (m.skin?.id ?? '') /* what borrows a body is drawn together with its owner */; let k = this.cars.get(id); if (k) return k; const s = m.spec, at: THREE.Matrix4[] = []; for (const z of [s.zf, s.zr]) for (const x of [1, -1]) at.push(new THREE.Matrix4().makeTranslation(x * (s.W / 2 - m.track), s.R, z).multiply(new THREE.Matrix4().makeScale(x, 1, 1)))
+    k = new Kind([{ g: m.paint, look: [.34, .25, 1, 1] }, flat(m.trim), { g: m.glass, look: [.1, .85, 0, 0], color: vmat.glass.color }, { g: m.head, look: [.15, .3, 0, 2], color: vmat.head.color }, { g: m.tail, look: [.25, 0, 0, 3] }], flat(m.wheel), at, true, () => this.changed(), m.skin ? m : undefined); this.cars.set(id, k); return this.keep(k)
   }
-  private bikeKind(sport: boolean, stand: boolean) {
-    const id = `${sport}|${stand}`; let k = this.bikes.get(id); if (k) return k; const key = new THREE.Color(KEY), at = [SCOOTER.zf, SCOOTER.zr].map(z => new THREE.Matrix4().makeTranslation(0, SCOOTER.R, z)), look: Part['look'] = [.35, .25, 0, 0]
-    k = new Kind([{ g: scooterGeo(KEY, sport, stand), look, key }], stand ? { g: scooterWheel(), look } : flat(scooterWheel()), stand ? [] : at, false, () => this.changed()); this.bikes.set(id, k); return this.keep(k)
+  private bikeKind(jenis: string, stand: boolean) {
+    const own = motor(jenis).badanDari, id = `${own}|${stand}`; let k = this.bikes.get(id); if (k) return k; const { R, Rb = R, zf, zr } = motor(own).roda, key = new THREE.Color(KEY), q = Rb / R, at = [new THREE.Matrix4().makeTranslation(0, R, zf), new THREE.Matrix4().makeScale(1, q, q).setPosition(0, Rb, zr)], look: Part['look'] = [.35, .25, 0, 0], wheel = motorWheel(own)
+    k = new Kind([{ g: motorGeo(own, KEY, stand), look, key, lampu: !stand && !!motor(own).badan }], stand ? { g: wheel, look } : flat(wheel), stand ? [] : at, false, () => this.changed()); this.bikes.set(id, k); return this.keep(k)
   }
+  /** What lies on a load car. It goes wherever the car goes. Call after `addCar`. */
+  private addLoad(c: Car) { const m = c.muatan!.mesh; let k = this.loads.get(m.geometry); if (!k) { k = new Kind([{ g: m.geometry, look: [.85, 0, 0, 0] }], flat(m.geometry), [], false, () => this.changed()); this.loads.set(m.geometry, this.keep(k)) } this.rides.push({ g: m, on: c.g, kind: k, r: c.m.spec.L / 2 + .3, car: null, parts: [m], wheels: [], color: WHITE, count: 0, own: false, moves: false, kept: false, next: false, quiet: 0, x: 1e9, z: 0, a: 0, steady: false }) }
   addCar(c: Car) {
     const m = c.m, find = (g: THREE.BufferGeometry) => c.g.children.find(e => (e as THREE.Mesh).geometry === g) as THREE.Mesh, parts = [m.paint, m.trim, m.glass, m.head, m.tail].map(find); if (parts.some(p => !p)) return
-    this.rides.push({ g: c.g, kind: this.carKind(m), r: m.spec.L / 2 + .3, car: c, parts, wheels: c.wheels, color: (parts[0].material as THREE.MeshPhysicalMaterial).color, count: c.g.children.length, own: false, moves: false, kept: false, next: false, quiet: 0, x: 1e9, z: 0, a: 0, steady: false }); this.changed()
+    this.rides.push({ g: c.g, kind: this.carKind(m), r: m.spec.L / 2 + .3, car: c, parts, wheels: c.wheels, color: (parts[0].material as THREE.MeshPhysicalMaterial).color, count: c.g.children.length, own: false, moves: false, kept: false, next: false, quiet: 0, x: 1e9, z: 0, a: 0, steady: false }); if (c.muatan) this.addLoad(c); this.changed()
   }
   /** A scooter that is ridden: its group, the body mesh and the two wheels. */
-  addBike(g: THREE.Object3D, body: THREE.Mesh, wheels: THREE.Mesh[], color: string, sport: boolean) { this.rides.push({ g, kind: this.bikeKind(sport, false), r: 1.15, car: null, parts: [body], wheels, color: new THREE.Color(color), count: 0, own: false, moves: true, kept: false, next: false, quiet: 0, x: 1e9, z: 0, a: 0, steady: true }) }
-  park(x: number, y: number, z: number, a: number, color: string, sport: boolean) { this.bikeKind(sport, true); const m = new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(0, a, -.1, 'YXZ')).setPosition(x, y, z), p: Parked = { x, y, z, a, color: new THREE.Color(color), sport, on: true, m }; this.parked.push(p); this.changed(); return p }
+  addBike(g: THREE.Object3D, body: THREE.Mesh, wheels: THREE.Mesh[], color: string, jenis: string) { this.rides.push({ g, kind: this.bikeKind(jenis, false), r: 1.15, car: null, parts: [body], wheels, color: new THREE.Color(color), count: 0, own: false, moves: true, kept: false, next: false, quiet: 0, x: 1e9, z: 0, a: 0, steady: true }) }
+  park(x: number, y: number, z: number, a: number, color: string, jenis: string) { this.bikeKind(jenis, true); const m = new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(0, a, -.1, 'YXZ')).setPosition(x, y, z), p: Parked = { x, y, z, a, color: new THREE.Color(color), jenis, on: true, m }; this.parked.push(p); this.changed(); return p }
 
   /** Takes a scooter that stood parked out of the picture for good. */
   unpark(p: Parked) { const i = this.parked.indexOf(p); if (i >= 0) { this.parked.splice(i, 1); this.changed() } }
   /** Lets go of a vehicle: from now on it draws its own parts, or it is gone. */
-  drop(g: THREE.Object3D) { const i = this.rides.findIndex(r => r.g === g); if (i < 0) return; const [r] = this.rides.splice(i, 1); for (const p of [...r.parts, ...r.wheels]) p.visible = true; this.changed() }
+  drop(g: THREE.Object3D) { const l = this.rides.findIndex(r => r.on === g); if (l >= 0) this.rides.splice(l, 1)[0].g.visible = true; const i = this.rides.findIndex(r => r.g === g); if (i < 0) return; const [r] = this.rides.splice(i, 1); for (const p of [...r.parts, ...r.wheels]) p.visible = true; this.changed() }
 
   /** Has somebody opened this car, put a driver in it or changed a part? */
-  private changedBy(r: Ride) { if (!r.car) return r.parts[0].parent !== r.g; const m = r.car.m, p = r.parts; return r.g.children.length !== r.count || p[0].geometry !== m.paint || p[1].geometry !== m.trim || p[2].geometry !== m.glass || p[2].material !== vmat.glass }
+  private changedBy(r: Ride) { if (r.on) return r.g.parent !== r.on; if (!r.car) return r.parts[0].parent !== r.g; const m = r.car.m, p = r.parts; return r.g.children.length !== r.count || p[0].geometry !== m.paint || p[1].geometry !== m.trim || p[2].geometry !== m.glass || p[2].material !== vmat.glass }
   override update(cam: THREE.Camera) {
-    const s = this.sight.from(cam), f = this.levels[1].distance / 100, K = this.kinds(), level = (d: number) => { let l = LAST; while (l && d < FROM[l] * f) l--; return l }; lampOn.value = vmat.tail.emissiveIntensity; for (const k of K) for (const h of k.all) h.n = 0
-    for (const p of this.parked) { if (!p.on || !s.ball(p.x, p.y + .6, p.z, 1.15)) continue; const l = level(Math.hypot(p.x - s.x, p.y - s.y, p.z - s.z)); this.bikeKind(p.sport, true).body[l].add(p.m.elements, p.color) }
+    const s = this.sight.from(cam), f = this.levels[1].distance / 100, K = this.kinds(), level = (d: number) => { let l = LAST; while (l && d < FROM[l] * f) l--; return l }; lampOn.value = TERANG.belakang.value = vmat.tail.emissiveIntensity; TERANG.depan.value = vmat.head.emissiveIntensity; for (const k of K) for (const h of k.all) h.n = 0
+    for (const p of this.parked) { if (!p.on || !s.ball(p.x, p.y + .6, p.z, 1.15)) continue; const l = level(Math.hypot(p.x - s.x, p.y - s.y, p.z - s.z)); this.bikeKind(p.jenis, true).body[l].add(p.m.elements, p.color) }
     for (const r of this.rides) {
       const e = r.g.matrixWorld.elements, x = e[12], y = e[13], z = e[14]; if (Math.abs(x - r.x) + Math.abs(z - r.z) + Math.abs(e[8] - r.a) > 1e-4) { r.quiet = 0; if (!r.moves) { r.moves = true; this.changed() } } else if (r.moves && !r.steady && ++r.quiet > 600) { r.moves = false; this.changed() } r.x = x; r.z = z; r.a = e[8]
       const d = Math.hypot(x - s.x, y - s.y, z - s.z), own = this.changedBy(r) && d < (r.own ? 95 : 88); if (own !== r.own) { r.own = own; this.changed() } for (const p of r.parts) if (p.visible !== own) p.visible = own; for (const w of r.wheels) if (w.visible !== own) w.visible = own
-      if (own || !r.g.visible || !r.g.parent || !s.ball(x, y + .7, z, r.r)) continue; const l = level(d), k = r.kind; k.body[l].add(e, r.color, r.car ? (r.parts[3].material as THREE.MeshStandardMaterial).emissiveIntensity : 0); if (l < 2) for (const w of r.wheels) k.wheel[l].add(w.matrixWorld.elements, r.color, 0, w.scale.x < 0)
+      const b = r.on ?? r.g; if (own || !b.visible || !b.parent || !s.ball(x, y + .7, z, r.r)) continue; const l = level(d), k = r.kind; k.body[l].add(e, r.color, r.car ? (r.parts[3].material as THREE.MeshStandardMaterial).emissiveIntensity : TERANG.depan.value); if (l < 2) for (const w of r.wheels) k.wheel[l].add(w.matrixWorld.elements, r.color, 0, w.scale.x < 0)
     }
     for (const k of K) for (const h of k.all) h.done()
   }
   /** Shapes for the shadow picture: what stands still when `s` is given, otherwise what moves. A car right beside the player always counts as moving: they may drive off with it, and its kept shadow would stay behind for some frames. */
   private shade(s: SunSight | null, seen?: (x: number, y: number, z: number, r: number) => boolean) {
     const K = this.kinds(), out: THREE.Object3D[] = [], E = this.sight, near = (x: number, z: number) => { const d = Math.hypot(x - (s ? s.cx : E.x), z - (s ? s.cz : E.z)); return d < DARK[1] ? 0 : d < DARK[2] ? 1 : 2 }, use = (k: Kind) => s ? k.still : k.live; for (const k of K) for (const h of use(k)) h.n = 0
-    if (s) for (const p of this.parked) if (p.on && s.ball(p.x, p.y + .6, p.z, 1.15)) use(this.bikeKind(p.sport, true))[near(p.x, p.z)].add(p.m.elements)
-    for (const r of this.rides) { if (s) r.next = false; if (r.own || (s ? r.moves : !r.moves && r.kept) || !r.g.visible || !r.g.parent) continue; if (s) r.next = true; const e = r.g.matrixWorld.elements; if (!(s ? s.ball(e[12], e[13] + .7, e[14], r.r) : seen!(e[12], e[13] + .7, e[14], r.r))) continue; if (s && Math.hypot(e[12] - s.cx, e[14] - s.cz) < 5) { r.next = false; continue } use(r.kind)[near(e[12], e[14])].add(e) }
+    if (s) for (const p of this.parked) if (p.on && s.ball(p.x, p.y + .6, p.z, 1.15)) use(this.bikeKind(p.jenis, true))[near(p.x, p.z)].add(p.m.elements)
+    for (const r of this.rides) { if (s) r.next = false; if (r.own || (s ? r.moves : !r.moves && r.kept) || !(r.on ?? r.g).visible || !(r.on ?? r.g).parent) continue; if (s) r.next = true; const e = r.g.matrixWorld.elements; if (!(s ? s.ball(e[12], e[13] + .7, e[14], r.r) : seen!(e[12], e[13] + .7, e[14], r.r))) continue; if (s && Math.hypot(e[12] - s.cx, e[14] - s.cz) < 5) { r.next = false; continue } use(r.kind)[near(e[12], e[14])].add(e) }
     for (const k of K) for (const h of use(k)) if (h.done()) { h.mesh.userData.cost = (h.mesh.geometry.index!.count / 3) * h.n; out.push(h.mesh) } return out
   }
   dispose() { casters.delete(this.caster); for (const k of this.kinds()) for (const h of [...k.all, ...k.dark]) { h.mesh.dispose(); h.mesh.geometry.dispose() } this.removeFromParent() }
