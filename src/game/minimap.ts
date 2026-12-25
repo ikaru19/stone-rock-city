@@ -26,7 +26,7 @@ export const ICON: Record<string, [string, Draw]> = {
 export class Minimap {
   pins: Pin[] = []; /** signs that other modules bring, on both maps; before the first look at `sheet` */ more: { x: number; z: number; label: string; color: string; draw: Draw }[] = []; wide = false; /** the ten kilometres around the town */ chart: Chart | null = null
   private box = document.createElement('div'); private cv = document.createElement('canvas'); private g = this.cv.getContext('2d')!; private base = document.createElement('canvas')
-  private r = 62; private odd = false; private t = 0; private size = 0; private marks = SITES.map(s => ({ id: s.id, x: s.id === 'square' ? -14 : s.id === 'hospital' ? -208 /* near the way in, where you wake up */ : s.p.reduce((a, p) => a + p[0], 0) / s.p.length, z: s.id === 'square' ? -8 : s.p.reduce((a, p) => a + p[1], 0) / s.p.length }))
+  private r = 62; private odd = false; private t = 0; private size = 0; /** Only what the player needs: where he wakes up, who catches him. Who sells and mends comes through `more`, jobs through `pins`. */ private marks = SITES.filter(s => s.id === 'hospital' || s.id === 'police').map(s => ({ id: s.id, x: s.id === 'square' ? -14 : s.id === 'hospital' ? -208 /* near the way in, where you wake up */ : s.p.reduce((a, p) => a + p[0], 0) / s.p.length, z: s.id === 'square' ? -8 : s.p.reduce((a, p) => a + p[1], 0) / s.p.length }))
 
   constructor(world: World) {
     if (world.region) this.chart = new Chart(world.region); this.paint(world); const css = document.createElement('style')
