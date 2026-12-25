@@ -46,7 +46,7 @@ export type Cloth = keyof typeof CLOTHES
 /** What a dish does: energy, health, and hours of warmth. The first line that fits counts, so the menus of the shops need no changes. */
 const FOOD: [RegExp, number, number, number][] = [
   [/tanpa bakso|kuahnya saja|klopo saja|mienya saja|nyusul|izin/i, 20, 6, .6], [/nasi putih|lontong|sambal/i, 14, 3, .2], [/martabak|terang bulan|brownies|sempol|cilok|pangsit|kentang goreng/i, 24, 6, .2], [/klepon|putu|cenil|kacang rebus|kedelai rebus|rujak/i, 15, 5, 0], [/ronde/i, 16, 7, 2.5], [/gulali|kembang gula/i, 8, 1, 0], [/mie ayam|batagor|geprek|lalapan|gule|steak|bubur|gado/i, 34, 12, .5],
-  [/nasi|soto|rawon|pecel|sate/i, 40, 14, .4], [/bakso|pentol/i, 36, 12, .8], [/telur|mi instan/i, 14, 3, 0],
+  [/nasi|soto|rawon|krengseng|pecel|sate/i, 40, 14, .4], [/bakso|pentol/i, 36, 12, .8], [/telur|mi instan/i, 14, 3, 0],
   [/obat masuk angin/i, 6, 14, 1.5], [/minyak angin|koyo/i, 0, 9, 2], [/beras kencur|jamu/i, 12, 10, 1], [/stmj/i, 20, 10, 3], [/angsle|ketan/i, 24, 8, 1.2], [/jahe/i, 10, 6, 3],
   [/bolu/i, 28, 6, 0], [/keripik|roti|donat/i, 18, 4, 0], [/yogurt|sari apel|susu/i, 13, 6, 1], [/sekilo|betulan manis/i, 30, 12, 0], [/stroberi|apel/i, 14, 6, 0], [/pisang|jagung|weci|menjes|goreng|tahu|campur, ter/i, 22, 6, .2],
   [/es (campur|teler|buah)|jus|buah potong/i, 16, 5, -.5], [/^es\b|air putih/i, 5, 2, -.5], [/kopi|teh/i, 8, 3, 1.5],

@@ -1,4 +1,5 @@
 import type { Landmark } from './patokan.ts'
+import { KURSI, denahSidak } from './sidak-denah.ts'
 import { BOTH, C, CREAM, type Ctx, EVER, FAR, FINE, FLY, Fr, INK, MID, NEAR, SB, SF, SIDES, SL, SNAP, SR, ST, STEEL, SU, W, bars, bays, bit, board, clump, cover, facade, fill, ground, lamp, lerp, letters, lot, mass, masonry, mast, pale, part, piece, pillar, pot, sidesOf, slab, wall, win } from './patokan-batu-alat.ts'
 
 /* ------------------------------------------------------------------ *
@@ -12,10 +13,10 @@ const WHITE = C('#f4f1e8'), FRAME = C('#4a2a1c'), BLACK = C('#24272b'), CHROME =
 /** Dining chair with a slatted back; looks to d. */
 function kursi(c: Ctx, f: Fr, u: number, d: number, a: number) { const k = c.pen, q = f.sub(u, 0, d, a), w = C('#5a3524'); k.box(q, [-.2, .2, .4, .45, -.2, .2], 'wood', pale(w), SIDES); k.seen(FINE, () => { for (const [x, y] of [[-.17, -.17], [.17, -.17], [-.17, .17], [.17, .17]]) k.box(q, [x - .02, x + .02, 0, y < 0 ? .92 : .4, y - .02, y + .02], 'wood', pale(w), SF | SB | SL | SR) }); k.box(q, [-.2, .2, .74, .94, -.2, -.16], 'wood', pale(w), SIDES); c.solid.box(q, [-.2, .2, 0, .5, -.2, .2], FLY) }
 /** Table with a white top on carved legs, chairs on both long sides. */
-function meja(c: Ctx, f: Fr, u: number, d: number, w: number, n: number, busy: boolean) {
+function meja(c: Ctx, f: Fr, u: number, d: number, w: number, n: number) {
   const k = c.pen, leg = pale(C('#5a3524')); k.box(f, [u - w / 2, u + w / 2, .72, .78, d - .42, d + .42], 'ceramic', C('#efece2'), SIDES | SU); k.box(f, [u - w / 2 + .1, u + w / 2 - .1, .62, .72, d - .34, d + .34], 'wood', leg, SF | SB | SL | SR); for (const s of [-1, 1]) { k.box(f, [u + s * (w / 2 - .3) - .06, u + s * (w / 2 - .3) + .06, .08, .62, d - .1, d + .1], 'wood', leg, SF | SB | SL | SR); k.box(f, [u + s * (w / 2 - .3) - .07, u + s * (w / 2 - .3) + .07, 0, .08, d - .32, d + .32], 'wood', leg, SIDES) } c.solid.box(f, [u - w / 2, u + w / 2, 0, .78, d - .42, d + .42])
-  for (let i = 0; i < n; i++) { const x = lerp(u - w / 2 + .35, u + w / 2 - .35, n > 1 ? i / (n - 1) : .5); kursi(c, f, x, d - .66, 0); kursi(c, f, x, d + .66, Math.PI) }
-  k.seen(FINE, () => { k.box(f, [u - .5, u - .26, .78, .88, d - .07, d + .07], 'flat', C('#e6b8c8'), SIDES); k.post(f, u + .3, .78, 1, d, .035, .03, 5, 'flat', C('#7a2f1c')); if (busy) for (const s of [-1, 1]) { k.post(f, u + s * w * .28, .78, .82, d + s * .16, .1, .15, 8, 'flat', CREAM, true); k.post(f, u + s * w * .28, .82, .845, d + s * .16, .115, .115, 8, 'flat', C('#2f1c14'), true); k.post(f, u + s * w * .28 + .24, .78, .92, d + s * .1, .035, .04, 5, 'flat', C('#b8672a')) } })
+  for (let i = 0; i < n; i++) { const x = lerp(u - w / 2 + .35, u + w / 2 - .35, n > 1 ? i / (n - 1) : .5); kursi(c, f, x, d - KURSI.d, 0); kursi(c, f, x, d + KURSI.d, Math.PI) }
+  k.seen(FINE, () => { k.box(f, [u - .5, u - .26, .78, .88, d - .07, d + .07], 'flat', C('#e6b8c8'), SIDES); k.post(f, u + .3, .78, 1, d, .035, .03, 5, 'flat', C('#7a2f1c')) })
 }
 /** Painting of a valley in a heavy frame, as it hangs in such rooms. */
 function lukisan(c: Ctx, f: Fr, u0: number, u1: number, y0: number, y1: number) {
@@ -37,7 +38,7 @@ function gebel(c: Ctx, f: Fr, u: number, y: number, d: number, w: number, deep: 
 const lis = (c: Ctx, f: Fr, u0: number, u1: number, d0: number, d1: number, y: number, h: number, out: number, to = EVER) => c.pen.seen(to, () => c.pen.box(f, [u0 - out, u1 + out, y, y + h, d0 - out * .4, d1 + out], 'plaster', BAND, SIDES | SU))
 
 export const warungSidak: Landmark = (c, g) => {
-  const l = lot(c, g), k = c.pen, { O, h, D } = l, s = Math.min(1.06, (h * 2) / 30), a0 = -h, wl = a0 + 12.4 * s, wr = wl + 10.2 * s, sr = wr + 3.1 * s, b0 = h, dF = -5.6 /* fences and the edge of the canopy */, dW = -7.4 /* wall of the warung */, dB = -Math.min(18.4, D - 6.5), dK = -Math.min(23, D - 2.6), H = 2.95, cw = wr - wl, F = O
+  const l = lot(c, g), k = c.pen, { O, h, D } = l, N = denahSidak(h, D), { s, wl, wr, cw, dF /* fences and the edge of the canopy */, dW /* wall of the warung */, dB, dK } = N, a0 = -h, sr = wr + 3.1 * s, b0 = h, H = 2.95, F = O
 
   /* ---------- the ground: worn apron where cars stand at an angle, right up to the asphalt ---------- */
   piece(c, () => {
@@ -47,7 +48,7 @@ export const warungSidak: Landmark = (c, g) => {
 
   /* ---------- the warung ---------- */
   piece(c, () => {
-    const y = .16, b1 = wl + cw * .37, b2 = wl + cw * .68, pw = .3
+    const { y, b1, b2, pw } = N
     slab(c, F, wl, wr, dW, dF + .15, y, 'paving', C('#8f5a48'), .9); k.seen(NEAR, () => k.box(F, [wl, wr, 0, y, dF + .15, dF + .19], 'ceramic', BLACK, SF)); slab(c, F, wl + .05, wr - .05, dK, dW, y, 'ceramic', OXBLOOD, .55)
     // walls: thick white piers, dark timber between them. The door is the middle bay.
     const E = F.sub(0, y, 0), hall: [number, number, number, number][] = [[wl, wl + pw, 0, H], [b1 - pw / 2, b1 + pw / 2, 0, H], [b2 - pw / 2, b2 + pw / 2, 0, H], [wr - pw * 1.6, wr, 0, H], [wl + pw, b1 - pw / 2, 0, .85], [b2 + pw / 2, wr - pw * 1.6, 0, .42], [wl + pw, b1 - pw / 2, 2.62, H], [b2 + pw / 2, wr - pw * 1.6, 2.62, H], [b1 + pw / 2, b2 - pw / 2, 2.62, H]]
@@ -55,7 +56,7 @@ export const warungSidak: Landmark = (c, g) => {
     k.seen(NEAR, () => { for (const [u0, u1] of [[wl, b1 + pw / 2], [b2 - pw / 2, wr]]) k.box(E, [u0 - .01, u1 + .01, 0, .3, dW, dW + .03], 'ceramic', BLACK, SF | ST | SL | SR) })
     const jendela = (u0: number, u1: number, y0: number, n: number) => { const t = .07; k.seen(MID, () => k.plate(E, u0, u1, y0, 2.62, dW - .05, 'glassLit', W, [0, 0, n, 1])); k.seen(NEAR, () => { for (const [p, q, m, e] of [[u0, u1, y0, y0 + t], [u0, u1, 2.62 - t, 2.62], [u0, u1, 2.1, 2.1 + t], [u0, u0 + t, y0, 2.62], [u1 - t, u1, y0, 2.62]]) k.box(E, [p, q, m, e, dW - .16, dW - .06], 'wood', pale(FRAME), ST | SU | SF | SB | SL | SR); for (let i = 1; i < n; i++) { const u = lerp(u0, u1, i / n); k.box(E, [u - t / 2, u + t / 2, y0, 2.62, dW - .16, dW - .06], 'wood', pale(FRAME), SF | SB | SL | SR) } }); c.leaf.seen(NEAR, () => c.leaf.quad(E, [u0, y0, dW - .1], [u1, y0, dW - .1], [u1, 2.62, dW - .1], [u0, 2.62, dW - .1], 'mesh', C('#3d484c'), [0, 0, .02, .02])); c.solid.box(E, [u0, u1, y0, 2.62, dW - .16, dW - .06]) }
     jendela(wl + pw, b1 - pw / 2, .85, 3); jendela(b2 + pw / 2, wr - pw * 1.6, .42, 2)
-    { const u0 = b1 + pw / 2, u1 = b2 - pw / 2; k.seen(NEAR, () => { for (const [p, q, m, e] of [[u0, u1, 2.1, 2.17], [u0, u1, 2.55, 2.62], [u0, u0 + .08, 0, 2.62], [u1 - .08, u1, 0, 2.62]]) k.box(E, [p, q, m, e, dW - .16, dW - .06], 'wood', pale(FRAME), SIDES | SU); for (const [u, e] of [[u0 + .1, -1.35], [u1 - .1, 1.35 + Math.PI]] as const) { const q = E.sub(u, 0, dW - .12, e < 0 ? Math.PI / 2 - .25 : Math.PI / 2 + .25); k.box(q, [0, .85, .02, 2.08, -.025, .025], 'wood', pale(FRAME), SIDES); k.plate(q, .12, .73, .9, 1.95, .03, 'glass'); k.plate(q.sub(.85, 0, 0, Math.PI), .12, .73, .9, 1.95, .03, 'glass') } }); k.seen(MID, () => k.plate(E, u0, u1, 0, 2.62, dW - .2, 'kitchen', C('#8a7a6a'), [0, 0, 1, 1])); c.doors.push(F.x((u0 + u1) / 2, dW + .3), F.oy + y, F.z((u0 + u1) / 2, dW + .3), F.a) }
+    { const u0 = b1 + pw / 2, u1 = b2 - pw / 2; k.seen(NEAR, () => { for (const [p, q, m, e] of [[u0, u1, 2.1, 2.17], [u0, u1, 2.55, 2.62], [u0, u0 + .08, 0, 2.62], [u1 - .08, u1, 0, 2.62]]) k.box(E, [p, q, m, e, dW - .16, dW - .06], 'wood', pale(FRAME), SIDES | SU); /* its two leaves move: game/warung-sidak.ts */ }); k.seen(MID, () => k.plate(E, u0, u1, 0, 2.62, dW - .2, 'kitchen', C('#8a7a6a'), [0, 0, 1, 1])); c.doors.push(F.x((u0 + u1) / 2, dW + .3), F.oy + y, F.z((u0 + u1) / 2, dW + .3), F.a) }
     // the other three sides and the ceiling
     const [, R, B, Lf] = sidesOf(E, wl, wr, dK, dW); wall(c, R[0], .22, R[1], 0, H + .5, 'plasterOld', WHITE, [win(c, 1.5, .85, 1.5, 1.7, FRAME, 2)]); wall(c, Lf[0], 0, Lf[1] - .22, 0, H + .5, 'plasterOld', WHITE, [win(c, Lf[1] - 2.4, .95, 1.8, 1.4, FRAME, 3), win(c, Lf[1] - 6.4, .95, 1.8, 1.4, FRAME, 3)]); const bd = 1.6; for (const [p, q, m, e] of [[0, bd, 0, H + .5], [bd + 1, B[1], 0, H + .5], [bd, bd + 1, 2.1, H + .5]]) k.seen(BOTH, () => k.box(B[0], [p, q, m, e, -.15, 0], 'plasterOld', WHITE, SF | SB | SL | SR | SU)); c.solid.box(B[0], [0, bd, 0, H, -.15, 0]); c.solid.box(B[0], [bd + 1, B[1], 0, H, -.15, 0]); c.doors.push(B[0].x(bd + .5, .3), F.oy + y, B[0].z(bd + .5, .3), B[0].a)
     for (const q of [R, Lf]) { const r = q[0].sub(q[1], 0, -.19, Math.PI); k.seen(BOTH, () => { k.plate(r, .1, q[1] - .1, 1.45, H, 0, 'plaster', WHITE); k.plate(r, .1, q[1] - .1, 0, 1.45, 0, 'ceramic', C('#f3f3ee'), [0, 0, q[1] / 1.6, .9]) }); c.solid.box(q[0], [0, q[1], 0, H + .5, -.19, 0]) }
@@ -71,14 +72,15 @@ export const warungSidak: Landmark = (c, g) => {
 
   /* ---------- inside: red floor, white tiles, the painting, the counter ---------- */
   piece(c, () => {
-    const E = F.sub(0, .16, 0), u0 = wl + .25, u1 = wr - .25, mid = dB, wide = u1 - u0
+    const E = F.sub(0, .16, 0), { u0, u1, wide } = N, mid = dB
     // wall to the kitchen with a doorway and a hatch
     for (const [p, q, m, e] of [[u0, u0 + wide * .36, 0, H], [u0 + wide * .36, u0 + wide * .5, 2.1, H], [u0 + wide * .5, u0 + wide * .56, 0, H], [u0 + wide * .56, u0 + wide * .9, 0, .95], [u0 + wide * .56, u0 + wide * .9, 1.75, H], [u0 + wide * .9, u1, 0, H]]) { k.seen(NEAR, () => k.box(E, [p, q, m, e, mid - .12, mid], 'plaster', WHITE, SF | SB | SL | SR | ST | SU)); c.solid.box(E, [p, q, m, e, mid - .12, mid]) }
     lukisan(c, E.sub(u0 + wide * .04, 0, mid), .15, wide * .3, 1.35, 2.45); c.signs.add(E, u0 + wide * .06, u0 + wide * .3, 1.02, 1.2, mid + .02, 'DITAWAR TERUS, TIDAK DIJUAL', '#f4ead0', '#4a2f1c', '', 'papan')
-    // six tables, a way through in the middle
-    const n = Math.max(2, Math.floor((dW - 1.9 - (mid + 1.4)) / 2.5)); for (let i = 0; i < n; i++) { const d = dW - 2.2 - i * 2.5; meja(c, E, u0 + wide * .2, d, wide * .3, 3, i !== 1); if (i > 0) meja(c, E, u0 + wide * .8, d, wide * .28, 3, i === 1) } c.signs.add(E.sub(u0 + wide * .2, 0, dW - 4.7), -.22, .22, .8, .98, 0, 'MEJA RAPAT', '#ffffff', '#8a2a1c', 'SUDAH KUORUM', 'cetak')
-    // glass counter with the dishes one points at, and the till beside the door
-    { const p = u0 + wide * .63, q = u1 - .15, d1 = dW - .9, d0 = d1 - .75; k.box(E, [p, q, 0, .85, d0, d1], 'ceramic', C('#e9ece8'), SIDES); k.box(E, [p, q, .85, .9, d0 - .03, d1 + .03], 'wood', pale(FRAME), SIDES); k.phase = .02; k.plate(E, p, q, .9, 1.42, d1, 'snacks', W, [0, 0, 1.5, 1]); k.quad(E, [q, .9, d0], [p, .9, d0], [p, 1.42, d0], [q, 1.42, d0], 'kitchen', W, [0, 0, 1.5, 1]); k.phase = 0; k.box(E, [p, q, 1.42, 1.47, d0 - .03, d1 + .03], 'wood', pale(FRAME), SIDES | SU); for (const u of [p, q - .05]) k.box(E, [u, u + .05, .9, 1.42, d0, d1], 'glass', W, SL | SR); c.solid.box(E, [p, q, 0, 1.47, d0, d1]); k.seen(FINE, () => { const T = ['#4a2418', '#c9762a', '#b8892f', '#6f8a3a', '#a3341c']; for (let i = 0; i < 5; i++) k.post(E, lerp(p + .3, q - .3, i / 4), 1.47, 1.55, (d0 + d1) / 2, .16, .2, 8, 'flat', C(T[i]), true) }) }
+    // the tables, a way through in the middle; plates and glasses come with the guests
+    for (const m of N.meja) meja(c, E, m.u, m.d, m.w, KURSI.n); c.signs.add(E.sub(N.meja[1].u, 0, N.meja[1].d), -.22, .22, .8, .98, 0, 'MEJA RAPAT', '#ffffff', '#8a2a1c', 'SUDAH KUORUM', 'cetak')
+    // the till with its low top beside the door, with the cash tin and the crackers, then the glass with the dishes one points at
+    { const { p, kasir: m, q, d0, d1 } = N.konter, dm = (d0 + d1) / 2; k.box(E, [p, q, 0, .85, d0, d1], 'ceramic', C('#e9ece8'), SIDES); k.box(E, [p, q, .85, .9, d0 - .03, d1 + .03], 'wood', pale(FRAME), SIDES | SU); k.phase = .02; k.plate(E, m, q, .9, 1.42, d1, 'snacks', W, [0, 0, 1, 1]); k.quad(E, [q, .9, d0], [m, .9, d0], [m, 1.42, d0], [q, 1.42, d0], 'kitchen', W, [0, 0, 1, 1]); k.phase = 0; k.box(E, [m, q, 1.42, 1.47, d0 - .03, d1 + .03], 'wood', pale(FRAME), SIDES | SU); for (const u of [m, q - .05]) k.box(E, [u, u + .05, .9, 1.42, d0, d1], 'glass', W, SL | SR); c.solid.box(E, [p, m, 0, .95, d0, d1]); c.solid.box(E, [m, q, 0, 1.47, d0, d1])
+      k.seen(FINE, () => { const T = ['#4a2418', '#c9762a', '#6f8a3a', '#a3341c']; for (let i = 0; i < 4; i++) k.post(E, lerp(m + .22, q - .22, i / 3), 1.47, 1.55, dm, .13, .17, 8, 'flat', C(T[i]), true); k.box(E, [m - .34, m - .08, .9, 1.22, dm - .1, dm + .16], 'metal', C('#c8402f'), SIDES | SU); k.box(E, [m - .3, m - .12, .96, 1.16, dm + .161, dm + .17], 'flat', C('#e8c98a'), SF); k.box(E, [p + .06, p + .28, .9, .97, d0 + .08, d0 + .26], 'metal', C('#5f8294'), SIDES | SU) }) }
     const M: [string, string][] = [['RAWON 20.000', 'HITAMNYA ASLI'], ['SOTO DAGING 20.000', 'KUAH NAMBAH, MALU SENDIRI'], ['NASI CAMPUR 22.000', 'CAMPURNYA RAHASIA'], ['KRENGSENGAN 22.000', 'SUSAH DIEJA, GAMPANG HABIS']]; M.forEach(([t, q], i) => c.signs.add(E, u0 + wide * .57, u0 + wide * .89, 1.8 + (3 - i) * .27, 2.05 + (3 - i) * .27, mid + .02, t, '#f7f3e6', '#7a1f14', q, 'cetak'))
     // kitchen: two stoves with black pots, shelves
     k.phase = .02; k.seen(NEAR, () => k.quad(E, [u0, .9, dK + .17], [u1 - 2.6, .9, dK + .17], [u1 - 2.6, 2.3, dK + .17], [u0, 2.3, dK + .17], 'kitchen', W, [0, 0, 3, 1])); k.phase = 0; bit(c, E, [u0 + .1, u0 + wide * .6, 0, .8, dK + .2, dK + .9], 'ceramic', C('#d8dcd8')); for (const t of [.12, .3, .47]) { const u = u0 + wide * t; k.post(E, u, .8, 1.25, dK + .55, .26, .28, 8, 'metal', C('#3a3c3f')); k.post(E, u, 1.2, 1.21, dK + .55, .25, .25, 8, 'flat', C('#2a1710'), true) } c.smokes.push(E.x(u0 + wide * .3, dK - .5), E.oy + 4.6, E.z(u0 + wide * .3, dK - .5)); k.seen(BOTH, () => k.post(E, u0 + wide * .3, 3.4, 5, dK + .5, .13, .13, 6, 'metal', STEEL))
@@ -87,7 +89,7 @@ export const warungSidak: Landmark = (c, g) => {
 
   /* ---------- in front of the windows ---------- */
   piece(c, () => {
-    const E = F.sub(0, .16, 0), b2 = wl + cw * .68; c.signs.add(E, b2 + .75, b2 + 1.55, 2.2, 2.46, dW + .02, 'BUKA', '#f3ead6', '#a3341c', '', 'papan'); c.signs.add(E, wr - .46, wr - .04, 1.5, 1.78, dW + .02, 'AWAS', '#f2c230', '#2a2b2d', 'ANTREAN PEJABAT', 'cetak')
+    const E = F.sub(0, .16, 0); /* BUKA or TUTUP beside the door: game/warung-sidak.ts */ c.signs.add(E, wr - .46, wr - .04, 1.5, 1.78, dW + .02, 'AWAS', '#f2c230', '#2a2b2d', 'ANTREAN PEJABAT', 'cetak')
     // long bench for those who wait
     const bu = wr - 1.35, bk = C('#33291f'); for (const y of [.42, .62, .8]) k.box(E, [bu - .8, bu + .8, y, y + (y < .5 ? .05 : .09), y < .5 ? dW + .1 : dW + .06, y < .5 ? dW + .5 : dW + .1], 'wood', pale(bk), SIDES); for (const u of [bu - .72, bu + .72]) k.box(E, [u - .04, u + .04, 0, .62, dW + .08, dW + .48], 'metal', INK, SF | SB | SL | SR); c.solid.box(E, [bu - .8, bu + .8, 0, .47, dW + .06, dW + .5], FLY)
     // three stools, a bass, a small guitar: the players are having lunch themselves

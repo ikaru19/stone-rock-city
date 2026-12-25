@@ -62,9 +62,9 @@ export const tradeFor = (s: Shop): Trade => (s as Stall).trade ?? tradeOf(s.name
 /** Closing time may be past midnight, written as [18, 1] or [18, 25]. `early` hours before closing count as closed. */
 export const isOpen = (s: { open: [number, number] }, hour: number, early = 0) => { const [a, b] = s.open, len = (((b - a) % 24) + 24) % 24 || 24; return (((hour - a) % 24) + 24) % 24 < len - early }
 /** How much a shop is wanted right now, 0 to about 1. */
-export function demand(t: Trade, hour: number, weekend: boolean, rain: number) {
-  const k = TRADES[t]; let d = k.base; for (const [h, w, a] of k.peaks) { let e = Math.abs(hour - h); if (e > 12) e = 24 - e; d += a * Math.exp(-(e * e) / (w * w)) }
-  const hot = t === 'jahe' || t === 'bakso' || t === 'kopi' ? .4 : 0 // cold rain is good for soup
+export function demand(t: Trade, hour: number, weekend: boolean, rain: number, own?: Ramai) {
+  const k = own ?? TRADES[t]; let d = k.base; for (const [h, w, a] of k.peaks) { let e = Math.abs(hour - h); if (e > 12) e = 24 - e; d += a * Math.exp(-(e * e) / (w * w)) }
+  const hot = own /* a roof and hot soup */ || t === 'jahe' || t === 'bakso' || t === 'kopi' ? .4 : 0 // cold rain is good for soup
   return d * (weekend ? k.weekend : 1) * (1 - Math.min(1, Math.max(0, rain - .25) * 1.5) * (.8 - hot))
 }
 
@@ -75,6 +75,14 @@ export type Disc = XZ & { r: number }
 /** Middle of the open front, facing the street. w: width of the opening, top: its height, y: floor height when it is not the ground. */
 export type Front = Spot & { w: number; top?: number; y?: number }
 export type Boss = { name: string; female: boolean; old: boolean }
+/** Real doors of a shop one walks into, instead of a shutter: warung-sidak.ts. */
+export type Daun = {
+  /** the opening, for the camera */ front: Front; /** where the keeper stands while they swing, and where she turns the key */ luar: Spot; muka: Spot; inside(p: XZ): boolean; hide(): void
+  /** want: 0 open, 1 shut but whoever comes to it from inside gets out, 2 shut as soon as nobody is inside. X, Z: the n people around. Returns how far the front door is shut. */
+  update(dt: number, want: 0 | 1 | 2, n: number, X: ArrayLike<number>, Z: ArrayLike<number>, snap: boolean, open: boolean): number
+}
+/** How busy a place is that has its own rhythm; `most`: guests at the tables when it is as full as it gets. */
+export type Ramai = { peaks: [number, number, number][]; base: number; weekend: number; most: number }
 /** A shop with extras that only shops.ts and life.ts use. A plain Shop works everywhere too, with fewer details. */
 export type Stall = Shop & {
   trade?: Trade; boss?: Boss; front?: Front
@@ -82,6 +90,7 @@ export type Stall = Shop & {
   /** inside of an open front: people may walk here even though the building itself is solid. u across, d outwards */ room?: Spot & { w: number; d0: number; d1: number }
   /** dry places under the awning */ shelter?: Spot[]
   /** where the keeper goes to see what is happening outside, by way of these points */ out?: XZ[]
+  daun?: Daun; ramai?: Ramai; /** outside the old town: is the building there already? */ siap?: () => boolean
 }
 const BOSSES: [string, boolean, boolean][] = [['Bu Tris', true, false], ['Bu Par', true, false], ['Mbok Rah', true, true], ['Bu Mur', true, false], ['Bu Yun', true, false], ['Mak Nah', true, true], ['Bu Lis', true, false], ['Mbak Wuri', true, false], ['Pak Ran', false, true], ['Cak Lan', false, false], ['Mbah Kas', false, true], ['Pak Nur', false, false], ['Mas Bowo', false, false], ['Cak To', false, false], ['Pak Di', false, true]]
 const boss = (name: string, n: number): Boss => { const b = BOSSES.find(q => name.toLowerCase().includes(q[0].toLowerCase())) ?? (/\bbu |\bmak |\bmbak |\bmbok /i.test(name) ? BOSSES[n % 8] : BOSSES[n % BOSSES.length]); return { name: b[0], female: b[1], old: b[2] } }

@@ -56,6 +56,7 @@ import { Life } from './game/life'
 import { Ramai, seeing } from './game/ramai'
 import { Rest } from './region/rest'
 import { Stall, Trade, checkShop, frontOf, shopFromFront, sold, stallAt } from './game/shops'
+import { warungSidak } from './game/warung-sidak'
 import { poseTime, smallThings, strike } from './game/poses'
 import { Heat, PHONE } from './game/heat'
 import { Hud } from './game/hud'
@@ -102,7 +103,7 @@ async function boot() {
   const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(57, 1, .12, 24000), el = renderer.domElement
   wardrobe.finish = m => void lamplit(m); casting.hour = HOUR; void casting.warm(); Cast.throng = new Throng(cam); scene.add(Cast.throng) // people are cut and painted beside the page while the town is built
   await step('Membuka peta Kota Steenberg'); const [map, region]: [MapData, Region] = await Promise.all([fetch(MAP + 'terrain.json').then(r => (r.ok ? r : fetch('/terrain.json'))).then(r => r.json()).catch(() => fetch('/terrain.json').then(r => r.json())) /* every map brings the mountains around it */, Region.load(MAP)]), tex = makeTextures(), world = new World(map, tex, scene, region); await world.build(step)
-  await step('Meraba jalan dan trotoar'); const M = world.mats as Record<string, THREE.Material>, some = (...n: string[]) => new Set(n.map(k => M[k]).filter(Boolean)), space = new Space(scene, new Set<THREE.Object3D>([world.wheel, ...world.cabins]), some('wire', 'leaf', 'water', 'lamp', 'rows', 'paddy'), some('pane', 'glass'), world.h, some('leaf')); world.measure((x, z, r) => space.tall(x, z, r, world.base(x, z)))
+  const sidak = warungSidak(MAP, scene, () => region?.homes?.all.get('1_3')?.state === 'there'); await step('Meraba jalan dan trotoar'); const M = world.mats as Record<string, THREE.Material>, some = (...n: string[]) => new Set(n.map(k => M[k]).filter(Boolean)), space = new Space(scene, new Set<THREE.Object3D>([world.wheel, ...world.cabins]), some('wire', 'leaf', 'water', 'lamp', 'rows', 'paddy'), some('pane', 'glass'), world.h, some('leaf')); world.measure((x, z, r) => space.tall(x, z, r, world.base(x, z)))
   await step('Membuka sepuluh kilometer'); space.out = outsideOf(region); await region.dress(world.mats, tex, world.farU, map.far); scene.add(region.group); const veil = new Veil(region)
 
   /* ---- the ground, twice: exact for things that stay, and quick for everything that moves far away ---- */
@@ -125,7 +126,9 @@ async function boot() {
   const land: Place = { h: roadY, collide: (p, r) => world.collide(p, r), road }, shops: Stall[] = [], turned: string[] = [], close = (p: XZ) => shops.filter(q => hypot(q.serve.x - p.x, q.serve.z - p.z) < 24), open = (s: Stall) => { const c = checkShop(s, land, close(s.serve)); if (c.ok) shops.push(s); else turned.push(`${s.name}: ${c.bad.join(', ')}`) }, SELLS: Record<string, Trade> = { pot: 'bakso', ice: 'es', grill: 'nasi', corn: 'jagung', candy: 'oleh', fruit: 'buah', fry: 'gorengan', tea: 'jahe', glass: 'es' }
   for (const f of world.fronts) { const s = sold(f.name, f.goods); if (s) open(shopFromFront({ ...frontOf(f.a, f.b, f.set, f.kind), top: f.top }, f.goods, { ...s, name: f.name, seats: f.seats, place: land, others: close({ x: f.a[0], z: f.a[1] }) })) }
   for (const c of world.carts) { const s = sold(c.name, c.what && SELLS[c.what]); if (s) open(stallAt(c, s.trade, { ...s, name: c.name, line: world.carts.some(o => o !== c && hypot(o.x - c.x, o.z - c.z) < 4) ? 1 : 3, parasol: c.parasol, seats: c.seats, place: land, others: close(c) })) }
-  const life = new Life(scene, land, folk, shops, bus, new Rng(5)), bara = new Bara(scene); life.hid = (x, z, wide = .4) => unseen.cut || unseen.hid(x, z, wide, 1.7)
+  const sd = await sidak; if (sd) { shops.push(sd); world.pintu = (p, r, over) => sd.daun.collide(p, r, over) } // the one shop outside the old town that has people of its own
+  /** Doors are open to them, and whoever looks for a way through the new land (r > .2) keeps off garden walls: those are thinner than a step and only count from below. */ const jalan: Place = { ...land, collide: (p, r) => { if (r < .2 || inTown(p.x, p.z) || sd?.daun.porch(p)) return world.collide(p, r, undefined, true); const a = world.collide(p, r + .2, undefined, true); return world.rim(p, r + .14) || a } }
+  const life = new Life(scene, jalan, folk, shops, bus, new Rng(5)), bara = new Bara(scene); life.hid = (x, z, wide = .4) => unseen.cut || unseen.hid(x, z, wide, 1.7)
   const me = new Cast(castLook(PLAYER)); scene.add(me.g)
   const hero = new Player(me, space, world.base, (p, q, over) => world.collide(p, q, over)), tops = new Tops((x, z, r, into) => { for (const q of rides.all) if (q.car && abs(q.x - x) < r && abs(q.z - z) < r) into.push(q); for (const q of drivers.near(x, z, r)) into.push(q) }), flat = Person.ground!, rig = new Rig(cam, space, world.h, world.solids), pos: XZ = { x: START.x, z: START.z }, now: Now = { hour: HOUR, rain: 0, player: { x: 0, z: 0, heading: START.a, speed: 0, ride: null, person: me } }
 

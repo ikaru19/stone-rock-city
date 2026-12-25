@@ -1,0 +1,12 @@
+# Only what the build needs goes up. The Vercel CLI reads this file and not .gitignore, so everything is closed first.
+/*
+!/index.html
+!/package.json
+!/package-lock.json
+!/tsconfig.json
+!/vite.config.js
+!/vercel.json
+!/public
+!/src
+/public/peta-templat
+.DS_Store
