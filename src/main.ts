@@ -191,17 +191,20 @@ async function boot() {
   }
 
   /* ---- missions ---- */
+  /** Whatever is parked in the very place where a story needs its own vehicle goes. */
+  const lapang = (at: Spot, car: boolean, r?: Ride) => { for (const q of [...rides.all]) if (q !== r && !q.driver && q !== driving && q !== mine && q.owner === 'someone' && hypot(q.x - at.x, q.z - at.z) < (car || q.car ? 2.9 : 1.3) && !missions.titipan(q)) scrap(q) }
   const missions: Missions = new Missions({
     place: solid, people: folk, money: () => state.d.money, pay: n => { if (n < 0) state.pay(-n, 'misi'); else state.earn(n, 'misi') }, heat: () => heat.level, chase: n => pol.call(clamp(n, 1, 4) as 1 | 2 | 3 | 4), calm: () => { heat.reset(); pol.reset() },
     busy: () => menu.open || vitals.busy || hud.busy || held() || qte.active, put: at => { calm(); place(at) }, day: () => (state.d.day - 1) % 7, skipTo: h => state.skip((h - state.d.hour + 24) % 24),
-    ride: (kind, at, name) => { if (kind === 'car') return stand('hatch', '#7f8590', at, { name, owner: 'player' }); rides.parkScooters([at], [...name].reduce((n, c) => n + c.charCodeAt(0), 0)); /* the name decides the colour, so it is the same one after loading */ const r = rides.all[rides.all.length - 1]; r.name = name; r.owner = 'player'; return r },
-    moveRide: (r, at) => rides.put(r, at), dropRide: r => { if (driving === r) off(true); scrap(r) },
+    ride: (kind, at, name, o) => { const owner = o?.curian ? 'someone' : 'player'; lapang(at, kind === 'car'); if (kind === 'car') return stand(o?.model ?? 'hatch', o?.warna ?? '#7f8590', at, { name, owner }); rides.parkScooters([at], [...name].reduce((n, c) => n + c.charCodeAt(0), 0), undefined, o?.model ? { jenis: o.model, paint: o.warna ?? '#8f2620' } : undefined); /* the name decides the colour, so it is the same one after loading */ const r = rides.all[rides.all.length - 1]; r.name = name; r.owner = owner; return r },
+    sold: () => (penadah['nota'] && hypot(pos.x - penadah.di.x, pos.z - penadah.di.z) < 40 ? null : penadah['beli']) /* once he has counted out the money, or you did not wait for it */,
+    moveRide: (r, at) => { lapang(at, !!r.car, r); rides.put(r, at) }, dropRide: r => { if (driving === r) off(true); scrap(r) },
     mood: a => { const f = combat.has(a); return !f ? 'biasa' : f.ko ? 'tumbang' : f.role === 'plead' || f.role === 'run' || f.role === 'slip' || f.role === 'back' || f.role === 'duck' || f.role === 'crawl' ? 'takut' : 'biasa' }, provoke: a => { missions.lend(a); combat.provoke(a) }, free: a => { heat.lose(a); pol.lose(a); combat.forget(a); folk.give(a) }, armed: () => combat.armed, eat: n => state.eat(n), heal: n => state.heal(n), clear: eye, save: () => saves.soon(),
   }, bus), missionView = new MissionView(scene, missions, roadY, { audio: () => (snd.muted ? null : snd.c) }); missions.talk.ray = ray; missions.warm()
   /* ---- the man who buys vehicles, see game/penadah.ts ---- */
   const penadah: Penadah = new Penadah({
     scene, region, h: roadY, tanah: world.h, collide: solid.collide, hid, near, rides, people: folk, traffic, bus, state, talk: missions.talk, snd, homes, damage: r => matter.crash.damage(r), mend: g => matter.crash.mend(g), held: r => matter.crash.holds(r), driving: () => driving, mine, heat: () => heat.level, jaga: r => pol.owns(r),
-    titipan: r => [...missions['vans'].values(), ...missions['loose']].some(v => v.r === r), buang: scrap, sibuk: () => frozen() || menu.open || !!state.out || qte.active, night: () => sky.night, note: s => hud.note(s), simpan: () => saves.soon(),
+    titipan: r => missions.titipan(r), buang: scrap, sibuk: () => frozen() || menu.open || !!state.out || qte.active, night: () => sky.night, note: s => hud.note(s), simpan: () => saves.soon(),
     naik: r => { if (busy === r && hands.on) stop(); return busy === r || hero.busy }, pandang: () => rig.yaw + PI, layar: p => p.project(cam), ditahan: () => held() || hud.busy || vitals.busy || !!state.out, lawan: a => combat.has(a),
   }); mini.more.push(penadah.tanda, ...(region.names.bangun ?? []).map(b => { const [color, draw] = ICON[b.jenis === 'sakit' ? 'hospital' : 'police']; return { x: b.tx, z: b.tz, label: b.nama, color, draw } })); penadah.cacatLain(r => bekasPukulan(smash.wear(r)))
   /* ---- small details of rain, engines, the horn and one cat, see game/detail/benda.ts ---- */

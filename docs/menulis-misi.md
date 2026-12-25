@@ -2,12 +2,12 @@
 
 Panduan ini untuk yang menulis cerita. Tidak perlu mengerti mesin gamenya. Satu misi adalah satu berkas berisi data dan obrolan.
 
-Dua misi yang sudah ada, `contoh-antar-titipan` dan `contoh-tagih-utang`, **cuma contoh**. Isinya bukan cerita CunRaMor. Boleh dibongkar, boleh dihapus.
+Misi yang enak ditiru: `antar-bunga` (pendek, pakai batas waktu) dan `nagih-utang` (dua jalan keluar, dan kotanya ingat pilihanmu).
 
 ## Mulai dari sini
 
 1. Buka folder `src/game/missions/`.
-2. Salin salah satu contoh, lalu ganti nama berkasnya. Contoh: `kunci-pos.ts`. Pakai huruf kecil dan tanda hubung.
+2. Salin salah satu misi itu, lalu ganti nama berkasnya. Contoh: `kunci-pos.ts`. Pakai huruf kecil dan tanda hubung.
 3. Ganti `id`, orang, langkah, dan obrolannya.
 4. Simpan. Game memuat ulang sendiri dan misinya langsung ada. Tidak ada daftar yang perlu diisi.
 5. Datangi orangnya di kota. Misi yang siap diambil punya umbul-umbul hijau putih dan tanda di peta.
@@ -104,7 +104,7 @@ Baris terakhir, `export default misi`, wajib ada.
 
 Pakai nama yang sudah ada, atau titik sendiri: `{ x: 114, z: 30 }`.
 
-Nama yang sudah ada: `alun-alun-selatan`, `alun-alun-utara`, `plaza`, `pos-polisi`, `bundaran`, `jalan-munif`, `jalan-semeru-utara`, `jalan-kebun-timur`, `jalan-panderman`, `gang-melati`, `gang-kenanga`, `gang-mawar`.
+Nama yang sudah ada: `alun-alun-selatan`, `alun-alun-utara`, `plaza`, `pos-polisi`, `bundaran`, `jalan-munif`, `jalan-semeru-utara`, `jalan-kebun-timur`, `jalan-panderman`, `gang-melati`, `gang-kenanga`, `gang-mawar`, `barang-nemu` (depan gerbang Cak Karat).
 
 Lebih baik pakai nama. Kalau petanya nanti membesar, cukup angka di `TEMPAT` yang digeser dan semua misi ikut.
 
@@ -127,6 +127,8 @@ Mencari titik sendiri: jalan ke tempatnya di game, buka Console di browser, lalu
 kendaraan: { 'motor-sri': { nama: 'motor Bu Sri', jenis: 'motor', di: { x: 36, z: 43 } } },
 ```
 
+Boleh ditambah `model` (misalnya `'gt'` atau `'tawon'`, daftarnya di `src/kendaraan`), `warna` (`'#c96a26'`), dan `curian: true`. Yang `curian` itu punya orang: menyalakannya dihitung mencuri, dan cuma yang begini yang mau dibeli Cak Karat.
+
 `jenis` cuma `'motor'` atau `'mobil'`.
 
 ## Semua langkah
@@ -139,6 +141,7 @@ Setiap langkah punya `id`, `jenis`, dan `tujuan`. `tujuan` adalah kalimat pendek
 | `naik` | Naik kendaraan | `apa` |
 | `antar` | Membawa kendaraan ke satu tempat, lalu turun | `apa`, `ke`. Boleh: `jarak` |
 | `ambil` | Mengambil barang | `barang`, `di` |
+| `jual` | Menjual kendaraan ke Cak Karat di Barang Nemu | `apa` |
 | `serahkan` | Memberikan barang ke orang | `barang`, `ke` (orangnya). Boleh: `di`, `obrolan`, `cabang` |
 | `ikuti` | Membuntuti tanpa ketahuan | `siapa`, `lewat` (daftar tempat). Boleh: `dekat` (8 meter, lebih dekat dia curiga), `jauh` (40 meter, lebih jauh dia hilang) |
 | `lolos` | Lepas dari kejaran | Boleh: `mulai` (1 sampai 4, kejaran dimulai sekarang) |
@@ -152,8 +155,10 @@ Setiap langkah punya `id`, `jenis`, dan `tujuan`. `tujuan` adalah kalimat pendek
 Catatan kecil:
 
 - `naik`, `apa`: nama kendaraan misi, atau `'motor'`, `'mobil'`, `'kendaraan'` untuk yang mana saja. Kalau kendaraan misinya hilang, yang sejenis juga boleh.
-- `hadapi` dengan `'gertak'`: kalau orangnya sampai tumbang, misinya gagal. Dengan `'lawan'`, dia melawan balik, dan takut atau tumbang sama-sama beres.
-- `bicara` tanpa `dengan`: telepon atau gumaman sendiri. Pemain tetap bisa jalan atau naik motor. Untuk telepon, pakai nama `Telepon` di obrolannya.
+- `hadapi` dengan `'gertak'`: kalau orangnya sampai tumbang, misinya gagal. Dengan `'lawan'`, dia melawan balik, dan takut atau tumbang sama-sama beres. Dia datang memang mau ribut, jadi digertak butuh dua kali lebih lama daripada di langkah `'gertak'`.
+- Orang yang sudah pindah tempat (diantar, dibuntuti): isi `di` di semua langkah sesudahnya. Tanpa itu, waktu misi diulang atau dimuat dia berdiri lagi di tempat awalnya.
+- `bicara` tanpa `dengan`: telepon atau gumaman sendiri. Pemain tetap bisa jalan atau naik motor. Untuk telepon, pakai nama `Telepon` di obrolannya. Kalau yang menelepon Cak Karat, tulis `Cak Karat`.
+- `jual`: tempatnya selalu Barang Nemu. Jual belinya sungguhan, jadi uang dari Cak Karat di luar upah misi. `apa` diisi `'motor'`, `'mobil'`, `'kendaraan'`, atau kendaraan misi yang `curian: true`.
 - `beli` waktu uangnya kurang: yang ada diambil, sisanya dicatat sebagai utang di `dunia` dengan nama `utang-<id misi>`. Jadi pemain tidak pernah macet karena bokek.
 - `tunggu` dengan `sampai`: pemain boleh menunggu sungguhan, atau tekan tombol supaya jamnya maju.
 - `pilih` dengan `di` di dua opsinya: pemain memilih dengan cara pergi ke sana. Tanpa `di`: memilih dengan tombol 1 atau 2.
@@ -167,6 +172,7 @@ Catatan kecil:
 | `waktu: 240, habis: 'Nasinya keburu dingin.'` | Batas waktu dalam detik, dan alasan gagalnya. |
 | `sambil: 'nama-bagian'` | Obrolan yang jalan sambil pemain terus bergerak. Tidak boleh berisi jawaban. |
 | `hasil: { ... }` | Hasil begitu langkah ini beres. |
+| `bubar: ['cak-jalu']` | Orang-orang ini lari begitu langkahnya beres, dan tidak balik sampai misinya selesai. |
 | `kalau: { ... }` | Langkah ini dilewati kalau syaratnya tidak terpenuhi. Tidak berlaku untuk langkah pertama. |
 
 ## Syarat
