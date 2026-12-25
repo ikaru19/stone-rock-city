@@ -809,8 +809,8 @@ class Town {
     const sp = this.i.rd('sp').p, k = this.k, r = this.r, kb = this.i.rd('kb').p
     if (this.w.region) { this.r = new Rng(2412); this.uphill(sp); this.r = r; r.jump(1174935596) /* where the dice stood after the garden walls that used to be here: every house further on keeps its look */ } else this.walls(sp)
     const q = pointOn(kb, 11); if (this.w.region) this.gate(q.x, q.z, q.a + Math.PI, 7.6, 5, 'KAMPUNG JUNGKAT KIDUL', 'TAMU WAJIB LAPOR, TUAN RUMAH JUGA', 'wood', '#7a1f16'); else this.gate(q.x, q.z, q.a + Math.PI, 7.6, 5, 'KEBUN APEL LERENG', 'KOTA STEENBERG', 'wood', '#7a1f16')
-    // west and north entrances to the town
-    for (const [id, x, z2, into, w] of [['gr', -330, -62, -1, 17.8], ['sp', -318, 140, 1, 14.8], ['bu', -223.8, -190, 1, 16.8], ...(this.w.region ? [['sp', 268, 111, -1, 14.8]] : [])] as [string, number, number, number, number][]) { const rd = this.i.rd(id), e = pointOn(rd.p, arcOf(rd.p, x, z2)); this.gate(e.x, e.z, e.a + (into > 0 ? Math.PI : 0), w, 7.4, 'SELAMAT DATANG', 'KOTA STEENBERG', 'city', '#1f6b4a') } if (this.w.region) { const e = pointOn(this.i.rd('dp').p, arcOf(this.i.rd('dp').p, 268, 90)); this.gate(e.x, e.z, e.a + Math.PI, 12.4, 7.4, 'SELAMAT JALAN', 'YANG LUPA PAMIT PUTAR BALIK SENDIRI', 'city', '#7a4a1f') } void k
+    // west and north entrances to the small town. On the big map these spots lie in the middle of it: no gate there, and none that says goodbye on Jalan Pangeran
+    if (!this.w.region) for (const [id, x, z2, into, w] of [['gr', -330, -62, -1, 17.8], ['sp', -318, 140, 1, 14.8], ['bu', -223.8, -190, 1, 16.8]] as [string, number, number, number, number][]) { const rd = this.i.rd(id), e = pointOn(rd.p, arcOf(rd.p, x, z2)); this.gate(e.x, e.z, e.a + (into > 0 ? Math.PI : 0), w, 7.4, 'SELAMAT DATANG', 'KOTA STEENBERG', 'city', '#1f6b4a') } void k
   }
   /** The town as it was before the large map: garden walls in front of the orchard. */
   private walls(sp: P2[]) {

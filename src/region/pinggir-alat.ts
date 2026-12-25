@@ -15,7 +15,7 @@ export type Opsi = Record<string, string | number>
  */
 export type Ruas = { k: string; p: P3[]; d: number; buka?: [number, number][]; s?: number; o?: Opsi }
 export type Isi = (c: Ctx, j: Jalur) => void
-export const BOTH = NEAR | MID, ALLWAYS = NEAR | MID | FAR
+export const BOTH = NEAR | MID, ALLWAYS = NEAR | MID | FAR; export { WIRE } from './pen.ts'
 
 export class Jalur {
   readonly s: number[] = [0]; readonly L: number; readonly d: number; readonly o: Opsi; readonly r: Rng; readonly p: P3[]; readonly c: Ctx; readonly k: string; readonly cut: [number, number][]; /** the ground has this height everywhere: a plot */ readonly rata: number | null
