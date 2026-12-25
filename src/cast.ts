@@ -25,6 +25,7 @@ import type { Gear, Group, Place, Recipe, Stance } from './cast/types'
  *   cast/gear.ts      things to carry; kit.ts has those of visitors and uniforms
  *   cast/six.ts       the first six types, made by hand
  *   cast/street.ts, market.ts, folk.ts, visitors.ts, power.ts, service.ts   the other types, by group
+ *   cast/warga-baru.ts, gaya.ts, seragam.ts   the seventeen who came later: neighbours; gym, coffee, bikes, punk and mud; uniforms and robes
  *   cast/player.ts    the player: in CAST, never in KINDS, so nobody meets himself on the street
  *   cast/air.ts       how each type stands, waits and walks
  *   cast/loom.ts      makes one person; runs in a worker during play
@@ -61,10 +62,10 @@ export function whoFits(w: Where = {}): [Kind, number][] {
 }
 /** Somebody from the cast; the same seed is always the same person. */
 export function randomCast(seed: number, w: Where = {}): CastLook { const fit = whoFits(w); let p = new Rng(seed * 13 + 9).next(); for (const [kind, s] of fit) if ((p -= s) < 0) return castLook(kind, seed || 1); return castLook(fit[fit.length - 1]?.[0] ?? 'bapak', seed || 1) }
-/** People who came together, as castAs would make them: a couple, a family with a child, four of a bus in the same shirt. Everybody else comes alone. n = which of them. */
+/** People who came together, as castAs would make them: a couple, a family with a child, four of a bus in the same shirt, three monks. Everybody else comes alone. n = which of them. */
 export function together(kind: Kind, n = 0, seed = 1): CastLook[] {
   const r = new Rng(seed * 17 + 5), one = (k: Kind, v: number) => castAs(k, v % VARIANTS, r.int(1, 99999), r.next()), by = (step: number) => (n * step) % VARIANTS
-  if (kind === 'pasangan') return [one(kind, by(2)), one(kind, by(2) + 1)]; if (kind === 'keluarga') return [one(kind, by(2)), one(kind, by(2) + 1), one('bocah', r.int(1, VARIANTS - 1))]; if (kind === 'rombongan') return [0, 1, 2, 3].map(i => one(kind, by(4) + i)); return [castLook(kind, seed)]
+  if (kind === 'pasangan') return [one(kind, by(2)), one(kind, by(2) + 1)]; if (kind === 'keluarga') return [one(kind, by(2)), one(kind, by(2) + 1), one('bocah', r.int(1, VARIANTS - 1))]; if (kind === 'rombongan') return [0, 1, 2, 3].map(i => one(kind, by(4) + i)); if (kind === 'biksu') return [0, 1, 2].map(i => one(kind, by(3) + i)); return [castLook(kind, seed)]
 }
 /** Fills a street: keeps count of who is out, so the same person never comes twice as long as others are free. */
 export class Crowd {
@@ -168,7 +169,7 @@ export class Actor extends Person {
   /** Only the clothes that fit the distance, for somebody whose pose stays as it is (a rider in the traffic). `update` does this too. */
   dressed() {
     const o = this.outfit, eye = Person.eye; let by = 0; if (!o || !this.lid) return; if (eye) { const e = this.g.matrixWorld.elements, P = this.g.position, own = this.g.parent?.type === 'Scene', d = Math.hypot((own ? P.x : e[12]) - eye.x, (own ? P.z : e[14]) - eye.z), was = this.close; by = d; this.close = d < (was ? FAR_AT : NEAR_AT); if (this.close !== was || (Actor.throng && !this.joined && o.far && (this.close ? this.casts && o.near : true) && ++this.tries % 12 === 0)) this.wear(o) }
-    const now = performance.now(); if (this.close && !o.near && !(wardrobe.rush && !o.keep) && (!o.far || !wardrobe.live || by < 14 /* one quick turn of the camera and there they are */ || now - o.seen < 1000)) { if (wardrobe.live) wardrobe.ask(o); else wardrobe.now(o); o.worn.add(this) } wardrobe.sweep(now)
+    const now = performance.now(); if (this.close && !o.near && !(wardrobe.rush && !o.keep) && (!o.far || !wardrobe.live || by < 14 /* one quick turn of the camera and there they are */ || now - o.seen < 1000)) { o.worn.add(this) /* first, or a sheet that is ready at once finds nobody to dress */; if (wardrobe.live) wardrobe.ask(o); else wardrobe.now(o) } wardrobe.sweep(now)
   }
   /** Ask for one of its habits (0, 1, 2 ...) as the next thing to do while standing. */
   habit: number | null = null

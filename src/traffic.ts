@@ -406,8 +406,8 @@ const HOT: [number, number, number, number][] = [[22, -52, 26, 3.2], [-14, 40, 2
 const heat = (x: number, z: number) => { let k = .16; for (const [a, b, r, w] of HOT) k += w * Math.exp(-((x - a) ** 2 + (z - b) ** 2) / (r * r)); return k }
 
 /** People who are out together. Off = everybody is on their own for now, because it is too late for a family or a tour. */
-type Party = { kind: 'keluarga' | 'pasangan' | 'rombongan'; of: Walker[]; on: boolean; wait: number }
-const BESIDE: Record<Party['kind'], P2[]> = { pasangan: [[.58, .05]], keluarga: [[-.62, .12], [.55, .3]], rombongan: [[.66, .5], [-.5, 1.15], [.35, 1.9]] }
+type Party = { kind: 'keluarga' | 'pasangan' | 'rombongan' | 'biksu'; of: Walker[]; on: boolean; wait: number }
+const BESIDE: Record<Party['kind'], P2[]> = { pasangan: [[.58, .05]], keluarga: [[-.62, .12], [.55, .3]], rombongan: [[.66, .5], [-.5, 1.15], [.35, 1.9]], /* one behind the other */ biksu: [[0, 1.35], [0, 2.7]] }
 export class Crowd {
   walkers: Walker[] = []; /** footpaths round the player, while outside the old town, and how many people they can take: see region/walks.ts */ here: Way[] | null = null; room = 1e9; /** out of the player's sight */ hidden: ((x: number, z: number) => boolean) | null = null
   private w: Ground; private ways: Way[] = []; private folk: Folk; private player: At = { x: 1e9, z: 0 }; private yard: Yard; private frame = 0
@@ -417,7 +417,7 @@ export class Crowd {
     for (const s of this.yard.seats(this.rng, 13, scene)) { const q = add('sit', s.x, s.z); q.x = s.x; q.z = s.z; q.p.heading = s.a; q.y = s.y; q.face = s.mat ? 1 : 0 }
     for (let i = 0; i < 10 && this.yard.ok; i++) { const c = this.yard.any(r), q = add('square', c[0], c[1]); q.x = c[0]; q.z = c[1]; q.t = r.range(0, 6) }
     for (let i = 0; i < 9 && this.yard.ok && this.walkers.length < count; i++) { const q = add('plaza', SQUARE.north.x, SQUARE.north.z); this.trip(q, i / 9) }
-    for (const [kind, role] of [['keluarga', 'plaza'], ['pasangan', 'plaza'], ['keluarga', 'street'], ['rombongan', 'street'], ['pasangan', 'street'], ['keluarga', 'street']] as const) { const n = BESIDE[kind].length + 1; if (this.walkers.length + n > count) break; const lead = role === 'plaza' ? this.walkers.find(q => q.role === 'plaza' && !this.parties.some(g => g.of.includes(q))) : undefined, of = [lead ?? add('street', -100, -45)]; if (!lead) this.drop(of[0], 0); for (let i = 1; i < n; i++) of.push(add('street', -100, -45)); const g: Party = { kind, of, on: false, wait: 0 }; for (const q of of.slice(1)) this.drop(q, 0); this.parties.push(g); if (casting.about(kind)) this.form(g) }
+    for (const [kind, role] of [['keluarga', 'plaza'], ['pasangan', 'plaza'], ['keluarga', 'street'], ['rombongan', 'street'], ['pasangan', 'street'], ['keluarga', 'street'], ['biksu', 'street']] as const) { const n = BESIDE[kind].length + 1; if (this.walkers.length + n > count) break; const lead = role === 'plaza' ? this.walkers.find(q => q.role === 'plaza' && !this.parties.some(g => g.of.includes(q))) : undefined, of = [lead ?? add('street', -100, -45)]; if (!lead) this.drop(of[0], 0); for (let i = 1; i < n; i++) of.push(add('street', -100, -45)); const g: Party = { kind, of, on: false, wait: 0 }; for (const q of of.slice(1)) this.drop(q, 0); this.parties.push(g); if (casting.about(kind)) this.form(g) }
     while (this.walkers.length < count) { const q = add('street', -100, -45); if (this.drop(q, 0)) this.recast(q); else { q.p.g.removeFromParent(); this.walkers.pop(); break } }
     for (const q of this.walkers) { q.p.g.rotation.y = q.p.heading; this.show(q, 0) }
   }
@@ -444,7 +444,7 @@ export class Crowd {
       let k = 0, m = 1e9; for (let i = 0; i < n; i += 2) { const l = hyp(T[i] - q.x, T[i + 1] - q.z); if (l < m) { m = l; k = i } } if (m < D - .3 || m < .8) { k = Math.min(n - 2, k + 6); const ax = T[k] - q.x, az = T[k + 1] - q.z, l = hyp(ax, az); if (l > .05) { dx = (ax / l) * D; dz = (az / l) * D } }
     }
     let want = D < (L.v > .1 ? .06 : .28) ? 0 : Math.min(L.v + (D - .1) * 1.5, q.p.look.kid ? 3.1 : 2.7); { const px = this.player.x - q.x, pz = this.player.z - q.z, l = hyp(px, pz); if (l < .75 && (px * dx + pz * dz) > 0) want = 0 }
-    q.v = lerp(q.v, want, Math.min(1, dt * 6)); const go = Math.min(D, q.v * dt); if (D > 1e-4) { q.x += (dx / D) * go; q.z += (dz / D) * go } if (D > .45 && q.v > .2) this.turn(q, Math.atan2(dx, dz), dt); else this.turn(q, L.v > .15 ? a : L.away || q.p.look.kid ? Math.atan2(L.x - q.x, L.z - q.z) : a + (q.off![0] > 0 ? -.7 : .7), dt)
+    q.v = lerp(q.v, want, Math.min(1, dt * 6)); const go = Math.min(D, q.v * dt); if (D > 1e-4) { q.x += (dx / D) * go; q.z += (dz / D) * go } if (D > .45 && q.v > .2) this.turn(q, Math.atan2(dx, dz), dt); else this.turn(q, L.v > .15 ? a : L.away || q.p.look.kid ? Math.atan2(L.x - q.x, L.z - q.z) : a + (q.off![0] > 0 ? -.7 : q.off![0] ? .7 : 0), dt)
     if (q.back > 0) q.back -= dt; else if (!onRoad.has(L) || D > 2.5) { this.safe(q); if (go > .004 && hyp(q.x - x0, q.z - z0) < go * .35) { if ((q.stuck += dt) > .8) { q.stuck = 0; q.back = .9 } } else q.stuck = Math.max(0, q.stuck - dt) } // a post in the way that the one in front slipped past: so do they if (this.w.road(q.x, q.z).d < -.2) onRoad.add(q); else onRoad.delete(q); q.vx = (q.x - x0) / dt; q.vz = (q.z - z0) / dt
   }
   /** The one in front leaves a trail, and does not go on while one of them is held up or far behind. */
@@ -455,7 +455,7 @@ export class Crowd {
     if (q.lead || this.tight(q)) return; if (q.party) { const k = casting.party(q.party.kind); q.trail = []; q.party.of.forEach((o, i) => { if (o.away) return; this.dress(o, k[i]); if (i) { o.x = q.x; o.z = q.z; o.v = 0 } }); return } this.dress(q, casting.walker(q.x, q.z, this.close(q.x, q.z), q.role === 'square'))
   }
   private dress(q: Walker, look: CastLook) {
-    const old = q.p as Cast; if ('kind' in old.look) casting.gone(old.look as CastLook); const p = new Cast(look); cull(p); p.g.visible = false; p.heading = p.g.rotation.y = old.heading; p.g.position.copy(old.g.position); this.scene.add(p.g); q.p = p; q.pace = this.rng.range(.95, 1.45) * (look.age > .8 ? .75 : 1); q.far = true; old.g.removeFromParent(); old.dispose()
+    const old = q.p as Cast; if ('kind' in old.look) casting.gone(old.look as CastLook); const p = new Cast(look); cull(p); p.g.visible = false; p.heading = p.g.rotation.y = old.heading; p.g.position.copy(old.g.position); this.scene.add(p.g); q.p = p; q.pace = look.kind === 'biksu' ? .86 : this.rng.range(.95, 1.45) * (look.age > .8 ? .75 : 1); q.far = true; old.g.removeFromParent(); old.dispose()
   }
   /** Somebody leaves the crowd or comes back to it, perhaps halfway over the road. Whoever left must not stay on the drivers' list: they would wait for ever for nobody. */
   onRoad(q: Walker, here: boolean) { if (here && this.w.road(q.x, q.z).d < -.2) onRoad.add(q); else onRoad.delete(q) }

@@ -13,7 +13,7 @@ import type { Extra, Paints, Recipe } from './types'
 export type Made = { skin: Skin; far: Skin; /** place of the eyelids in the rest pose */ lid: [number, number, number]; image: ImageBitmap; px: number; /** milliseconds */ shape: number; paint: number }
 /** Variant + BARE = the same person without the hat, and with hair that lies flat: for under a helmet. */
 export const BARE = 100
-const FLAT = new Set(['cepak', 'sisir', 'klimis', 'belah', 'botak', 'gondrong', 'hijab', 'bergo', 'kuncir', 'panjang', 'bob', 'kepang'])
+const FLAT = new Set(['cepak', 'sisir', 'klimis', 'belah', 'botak', 'gondrong', 'hijab', 'bergo', 'kuncir', 'panjang', 'bob', 'kepang', 'gundul'])
 export const paintsOf = (kind: Kind, v: number): Paints => { const q = mixed(CAST[kind], noOf(kind), v % BARE); if (v >= BARE && !FLAT.has(q.mane)) q.mane = q.mane.endsWith('Jilbab') || q.mane === 'kerudung' ? 'hijab' : q.female ? 'kuncir' : 'cepak'; return q }
 /** Helper bones of one person. */
 export const extraOf = (c: Recipe, q: Paints): Extra => (typeof c.extra === 'function' ? c.extra(q) : c.extra ?? [])

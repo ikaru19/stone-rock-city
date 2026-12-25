@@ -19,7 +19,7 @@ const veiled = (n: string) => n === 'hijab' || n === 'bergo' || n.endsWith('Jilb
 const PALE = '#f3f1e4', BAND = new Frame(F.x2.r, 0, 10, 0, 70)
 /** Emblems, drawn by hand: none of them belongs to anybody. r = size. */
 type Sign = 'reksa' | 'medis' | 'api' | 'cap' | 'tertib' | 'ronda' | 'jaga'
-function sign(b: Brush, n: Sign, x: number, y: number, r: number, bg: string, ink: string, d = ink) {
+export function sign(b: Brush, n: Sign, x: number, y: number, r: number, bg: string, ink: string, d = ink) {
   const P = (p: number[], c = ink) => b.poly(p.map((v, i) => (i % 2 ? y : x) + v * r), c); b.oval(x, y, r * 1.12, r * 1.12, d); b.oval(x, y, r, r, bg)
   if (n === 'reksa') { P([-.86, -.34, -.4, .2, -.16, -.04, .22, .5, .86, -.34]); b.oval(x - r * .12, y - r * .5, r * .3, r * .24, d); P([.05, -.32, .62, -.32, .62, -.52, .05, -.52], d) } // a whistle under the mountain
   if (n === 'medis') { b.oval(x - r * .27, y - r * .02, r * .44, r * .56, ink); b.oval(x + r * .27, y - r * .02, r * .44, r * .56, ink); b.oval(x, y + r * .56, r * .16, r * .14, bg); b.mark([x, y + r * .38, x + r * .1, y + r * .82], r * .15, ink, 1, .05, .05); b.mark([x + r * .06, y + r * .64, x + r * .34, y + r * .84, x + r * .6, y + r * .7], r * .3, '#3f8f6a', 1, .3, .3); b.oval(x - r * .4, y + r * .12, r * .1, r * .18, bg, .9) } // the apple of the town, and nothing else

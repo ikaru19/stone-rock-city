@@ -2,6 +2,7 @@ import * as THREE from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { Person } from './people'
 import { Actor, CAST, CastLook, Crowd, GROUPS, Group, KINDS, Kind, PLAYER, VARIANTS, castAs, castLook, costs, wardrobe } from './cast'
+import { NEWCOMERS } from './cast/kinds'
 import { paintsOf } from './cast/loom'
 import { Atmosphere } from './sky'
 import { Rng, clamp, v3 } from './util'
@@ -46,28 +47,33 @@ function change(s: Spot, kind: Kind, v: number) { const old = s.p; s.hold.remove
 const LIST: Kind[] = [...KINDS, PLAYER]
 for (const k of LIST) spots.push(stand(castLook(k), CAST[k].label))
 const groups = [...GROUPS, 'Pemain' as Group].filter(g => LIST.some(k => CAST[k].group === g)), signs = groups.map(g => { const t = document.createElement('i'); t.className = 'g'; t.textContent = g; $('#tags').append(t); return { g, t, x: 0, y: 0, z: 0 } })
+/** One of a group, or one of those who came last. */
+const within = (k: Kind, g: string) => (g === 'Baru' ? NEWCOMERS.includes(k) : CAST[k].group === g)
 const made = Math.round(performance.now() - t0)
 
 // ---------------------------------------------------------------- state
 const HOURS: Record<string, number> = { Pagi: 8.2, Sore: 17.15, Malam: 20 }, PACE: Record<string, number> = { Diam: 0, Jalan: 1.25, Lari: 3.5 }, VIEW: Record<string, number> = { Depan: 0, Samping: -Math.PI / 2, Belakang: Math.PI, Wajah: 0, 'Jarak main': 0 }
-const st = { hour: 8.2, light: 'Pagi', view: 'Depan', who: -1, group: '' as Group | '', pose: 'Diam', labels: true, angle: 0, all: false, ramai: false }
+const st = { hour: 8.2, light: 'Pagi', view: 'Depan', who: -1, group: '' as Group | 'Baru' | '', pose: 'Diam', labels: true, angle: 0, all: false, ramai: false }
 function size() { const w = innerWidth || 1280, h = innerHeight || 720; renderer.setSize(w, h); cam.aspect = w / h; cam.updateProjectionMatrix() }
-/** Upright phones get short rows, wide screens long ones. */
-const tall = () => cam.aspect < .9, gap = () => (tall() ? 1.36 : 1.26), /** on a phone one group stands in rows of four, so everybody is big enough to look at */ cols = () => (tall() ? (st.group ? 3 : 7) : cam.aspect < 1.35 ? 11 : 15)
+const tall = () => cam.aspect < .9, gap = () => (tall() ? 1.36 : 1.26), /** the part of the screen above the buttons */ room = () => clamp(1 - ($('#bar').offsetHeight + 24) / (innerHeight || 720), .5, 1), T15 = Math.tan(15 * Math.PI / 180), pitchOf = (rows: number) => (rows > 1 ? .36 : .09)
+/** How far back the camera has to stand to see `rows` terraces of `n` people. */
+const back = (n: number, rows: number) => { const p = pitchOf(rows), w = n * gap() + .5, high = (rows - 1) * (RISE * Math.cos(p) + DEEP * Math.sin(p)) + 2.35; return Math.max(w / 2 / T15 / cam.aspect, high / 2 / T15 / (room() - .08)) + (rows - 1) * DEEP * .42 }
 const lampsOn: THREE.MeshStandardMaterial[] = [], bulbs: THREE.Mesh[] = []
 let rowsOf: number[][] = [], wide = 13
 /** Everybody on terraces, group after group. Small groups share a terrace. One group alone, or all people of one type, stand on the ground. */
 function arrange() {
   if (st.who >= 0) { const s = spots[st.who]; s.x = s.y = s.z = 0; const n = more.length, c = tall() ? 4 : 6; more.forEach((m, i) => { const row = i / c | 0, len = Math.min(c, n - row * c); m.x = ((len - 1) / 2 - (i % c)) * gap(); m.z = row * DEEP; m.y = row * RISE }); wide = Math.min(n, c); return }
-  const place: { row: number; at: number; i: number }[] = []; let row = 0, at = 0; const C = cols(); rowsOf = [[]]; const list = groups.filter(g => !st.group || g === st.group)
-  for (const g of list) { const m = LIST.map((k, i) => (CAST[k].group === g ? i : -1)).filter(i => i >= 0), title = st.group ? 0 : .95; if (at && at + title + m.length > C + 1) { row++; at = 0 } const sign = signs.find(s => s.g === g)!; sign.x = at; sign.y = row; at += title; for (const i of m) { if (at + 1 > C + 1.01) { row++; at = title } place.push({ row, at, i }); at += 1 } at += .35 }
-  const rows = Math.max(...place.map(p => p.row)) + 1; wide = Math.max(...place.map(p => p.at)) + 1; rowsOf = Array.from({ length: rows }, () => []); /* each row in the middle */ const len = rowsOf.map((_, r) => Math.max(...place.filter(p => p.row === r).map(p => p.at)) + 1); for (const { row, at, i } of place) { const s = spots[i]; s.x = (len[row] / 2 - at - .5) * gap(); s.y = row * RISE; s.z = row * DEEP; rowsOf[row].push(i) } for (const s of signs) { s.z = s.y * DEEP; s.x = ((len[s.y] ?? wide) / 2 - s.x - .42) * gap(); s.y = s.y * RISE }
+  const list: string[] = st.group === 'Baru' ? ['Baru'] : groups.filter(g => !st.group || g === st.group), title = st.group ? 0 : 1.45
+  const lay = (C: number) => { const place: { row: number; at: number; i: number }[] = [], heads: { g: string; at: number; row: number }[] = []; let row = 0, at = 0; for (const g of list) { const m = LIST.map((k, i) => (within(k, g) ? i : -1)).filter(i => i >= 0); if (at && at + title + m.length > C + 1) { row++; at = 0 } heads.push({ g, at, row }); at += title; for (const i of m) { if (at + 1 > C + 1.01) { row++; at = title } place.push({ row, at, i }); at += 1 } at += .35 } return { place, heads, far: back(Math.max(...place.map(p => p.at)) + 1, row + 1) } }
+  // rows as long as they have to be for everybody to stand as close to the camera as possible, on a phone as on a wide screen
+  let best = lay(3); for (let C = 4; C < 26; C++) { const l = lay(C); if (l.far < best.far - .01) best = l } const place = best.place; for (const h of best.heads) { const sign = signs.find(s => s.g === h.g); if (sign) { sign.x = h.at; sign.y = h.row } }
+  const rows = Math.max(...place.map(p => p.row)) + 1; wide = Math.max(...place.map(p => p.at)) + 1; rowsOf = Array.from({ length: rows }, () => []); /* each row in the middle */ const len = rowsOf.map((_, r) => Math.max(...place.filter(p => p.row === r).map(p => p.at)) + 1); for (const { row, at, i } of place) { const s = spots[i]; s.x = (len[row] / 2 - at - .5) * gap(); s.y = row * RISE; s.z = row * DEEP; rowsOf[row].push(i) } for (const s of signs) { s.z = s.y * DEEP; s.x = ((len[s.y] ?? wide) / 2 - s.x - .62) * gap(); s.y = s.y * RISE }
 }
 /** Where the camera goes for the chosen person (or everybody) and view. The bar at the bottom covers part of the picture. */
 function aim() {
   if (st.ramai) return; if (st.view === 'Wajah' && st.who < 0) st.who = 0; if (st.who < 0 || !st.all) for (const m of more.splice(0)) { scene.remove(m.hold, m.disc); m.tag.remove() } arrange(); const many = st.who < 0 || st.all, me = st.who < 0 ? null : spots[st.who], k = me ? me.p.g.scale.y : 1, rows = many ? (st.who < 0 ? rowsOf.length : Math.ceil(more.length / Math.max(1, wide))) : 1; terraces(rows - 1); for (const w of wall) w.visible = rows === 1; for (const b of bulbs) b.visible = rows === 1; ground.visible = true
-  const free = clamp(1 - ($('#bar').offsetHeight + 24) / (innerHeight || 720), .5, 1), at = v3(0, .92, 0), D = v3(0, .1, -1), t = Math.tan(15 * Math.PI / 180); let d = 4.6, fov = 30
-  if (many) { const pitch = rows > 1 ? .36 : .09, w = wide * gap() + .5, high = (rows - 1) * (RISE * Math.cos(pitch) + DEEP * Math.sin(pitch)) + 2.35; D.set(0, Math.sin(pitch), -Math.cos(pitch)); d = Math.max(w / 2 / t / cam.aspect, high / 2 / t / (free - .08)) + (rows - 1) * DEEP * .42; at.set(0, .84 + (rows - 1) * RISE / 2 - (1 - free) * t * d * .92, (rows - 1) * DEEP / 2) }
+  const free = room(), at = v3(0, .92, 0), D = v3(0, .1, -1), t = T15; let d = 4.6, fov = 30
+  if (many) { const pitch = pitchOf(rows); D.set(0, Math.sin(pitch), -Math.cos(pitch)); d = back(wide, rows); at.set(0, .84 + (rows - 1) * RISE / 2 - (1 - free) * t * d * .92, (rows - 1) * DEEP / 2) }
   else if (st.view === 'Jarak main') { fov = 57; d = 6; at.y = 1.5; D.set(0, Math.sin(.15), -Math.cos(.15)) }
   else if (st.view === 'Wajah') { const kid = me && CAST[LIST[st.who]].kid ? 1.02 : 1; fov = 26; d = Math.max(1.3, .5 / 2 / Math.tan(13 * Math.PI / 180) / cam.aspect); at.y = 1.63 * k * kid - (1 - free) * Math.tan(13 * Math.PI / 180) * d; D.set(-.12, .03, -1) }
   else { d = Math.max(2.1 / 2 / t / free, 1.2 / 2 / t / cam.aspect); at.y = .95 - (1 - free) * t * d }
@@ -76,7 +82,7 @@ function aim() {
   cam.updateMatrixWorld(); for (const s of spots) { const a = v3(0, s.y, s.z - .62).project(cam).x, b = v3(gap(), s.y, s.z - .62).project(cam).x; const w = Math.abs(a - b) / 2 * innerWidth; s.tag.style.setProperty('hyphens', w > 61 ? 'none' : 'manual'); s.tag.style.maxWidth = `${Math.max(33, w - 3) | 0}px`; s.tag.style.fontSize = `${clamp(w / 7, 8.5, 12.5).toFixed(1)}px` }
   const c = me ? CAST[LIST[st.who]] : null; $('#who').innerHTML = c ? `<b>${c.label}</b><span>${c.note}</span>` : `<b>${st.group || 'Warga Steenberg'}</b><span>${st.group ? '' : `${KINDS.length} jenis orang, masing-masing ${VARIANTS} versi, dan satu pemain. `}${tall() && !st.group ? 'Pilih kelompok untuk melihat nama mereka.' : 'Pilih satu untuk melihat dari dekat.'}</span>`
 }
-const P0 = v3(), show = (i: number) => !st.ramai && (st.who < 0 ? !st.group || CAST[LIST[i]].group === st.group : i === st.who && !st.all)
+const P0 = v3(), show = (i: number) => !st.ramai && (st.who < 0 ? !st.group || within(LIST[i], st.group) : i === st.who && !st.all)
 const shown = () => [...spots.filter((_, i) => show(i)), ...(st.ramai ? [] : more)]
 function live(dt: number) {
   if (st.ramai) { street(dt); return }
@@ -88,7 +94,7 @@ function live(dt: number) {
 const tagAt = (t: HTMLElement, x: number, y: number, z: number, drop = '-50%') => { P0.set(x, y, z).project(cam); t.style.transform = `translate(${((P0.x + 1) / 2) * innerWidth}px,${((1 - P0.y) / 2) * innerHeight}px) translate(-50%,${drop})` }
 function frame(dt: number) {
   live(dt); orbit.update(); sky.time = st.hour; const S = sky.sun.shadow.camera, R = st.ramai ? 26 : st.who >= 0 && !st.all ? 5 : 11; if (S.right !== R) { Object.assign(S, { left: -R, right: R, top: R, bottom: -R }); S.updateProjectionMatrix() } sky.update(dt, cam.position, st.ramai ? P0.set(17, 0, -3) : P0.set(orbit.target.x, 0, orbit.target.z)); for (const l of lampsOn) l.emissiveIntensity = .1 + sky.night * 5
-  spots.forEach((s, i) => { const v = show(i); s.hold.visible = s.disc.visible = v; const on = v && st.labels && st.who < 0 && /* 43 names do not fit on a phone: there they come with the group */ !(tall() && !st.group); s.tag.style.display = on ? '' : 'none'; if (on) tagAt(s.tag, s.x, s.y - (rowsOf.length > 1 ? .14 : .12), s.z - .62, '-11px') })
+  spots.forEach((s, i) => { const v = show(i); s.hold.visible = s.disc.visible = v; const on = v && st.labels && st.who < 0 && /* all the names do not fit on a phone: there they come with the group */ !(tall() && !st.group); s.tag.style.display = on ? '' : 'none'; if (on) tagAt(s.tag, s.x, s.y - (rowsOf.length > 1 ? .14 : .12), s.z - .62, '-11px') })
   for (const s of signs) { const on = !st.ramai && st.who < 0 && st.labels && !st.group; s.t.style.display = on ? '' : 'none'; if (on) tagAt(s.t, s.x, s.y + 1, s.z) }
   renderer.render(scene, cam)
 }
@@ -135,9 +141,9 @@ const pick = (i: number) => { ramai(false); const n = LIST.length; st.who = i < 
 /** All the people one type can be, side by side. */
 function kinfolk() { for (const m of more.splice(0)) { scene.remove(m.hold, m.disc); m.tag.remove() } const k = LIST[st.who]; for (let v = 0; v < VARIANTS; v++) { const s = stand(v ? castAs(k, v, v * 7 + 1, (v * 5 % 12) / 11) : castLook(k), '', v); s.tag.style.display = 'none'; more.push(s) } }
 const other = (v: number) => { const s = spots[Math.max(0, st.who)]; change(s, LIST[Math.max(0, st.who)], ((v % VARIANTS) + VARIANTS) % VARIANTS) }
-const only = (g: Group | '') => { ramai(false); st.who = -1; st.all = false; st.group = g; if (st.view === 'Wajah') st.view = 'Depan'; aim(); refresh() }
+const only = (g: Group | 'Baru' | '') => { ramai(false); st.who = -1; st.all = false; st.group = g; if (st.view === 'Wajah') st.view = 'Depan'; aim(); refresh() }
 btn('#pick', '◀', () => undefined, () => pick(st.who - 1), 'Jenis sebelumnya'); btn('#pick', 'Semua', () => st.who < 0 && !st.group && !st.ramai, () => only('')); btn('#pick', '▶', () => undefined, () => pick(st.who + 1), 'Jenis berikutnya')
-for (const g of groups) btn('#group', g, () => !st.ramai && st.group === g && st.who < 0, () => only(g)); btn('#group', 'Ramai', () => st.ramai, () => { if (st.ramai) { ramai(false) } else ramai(true) })
+for (const g of [...groups, 'Baru'] as (Group | 'Baru')[]) btn('#group', g, () => !st.ramai && st.group === g && st.who < 0, () => only(g)); btn('#group', 'Ramai', () => st.ramai, () => { if (st.ramai) { ramai(false) } else ramai(true) })
 for (const k of Object.keys(VIEW)) btn('#look', k, () => !st.ramai && st.view === k, () => view(k)); for (const k of Object.keys(PACE)) btn('#move', k, () => st.pose === k, () => pose(k)); for (const k of Object.keys(HOURS)) btn('#light', k, () => st.light === k, () => time(k))
 btn('#opt', 'Ganti orang', () => undefined, () => { if (st.all) { st.all = false; aim() } other(spots[st.who].v + 1) }); { const b = $('#opt').lastElementChild!; buttons.push(() => { b.textContent = LIST[st.who] === PLAYER ? 'Ganti baju' : 'Ganti orang' }) } btn('#opt', `${VARIANTS} versi`, () => st.all, () => { st.all = !st.all; if (st.all) { if (st.view === 'Wajah') st.view = 'Depan'; kinfolk() } aim() })
 addEventListener('keydown', e => { if (e.key === 'ArrowLeft') pick(st.who - 1); else if (e.key === 'ArrowRight') pick(st.who + 1); else return; e.preventDefault() }); addEventListener('resize', () => { size(); aim() }); size(); refresh(); aim()

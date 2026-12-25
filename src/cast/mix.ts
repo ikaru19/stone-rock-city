@@ -18,6 +18,10 @@ export const BUILDS = {
   ringkih: { x: [.16, .157, .15, .147, .149, .153, .158, .158, .148, .116, .078], f: [.112, .114, .116, .119, .12, .114, .106, .098, .082, .064, .053], b: [.12, .118, .112, .111, .117, .129, .144, .148, .136, .111, .083], z: Z0, ax: .163, arm: .85, leg: .87, neck: .05, hand: 1.05, tall: .97, fat: -1, look: .88 },
   /** children: a barrel with small shoulders, everything short and round */
   kecil: { x: [.156, .156, .154, .154, .154, .153, .153, .15, .139, .11, .074], f: [.122, .126, .132, .136, .133, .126, .115, .104, .087, .067, .053], b: [.128, .122, .115, .113, .113, .115, .117, .115, .105, .089, .071], z: Z0, ax: .152, arm: 1, leg: 1.02, neck: .047, hand: 1.12, tall: 1, fat: 1, look: .95 },
+  /** the gym: a wedge with arms as thick as thighs, on legs that are always due tomorrow */
+  kekar: { x: [.17, .17, .167, .168, .182, .21, .238, .246, .234, .186, .114], f: [.118, .12, .122, .125, .134, .152, .172, .17, .14, .1, .076], b: [.14, .136, .127, .122, .125, .146, .168, .176, .163, .134, .102], z: Z0, ax: .232, arm: 1.44, leg: .9, neck: .079, hand: 1.24, tall: 1, fat: 0, look: 1.24 },
+  /** the same, but this month everything counts as protein */
+  bulking: { x: [.186, .19, .194, .2, .208, .222, .238, .24, .226, .18, .114], f: [.13, .14, .168, .192, .2, .196, .184, .166, .135, .1, .077], b: [.146, .144, .136, .132, .134, .148, .162, .168, .157, .13, .101], z: Z0, ax: .228, arm: 1.42, leg: .97, neck: .078, hand: 1.24, tall: .99, fat: .8, look: 1.28 },
 } satisfies Record<string, Build>
 export type BuildName = keyof typeof BUILDS
 /** A build as numbers for this person: women get wider hips, a waist and narrower shoulders. */
