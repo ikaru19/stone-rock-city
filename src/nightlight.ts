@@ -2,6 +2,7 @@ import * as THREE from 'three'
 import { Rng, clamp, lerp, smooth, v3 } from './util'
 import { World } from './world'
 import { vmat } from './vehicles'
+import { letakLampu } from './kendaraan/lampu-motor'
 
 /**
  * All town lights at once, at any distance, for the price of a few texture reads.
@@ -266,7 +267,7 @@ export function installNightLight(scene: THREE.Scene, world: World): NightLight 
   }
 
   // vehicles are found by their materials, so this keeps working when traffic code changes
-  type Ride = { o: THREE.Object3D; y: number; z: number; w: number; x0: number; z0: number; moved: number; bike: boolean; heads: THREE.Mesh[] }
+  type Ride = { o: THREE.Object3D; y: number; z: number; w: number; x0: number; z0: number; moved: number; bike: boolean; heads: THREE.Mesh[]; /** a motorbike with lamps of its own */ sendiri?: ReturnType<typeof letakLampu> }
   const rides = new Map<THREE.Object3D, Ride>(), white = new THREE.Color('#ffe9c4'), red = new THREE.Color('#ff2a16'), dark = vmat.head.clone(), P = v3(), F = v3(); dark.emissiveIntensity = .03; let scanT = 0, clock = 0
   function scan() {
     const seen = new Set<THREE.Material>(), live = new Set<THREE.Object3D>(), lamp = world.mats.lamp as THREE.Material
@@ -274,7 +275,7 @@ export function installNightLight(scene: THREE.Scene, world: World): NightLight 
       const m = o as THREE.Mesh; if (!m.isMesh) return; for (const x of Array.isArray(m.material) ? m.material : [m.material]) if (!seen.has(x)) { seen.add(x); patch(x, x === lamp ? 'lens' : x === world.bulbs ? 'bulb' : undefined) }
       if ((m as THREE.InstancedMesh).isInstancedMesh || !m.parent) return; const head = m.material === vmat.head || m.material === dark, bike = m.material === vmat.bike; if (!head && !bike) return
       const g = m.parent; let r = rides.get(g); if (!m.geometry.boundingBox) m.geometry.computeBoundingBox(); const b = m.geometry.boundingBox!; if (bike && b.max.z - b.min.z < 1.2) return // a wheel, not the scooter
-      live.add(g); if (!r) { r = { o: g, y: bike ? 1 : (b.min.y + b.max.y) / 2, z: bike ? .47 : b.max.z, w: bike ? 0 : (b.max.x - b.min.x) * .4, x0: g.position.x, z0: g.position.z, moved: -99, bike, heads: [] }; rides.set(g, r) }
+      live.add(g); if (!r) { r = { o: g, y: bike ? 1 : (b.min.y + b.max.y) / 2, z: bike ? .47 : b.max.z, w: bike ? 0 : (b.max.x - b.min.x) * .4, x0: g.position.x, z0: g.position.z, moved: -99, bike, heads: [] }; rides.set(g, r) } if (bike && (r.sendiri = letakLampu(m.geometry))) { r.y = r.sendiri.y; r.z = r.sendiri.z }
       if (head && !r.heads.includes(m)) r.heads.push(m)
     })
     for (const k of rides.keys()) if (!live.has(k)) rides.delete(k)
@@ -284,8 +285,8 @@ export function installNightLight(scene: THREE.Scene, world: World): NightLight 
       const e = r.o.matrixWorld.elements, x = e[12], z = e[14]; if (dt > 0 && Math.hypot(x - r.x0, z - r.z0) > .2 * dt) r.moved = clock; r.x0 = x; r.z0 = z
       const on = clock - r.moved < 40 && r.o.visible, mat = on ? vmat.head : dark; for (const h of r.heads) if (h.material !== mat) h.material = mat
       if (!on || Math.hypot(x - eye.x, z - eye.z) > 260) continue; F.set(e[8], e[9], e[10]).normalize(); const L = Math.hypot(F.x, F.z) || 1, dx = F.x / L, dz = F.z / L; P.set(0, r.y, r.z + .05).applyMatrix4(r.o.matrixWorld)
-      beams.add(P.x, P.y, P.z, dark01, white, 1, r.w ? 1 : 0, dx, dz); carStreak.add(P.x, P.y, P.z, 1, white, 5, 1, dx, dz, 2); for (const s of r.w ? [-1, 1] : [0]) { carHalo.add(P.x + dz * s * r.w, P.y, P.z - dx * s * r.w, 1, white, 1.1, .7, dx, dz, 2) }
-      P.set(0, r.bike ? .66 : r.y, r.bike ? -.95 : -r.z).applyMatrix4(r.o.matrixWorld); for (const s of r.w ? [-1, 1] : [0]) carHalo.add(P.x + dz * s * r.w, P.y, P.z - dx * s * r.w, 1, red, .3, .4, -dx, -dz, 2)
+      if (!r.sendiri?.mati) { beams.add(P.x, P.y, P.z, dark01, white, 1, r.w ? 1 : 0, dx, dz); carStreak.add(P.x, P.y, P.z, 1, white, 5, 1, dx, dz, 2); for (const s of r.w ? [-1, 1] : [0]) { carHalo.add(P.x + dz * s * r.w, P.y, P.z - dx * s * r.w, 1, white, 1.1, .7, dx, dz, 2) } }
+      P.set(0, r.sendiri?.ty ?? (r.bike ? .66 : r.y), r.sendiri?.tz ?? (r.bike ? -.95 : -r.z)).applyMatrix4(r.o.matrixWorld); for (const s of r.w ? [-1, 1] : [0]) carHalo.add(P.x + dz * s * r.w, P.y, P.z - dx * s * r.w, 1, red, .3, .4, -dx, -dz, 2)
     }
     for (const l of [beams, carHalo, carStreak]) l.done()
   }

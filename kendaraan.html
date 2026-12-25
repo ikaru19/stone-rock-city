@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pamer kendaraan, Steenberg</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#cfdfe6;font:600 14px/1.35 "Trebuchet MS",Verdana,sans-serif;color:#fffaf0}
+canvas{display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}#wait{position:fixed;inset:0;display:grid;place-content:center;background:#2d4a42;font-size:18px;z-index:5}.ready #wait{display:none}
+#side{position:fixed;left:0;top:0;bottom:0;width:272px;background:#1f3a33f2;display:flex;flex-direction:column}
+#side input{font:inherit;margin:12px;padding:9px 11px;border:0;border-radius:6px;background:#fffaf0;color:#1f3a33}
+#list{overflow-y:auto;flex:1;padding:0 8px 12px}#list h2{font-size:13px;margin:14px 6px 6px;color:#ffd27a}
+#list button{display:block;width:100%;text-align:left;background:none;padding:7px 8px}#list small{display:block;font-weight:400;opacity:.78}
+button{font:inherit;color:#fffaf0;background:#1f3a33e6;border:0;border-radius:6px;padding:8px 12px;cursor:pointer}button:hover{background:#2f5a4e!important}button[aria-pressed=true]{background:#a8482c!important}button:focus-visible,input:focus-visible{outline:2px solid #ffd27a;outline-offset:2px}
+#note{position:fixed;left:288px;right:14px;top:12px;text-shadow:0 1px 3px #000c}#note b{display:block;font-size:22px}#note span{font-weight:400}
+#bar{position:fixed;left:288px;right:14px;bottom:14px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}#bar div{display:flex;flex-wrap:wrap;gap:6px}#bar p{margin:0;font-weight:400;text-shadow:0 1px 3px #000c}
+#cat button{width:30px;height:30px;padding:0;border:2px solid #fffaf0;border-radius:50%}#cat button[aria-pressed=true]{outline:3px solid #ffd27a}#cat button:hover{filter:brightness(1.12)}
+#data{position:fixed;right:14px;top:12px;width:270px;background:#1f3a33e6;border-radius:8px;padding:10px 14px;font-weight:400}#data p{margin:0;display:grid;grid-template-columns:104px 1fr auto;gap:8px;align-items:center;line-height:1.75}#data i{height:7px;border-radius:4px;background:#ffd27a;display:block}#data b{font-weight:600}.banding #data{display:none}
+</style></head><body>
+<div id="app"></div>
+<div id="side"><input id="find" type="search" placeholder="Cari nama" aria-label="Cari kendaraan"><div id="list"></div></div>
+<div id="note" role="status"><b></b><span></span></div>
+<div id="data"></div>
+<div id="bar"><div id="step" role="group" aria-label="Pindah"></div><div id="cat" role="group" aria-label="Warna"></div><div id="look" role="group" aria-label="Pandangan"></div><div id="opsi" role="group" aria-label="Pilihan"></div><div id="light" role="group" aria-label="Cahaya"></div><p>Geser mouse untuk memutar, roda mouse untuk mendekat, panah kiri kanan untuk pindah</p></div>
+<div id="wait">Menyiapkan kendaraan</div>
+<script type="module" src="/src/kendaraan/pamer.ts"></script></body></html>

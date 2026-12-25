@@ -51,14 +51,15 @@ export const BODI: Record<string, (b: Shell, s: Spec) => void> = {
     t.box(s.W / 2 - .02, s.W / 2 + .06, .32, .37, .1, 1.1, '#3a3d40'); t.box(s.W / 2 - .008, s.W / 2 + .012, 1.19, 1.22, -1.2, 0, '#8d9396')
   },
   'pikap-sayur': b => {
-    const t = new Tukang(b), r = new Rng(41), wood = ['#b08a58', '#a27c4c', '#ba9663'], kol = ['#7fae57', '#94c069', '#6c9c4c', '#a7cb7c'], y0 = .76
+    const t = new Tukang(b), r = new Rng(41), wood = ['#b08a58', '#a27c4c', '#ba9663'], kol = ['#7fae57', '#94c069', '#6c9c4c', '#a7cb7c'], y0 = .84
     // crates in two layers, each with one kind of thing in it
     const crate = (x: number, y: number, z: number, what: string[], size: number) => { const w = .24, d = .19, h = .25; for (const e of [-1, 1]) { for (const k of [0, 1]) t.box(x - w, x + w, y + .02 + k * .12, y + .11 + k * .12, z + e * d - .012, z + e * d + .012, r.pick(wood)); for (const k of [0, 1]) t.box(x + e * w - .012, x + e * w + .012, y + .02 + k * .12, y + .11 + k * .12, z - d, z + d, r.pick(wood)) } t.box(x - w, x + w, y, y + .02, z - d, z + d, '#8a6a42'); t.box(x - w + .02, x + w - .02, y + .02, y + h - .1, z - d + .02, z + d - .02, what[0]); const n = Math.max(1, Math.round((d - .02) / size)), m = Math.max(2, Math.round((w - .02) / size)); for (let i = 0; i < m; i++) for (let j = 0; j < n; j++) t.ball(x - w + ((i + .5) * w * 2) / m + r.range(-.01, .01), y + h - .05 + r.range(-.01, .03), z - d + ((j + .5) * d * 2) / n, size * .98, size * .9, r.pick(what), 6, r.range(0, 1)) }
     const goods: [string[], number][] = [[kol, .12], [['#d9632b', '#e3742f'], .062], [kol, .12], [['#c23a2c', '#d24a34'], .068], [['#e6e3cf', '#d9dcc0'], .09], [kol, .12]]
-    let i = 0; for (const z of [-.32, -.76, -1.2, -1.64]) for (const x of [-.5, 0, .5]) { const [g, k] = goods[(i * 5 + 1) % goods.length]; crate(x, y0, z, g, k); if (z < -.5 && z > -1.5 && x < .4) { const [g2, k2] = goods[(i * 3 + 2) % goods.length]; crate(x + .02, y0 + .27, z, g2, k2) } i++ }
+    let i = 0; for (const z of [.08, -.4, -.88, -1.36]) for (const x of [-.52, 0, .52]) { const [g, k] = goods[(i * 5 + 1) % goods.length]; crate(x, y0, z, g, k); if (z < 0 && z > -1.2 && x < .4) { const [g2, k2] = goods[(i * 3 + 2) % goods.length]; crate(x + .02, y0 + .27, z, g2, k2) } i++ }
     // leeks and long beans, tied together, look over the side
-    for (const [x, z] of [[.56, -.8], [.52, -1.12]]) for (let k = 0; k < 7; k++) { const a = v3(x + r.range(-.06, .06), y0 + .3, z - .16), e = v3(x + r.range(-.04, .16), y0 + .44 + r.range(0, .06), z + .34 + r.range(-.05, .05)); t.bar(a, a.clone().lerp(e, .45), .016, '#eef0dc', 5); t.bar(a.clone().lerp(e, .45), e, .016, r.pick(['#4f8a3c', '#5e9a46']), 5, .03) }
-    t.bar(v3(-.78, 1.16, -.95), v3(.78, 1.2, -.95), .012, '#2f6fd0', 5); for (const e of [-1, 1]) t.box(e * .79 - .012, e * .79 + .012, .95, 1.17, -.98, -.92, '#2f6fd0')
+    for (const [x, z] of [[.58, -.4], [.54, -.88]]) for (let k = 0; k < 7; k++) { const a = v3(x + r.range(-.06, .06), y0 + .3, z - .16), e = v3(x + r.range(-.04, .16), y0 + .44 + r.range(0, .06), z + .34 + r.range(-.05, .05)); t.bar(a, a.clone().lerp(e, .45), .016, '#eef0dc', 5); t.bar(a.clone().lerp(e, .45), e, .016, r.pick(['#4f8a3c', '#5e9a46']), 5, .03) }
+    for (const [x, z, c] of [[-.45, -1.8, '#d8cfae'], [.05, -1.82, '#c9d0b4'], [.5, -1.78, '#d8cfae']] as const) t.ball(x, y0 + .16, z, .23, .18, c, 8, .3) // sacks, put on last
+    t.bar(v3(-.84, 1.2, -.64), v3(.84, 1.24, -.64), .012, '#2f6fd0', 5); for (const e of [-1, 1]) t.box(e * .858 - .01, e * .858 + .01, .92, 1.21, -.67, -.61, '#2f6fd0')
   },
   damkar: (b, s) => {
     const t = new Tukang(b), x = .92; face(t, s, '#d9dcd8', '#e8b23a'); lamps(t, LAMPU.damkar(s))
@@ -102,7 +103,7 @@ export const BODI: Record<string, (b: Shell, s: Spec) => void> = {
 type Ctx = CanvasRenderingContext2D
 const FONT = '"Trebuchet MS",Verdana,sans-serif', N = 1024
 /** Draws in metres: along the vehicle, and up from the ground. Text reads from outside on every side. */
-class Cat {
+export class Cat {
   e = document.createElement('canvas'); c: Ctx; H: number
   constructor(private s: Spec, base: string) { this.e.width = this.e.height = N; this.c = this.e.getContext('2d')!; this.H = s.tall ?? s.H; this.c.fillStyle = base; this.c.fillRect(0, 0, N, N) }
   /** z -> across the picture, y -> down the picture, for the left (1) and the right side (-1). */
@@ -118,8 +119,8 @@ class Cat {
   tex() { const t = new THREE.CanvasTexture(this.e); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t }
 }
 /** Words, h metres high, never wider than `most`. */
-const tulis = (c: Ctx, s: string, x: number, y: number, h: number, col: string, most = 9, bold = 900, align: CanvasTextAlign = 'center') => { c.save(); c.translate(x, y); c.font = `${bold} 100px ${FONT}`; const k = Math.min(h / 74, most / Math.max(1, c.measureText(s).width)); c.scale(k, h / 74); c.fillStyle = col; c.textAlign = align; c.textBaseline = 'middle'; c.fillText(s, 0, 4); c.restore() }
-const disc = (c: Ctx, x: number, y: number, r: number, col: string) => { c.fillStyle = col; c.beginPath(); c.arc(x, y, r, 0, PI * 2); c.fill() }
+export const tulis = (c: Ctx, s: string, x: number, y: number, h: number, col: string, most = 9, bold = 900, align: CanvasTextAlign = 'center') => { c.save(); c.translate(x, y); c.font = `${bold} 100px ${FONT}`; const k = Math.min(h / 74, most / Math.max(1, c.measureText(s).width)); c.scale(k, h / 74); c.fillStyle = col; c.textAlign = align; c.textBaseline = 'middle'; c.fillText(s, 0, 4); c.restore() }
+export const disc = (c: Ctx, x: number, y: number, r: number, col: string) => { c.fillStyle = col; c.beginPath(); c.arc(x, y, r, 0, PI * 2); c.fill() }
 /** The ambulance: a heart with a sticking plaster on it. */
 const hati = (c: Ctx, r: number) => { c.save(); c.scale(r, r); disc(c, 0, 0, 1, '#f6f5ee'); c.fillStyle = '#c8342c'; c.beginPath(); c.moveTo(0, .72); c.bezierCurveTo(-1.05, -.05, -.62, -.85, 0, -.36); c.bezierCurveTo(.62, -.85, 1.05, -.05, 0, .72); c.fill(); c.rotate(-.7); c.fillStyle = '#e9c79a'; c.beginPath(); c.roundRect(-.52, -.15, 1.04, .3, .15); c.fill(); c.fillStyle = '#d9b080'; c.fillRect(-.17, -.15, .34, .3); c.restore() }
 /** The fire brigade: a drop that looks at a very small flame. */

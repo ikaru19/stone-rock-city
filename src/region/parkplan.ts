@@ -3,6 +3,8 @@ import { Around, type Town } from './around'
 import { SQUARE, inTown } from './land'
 import type { Region } from './region'
 import type { Plot } from './square.ts'
+import { bentuk, motor } from '../kendaraan/daftar'
+import { pilihMobil, pilihMotor } from '../kendaraan/campur'
 /* ------------------------------------------------------------------ *
  *  PARK PLAN: where scooters and cars may stand, and whose they are.   *
  *  In front of shops and stalls, along the kerb of wide roads, on      *
@@ -14,7 +16,7 @@ import type { Plot } from './square.ts'
 type XZ = { x: number; z: number }
 /** Whose it is, which says when it stands there. */
 export type Whose = 'toko' | 'warung' | 'rumah' | 'kos' | 'kantor' | 'sawah' | 'jalan' | 'depan'
-export type Stand = { x: number; z: number; a: number; /** name of the model in SPECS; '' = a scooter */ car: string; paint: string; sport: boolean; who: Whose; /** 0..1: it is there while this is below the share of the hour */ u: number }
+export type Stand = { x: number; z: number; a: number; /** name of the model in SPECS; '' = a scooter */ car: string; paint: string; /** key of the motorbike; '' = a car */ jenis: string; who: Whose; /** 0..1: it is there while this is below the share of the hour */ u: number }
 /** A piece of the map that is planned in one go. */
 export type Tile = { x: number; z: number; r: number; job(): Generator<void>; ready(): boolean; stands: Stand[] | null }
 type Lane = { x: number[]; z: number[]; tx: number[]; tz: number[]; ds: number; len: number; car: boolean; ring: boolean; dir: 1 | -1; road: { id: string } }
@@ -29,7 +31,6 @@ const DAY: Record<Whose, [number, number][]> = {
   sawah: [[0, 0], [5, .15], [6.5, .8], [10.5, .7], [12, .4], [14, .6], [16.5, .45], [18, .02], [24, 0]], jalan: [[0, .1], [6, .22], [7, .5], [8.5, .74], [11, .92], [13, .84], [17, 1], [19.5, .95], [21.5, .62], [23, .25], [24, .1]], depan: [[0, .5], [5.5, .5], [7, .62], [9, .68], [12, .7], [17, .88], [20, .86], [22.5, .62], [24, .5]],
 }
 export const share = (w: Whose, h: number) => { const D = DAY[w]; h = ((h % 24) + 24) % 24; let i = 1; while (i < D.length - 1 && D[i][0] < h) i++; const [a, p] = D[i - 1], [b, q] = D[i]; return lerp(p, q, clamp((h - a) / (b - a))) }
-const PAINT = ['#e9ebea', '#2b2e33', '#a8adb0', '#8e1f1f', '#1f3f73', '#d9d4c6', '#5d6a55', '#c96a26', '#e9ebea', '#6b7378'], ONES = ['#8f2620', '#232528', '#34557f', '#e4e2da', '#6f7a78', '#1b1c1f', '#a5641f', '#3f6b58', '#b9a24a']
 /** Circles that must be free: along it, and how wide. */
 const BIKE: [number, number][] = [[.56, .33], [0, .35], [-.56, .33]], CAR: [number, number][] = [[1.35, .88], [0, .9], [-1.35, .88]], CHUNK = 60, CELL = 4, BED = 40
 /** Ground where one may stand, plots that are planted or quiet, and strips along the big roads that are planted or taken. */
@@ -86,10 +87,12 @@ export class ParkPlan {
   }
   /** Cars that stand near by, so that no two of them look the same. */ private twins = new Map<number, { x: number; z: number; k: string }[]>()
   private add(out: Stand[], r: Rng, x: number, z: number, a: number, car: string, who: Whose, u = r.next()) {
-    const last = out[out.length - 1]; let paint = r.pick(car ? PAINT : ONES); const same = () => { if (!car) return !!last && !last.car && last.paint === paint; for (const o of this.cells(this.twins, x, z, 30)) if (o.k === car + paint && hyp(o.x - x, o.z - z) < 30) return true; return false }
-    for (let i = 0; i < 9 && same(); i++) paint = r.pick(car ? PAINT : ONES); if (car) this.push(this.twins, x, z, 30, { x, z, k: car + paint }); out.push({ x, z, a, car, paint, sport: r.chance(.4), who, u }); this.take(x, z, a, !!car)
+    const last = out[out.length - 1]; const jenis = car ? '' : pilihMotor(this.spot(who), r.next()), cat = car ? bentuk(car).cat : motor(jenis).cat; let paint = r.pick(cat); const same = () => { if (!car) return !!last && last.jenis === jenis && last.paint === paint; for (const o of this.cells(this.twins, x, z, 30)) if (o.k === car + paint && hyp(o.x - x, o.z - z) < 30) return true; return false }
+    for (let i = 0; i < 9 && same(); i++) paint = r.pick(cat); if (car) this.push(this.twins, x, z, 30, { x, z, k: car + paint }); out.push({ x, z, a, car, paint, jenis, who, u }); this.take(x, z, a, !!car)
   }
-  private model(r: Rng, who: Whose) { return who === 'sawah' ? 'pickup' : who === 'rumah' || who === 'depan' ? r.pick(['mpv', 'mpv', 'hatch', 'hatch', 'sedan']) : r.pick(['mpv', 'mpv', 'pickup', 'pickup', 'hatch', 'sedan']) }
+/** What belongs there comes from the mix of kendaraan/campur.ts. */
+  private spot(who: Whose) { return { jalan: who === 'sawah' ? 'farm' : who === 'rumah' || who === 'kos' ? 'lane' : 'street', parkir: true, kafe: who === 'warung' } }
+  private model(r: Rng, who: Whose) { return pilihMobil(this.spot(who), r.next()) }
 
   /* ---------------- along the roads ---------------- */
   /** Not beside a junction, a crossing, the mouth of an alley or a gate. */
@@ -130,7 +133,7 @@ export class ParkPlan {
         for (let n = r.int(1, O.shops > .5 ? 3 : 2); n > 0; n--, s += 2.05) for (const off of [road.walk + .4, road.walk + .85, road.walk + 1.4]) { const q = on(road.p, s, side * (hw + off)), a = Math.atan2(q.tx, q.tz) + (side > 0 ? 0 : PI) + r.range(-.1, .1); yield; if (s < s1 - 1 && this.open(road, q.x, q.z, q.tz * side, -q.tx * side) && this.clear(q.x, q.z, a, false)) { this.add(out, r, q.x, q.z, a, '', O.shops > .5 ? 'warung' : 'rumah'); break } }
       }
       // out in the fields: somebody is at work there, and their scooter waits on the verge
-      if (r.chance(road.kind === 'main' ? .2 : .42)) { const s = r.range(s0 + 6, max(s0 + 7, s1 - 6)), big = road.w > 4.4 && r.chance(.22); for (const off of big ? [1.25, 1.7] : [.62, 1, 1.5]) { const q = on(road.p, s, side * (hw + off)); this.around.at(q.x, q.z, O); if (O.shops + O.homes > 2) break; const a = Math.atan2(q.tx, q.tz) + (side > 0 ? 0 : PI) + r.range(-.2, .2); if (this.open(road, q.x, q.z, q.tz * side, -q.tx * side) && this.clear(q.x, q.z, a, big)) { this.add(out, r, q.x, q.z, a, big ? 'pickup' : '', 'sawah'); break } yield } }
+      if (r.chance(road.kind === 'main' ? .2 : .42)) { const s = r.range(s0 + 6, max(s0 + 7, s1 - 6)), big = road.w > 4.4 && r.chance(.22); for (const off of big ? [1.25, 1.7] : [.62, 1, 1.5]) { const q = on(road.p, s, side * (hw + off)); this.around.at(q.x, q.z, O); if (O.shops + O.homes > 2) break; const a = Math.atan2(q.tx, q.tz) + (side > 0 ? 0 : PI) + r.range(-.2, .2); if (this.open(road, q.x, q.z, q.tz * side, -q.tx * side) && this.clear(q.x, q.z, a, big)) { this.add(out, r, q.x, q.z, a, big ? this.model(r, 'sawah') : '', 'sawah'); break } yield } }
     }
   }
   private job: Stand[] = []; /** what the last finished job found */ get found() { return this.job }
@@ -153,7 +156,7 @@ export class ParkPlan {
     const P = h.view.data.parks, near = (x: number, z: number) => { let o: Plot | null = null, d = 15; for (const p of h.sq.plots) if (p.home) { const e = hyp(p.home.x - x, p.home.z - z) - min(p.home.w, p.home.d) / 2; if (e < d) { d = e; o = p } } return o }
     for (let i = 0; i < P.length; i += 3) { // porches and bays that were built for it
       const x = P[i], z = P[i + 1], a = P[i + 2], p = near(x, z); if (i % 24 === 0) yield; if (inTown(x, z)) continue; const ride = p?.card?.ride ?? '', who: Whose = !p ? 'kantor' : p.use === 'rumah' ? 'rumah' : (USE[p.use]?.[0] ?? 'rumah'), foot = who === 'rumah' && ride.startsWith('jalan kaki'); if (foot) continue
-      const bay = i + 3 < P.length && hyp(P[i + 3] - x, P[i + 4] - z) > 2.3 && hyp(P[i + 3] - x, P[i + 4] - z) < 3, car = /mobil|pikap/.test(ride) ? .9 : bay && who === 'kantor' ? .7 : .1; if (r.chance(car) && this.clear(x, z, a, true)) this.add(out, r, x, z, a, /pikap/.test(ride) ? 'pickup' : this.model(r, who), who); else if (!bay || r.chance(.4)) for (const o of [0, .45, -.45, .85, -.85, 1.3, -1.3]) { const h = p?.home?.a ?? a, X = x + cos(h) * o, Z = z - sin(h) * o; if (!this.porch(X, Z, a) || (o && !this.free(X, Z, a))) continue; this.add(out, r, X, Z, a + r.range(-.05, .05), '', who); break }
+      const bay = i + 3 < P.length && hyp(P[i + 3] - x, P[i + 4] - z) > 2.3 && hyp(P[i + 3] - x, P[i + 4] - z) < 3, car = /mobil|pikap/.test(ride) ? .9 : bay && who === 'kantor' ? .7 : .1; if (r.chance(car) && this.clear(x, z, a, true)) this.add(out, r, x, z, a, /pikap/.test(ride) ? 'juragan' : this.model(r, who), who); else if (!bay || r.chance(.4)) for (const o of [0, .45, -.45, .85, -.85, 1.3, -1.3]) { const h = p?.home?.a ?? a, X = x + cos(h) * o, Z = z - sin(h) * o; if (!this.porch(X, Z, a) || (o && !this.free(X, Z, a))) continue; this.add(out, r, X, Z, a + r.range(-.05, .05), '', who); break }
     }
     for (const p of h.sq.plots) { const u = USE[p.use], q = p.home; if (!u || !q) continue; const nx = sin(q.a), nz = cos(q.a), fx = q.x + (nx * q.d) / 2, fz = q.z + (nz * q.d) / 2; if (inTown(fx, fz)) continue; yield* this.row(out, r, fx - (nz * q.w) / 2, fz + (nx * q.w) / 2, fx + (nz * q.w) / 2, fz - (nx * q.w) / 2, nx, nz, u[0], r.int(u[1], u[2]), false) }
   }

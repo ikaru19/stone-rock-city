@@ -1,3 +1,4 @@
+import { polos, rupa } from '../kendaraan/buat'
 import * as THREE from 'three'
 import type { Unseen } from '../engine/unseen'
 import type { Fleet, Parked } from '../engine/fleet'
@@ -11,11 +12,11 @@ import type { Region } from './region'
  *  close by each one is a vehicle like all others, to be ridden,       *
  *  pushed over or robbed. Comes and goes unseen.                       *
  * ------------------------------------------------------------------ */
-type Rides = { all: Ride[]; riding: Ride | null; exact?: ((x: number, z: number) => number) | null; parkScooters(at: Spot[], seed: number, look?: { sport: boolean; paint: string }): void; forget(r: Ride): void }
+type Rides = { all: Ride[]; riding: Ride | null; exact?: ((x: number, z: number) => number) | null; parkScooters(at: Spot[], seed: number, jenis?: undefined, look?: { jenis: string; paint: string }): void; forget(r: Ride): void }
 type Way = { p: [number, number][]; offs: number[]; open: Uint8Array }
 export type ParkingNeeds = {
   world: ConstructorParameters<typeof ParkPlan>[0] & { region: Region | null }; net: ConstructorParameters<typeof ParkPlan>[1]; rides: Rides; fleet: Fleet; eyes: Unseen; models: Record<string, Model>
-  /** places of the vehicles that are always there */ homes: Map<Ride, Spot>; /** makes a car that stands somewhere */ stand(model: string, paint: string, at: Spot): Ride; /** takes a vehicle out of the game */ scrap(r: Ride): void; /** the player left with it: somebody else looks after it now */ stray(r: Ride): void; /** has it been in a crash? */ hurt(r: Ride): boolean
+  /** places of the vehicles that are always there */ homes: Map<Ride, Spot>; /** makes a car that stands somewhere */ stand(model: string, paint: string, at: Spot, body?: Model): Ride; /** takes a vehicle out of the game */ scrap(r: Ride): void; /** the player left with it: somebody else looks after it now */ stray(r: Ride): void; /** has it been in a crash? */ hurt(r: Ride): boolean
   /** footpaths and what stands on them */ crowd?: { parks?: ((x: number, z: number, r: number) => boolean) | null; avoid?(L: readonly { x: number; z: number; r: number }[]): boolean }
 }
 type One = { s: Stand; ghost: Parked | null; r: Ride | null; /** nobody parks here before this time */ off: number; /** the ground was exact when it was set down */ fine: boolean }
@@ -55,10 +56,10 @@ export class Parking {
     if (s.car) { let c = this.dummy.get(s.car); if (!c) this.dummy.set(s.car, (c = new Car(this.n.models[s.car], '#ffffff'))); c.heading = s.a; c.pose(s.x, s.z, this.h, 0); c.g.updateMatrix(); return m.copy(c.g.matrix) }
     const S = Math.sin(s.a), C = Math.cos(s.a), f = this.h(s.x + S * SCOOTER.zf, s.z + C * SCOOTER.zf), b = this.h(s.x + S * SCOOTER.zr, s.z + C * SCOOTER.zr), k = SCOOTER.zf / (SCOOTER.zf - SCOOTER.zr); return m.makeRotationFromEuler(new THREE.Euler(-Math.atan2(f - b, SCOOTER.zf - SCOOTER.zr), s.a, -.1, 'YXZ')).setPosition(s.x, f + (b - f) * k, s.z)
   }
-  private set(o: One, d: number) { const s = o.s, F = this.n.fleet, go = () => { const p = (o.ghost = s.car ? F.parkCar(this.n.models[s.car], s.paint) : F.park(s.x, 0, s.z, s.a, s.paint, s.sport)); o.fine = d < 200; this.mat(s, p.m); p.x = s.x; p.y = p.m.elements[13]; p.z = s.z }; if (d > 75) this.hush(go); else go() }
+  private set(o: One, d: number) { const s = o.s, F = this.n.fleet, go = () => { const p = (o.ghost = s.car ? F.parkCar(rupa(s.car, s.paint, s.u), polos(s.car, s.paint)) : F.park(s.x, 0, s.z, s.a, s.paint, s.jenis)); o.fine = d < 200; this.mat(s, p.m); p.x = s.x; p.y = p.m.elements[13]; p.z = s.z }; if (d > 75) this.hush(go); else go() }
   private lift(o: One) { const p = o.ghost!; o.ghost = null; this.hush(() => this.n.fleet.unpark(p)) }
   /** The ground is there in full now: stands exactly on it, or was never there if a tree has come up in the same place. */
   private settle(o: One) { const s = o.s, p = o.ghost!; o.fine = true; if (!this.plan.clear(s.x, s.z, s.a, !!s.car, s.who === 'jalan' || s.who === 'depan' || s.who === 'warung' || s.who === 'rumah', true)) { if (this.n.world.collide({ x: s.x, z: s.z }, .3)) { this.lift(o); o.off = 1e9 } return } this.mat(s, p.m); p.y = p.m.elements[13] }
   /** Close enough to touch: a vehicle of its own, exactly in the place of the drawn one. */
-  private wake(o: One) { const s = o.s, R = this.n.rides; if (!o.fine) this.settle(o); if (!o.ghost) return; this.hush(() => { if (s.car) o.r = this.n.stand(s.car, s.paint, s); else { R.parkScooters([s], 0, { sport: s.sport, paint: s.paint }); o.r = R.all[R.all.length - 1] } o.ghost!.on = false }); this.close.add(o) }
+  private wake(o: One) { const s = o.s, R = this.n.rides; if (!o.fine) this.settle(o); if (!o.ghost) return; this.hush(() => { if (s.car) o.r = this.n.stand(s.car, s.paint, s, rupa(s.car, s.paint, s.u)); else { R.parkScooters([s], 0, undefined, { jenis: s.jenis, paint: s.paint }); o.r = R.all[R.all.length - 1] } o.ghost!.on = false }); this.close.add(o) }
 }

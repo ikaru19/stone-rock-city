@@ -136,7 +136,7 @@ async function vehicles() {
   const bad: string[] = [], names = Object.keys(V.SPECS ?? {}), pick = (want: string, i: number) => (names.includes(want) ? want : names[i % Math.max(1, names.length)])
   const row: [string, string, number, number, Partial<VehicleLook>][] = [
     ['mpv', '#eceeec', .62, 3, { dirt: .16, dull: 0, rust: 0 }], ['sedan', '#7d1d1f', .55, 5, { dirt: .3, dull: .45, rust: .12 }], ['angkot', '#6f4a99', .7, 8, { dirt: .62, dull: .3, rust: .3 }],
-    ['pickup', '#e4e0d2', .6, 11, { dirt: .95, dull: .75, rust: .95 }], ['hatch', '#c8a02c', 3.75, 14, { dirt: .42, dull: .08, rust: 0 }], ['mpv', '#20344f', 3.7, 17, { dirt: .8, dull: .1, rust: 0 }]]
+    ['juragan', '#e4e0d2', .6, 11, { dirt: .95, dull: .75, rust: .95 }], ['hatch', '#c8a02c', 3.75, 14, { dirt: .42, dull: .08, rust: 0 }], ['mpv', '#20344f', 3.7, 17, { dirt: .8, dull: .1, rust: 0 }]]
   const models = new Map<string, any>()
   row.forEach(([want, color, turn, seed, look], i) => { const n = pick(want, i); try { if (!models.has(n)) models.set(n, V.carModel(n)); const c = new V.Car(models.get(n), color); c.g.position.set(-31.4 + i * 4.7, -.12, 5.2); c.g.rotation.y = turn; ride(c, seed, look) } catch (e) { bad.push(n + ': ' + e) } })
   ;[['#b3221d', false, .9, .2, 21], ['#e9e7de', true, 1, .55, 22], ['#24508a', false, 3.9, .95, 23]].forEach(([color, sport, turn, dirt, seed], i) => { try { const g = V.scooterGeo(color, sport), m = new THREE.Mesh(g, V.vmat?.bike ?? std({})); m.castShadow = m.receiveShadow = true; m.position.set(6.4 + i * 2.1, -.12, 4.2); m.rotation.y = turn as number; ride(m, seed as number, { dirt: dirt as number, dull: i === 2 ? .5 : 0, rust: 0 }) } catch (e) { bad.push('motor: ' + e) } })
