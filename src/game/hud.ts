@@ -79,8 +79,9 @@ export class Hud {
     const up = n > this.level; this.level = n; this.box.classList.toggle('on', n > 0); if (n) { this.word.textContent = up ? LEVEL[n] : 'Mulai reda'; this.word.classList.add('on'); this.wordT = 4 }
     if (up) { this.box.classList.remove('hit'); void this.box.offsetWidth; this.box.classList.add('hit') } this.shown = -1
   }
+  /** the last lines, and when: nobody parrots somebody else */ private heard = new Map<string, { t: number; who: Actor }>(); private clock = 0
   private speak(who: Actor, text: string) {
-    const c = this.cam.position, d = Math.hypot(who.x - c.x, who.z - c.z), loud = /[A-Z]{4}/.test(text); if (d > 40 || this.open) return
+    const c = this.cam.position, d = Math.hypot(who.x - c.x, who.z - c.z), loud = /[A-Z]{4}/.test(text); if (d > 40 || this.open ) return; const l = this.heard.get(text); if (l && l.who !== who && this.clock - l.t < 20) return; if (this.heard.size > 60) this.heard.clear(); this.heard.set(text, { t: this.clock, who })
     // the same person, then a free place, then the one that matters least
     let b = this.say.find(q => q.who === who) ?? this.say.find(q => !q.who); if (!b) { b = this.say[0]; const cost = (q: Bubble) => q.t + (q.loud ? 2 : 0) + (q.age < .9 ? 2.5 : 0) - q.d * .06; for (const q of this.say) if (cost(q) < cost(b)) b = q; if (!loud && b.age < .9) return }
     b.who = who; b.text = text; b.loud = loud; b.t = clamp(1.3 + text.length * .06, 1.9, 4.6); b.age = 0; b.e.textContent = text; b.e.classList.toggle('loud', loud); b.w = b.e.offsetWidth; b.h = b.e.offsetHeight; b.x = NaN
@@ -95,7 +96,7 @@ export class Hud {
     this.bubbles(dt)
   }
   private bubbles(dt: number) {
-    const { W, H, cam } = this, k = 1 - Math.exp(-dt * 22), S = this.say; let any = false
+    this.clock += dt; const { W, H, cam } = this, k = 1 - Math.exp(-dt * 22), S = this.say; let any = false
     for (const b of S) {
       if (!b.who) continue; b.t -= dt; b.age += dt; if (b.t <= 0) { b.who = null; b.e.classList.remove('on'); continue } any = true; const a = b.who, g = a.p.g, M = g.matrixWorld.elements, in0 = !!g.parent && !(g.parent as THREE.Scene).isScene /* in or on a vehicle: where that is now */
       V.set(in0 ? M[12] : a.x, (in0 ? M[13] : g.position.y) + (a.p.sit ? 1.32 : 1.72) * a.p.look.height + .26, in0 ? M[14] : a.z).applyMatrix4(cam.matrixWorldInverse); b.d = V.length(); const back = V.z > -.4, side = V.x < 0 ? -1 : 1, near = V.x / (Math.abs(V.z) + .5)
@@ -103,7 +104,8 @@ export class Hud {
       const hw = b.w / 2 + 10, cx = clamp(x, hw, Math.max(hw, W - hw)), cy = clamp(y - 9, b.h + 12, H - this.floor - 14); b.e.classList.toggle('off', back || Math.abs(cx - x) > b.w / 2 - 4 || cy < y - 60); b.e.style.setProperty('--t', `${clamp(x - cx, -b.w / 2 + 14, b.w / 2 - 14).toFixed(0)}px`)
       if (Number.isNaN(b.x)) { b.x = cx; b.y = cy } else { b.x += (cx - b.x) * k; b.y += (cy - b.y) * k } b.e.classList.add('on')
     }
-    if (!any) return; for (let n = 0; n < 2; n++) for (let i = 0; i < 3; i++) for (let j = i + 1; j < 3; j++) { // never on top of each other: the farther one moves up
+    if (!any) return; { const [a, b, c] = S, dekat = (p: Bubble, q: Bubble) => Math.abs(p.x - q.x) < (p.w + q.w) / 2 && Math.abs(p.y - q.y) < 130; if (a.who && b.who && c.who && +dekat(a, b) + +dekat(b, c) + +dekat(a, c) > 1) { const far = [a, b, c].sort((p, q) => q.d - p.d)[0]; far.who = null; far.e.classList.remove('on') } } // two in one place can be read, three cannot: the nearest ones stay
+    for (let n = 0; n < 2; n++) for (let i = 0; i < 3; i++) for (let j = i + 1; j < 3; j++) { // never on top of each other: the farther one moves up
       const a = S[i], b = S[j]; if (!a.who || !b.who || Math.abs(a.x - b.x) > (a.w + b.w) / 2 + 5) continue; const o = a.d > b.d ? a : b, q = o === a ? b : a; if (o.y > q.y - q.h - 5 && o.y - o.h < q.y + 5) { const up = q.y - q.h - 8; o.y = up - o.h > 8 ? up : q.y + o.h + 8 } }
     for (const b of S) if (b.who) b.e.style.transform = `translate(${(b.x - b.w / 2).toFixed(1)}px,${(b.y - b.h).toFixed(1)}px)`
   }

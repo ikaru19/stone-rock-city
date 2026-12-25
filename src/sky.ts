@@ -72,26 +72,26 @@ export class Atmosphere {
   }
 
   update(dt: number, eye: THREE.Vector3, at: THREE.Vector3) {
-    this.rain += clamp(this.rainTarget - this.rain, -dt * .25, dt * .25); this.wet = clamp(this.wet + (this.rain > .1 ? dt * .12 : -dt * .03))
+    { const k = this.rain < .16 ? .015 : .045 /* first it gets dull and a few drops fall, about ten seconds, then it pours; and the same way back: half a minute in all */; this.rain += clamp(this.rainTarget - this.rain, -dt * k, dt * k) } this.wet = clamp(this.wet + (this.rain > .1 ? dt * .12 : -dt * .03))
     const T = ((this.time % 24) + 24) % 24; let i = 0; while (KEYS[i + 1].h < T) i++
-    const a = KEYS[i], b = KEYS[i + 1], t = (T - a.h) / (b.h - a.h), R = this.rain, n = (k: Num) => lerp(a[k], b[k], t), mix = (o: THREE.Color, k: 'zen' | 'hor' | 'sun' | 'sky' | 'gnd') => o.set(a[k]).lerp(tmp.set(b[k]), t)
+    const a = KEYS[i], b = KEYS[i + 1], t = (T - a.h) / (b.h - a.h), R = this.rain, /* the light goes first: half of the grey is there before it really rains */ D = R < .16 ? R * 3 : lerp(.48, 1, (R - .16) / .84), n = (k: Num) => lerp(a[k], b[k], t), mix = (o: THREE.Color, k: 'zen' | 'hor' | 'sun' | 'sky' | 'gnd') => o.set(a[k]).lerp(tmp.set(b[k]), t)
     const N = (this.night = 1 - smooth(5.2, 6.3, T) + smooth(17.5, 18.7, T)), U = this.u, grey = new THREE.Color('#8f9ca6').multiplyScalar(lerp(1, .13, N))
-    mix(U.uZ.value, 'zen').lerp(grey, R * .8); mix(U.uH.value, 'hor').lerp(grey.clone().multiplyScalar(1.15), R * .85); mix(U.uSC.value, 'sun'); U.uT.value += dt;
+    mix(U.uZ.value, 'zen').lerp(grey, D * .8); mix(U.uH.value, 'hor').lerp(grey.clone().multiplyScalar(1.15), D * .85); mix(U.uSC.value, 'sun'); U.uT.value += dt;
     // around noon all light is turned down and the exposure up by the same amount: same picture, but white paint no longer glows
     const G = lerp(1, .68, smooth(6.6, 8.6, T) - smooth(15.6, 17.2, T)); U.uZ.value.multiplyScalar(G); U.uH.value.multiplyScalar(G); U.uG.value = G
-    U.uF.value = this.near; U.uN.value = N; U.uR.value = R
+    U.uF.value = this.near; U.uN.value = N; U.uR.value = D
 
     // sun by day, moon by night, on the same arc
     const day = T > 5.4 && T < 18.5, g = day ? (T - 5.4) / 13.1 : ((T + 24 - 18.5) % 24) / 10.9, el = Math.sin(g * Math.PI) * (day ? 1.12 : .9) + .05
     this.sunDir.set(Math.cos(g * Math.PI), Math.max(el, .08), -.42).normalize(); U.uS.value.copy(this.sunDir); this.sun.color.copy(U.uSC.value)
     // the arc jumps from sunset to moonrise: fade the light out and in around that moment so shadows never snap
-    const swap = Math.min(smooth(0, .22, Math.abs(T - 5.4)), smooth(0, .22, Math.abs(T - 18.5))); this.sun.intensity = n('si') * G * lerp(1, .13, R) * swap
+    const swap = Math.min(smooth(0, .22, Math.abs(T - 5.4)), smooth(0, .22, Math.abs(T - 18.5))); this.sun.intensity = n('si') * G * lerp(1, .13, D) * swap
     const q = 4, tx = Math.round(at.x / q) * q, tz = Math.round(at.z / q) * q; this.sun.target.position.set(tx, at.y, tz); this.sun.position.copy(this.sun.target.position).addScaledVector(this.sunDir, 150)
-    mix(this.hemi.color, 'sky').lerp(tmp.set('#aebac2').multiplyScalar(lerp(1, .34, N)), R * .6); mix(this.hemi.groundColor, 'gnd'); this.hemi.intensity = n('hi') * G * lerp(.72, .95, R)
+    mix(this.hemi.color, 'sky').lerp(tmp.set('#aebac2').multiplyScalar(lerp(1, .34, N)), D * .6); mix(this.hemi.groundColor, 'gnd'); this.hemi.intensity = n('hi') * G * lerp(.72, .95, D)
 
     const f = this.scene.fog as THREE.FogExp2, mist = Math.max(n('mist'), R * .3, this.mistUp, this.near); f.color.copy(U.uH.value).lerp(U.uZ.value, .12); f.density = n('fog') + R * .0032 + this.mistUp * .009 + this.near * .021; this.r.toneMappingExposure = n('ex') / G; this.dome.position.copy(eye)
     const F = this.w.farU; F.uSun.value.copy(this.sunDir); F.uSunC.value.copy(U.uSC.value).multiplyScalar(this.sun.intensity * .5); F.uAmb.value.copy(this.hemi.color).multiplyScalar(this.hemi.intensity * .5); F.uHaze.value.copy(f.color).lerp(U.uZ.value, .08 * (1 - R)); F.uK.value = 1 / lerp(lerp(n('haze'), 1500, R), 100, Math.max(this.mistUp, this.near)); F.uMist.value = clamp(Math.max(n('mist') * 1.35, R * .8, this.mistUp, this.near), 0, .96); if (this.near) U.uZ.value.lerp(f.color, this.near * .96) /* in the thick of it there is no sky either */
-    if (Math.abs(T - this.last) > .25 || Math.abs(R - this.lastR) > .15) { const e = this.pm.fromScene(this.envScene, .02, .1, 30); this.env?.dispose(); this.env = e; this.scene.environment = e.texture; this.last = T; this.lastR = R }
+    if (Math.abs(T - this.last) > .25 || Math.abs(D - this.lastR) > .15) { const e = this.pm.fromScene(this.envScene, .02, .1, 30); this.env?.dispose(); this.env = e; this.scene.environment = e.texture; this.last = T; this.lastR = D }
     this.scene.environmentIntensity = lerp(.62, .7, N)
 
     // things that shine by themselves. Lamp heads get their own on/off moment from the light map.
@@ -101,7 +101,7 @@ export class Atmosphere {
 
     const w = this.wet; M.asphalt.roughness = lerp(.93, .36, w); M.asphalt.color.setScalar(lerp(1, .5, w)); M.asphalt.envMapIntensity = 1 + w * 1.6; for (const m of [M.paving, M.pavingSlab]) if (m) { m.roughness = lerp(.92, .34, w); m.color.setScalar(lerp(1, .66, w)) } M.tile.roughness = lerp(.85, .45, w); windAmt.value = lerp(.6, 1.7, R)
     const d = this.drops.material as THREE.ShaderMaterial; d.uniforms.uC.value.copy(eye); d.uniforms.uA.value = R * .3; d.uniforms.uL.value.copy(f.color).lerp(tmp.set('#fff'), .35); this.drops.visible = R > .02
-    this.lights.update({ dt, time: T, night: N, rain: R, wet: w, mist, fog: f.density, eye, sunDir: this.sunDir, glow: this.glow.copy(U.uSC.value).multiplyScalar(n('glow') * G * (1 - R) * swap) })
+    this.lights.update({ dt, time: T, night: N, rain: R, wet: w, mist, fog: f.density, eye, sunDir: this.sunDir, glow: this.glow.copy(U.uSC.value).multiplyScalar(n('glow') * G * (1 - D) * swap) })
   }
 }
 const tmp = new THREE.Color()

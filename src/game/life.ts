@@ -27,10 +27,10 @@ const LEFT = 7, HAND = 10, BONES = 21, NONE = 0, PLATE = 1, CUP = 2, BAG = 3
 
 /* ---------------- what they say ---------------- */
 const T = {
-  hello: ['Monggo.', 'Cari apa?', 'Iya, gimana?', 'Sebentar, tangannya basah.'], usual: ['Yang biasa?', 'Biasa ya. Nggak usah bilang.', 'Kemarin kok nggak kelihatan?', 'Sudah tak siapin separuh.'],
+  hello: ['Monggo.', 'Cari apa?', 'Iya, gimana?', 'Sebentar, tangannya basah.', 'Monggo, dipilih.', 'Mau yang mana?', 'Nggih?', 'Sik, tak lap dulu.'], usual: ['Yang biasa?', 'Biasa ya. Nggak usah bilang.', 'Kemarin kok nggak kelihatan?', 'Sudah tak siapin separuh.'],
   want: ['Satu ya.', 'Bungkus ya.', 'Pedasnya dikit. Dikit banget.', 'Yang cepat jadi apa?', 'Kayak kemarin.'], slow: ['Hmm. Bentar.', 'Yang enak apa ya?', 'Tadi mau apa ya...', 'Kalau yang itu apa?'], all: ['Enak semua.', 'Ya yang di menu.', 'Santai. Yang antre nggak.'],
-  cash: ['Ada kembalian?', 'Uang besar, maaf ya.', 'Pas nih.'], phone: ['QR-nya yang mana?', 'Sudah masuk belum?', 'Sinyalnya muter terus.'], paid: ['Belum bunyi. Nah, bunyi.', 'Kembaliannya permen ya.', 'Pas. Suwun.', 'Suwun, hati-hati.'],
-  long: ['Panjang amat. Besok aja.', 'Nggak jadi lapar.', 'Antre segini buat apa.'], late: ['Kelamaan. Tak tinggal dulu.', 'Keburu tutup kantornya.'], jam: ['Siapa sih yang parkir di sini?', 'Lho, kasirnya ketutupan mobil.', 'Parkirnya niat banget.'], shut: ['Tutup dulu. Besok buka, kalau niat.', 'Habis, besok lagi ya.'], yawn: ['Hoahm.', 'Dua jam lagi. Dua jam itu lama.'],
+  cash: ['Ada kembalian?', 'Uang besar, maaf ya.', 'Pas nih.'], phone: ['QR-nya yang mana?', 'Sudah masuk belum?', 'Sinyalnya muter terus.'], paid: ['Belum bunyi. Nah, bunyi.', 'Kembaliannya permen ya.', 'Pas. Suwun.', 'Suwun, hati-hati.', 'Nuwun.', 'Receh semua. Alhamdulillah.', 'Kurang lima ratus? Yo wis.', 'Suwun, kapan-kapan lagi.'],
+  long: ['Panjang amat. Besok aja.', 'Nggak jadi lapar.', 'Antre segini buat apa.'], late: ['Kelamaan. Tak tinggal dulu.', 'Keburu tutup kantornya.'], jam: ['Siapa sih yang parkir di sini?', 'Lho, kasirnya ketutupan mobil.', 'Parkirnya niat banget.'], shut: ['Tutup dulu. Besok buka, kalau niat.', 'Habis, besok lagi ya.'], last: ['Terakhir ini, Mas, terus tutup.', 'Habis ini tutup. Sampeyan yang terakhir.'], wet: ['Kuahnya nambah sendiri.', 'Cepat, keburu jadi sup.', 'Bungkus aja, wis.', 'Untung ini memang berkuah.'], yawn: ['Hoahm.', 'Dua jam lagi. Dua jam itu lama.'],
   chat: ['Sepi ya.', 'Sepi. Parkirnya yang ramai.', 'Katanya mau ditertibkan.', 'Dari dulu juga katanya.', 'Tempatmu laku?', 'Laku dilihat.'], table: ['Vila baru lagi di atas.', 'Airnya dari mana?', 'Nah, itu.', 'Macetnya sampai mana tadi?', 'Sampai sini.', 'Besok libur?', 'Yang libur turisnya.'],
   rain: ['Numpang neduh ya.', 'Jemuran belum diangkat.', 'Tadi panas, lho.'], what: ['Eh, ada apa itu?', 'Lho, lho, lho.', 'Punya siapa itu?'], hide: ['Masuk, masuk.', 'Aku nggak lihat apa-apa.'], out: ['Woi! Ada apa?', 'Hei! Jangan di sini!'], run: ['Bayarnya nanti ya!', 'Pulang, pulang!'], you: ['Mas, giliran sampean.', 'Lho, jadi pesan nggak?'],
 }
@@ -48,7 +48,7 @@ class Body {
 type Step = 'come' | 'line' | 'order' | 'make' | 'pay' | 'take' | 'go' | 'sit' | 'hold' | 'eat' | 'rise' | 'shelter' | 'leave' | 'back' | 'gone'
 class Guest extends Body {
   d: Desk | null = null; step: Step = 'come'; t = 0; max = 60; cast = -1; seat = -1; dry = -1; lead: Guest | null = null; mates: Guest[] = []; item: Dish | null = null
-  usual = false; slow = false; cash = true; patience = 60; meal = 0; next = 0; fear = 0; nerve = 14; fx = 0; fz = 0; far = 0; home: Spot | null = null; me = false; place = -1; waited = 0; lag = 0; flee = false; /** gets up to join the chase */ join = false
+  usual = false; slow = false; cash = true; patience = 60; meal = 0; next = 0; fear = 0; nerve = 14; fx = 0; fz = 0; far = 0; home: Spot | null = null; me = false; place = -1; waited = 0; lag = 0; /** noticed that it rains into the soup */ basah = false; flee = false; /** gets up to join the chase */ join = false
   to(s: Step, max: number) { this.step = s; this.t = 0; this.max = max; this.slack = s === 'come' || s === 'leave' || s === 'back' ? .7 : .05 }
 }
 type Job = 'off' | 'work' | 'look' | 'duck' | 'out' | 'chase' | 'in' | 'arrive' | 'lift' | 'close' | 'home'
@@ -127,6 +127,14 @@ export class Life {
     if (item >= 0) this.chosen[d.id] = item % d.s.menu.length; this.item = this.pick(d); g.item = d.s.menu[this.item]; this.sync(); g.d = d; g.to('line', 1e9); g.waited = 0; g.seat = -1; g.place = -1; g.usual = this.known[d.id] > 2; d.line.push(g); d.lost = 0
     return d.line.length > 1 ? `Antre, nomor ${d.line.length}.` : `${g.item.name}. ${d.s.boss?.name ?? 'Penjualnya'} dengar.`
   }
+  /** What the keeper answers to your order, when he knows you: detail/warung.ts */ sapa: ((s: Shop, item: Dish) => readonly string[] | null) | null = null; /** has nobody said this for a while? detail/bersama.ts */ segar: ((line: string) => boolean) | null = null
+  /** The keeper offers this one himself: it stands first on the board. `kali`: how often you have bought here before; item -1: only that. */
+  tawarkan(shop: Shop, item: number, kali: number) { const d = this.desks.find(q => q.s === shop); if (!d) return; this.known[d.id] = Math.min(250, kali); this.chosen[d.id] = item }
+  /** Somebody goes and buys again: at `shop` if it is near and open, otherwise at the next one of these trades. A customer like any other from then on. */
+  beliLagi(a: Actor, shop: string, trades: readonly string[], far = 45): boolean {
+    let b: Desk | null = null, bd = far; for (const d of this.desks) { if (d.state !== 'open' || !d.awake || !d.k || d.line.length > d.s.queue.length || (d.s.id !== shop && !trades.includes(d.trade))) continue; const q = gap(a, d.s.door) - (d.s.id === shop ? 25 : 0); if (q < bd) { bd = q; b = d } } if (!b) return false
+    const g = new Guest(a); if (!this.nav.path(a, b.s.door, g.way, null, false, 4000) || !this.people.take(a, ME)) return false; g.home = { x: a.x, z: a.z, a: a.p.heading }; this.setUp(g); g.d = b; g.patience = 90; g.to('come', 60); return true
+  }
   /** The closest free seat within reach. */
   private spot(): [Desk, number] | null {
     const p = this.now?.player; if (!p || p.ride) return null; let b: [Desk, number] | null = null, bd = 1.3; for (const d of this.desks) if (d.awake && d.dist < 20) for (let i = 0; i < d.taken.length; i++) { const e = d.gate[i]; if (d.taken[i] || !e) continue; const q = Math.min(gap(p, d.s.seats[i]), gap(p, e) + .1); if (q < bd) { bd = q; b = [d, i] } } return b
@@ -173,7 +181,7 @@ export class Life {
   }
   private unseen(x: number, z: number, far = 44) { const dx = x - this.ex, dz = z - this.ez, L = Math.hypot(dx, dz); return L > far || (L > 6 && (dx * this.vx + dz * this.vz) / L < .38) }
   private say(b: Body, list: readonly string[], p = 1) {
-    if (b.dist > 15 || this.sayT > 0 || !this.rng.chance(p) || (b as Guest).me) return; for (const s of this.says) if (s.who === b.a) return; for (const s of this.says) if (s.t <= 0) { s.who = b.a; s.text = this.rng.pick(list); s.t = 1.5 + s.text.length * .055; this.sayT = 1.5; this.onSay?.(b.a, s.text); return }
+    if (b.dist > 15 || this.sayT > 0 || !this.rng.chance(p) || (b as Guest).me) return; if (this.segar) list = list.filter(this.segar); if (!list.length) return; for (const s of this.says) if (s.who === b.a) return; for (const s of this.says) if (s.t <= 0) { s.who = b.a; s.text = this.rng.pick(list); s.t = 1.5 + s.text.length * .055; this.sayT = 1.5; this.onSay?.(b.a, s.text); return }
   }
 
   /* ---------------- walking ---------------- */
@@ -290,7 +298,7 @@ export class Life {
   private beside(g: Guest) { const d = g.d!, S = d.s.seats, q = S[g.seat]; let b: Guest | null = null, bd = 1.6; for (let i = 0; i < S.length; i++) { const o = d.taken[i]; if (!o || o === g || o.low < 1 || i === g.seat) continue; const e = gap(S[i], q); if (e < bd) { bd = e; b = o } } return b }
   private chatter(g: Guest, list: readonly string[]) { const o = this.beside(g); if (o && this.rng.chance(.6)) { g.act('sitTalk'); g.yaw = Math.atan2(o.a.x - g.a.x, o.a.z - g.a.z); if (!o.me && o.fear <= 0 && o.next > 0 && this.rng.chance(.5)) { o.next = g.next; o.act('sitTalk'); o.yaw = Math.atan2(g.a.x - o.a.x, g.a.z - o.a.z) } this.say(g, list, .45) } else { g.yaw = null; g.act(this.rng.chance(.55) ? 'phone' : '') } }
   private eating(g: Guest) {
-    const d = g.d!, r = this.rng, rain = this.now.rain > .55; if (d.state !== 'open') g.meal = Math.min(g.meal, g.t + r.range(4, 9)); const done = g.t > g.meal
+    const d = g.d!, r = this.rng, luar = d.s.kind === 'gerobak' /* a stool on the pavement */, rain = this.now.rain > .55 && !luar; if (luar && !g.basah && !g.me && this.now.rain > .3 && r.chance(.02)) { g.basah = true; this.say(g, T.wet, .6); if (r.chance(.45)) { g.meal = Math.min(g.meal, g.t + r.range(1, 6)); g.hurry = 1.9 } } if (d.state !== 'open') g.meal = Math.min(g.meal, g.t + r.range(4, 9)); const done = g.t > g.meal
     if (!done) { if (g.next < 0) { const o = g.item?.drink, w = r.next(); if (w < (o ? .35 : .62)) { g.next = o ? 2.8 : r.range(5, 9); g.yaw = null; g.act(o ? 'drink' : 'eat') } else if (w < .7) { g.next = 2.8; g.yaw = null; g.act('drink') } else { g.next = r.range(4, 8); this.chatter(g, T.table) } } return }
     if (g.has) { g.has = NONE; g.act('wipe'); g.yaw = null; g.next = 2; return } // puts the plates together
     if (g.next > 0) return; const group = d.taken.some(o => o && o !== g && (o.lead === g || g.lead === o || (o.lead && o.lead === g.lead)) && o.step === 'eat' && o.has); if ((group || (rain && d.state === 'open')) && g.t < Math.min(g.max, g.meal + 22)) { g.next = r.range(3, 6); this.chatter(g, T.table); return } g.act(''); this.leave(g)
@@ -312,17 +320,17 @@ export class Life {
   /** Customers decide to come; the first in line is served; opening and closing. */
   private trade(d: Desk, dt: number) {
     const now = this.now, r = this.rng, s = d.s, weekend = this.day % 7 > 4, open = isOpen(s, now.hour), k = d.k!; this.search(d); d.st += dt; d.lost -= dt; if ((d.jamT -= dt) < 0) { d.jamT = 1; d.jam = this.jammed(d); if (d.jam) for (const g of [...d.line]) if (!g.me) { this.say(g, T.jam, .6); this.leave(g) } }
-    if (d.state === 'open') { if (!open) { d.state = 'closing'; d.st = 0; this.say(k, T.shut); for (const g of [...d.line]) if (g.me) { this.bus.emit({ t: 'note', text: `${s.name} tutup. Besok lagi.` }); this.drop(g) } } }
-    else if (d.state === 'closing') { if (k.job === 'work' && !this.guest(d) && ((!d.line.length && d.taken.every(g => !g)) || d.st > 45)) { d.phase = 0; this.shutDown(d) } else if (k.job === 'off') { d.state = 'shut'; d.st = 0 } }
+    if (d.state === 'open') { if (!open) { d.state = 'closing'; d.st = 0; const kamu = d.line.some(g => g.me); if (kamu) this.sayT = 0; this.say(k, kamu ? T.last : T.shut) } } // your order was taken, so you still get it
+    else if (d.state === 'closing') { if (k.job === 'work' && !this.guest(d) && ((!d.line.length && d.taken.every(g => !g)) || d.st > (d.line.some(g => g.me) ? 110 : 45))) { d.phase = 0; this.shutDown(d) } else if (k.job === 'off') { d.state = 'shut'; d.st = 0 } }
     else if (open && k.job === 'off') { d.due += dt; this.openUp(d) } else d.due = 0
-    if (d.state === 'shut' || (d.state === 'closing' && !d.phase)) return // whoever is being served is still helped
+    if (d.state === 'shut' || (d.state === 'closing' && !d.phase && !d.line[0]?.me)) return // whoever is being served is still helped, and so are you
     if (d.state === 'open' && !d.jam && isOpen(s, now.hour, .25) && (d.next -= dt * demand(d.trade, now.hour, weekend, now.rain)) < 0) d.next = this.arrive(d) ? -Math.log(1 - r.next() * .98) * 13 : 1.2; if (d.state === 'open' && now.rain > .55 && d.dry.length && (d.wait -= dt) < 0) { d.wait = r.range(9, 22); this.arriveDry(d) }
     // ---- at the counter
     const g = d.line[0]; if (!g) { d.phase = 0; return } if (k.job !== 'work' || g.fear > 0) return; d.pt += dt; const at = gap(g.a, s.serve)
     if (g.me && g.step !== 'line' && at > 6) { this.bus.emit({ t: 'note', text: 'Nggak jadi. Penjualnya sudah biasa.' }); this.drop(g); return }
     if (d.phase === 0) {
       if (g.me ? at > 2.2 : g.place !== 0 || !g.there || at > .6) { if (g.me) { if (d.lost < 0) { d.lost = 7; this.say(k, T.you); } if ((g.waited += dt) > 22) { this.bus.emit({ t: 'note', text: 'Giliranmu lewat.' }); this.drop(g) } } return }
-      d.phase = 1; d.pt = 0; this.stats.longest = Math.max(this.stats.longest, g.waited); g.to('order', 40); g.talk = false; g.act(g.slow ? 'browse' : 'order'); if (g.slow) this.choosing = 40; d.pmax = g.me ? (g.usual ? 1.6 : 2.6) : g.slow ? r.range(12, 17) : g.usual ? r.range(1.4, 2.4) : r.range(2.6, 5); this.say(k, g.usual ? T.usual : T.hello, .7)
+      d.phase = 1; d.pt = 0; this.stats.longest = Math.max(this.stats.longest, g.waited); g.to('order', 40); g.talk = false; g.act(g.slow ? 'browse' : 'order'); if (g.slow) this.choosing = 40; d.pmax = g.me ? (g.usual ? 1.6 : 2.6) : g.slow ? r.range(12, 17) : g.usual ? r.range(1.4, 2.4) : r.range(2.6, 5); { const L = g.me && this.sapa?.(s, g.item!); if (L) { this.sayT = 0; this.say(k, L) } else this.say(k, g.usual ? T.usual : T.hello, .7) }
     } else if (d.phase === 1) {
       if (g.slow && d.pt > d.pmax - 3) { if (g.pose === 'browse') { g.act('order'); this.say(g, T.want, .8) } } else if (g.slow && d.pt > 4 && d.lost < 0) { d.lost = 6; this.say(r.chance(.5) ? g : k, r.chance(.5) ? T.slow : T.all, .9) } if (d.pt < d.pmax) return
       if (!g.me) this.choose(d, g); d.phase = 2; d.pt = 0; const n = 1 + g.mates.filter(m => m.lead === g).length; d.pmax = (g.item?.t ?? 6) * r.range(.85, 1.2) * (1 + (n - 1) * .35); g.to('make', 45); g.act(g.me ? '' : r.pick(['', 'phone', '', 'browse'] as const))
@@ -392,7 +400,7 @@ export class Life {
   /* ---------------- trouble ---------------- */
   private hear(e: Event) {
     if (e.t === 'heat') { const up = e.level > this.hot; this.hot = e.level; if (up && e.level > 1) this.rally(2); return }
-    if (e.t === 'crime') { const v = e.victim && this.guests.find(g => g.a === e.victim); if (v && v.step !== 'leave' && v.step !== 'back') { v.a.p.do('stagger', 1, .06); this.leave(v, 1.5, e) } this.alarm(e, e.what === 'alarm' ? 22 : 28, true) } else if (e.t === 'shout' && e.who.by !== ME) this.alarm(e.who, 18, false)
+    if (e.t === 'crime') { const v = e.victim && this.guests.find(g => g.a === e.victim); if (v && v.step !== 'leave' && v.step !== 'back') { v.a.p.do('stagger', 1, .06); this.leave(v, 1.5, e) } this.alarm(e, e.what === 'alarm' ? 22 : 28, true) } else if (e.t === 'shout' && !e.santai && e.who.by !== ME) this.alarm(e.who, 18, false)
   }
   /** A shot: lunch is over for everybody at a table, and whoever keeps a counter goes down behind it. */
   gunshot(p: XZ, R = 60) {
