@@ -15,7 +15,9 @@ import type { Region } from './region'
 type P3 = [number, number, number]
 type Fleet = { all: Ride[]; riding: Ride | null; put(r: Ride, at: Spot): void }
 /** Along the road from the start, metres: here traffic turns round (streets.ts). */
-export const STOP: Record<string, number> = { mantol: 4660, 'pucuk-adem': 1440, 'wetan-kali': 4640, 'raya-kota-besar': 760 }
+export const STOP: Record<string, number> = { mantol: 4660, 'pucuk-adem': 1440, 'wetan-kali': 4640, 'raya-kota-besar': 760, pujon: 40, sumberbrantas: 543, hatta: 1170, 'kota-besar': 195, 'junrejo-kidul': 1067, giripurno: 2343, dadaprejo: 629 }
+/** The scenes were built on the roads of the first big map. On the map with the real streets they stand on these roads, moved along by so many metres. */
+const MOVED: Record<string, [string, number]> = { mantol: ['pujon', 276 - 5046], 'pucuk-adem': ['sumberbrantas', 670 - 1567], 'wetan-kali': ['hatta', 1330 - 4800], 'raya-kota-besar': ['kota-besar', 340 - 905] }
 /** Metres from the middle: closer than IN it is there, further than OUT it is gone. */
 const CALM = matchMedia('(prefers-reduced-motion: reduce)'), IN = 620, OUT = 760, hyp = Math.hypot, col = (h: string) => new THREE.Color(h)
 /** Flat shaded pieces in one mesh, with what they hold beside them. */
@@ -40,15 +42,15 @@ type Live = { S: Props; group: THREE.Group; holds: Holds; box: [number, number, 
 export class Ends {
   group = new THREE.Group(); private live = new Map<string, Live>(); private t = 0; private clock = 0; private mat: THREE.Material; private at: { id: string; x: number; z: number }[]; /** footpaths there, for walks.ts */ paths: [number, number][][] = []; /** 0..1: how thick the fog is here */ fog = 0; /** 0..1: how close the strange thing in the north is */ odd = 0; version = 0; private night = false; private shook = false
   constructor(private R: Region, private rides: Fleet, private homes: Map<Ride, Spot>, private hidden: (x: number, z: number) => boolean) {
-    lamplit((this.mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .88 }))); this.at = (MODE.templat ? [] : STAGES).map(s => { const o = this.frame(s.id)(s.x, 0); return { id: s.id, x: o.x, z: o.z } }); this.group.matrixAutoUpdate = false
+    lamplit((this.mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .88 }))); this.at = (MODE.templat ? [] : STAGES.filter(s => R.land.roads.some(r => r.id === s.id || r.id === MOVED[s.id]?.[0]))).map(s => { const o = this.frame(s.id)(s.x, 0); return { id: s.id, x: o.x, z: o.z } }); this.group.matrixAutoUpdate = false
   }
-  private frame(id: string): Frame { const L = this.R.land, r = L.roads.find(q => q.id === id)!, P = r.p; return (s, o, up) => { let i = 1; while (i < P.length - 1 && r.s[i] < s) i++; const a = P[i - 1], b = P[i], l = hyp(b[0] - a[0], b[2] - a[2]) || 1, t = clamp((s - r.s[i - 1]) / (r.s[i] - r.s[i - 1] || 1)), dx = (b[0] - a[0]) / l, dz = (b[2] - a[2]) / l, x = a[0] + (b[0] - a[0]) * t - dz * o, z = a[2] + (b[2] - a[2]) * t + dx * o; return { x, z, y: L.h(x, z) + (up ?? 0), a: Math.atan2(dx, dz) } } }
+  private frame(id: string): Frame { const L = this.R.land, own = L.roads.find(q => q.id === id), r = own ?? L.roads.find(q => q.id === MOVED[id][0])!, by = own ? 0 : MOVED[id][1], P = r.p; return (s0, o, up) => { const s = s0 + by; let i = 1; while (i < P.length - 1 && r.s[i] < s) i++; const a = P[i - 1], b = P[i], l = hyp(b[0] - a[0], b[2] - a[2]) || 1, t = Math.max(0, (s - r.s[i - 1]) / (r.s[i] - r.s[i - 1] || 1)) /* past the end it goes straight on */, dx = (b[0] - a[0]) / l, dz = (b[2] - a[2]) / l, x = a[0] + (b[0] - a[0]) * t - dz * o, z = a[2] + (b[2] - a[2]) * t + dx * o; return { x, z, y: L.h(x, z) + (up ?? 0), a: Math.atan2(dx, dz) } } }
   update(dt: number, x: number, z: number, hour: number) {
     if (MODE.templat) return
     this.clock += dt; const night = hour < 5.6 || hour > 17.8; if ((this.t -= dt) <= 0) {
       this.t = .3; for (const s of this.at) { const d = hyp(s.x - x, s.z - z), on = this.live.get(s.id); if (!on && d < IN) this.build(s.id); else if (on && d > OUT) this.strike(s.id, on) }
       for (const v of this.live.values()) { this.fill(v, x, z); for (const o of v.S.day) o.visible = !night } if (night !== this.night) { this.night = night; this.walks() }
-      const n = this.at.find(s => s.id === 'pucuk-adem')!, d = hyp(n.x - x, n.z - z); this.fog = clamp((330 - d) / 190); this.odd = clamp((150 - d) / 120)
+      const n = this.at.find(s => s.id === 'pucuk-adem'), d = n ? hyp(n.x - x, n.z - z) : 1e9; this.fog = clamp((330 - d) / 190); this.odd = clamp((150 - d) / 120)
     }
     if (this.odd > 0 || this.shook) { const m = document.getElementById('mini'), q = (this.shook = this.odd > 0 && !CALM.matches) ? this.odd : 0; if (m) m.style.transform = q ? `translate(${(Math.sin(this.clock * 41) * q * 1.6).toFixed(1)}px,${(Math.sin(this.clock * 53) * q * 1.6).toFixed(1)}px) rotate(${(Math.sin(this.clock * 29) * q * 1.4).toFixed(2)}deg)` : '' }
     for (const v of this.live.values()) for (const g of v.S.glow) { const k = g.on(this.clock, night); g.m.visible = k > .02; ((g.m.material as THREE.MeshBasicMaterial).color as THREE.Color).setScalar(k).multiply(g.m.userData.c as THREE.Color) }
@@ -60,7 +62,7 @@ export class Ends {
   /** After dark nobody goes near the thing in the north. */
   private walks() { this.paths = [...this.live].flatMap(([id, v]) => (id === 'pucuk-adem' && this.night ? [] : v.S.path)); this.version++ }
   /** Is this one of the four places? */
-  has(x: number, z: number) { return this.at.some(s => hyp(s.x - x, s.z - z) < 260) }
+  has(x: number, z: number) { return this.at.some(s => MOVED[s.id] && hyp(s.x - x, s.z - z) < 260) }
   private strike(id: string, v: Live) { for (const [r] of v.lent) this.back(r); v.group.removeFromParent(); v.group.traverse(o => { const m = o as THREE.Mesh; if (!m.isMesh) return; m.geometry.dispose(); if (m.material !== this.mat) { const q = m.material as THREE.MeshBasicMaterial; q.map?.dispose(); q.dispose() } }); this.live.delete(id); this.R.held.more = [...this.live.values()]; this.walks() }
   /** Before a car goes there: like new, whatever happened to it in town. */ lend: ((r: Ride) => void) | null = null
   private back(r: Ride) { const h = this.homes.get(r); if (h && !r.driver && r !== this.rides.riding) this.rides.put(r, h) }
@@ -93,7 +95,16 @@ function soft() { const c = document.createElement('canvas'); c.width = c.height
 /** Umbrella, tray and stool of somebody who sells to people who are stuck. */
 function seller(k: Clay, q: { x: number; y: number; z: number; a: number }, paint: THREE.Color) { const m = M(q.x, q.y, q.z, q.a); k.box(m, -.03, .03, 0, 2.15, -.03, .03, STEEL); k.geo(new THREE.ConeGeometry(1.05, .42, 8), M(q.x, q.y + 2.2, q.z), paint); k.box(m, .25, .95, 0, .62, -.35, .35, WOOD); k.box(m, .2, 1, .62, .68, -.4, .4, col('#c9b48a')); for (let i = 0; i < 6; i++) k.geo(new THREE.SphereGeometry(.07, 6, 4), m.clone().multiply(M(.35 + (i % 3) * .2, .74, -.15 + Math.floor(i / 3) * .28)), col('#e0b13a')); k.box(m, -.62, -.32, 0, .38, -.15, .15, RED); k.hold(corner(q.x + Math.cos(q.a) * .6, q.z - Math.sin(q.a) * .6, q.a, .4, .4), q.y - .1, q.y + .68); k.round(q.x, q.z, .08, q.y - .1, q.y + 2.1) }
 
+/** The smaller roads that go no further on this map: money for the road ran out right here. Two barriers with room for a scooter between them, a board, and what the builders left. */
+const putus = (id: string, end: number, bg: string, lines: string[]): Stage => ({ id, x: end - 5, z: 0, make: S => {
+  const { k, f, r } = S, B = end - 5; barrier(k, f, B, -2.45, 2.9); barrier(k, f, B, 2.45, 2.9); for (const [s, o] of [[-3, .1], [-6.5, .2], [-10, .1]]) { const q = f(B + s, o); cone(k, q.x, q.y, q.z) }
+  { const q = f(B - 1.5, 5.1), at = { x: q.x, z: q.z, a: q.a + Math.PI + .2 }; posts(k, at, q.y, 1.4, 2.8); S.board(at, q.y + 2.02, 2.8, 1.4, bg, '#fff6e0', lines) }
+  { const q = f(B + 3.4, -2.2); k.geo(new THREE.ConeGeometry(1.7, 1.15, 9), M(q.x, q.y + .5, q.z, .4), col('#b9a27a')); k.geo(new THREE.ConeGeometry(1, .7, 7), M(q.x + 1.3, q.y + .3, q.z + .7, 1), col('#ab946d')); k.hold(corner(q.x, q.z, q.a, 1.2, 1.2), q.y - .3, q.y + .7) } // sand, with grass on it by now
+  for (let i = 0; i < 7; i++) { const q = f(B + 3.4 + r.range(-1.2, 1.2), -2.2 + r.range(-1.2, 1.2)); k.geo(new THREE.ConeGeometry(.09, .5, 4), M(q.x, q.y + .75, q.z, i), col(i % 2 ? '#6f8f3f' : '#87a04a')) }
+  { const q = f(B + 3, 2.1), m = M(q.x, q.y, q.z, q.a + .1); for (let y = 0; y < 4; y++) for (let i = 0; i < 4; i++) if (y < 3 || i < 2) k.box(m, -1 + i * .5, -.54 + i * .5, y * .16, y * .16 + .14, -.5, .5, col((i + y) % 3 ? '#9a9c98' : '#b0634a')); k.hold(corner(q.x, q.z, q.a + .1, 1, .5), q.y - .3, q.y + .62) } // paving stones that were counted twice
+} })
 const STAGES: Stage[] = [
+  putus('junrejo-kidul', 1077, '#2f6b4a', ['JALAN TEMBUS: SEGERA', 'tinggal tanda tangan']), putus('giripurno', 2353, '#d9531e', ['ANGGARAN SAMPAI SINI', 'sisanya tahun depan']), putus('dadaprejo', 637, '#1d4f7a', ['JALAN BUNTU', 'sudah ditulis, masih dicoba']),
   { id: 'mantol', x: 4900, z: 0, make: S => {
     const { k, f, r } = S, soil = [col('#5f4a3a'), col('#6b5341'), col('#4f3d30'), col('#745c47')], S0 = 5046, thick = (u: number, v: number) => { const wide = 15 + 3 * Math.sin(v * .13) + 2 * Math.sin(v * .37 + 2), e = 1 - (u / wide) ** 4, T = v < -9 ? Math.min(7.4, 1.3 + Math.max(0, v + 62) * .16) : v < 9 ? 7.4 : Math.max(2.4, 6.2 - (v - 9) * .07); return e <= 0 ? -.6 : T * Math.sqrt(e) + Math.sin(u * 1.7 + v * .9) * .35 + Math.sin(u * .63 - v * 1.31) * .5 }
     // v: metres to the right of the road going west, that is north, where the hill is; the earth came from there and went on into the ravine

@@ -1,0 +1,66 @@
+{
+ "tentang": "Tempat kendaraan dinas yang ditentukan peta (docs/peta-besar/PETA-PADAT.md, bagian kendaraan). Selain ini src/region/dinas.ts mencari tempat sendiri di halaman depan menurut nama kavling. Meter dunia, a = arah hadap.",
+ "kavling": {
+  "s-sekolah-ijo": null,
+  "s-prau-oren": null,
+  "s-gereja-limo": null,
+  "s-polres-ngisor": [
+   {
+    "x": 2203.27,
+    "z": 2617.93,
+    "a": -1.86,
+    "jenis": "reksa-mobil"
+   },
+   {
+    "x": 2202.41,
+    "z": 2620.81,
+    "a": -1.86,
+    "jenis": "reksa-mobil"
+   },
+   {
+    "x": 2201.55,
+    "z": 2623.68,
+    "a": -1.86,
+    "jenis": "reksa-mobil"
+   },
+   {
+    "x": 2205.27,
+    "z": 2609.66,
+    "a": -1.86,
+    "jenis": "reksa-motor"
+   },
+   {
+    "x": 2206.32,
+    "z": 2607.88,
+    "a": -1.86,
+    "jenis": "reksa-motor"
+   },
+   {
+    "x": 2206.74,
+    "z": 2606.45,
+    "a": -1.86,
+    "jenis": "reksa-motor"
+   },
+   {
+    "x": 2207.17,
+    "z": 2605.01,
+    "a": -1.86,
+    "jenis": "reksa-motor"
+   }
+  ]
+ },
+ "lepas": [
+  {
+   "x": -3542.83,
+   "z": -1513.39,
+   "a": 0.857,
+   "jenis": "reksa-mobil"
+  },
+  {
+   "x": -3545.32,
+   "z": -1520.36,
+   "a": 0.6,
+   "jenis": "reksa-motor"
+  }
+ ]
+}

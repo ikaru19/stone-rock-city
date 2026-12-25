@@ -38,6 +38,8 @@ export class Jalur {
   bagi(step: number, go: (s0: number, s1: number, i: number) => void, m = 0) { let i = 0; for (const [a, b] of this.utuh(m)) { const n = Math.max(1, Math.round((b - a) / step)); for (let q = 0; q < n; q++) potong(this.c, () => go(lerp(a, b, q / n), lerp(a, b, (q + 1) / n), i++)) } }
   /** One thing every `step` metres where nothing is in the way; `r` = half of the room it needs. */
   tiap(step: number, go: (s: number, i: number) => void, r = .4, group = 4) { const n = Math.max(1, Math.round(this.L / step)); for (let q = 0; q < n; q += group) potong(this.c, () => { for (let i = q; i < Math.min(n, q + group); i++) { const s = ((i + .5) * this.L) / n; if (this.bebas(s - r, s + r)) go(s, i) } }) }
+  /** The same for trees, which are not so strict: where a door is in the way the next free spot will do, but never two on top of each other. */
+  tanam(step: number, go: (s: number, i: number) => void, r = .4, group = 4) { const n = Math.max(1, Math.round(this.L / step)), at: number[] = []; for (let i = 0; i < n; i++) { const s0 = ((i + .5) * this.L) / n; for (let e = 0; e <= step * .46; e += .4) { const s = [s0 + e, s0 - e].find(s => this.bebas(s - r, s + r) && (!at.length || s - at[at.length - 1] > step * .5)); if (s !== undefined) { at.push(s); break } } } for (let q = 0; q < at.length; q += group) potong(this.c, () => { for (let i = q; i < Math.min(at.length, q + group); i++) go(at[i], i) }) }
   /** Text or number from the order. */
   t(k: string, or = ''): string { const v = this.o[k]; return v === undefined ? or : String(v) }
   n(k: string, or: number): number { const v = this.o[k]; return typeof v === 'number' ? v : or }

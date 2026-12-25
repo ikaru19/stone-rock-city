@@ -1,3 +1,4 @@
+import { TEMPLAT } from '../region/templat'
 import type { Bus, Now, Spot, XZ } from './types'
 import type { Combat, WeaponId } from './combat'
 import { ARSENAL } from './combat'
@@ -34,10 +35,10 @@ export const TUNE = {
 }
 /** Where you wake up. */
 export const WAKE: Record<Fate['kind'], Spot> = { hospital: { x: -230, z: 65, a: -Math.PI / 2 }, police: { x: 97.5, z: -67.5, a: -1.04 } }
-/** Fainted: the nearest of these. The hospital in town, Puskesmas Kenikir and Puskesmas Dele, each at the side of the road in front of it. */
-export const CLINICS: readonly Spot[] = [WAKE.hospital, { x: 21.9, z: -2000, a: -1.86 }, { x: 1650.1, z: 1085.3, a: -2.19 }]
+/** Fainted: the nearest of these. The hospital in town, Puskesmas Dele, Puskesmas Ngisor and Rumah Sakit Lereng, each at the side of the road in front of it. */
+export const CLINICS: readonly Spot[] = TEMPLAT ? [WAKE.hospital, { x: 21.9, z: -2000, a: -1.86 }, { x: 1650.1, z: 1085.3, a: -2.19 }] : [WAKE.hospital, { x: 1443, z: 1249.1, a: 2.48 }, { x: 3974.2, z: 3253.5, a: -1.89 }, { x: 910.6, z: 2616, a: -.96 }]
 /** Arrested for something serious (three things or more, by the police): the office down at the bypass, far from home and without a vehicle. */
-export const NGISOR: Spot = { x: 2824.6, z: 2505.1, a: 2.47 }
+export const NGISOR: Spot = TEMPLAT ? { x: 2824.6, z: 2505.1, a: 2.47 } : { x: 2199.8, z: 2613.8, a: -1.86 }
 const nearest = (p: Spot) => CLINICS.reduce((b, c) => (Math.hypot(c.x - p.x, c.z - p.z) < Math.hypot(b.x - p.x, b.z - p.z) ? c : b))
 /** What wearing it takes off the cold, 0..1. Whatever you own you wear, like everybody here in July. */
 export const CLOTHES = { jaket: { name: 'Jaket', warm: .34 }, kupluk: { name: 'Kupluk', warm: .12 }, 'kaos kaki': { name: 'Kaos kaki', warm: .08 }, payung: { name: 'Payung', warm: 0 }, kaos: { name: 'Kaos tulisan Steenberg', warm: 0 } }

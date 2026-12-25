@@ -5,7 +5,7 @@ import type { Region } from './region'
  *  big one. The land is one picture; the roads are drawn as lines, so *
  *  they stay sharp however close you come.                            *
  * ------------------------------------------------------------------ */
-const PAPER: Record<string, string> = { hutan: '#a9c98a', pinus: '#9dc08c', bambu: '#b4cf8c', sawah: '#d3de94', 'kebun-sayur': '#cfd88e', jagung: '#d8dc8a', 'kebun-apel': '#b5cf86', teh: '#a4cc8e', 'kebun-bunga': '#e6b9c4', 'tepi-sungai': '#b9d59a', permukiman: '#ecdcb8', halaman: '#ecdcb8', lapangan: '#a9d487', padang: '#c6d79a', kolam: '#9fc8d6', batu: '#d6cfba' }
+const PAPER: Record<string, string> = { hutan: '#a9c98a', pinus: '#9dc08c', bambu: '#b4cf8c', sawah: '#d3de94', 'kebun-sayur': '#cfd88e', jagung: '#d8dc8a', 'kebun-apel': '#b5cf86', teh: '#a4cc8e', bawang: '#cdb7d0', 'kebun-bunga': '#e6b9c4', 'tepi-sungai': '#b9d59a', permukiman: '#ecdcb8', halaman: '#ecdcb8', lapangan: '#a9d487', padang: '#c6d79a', kolam: '#9fc8d6', batu: '#d6cfba' }
 const ORDER = { path: 0, farm: 1, lane: 2, hill: 3, street: 4, main: 5 } as const
 export class Chart {
   paper: HTMLCanvasElement; private lines: { p: Path2D; w: number; k: number; box: [number, number, number, number] }[] = []; private river = new Path2D(); private rounds: { x: number; z: number; r: number; w: number }[]; districts: Region['names']['districts']

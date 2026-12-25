@@ -10,150 +10,536 @@
    "nama": "Jalan Raya Banyu Umeb",
    "panjangAsli": 9133,
    "ruas": [
-    { "k": "pohon", "sisi": "kanan", "dari": 0, "sampai": 415, "landmark": "Lorong Seragam", "o": { "jenis": "gelang", "jarak": 8 },
+    {
+     "k": "pohon",
+     "sisi": "kanan",
+     "dari": 0,
+     "sampai": 415,
+     "landmark": "Lorong Seragam",
+     "o": {
+      "jenis": "gelang",
+      "jarak": 8
+     },
      "dariRuas": "bumiaji 13"
     },
-    { "k": "tembok", "sisi": "kiri", "dari": 4, "sampai": 150, "o": { "jenis": "lumut" },
+    {
+     "k": "tembok",
+     "sisi": "kiri",
+     "dari": 4,
+     "sampai": 150,
+     "o": {
+      "jenis": "lumut"
+     },
      "dariRuas": "bumiaji 13"
     },
-    { "k": "pohon", "sisi": "kiri", "dari": 170, "sampai": 299, "o": { "jenis": "bugenvil", "jarak": 8 },
+    {
+     "k": "pohon",
+     "sisi": "kiri",
+     "dari": 170,
+     "sampai": 299,
+     "o": {
+      "jenis": "bugenvil",
+      "jarak": 8
+     },
      "dariRuas": "bumiaji 13"
     },
-    { "k": "kabel", "sisi": "kiri", "dari": 415, "sampai": 1065, "o": { "jarak": 28 },
+    {
+     "k": "kabel",
+     "sisi": "kiri",
+     "dari": 415,
+     "sampai": 1065,
+     "o": {
+      "jarak": 28
+     },
      "dariRuas": "bumiaji 14"
     },
-    { "k": "ladang", "sisi": "kanan", "dari": 535, "sampai": 625, "d": 40, "o": { "isi": "sayur" },
+    {
+     "k": "ladang",
+     "sisi": "kanan",
+     "dari": 535,
+     "sampai": 625,
+     "d": 40,
+     "o": {
+      "isi": "sayur"
+     },
      "dariRuas": "bumiaji 14"
     },
-    { "k": "lapak-sayur", "sisi": "kiri", "dari": 785, "sampai": 840, "o": { "mulai": 2 },
+    {
+     "k": "lapak-sayur",
+     "sisi": "kiri",
+     "dari": 785,
+     "sampai": 840,
+     "o": {
+      "mulai": 2
+     },
      "dariRuas": "bumiaji 14"
     },
-    { "k": "poster", "sisi": "kanan", "dari": 855, "sampai": 935, "dariRuas": "bumiaji 14" },
-    { "k": "lapak-jagung", "sisi": "kiri", "dari": 1073, "sampai": 1162, "o": { "jarak": 12 },
+    {
+     "k": "poster",
+     "sisi": "kanan",
+     "dari": 855,
+     "sampai": 935,
+     "dariRuas": "bumiaji 14"
+    },
+    {
+     "k": "lapak-jagung",
+     "sisi": "kiri",
+     "dari": 1073,
+     "sampai": 1162,
+     "o": {
+      "jarak": 12
+     },
      "dariRuas": "bumiaji 15"
     },
-    { "k": "tembok", "sisi": "kanan", "dari": 1211, "sampai": 1446, "o": { "jenis": "kali" },
+    {
+     "k": "tembok",
+     "sisi": "kanan",
+     "dari": 1211,
+     "sampai": 1446,
+     "o": {
+      "jenis": "kali"
+     },
      "dariRuas": "bumiaji 15"
     },
-    { "k": "rel", "sisi": "kiri", "dari": 1338, "sampai": 1651, "o": { "jenis": "hitam-putih" },
+    {
+     "k": "rel",
+     "sisi": "kiri",
+     "dari": 1338,
+     "sampai": 1651,
+     "o": {
+      "jenis": "hitam-putih"
+     },
      "dariRuas": "bumiaji 15"
     },
-    { "k": "pohon", "sisi": "kiri", "dari": 1485, "sampai": 1500, "o": { "jenis": "payung" },
+    {
+     "k": "pohon",
+     "sisi": "kiri",
+     "dari": 1485,
+     "sampai": 1500,
+     "o": {
+      "jenis": "payung"
+     },
      "dariRuas": "bumiaji 15"
     },
-    { "k": "pohon", "sisi": "kanan", "dari": 1612, "sampai": 1700, "o": { "jenis": "palem", "cat": "tidak" },
+    {
+     "k": "pohon",
+     "sisi": "kanan",
+     "dari": 1612,
+     "sampai": 1700,
+     "o": {
+      "jenis": "palem",
+      "cat": "tidak"
+     },
      "dariRuas": "bumiaji 15"
     },
-    { "k": "ladang", "sisi": "kanan", "dari": 1807, "sampai": 2327, "d": 36, "o": { "isi": "apel" },
+    {
+     "k": "ladang",
+     "sisi": "kanan",
+     "dari": 1807,
+     "sampai": 2327,
+     "d": 36,
+     "o": {
+      "isi": "apel"
+     },
      "dariRuas": "bumiaji 16"
     },
-    { "k": "rel", "sisi": "kiri", "dari": 1826, "sampai": 2317, "o": { "jenis": "patok" },
+    {
+     "k": "rel",
+     "sisi": "kiri",
+     "dari": 1826,
+     "sampai": 2317,
+     "o": {
+      "jenis": "patok"
+     },
      "dariRuas": "bumiaji 16"
     },
-    { "k": "pohon", "sisi": "kanan", "dari": 2365, "sampai": 3210, "masuk": 1.4, "o": { "jenis": "bambu", "jarak": 9 },
+    {
+     "k": "pohon",
+     "sisi": "kanan",
+     "dari": 2365,
+     "sampai": 3210,
+     "masuk": 1.4,
+     "o": {
+      "jenis": "bambu",
+      "jarak": 9
+     },
      "dariRuas": "bumiaji 17"
     },
-    { "k": "pagar", "sisi": "kiri", "dari": 2394, "sampai": 2826, "o": { "jenis": "seng" },
+    {
+     "k": "pagar",
+     "sisi": "kiri",
+     "dari": 2394,
+     "sampai": 2826,
+     "o": {
+      "jenis": "seng"
+     },
      "dariRuas": "bumiaji 17"
     },
-    { "k": "tembok", "sisi": "kanan", "dari": 2442, "sampai": 2749, "o": { "jenis": "lumut" },
+    {
+     "k": "tembok",
+     "sisi": "kanan",
+     "dari": 2442,
+     "sampai": 2749,
+     "o": {
+      "jenis": "lumut"
+     },
      "dariRuas": "bumiaji 17"
     },
-    { "k": "rel", "sisi": "kiri", "dari": 2836, "sampai": 3076, "o": { "jenis": "kuning-hitam" },
+    {
+     "k": "rel",
+     "sisi": "kiri",
+     "dari": 2836,
+     "sampai": 3076,
+     "o": {
+      "jenis": "kuning-hitam"
+     },
      "dariRuas": "bumiaji 17"
     },
-    { "k": "tikungan", "sisi": "kanan", "dari": 2884, "sampai": 2903, "o": { "nama": "KLAKSON", "sub": "YANG DARI ATAS SUDAH TELANJUR" },
+    {
+     "k": "tikungan",
+     "sisi": "kanan",
+     "dari": 2884,
+     "sampai": 2903,
+     "o": {
+      "nama": "KLAKSON",
+      "sub": "YANG DARI ATAS SUDAH TELANJUR"
+     },
      "dariRuas": "bumiaji 17"
     },
-    { "k": "pagar-tanaman", "sisi": "kiri", "dari": 3085, "sampai": 3498, "o": { "jenis": "liar" },
+    {
+     "k": "pagar-tanaman",
+     "sisi": "kiri",
+     "dari": 3085,
+     "sampai": 3498,
+     "o": {
+      "jenis": "liar"
+     },
      "dariRuas": "bumiaji 17"
     },
-    { "k": "tikungan", "sisi": "kiri", "dari": 3316, "sampai": 3335, "o": { "arah": "kiri", "nama": "TIKUNG", "sub": "SEKALI LAGI, KATANYA TERAKHIR" },
+    {
+     "k": "tikungan",
+     "sisi": "kiri",
+     "dari": 3316,
+     "sampai": 3335,
+     "o": {
+      "arah": "kiri",
+      "nama": "TIKUNG",
+      "sub": "SEKALI LAGI, KATANYA TERAKHIR"
+     },
      "dariRuas": "bumiaji 17"
     },
-    { "k": "pohon", "sisi": "dua", "dari": 3517, "sampai": 4093, "o": { "jenis": "gelang", "jarak": 10 },
+    {
+     "k": "pohon",
+     "sisi": "dua",
+     "dari": 3517,
+     "sampai": 4093,
+     "o": {
+      "jenis": "gelang",
+      "jarak": 10
+     },
      "dariRuas": "bumiaji 18"
     },
-    { "k": "tembok", "sisi": "kanan", "dari": 3523, "sampai": 4055, "o": { "jenis": "kali" },
+    {
+     "k": "tembok",
+     "sisi": "kanan",
+     "dari": 3523,
+     "sampai": 4055,
+     "o": {
+      "jenis": "kali"
+     },
      "dariRuas": "bumiaji 18"
     },
-    { "k": "pohon", "sisi": "dua", "dari": 4093, "sampai": 5775, "o": { "jenis": "gelang", "jarak": 9 },
+    {
+     "k": "pohon",
+     "sisi": "dua",
+     "dari": 4093,
+     "sampai": 5775,
+     "o": {
+      "jenis": "gelang",
+      "jarak": 9
+     },
      "dariRuas": "bumiaji 19"
     },
-    { "k": "ladang", "sisi": "kanan", "dari": 4112, "sampai": 5756, "masuk": 2, "d": 40, "o": { "isi": "apel" },
+    {
+     "k": "ladang",
+     "sisi": "kanan",
+     "dari": 4112,
+     "sampai": 5756,
+     "masuk": 2,
+     "d": 40,
+     "o": {
+      "isi": "apel"
+     },
      "dariRuas": "bumiaji 19"
     },
-    { "k": "pagar-tanaman", "sisi": "kiri", "dari": 4112, "sampai": 4934, "masuk": 1.6, "dariRuas": "bumiaji 19" },
-    { "k": "ladang", "sisi": "kiri", "dari": 4112, "sampai": 5756, "masuk": 2.8, "d": 40, "o": { "isi": "sayur" },
+    {
+     "k": "pagar-tanaman",
+     "sisi": "kiri",
+     "dari": 4112,
+     "sampai": 4934,
+     "masuk": 1.6,
      "dariRuas": "bumiaji 19"
     },
-    { "k": "ladang", "sisi": "kanan", "dari": 5779, "sampai": 5899, "d": 36, "o": { "isi": "apel" },
+    {
+     "k": "ladang",
+     "sisi": "kiri",
+     "dari": 4112,
+     "sampai": 5756,
+     "masuk": 2.8,
+     "d": 40,
+     "o": {
+      "isi": "sayur"
+     },
+     "dariRuas": "bumiaji 19"
+    },
+    {
+     "k": "ladang",
+     "sisi": "kanan",
+     "dari": 5779,
+     "sampai": 5899,
+     "d": 36,
+     "o": {
+      "isi": "apel"
+     },
      "dariRuas": "bumiaji 20"
     },
-    { "k": "rel", "sisi": "kiri", "dari": 5779, "sampai": 6037, "o": { "jenis": "hitam-putih" },
+    {
+     "k": "rel",
+     "sisi": "kiri",
+     "dari": 5779,
+     "sampai": 6037,
+     "o": {
+      "jenis": "hitam-putih"
+     },
      "dariRuas": "bumiaji 20"
     },
-    { "k": "ladang", "sisi": "kanan", "dari": 5904, "sampai": 6037, "d": 40, "o": { "isi": "sayur" },
+    {
+     "k": "ladang",
+     "sisi": "kanan",
+     "dari": 5904,
+     "sampai": 6037,
+     "d": 40,
+     "o": {
+      "isi": "sayur"
+     },
      "dariRuas": "bumiaji 20"
     },
-    { "k": "pkl-malam", "sisi": "kanan", "dari": 6098, "sampai": 6165, "o": { "mulai": 4, "lampu": "tidak" },
+    {
+     "k": "pkl-malam",
+     "sisi": "kanan",
+     "dari": 6098,
+     "sampai": 6165,
+     "o": {
+      "mulai": 4,
+      "lampu": "tidak"
+     },
      "dariRuas": "bumiaji 21"
     },
-    { "k": "warung-lembah", "sisi": "kiri", "dari": 6165, "sampai": 6232, "o": { "mulai": 1 },
+    {
+     "k": "warung-lembah",
+     "sisi": "kiri",
+     "dari": 6165,
+     "sampai": 6232,
+     "o": {
+      "mulai": 1
+     },
      "dariRuas": "bumiaji 21"
     },
-    { "k": "pohon", "sisi": "kanan", "dari": 6175, "sampai": 6289, "o": { "jenis": "gelang", "jarak": 10 },
+    {
+     "k": "pohon",
+     "sisi": "kanan",
+     "dari": 6175,
+     "sampai": 6289,
+     "o": {
+      "jenis": "gelang",
+      "jarak": 10
+     },
      "dariRuas": "bumiaji 21"
     },
-    { "k": "rel", "sisi": "kiri", "dari": 6237, "sampai": 6327, "o": { "jenis": "hitam-putih" },
+    {
+     "k": "rel",
+     "sisi": "kiri",
+     "dari": 6237,
+     "sampai": 6327,
+     "o": {
+      "jenis": "hitam-putih"
+     },
      "dariRuas": "bumiaji 21"
     },
-    { "k": "lampu", "sisi": "kiri", "dari": 6365, "sampai": 7331, "trotoar": true, "o": { "jenis": "lengkung", "jarak": 27 },
+    {
+     "k": "lampu",
+     "sisi": "kiri",
+     "dari": 6365,
+     "sampai": 7331,
+     "trotoar": true,
+     "o": {
+      "jenis": "lengkung",
+      "jarak": 27
+     },
      "dariRuas": "bumiaji 22"
     },
-    { "k": "pagar", "sisi": "kiri", "dari": 6404, "sampai": 6572, "o": { "jenis": "seng" },
+    {
+     "k": "pagar",
+     "sisi": "kiri",
+     "dari": 6404,
+     "sampai": 6572,
+     "o": {
+      "jenis": "seng"
+     },
      "dariRuas": "bumiaji 22"
     },
-    { "k": "tembok", "sisi": "kanan", "dari": 6454, "sampai": 7075, "o": { "jenis": "hitam", "tinggi": 1.7 },
+    {
+     "k": "tembok",
+     "sisi": "kanan",
+     "dari": 6454,
+     "sampai": 7075,
+     "o": {
+      "jenis": "hitam",
+      "tinggi": 1.7
+     },
      "dariRuas": "bumiaji 22"
     },
-    { "k": "lapak-sayur", "sisi": "kanan", "dari": 7114, "sampai": 7212, "o": { "mulai": 1 },
+    {
+     "k": "lapak-sayur",
+     "sisi": "kanan",
+     "dari": 7114,
+     "sampai": 7212,
+     "o": {
+      "mulai": 1
+     },
      "dariRuas": "bumiaji 22"
     },
-    { "k": "lampu", "sisi": "kiri", "dari": 7331, "sampai": 8333, "trotoar": true, "o": { "jenis": "lengkung", "jarak": 27 },
+    {
+     "k": "lampu",
+     "sisi": "kiri",
+     "dari": 7331,
+     "sampai": 8333,
+     "trotoar": true,
+     "o": {
+      "jenis": "lengkung",
+      "jarak": 27
+     },
      "dariRuas": "bumiaji 23"
     },
-    { "k": "pohon", "sisi": "dua", "dari": 7388, "sampai": 7770, "o": { "jenis": "pakis", "jarak": 11 },
+    {
+     "k": "pohon",
+     "sisi": "dua",
+     "dari": 7388,
+     "sampai": 7770,
+     "o": {
+      "jenis": "pakis",
+      "jarak": 11
+     },
      "dariRuas": "bumiaji 23"
     },
-    { "k": "selokan", "sisi": "kiri", "dari": 7407, "sampai": 8190, "o": { "jenis": "got" },
+    {
+     "k": "selokan",
+     "sisi": "kiri",
+     "dari": 7407,
+     "sampai": 8190,
+     "o": {
+      "jenis": "got"
+     },
      "dariRuas": "bumiaji 23"
     },
-    { "k": "ladang", "sisi": "kanan", "dari": 7789, "sampai": 8247, "d": 45, "o": { "isi": "sayur" },
+    {
+     "k": "ladang",
+     "sisi": "kanan",
+     "dari": 7789,
+     "sampai": 8247,
+     "d": 45,
+     "o": {
+      "isi": "sayur"
+     },
      "dariRuas": "bumiaji 23"
     },
-    { "k": "halte", "sisi": "kanan", "dari": 8276, "sampai": 8287, "o": { "buah": "labu" },
+    {
+     "k": "halte",
+     "sisi": "kanan",
+     "dari": 8276,
+     "sampai": 8287,
+     "o": {
+      "buah": "labu"
+     },
      "dariRuas": "bumiaji 23"
     },
-    { "k": "lampu", "sisi": "kanan", "dari": 8333, "sampai": 8782, "trotoar": true, "o": { "jenis": "lengkung", "jarak": 27 },
+    {
+     "k": "lampu",
+     "sisi": "kanan",
+     "dari": 8333,
+     "sampai": 8782,
+     "trotoar": true,
+     "o": {
+      "jenis": "lengkung",
+      "jarak": 27
+     },
      "dariRuas": "bumiaji 24"
     },
-    { "k": "pagar", "sisi": "kanan", "dari": 8363, "sampai": 8642, "o": { "jenis": "bambu" },
+    {
+     "k": "pagar",
+     "sisi": "kanan",
+     "dari": 8363,
+     "sampai": 8642,
+     "o": {
+      "jenis": "bambu"
+     },
      "dariRuas": "bumiaji 24"
     },
-    { "k": "pohon", "sisi": "kiri", "dari": 8553, "sampai": 8778, "o": { "jenis": "pinus", "jarak": 6 },
+    {
+     "k": "pohon",
+     "sisi": "kiri",
+     "dari": 8553,
+     "sampai": 8778,
+     "o": {
+      "jenis": "pinus",
+      "jarak": 6
+     },
      "dariRuas": "bumiaji 24"
     },
-    { "k": "tembok", "sisi": "kiri", "dari": 8782, "sampai": 9133, "o": { "jenis": "lumut", "tinggi": 1.5 },
+    {
+     "k": "tembok",
+     "sisi": "kiri",
+     "dari": 8782,
+     "sampai": 9133,
+     "o": {
+      "jenis": "lumut",
+      "tinggi": 1.5
+     },
      "dariRuas": "bumiaji 25"
     },
-    { "k": "pohon", "sisi": "kiri", "dari": 8782, "sampai": 9133, "masuk": 2, "o": { "jenis": "pinus", "jarak": 6 },
+    {
+     "k": "pohon",
+     "sisi": "kiri",
+     "dari": 8782,
+     "sampai": 9133,
+     "masuk": 2,
+     "o": {
+      "jenis": "pinus",
+      "jarak": 6
+     },
      "dariRuas": "bumiaji 25"
     },
-    { "k": "warung-lembah", "sisi": "kanan", "dari": 8811, "sampai": 9133, "landmark": "Warung Tutup Sak Deret", "o": { "tutup": "ya" },
+    {
+     "k": "warung-lembah",
+     "sisi": "kanan",
+     "dari": 8811,
+     "sampai": 9133,
+     "landmark": "Warung Tutup Sak Deret",
+     "o": {
+      "tutup": "ya"
+     },
      "dariRuas": "bumiaji 25"
     },
-    { "k": "pohon", "sisi": "kanan", "dari": 8821, "sampai": 9133, "masuk": 6.5, "o": { "jenis": "trembesi", "jarak": 17 },
+    {
+     "k": "pohon",
+     "sisi": "kanan",
+     "dari": 8821,
+     "sampai": 9133,
+     "masuk": 6.5,
+     "o": {
+      "jenis": "trembesi",
+      "jarak": 17
+     },
      "dariRuas": "bumiaji 25"
     }
    ]
@@ -162,137 +548,546 @@
    "nama": "Jalan Raya Oleh-Oleh",
    "panjangAsli": 5158,
    "ruas": [
-    { "k": "pohon", "sisi": "kiri", "dari": 4, "sampai": 363, "o": { "jenis": "trembesi", "jarak": 15 },
+    {
+     "k": "pohon",
+     "sisi": "kiri",
+     "dari": 4,
+     "sampai": 363,
+     "o": {
+      "jenis": "trembesi",
+      "jarak": 15
+     },
      "dariRuas": "junrejo 16"
     },
-    { "k": "pohon", "sisi": "kanan", "dari": 12, "sampai": 132, "trotoar": true, "o": { "jenis": "kaki-putih" },
+    {
+     "k": "pohon",
+     "sisi": "kanan",
+     "dari": 12,
+     "sampai": 132,
+     "trotoar": true,
+     "o": {
+      "jenis": "kaki-putih"
+     },
      "dariRuas": "junrejo 16"
     },
-    { "k": "lapak-jagung", "sisi": "kiri", "dari": 112, "sampai": 172, "o": { "jarak": 14 },
+    {
+     "k": "lapak-jagung",
+     "sisi": "kiri",
+     "dari": 112,
+     "sampai": 172,
+     "o": {
+      "jarak": 14
+     },
      "dariRuas": "junrejo 16"
     },
-    { "k": "rel", "sisi": "kanan", "dari": 136, "sampai": 359, "o": { "jenis": "kuning-hitam" },
+    {
+     "k": "rel",
+     "sisi": "kanan",
+     "dari": 136,
+     "sampai": 359,
+     "o": {
+      "jenis": "kuning-hitam"
+     },
      "dariRuas": "junrejo 16"
     },
-    { "k": "pohon", "sisi": "kanan", "dari": 363, "sampai": 712, "o": { "jenis": "peneduh", "jarak": 15 },
+    {
+     "k": "pohon",
+     "sisi": "kanan",
+     "dari": 363,
+     "sampai": 712,
+     "o": {
+      "jenis": "peneduh",
+      "jarak": 15
+     },
      "dariRuas": "junrejo 15"
     },
-    { "k": "kabel", "sisi": "kiri", "dari": 363, "sampai": 712, "o": { "lapis": 8, "jarak": 26 },
+    {
+     "k": "kabel",
+     "sisi": "kiri",
+     "dari": 363,
+     "sampai": 712,
+     "o": {
+      "lapis": 8,
+      "jarak": 26
+     },
      "dariRuas": "junrejo 15"
     },
-    { "k": "lapak-apel", "sisi": "kiri", "dari": 622, "sampai": 682, "o": { "mulai": 3, "nama": "KRIPIK BU SOPO", "sub": "KRENYES SAMPAI KASIR" },
+    {
+     "k": "lapak-apel",
+     "sisi": "kiri",
+     "dari": 622,
+     "sampai": 682,
+     "o": {
+      "mulai": 3,
+      "nama": "KRIPIK BU SOPO",
+      "sub": "KRENYES SAMPAI KASIR"
+     },
      "dariRuas": "junrejo 15"
     },
-    { "k": "kabel", "sisi": "kiri", "dari": 712, "sampai": 1063, "o": { "lapis": 8, "jarak": 26 },
+    {
+     "k": "kabel",
+     "sisi": "kiri",
+     "dari": 712,
+     "sampai": 1063,
+     "o": {
+      "lapis": 8,
+      "jarak": 26
+     },
      "dariRuas": "junrejo 14"
     },
-    { "k": "pohon", "sisi": "kanan", "dari": 720, "sampai": 890, "trotoar": true, "o": { "jenis": "peneduh", "jarak": 12 },
+    {
+     "k": "pohon",
+     "sisi": "kanan",
+     "dari": 720,
+     "sampai": 890,
+     "trotoar": true,
+     "o": {
+      "jenis": "peneduh",
+      "jarak": 12
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "spanduk", "sisi": "lintang", "dari": 862, "sampai": 862, "o": { "lapis": 3 },
+    {
+     "k": "spanduk",
+     "sisi": "lintang",
+     "dari": 862,
+     "sampai": 862,
+     "o": {
+      "lapis": 3
+     },
      "dariRuas": "junrejo 14"
     },
-    { "k": "pohon", "sisi": "kanan", "dari": 898, "sampai": 916, "o": { "jenis": "trembesi", "besar": 1.35, "miring": 0.12 },
+    {
+     "k": "pohon",
+     "sisi": "kanan",
+     "dari": 898,
+     "sampai": 916,
+     "o": {
+      "jenis": "trembesi",
+      "besar": 1.35,
+      "miring": 0.12
+     },
      "dariRuas": "junrejo 14"
     },
-    { "k": "pohon", "sisi": "dua", "dari": 1063, "sampai": 1363, "trotoar": true, "o": { "jenis": "kaki-putih", "jarak": 11 },
+    {
+     "k": "pohon",
+     "sisi": "dua",
+     "dari": 1063,
+     "sampai": 1363,
+     "trotoar": true,
+     "o": {
+      "jenis": "kaki-putih",
+      "jarak": 11
+     },
      "dariRuas": "junrejo 13"
     },
-    { "k": "rel", "sisi": "kanan", "dari": 1069, "sampai": 1223, "o": { "jenis": "kuning-hitam" },
+    {
+     "k": "rel",
+     "sisi": "kanan",
+     "dari": 1069,
+     "sampai": 1223,
+     "o": {
+      "jenis": "kuning-hitam"
+     },
      "dariRuas": "junrejo 13"
     },
-    { "k": "median", "sisi": "tengah", "dari": 1363, "sampai": 1472, "landmark": "Median Cekak", "o": { "isi": "pot" },
+    {
+     "k": "median",
+     "sisi": "tengah",
+     "dari": 1363,
+     "sampai": 1472,
+     "landmark": "Median Cekak",
+     "o": {
+      "isi": "pot"
+     },
      "dariRuas": "junrejo 12"
     },
-    { "k": "lampu", "sisi": "kanan", "dari": 1472, "sampai": 1682, "trotoar": true, "o": { "jenis": "antik", "jarak": 20 },
+    {
+     "k": "lampu",
+     "sisi": "kanan",
+     "dari": 1472,
+     "sampai": 1682,
+     "trotoar": true,
+     "o": {
+      "jenis": "antik",
+      "jarak": 20
+     },
      "dariRuas": "junrejo 11"
     },
-    { "k": "pohon", "sisi": "kiri", "dari": 1472, "sampai": 1682, "trotoar": true, "o": { "jenis": "peneduh", "jarak": 8 },
+    {
+     "k": "pohon",
+     "sisi": "kiri",
+     "dari": 1472,
+     "sampai": 1682,
+     "trotoar": true,
+     "o": {
+      "jenis": "peneduh",
+      "jarak": 8
+     },
      "dariRuas": "junrejo 11"
     },
-    { "k": "umbul", "sisi": "kanan", "dari": 1492, "sampai": 1672, "dariRuas": "junrejo 11" },
-    { "k": "pohon", "sisi": "kiri", "dari": 1682, "sampai": 1862, "o": { "jenis": "trembesi", "jarak": 16 },
+    {
+     "k": "umbul",
+     "sisi": "kanan",
+     "dari": 1492,
+     "sampai": 1672,
+     "dariRuas": "junrejo 11"
+    },
+    {
+     "k": "pohon",
+     "sisi": "kiri",
+     "dari": 1682,
+     "sampai": 1862,
+     "o": {
+      "jenis": "trembesi",
+      "jarak": 16
+     },
      "dariRuas": "junrejo 10"
     },
-    { "k": "ladang", "sisi": "kanan", "dari": 1690, "sampai": 1858, "d": 45, "o": { "isi": "sayur" },
+    {
+     "k": "ladang",
+     "sisi": "kanan",
+     "dari": 1690,
+     "sampai": 1858,
+     "d": 45,
+     "o": {
+      "isi": "sayur"
+     },
      "dariRuas": "junrejo 10"
     },
-    { "k": "selokan", "sisi": "kanan", "dari": 1690, "sampai": 1858, "o": { "jenis": "sawah" },
+    {
+     "k": "selokan",
+     "sisi": "kanan",
+     "dari": 1690,
+     "sampai": 1858,
+     "o": {
+      "jenis": "sawah"
+     },
      "dariRuas": "junrejo 10"
     },
-    { "k": "pohon", "sisi": "kanan", "dari": 1872, "sampai": 2092, "o": { "jenis": "trembesi", "jarak": 42, "miring": 0.14 },
+    {
+     "k": "pohon",
+     "sisi": "kanan",
+     "dari": 1872,
+     "sampai": 2092,
+     "o": {
+      "jenis": "trembesi",
+      "jarak": 42,
+      "miring": 0.14
+     },
      "dariRuas": "junrejo 9"
     },
-    { "k": "pohon", "sisi": "kiri", "dari": 2166, "sampai": 2206, "o": { "jenis": "bambu" },
+    {
+     "k": "pohon",
+     "sisi": "kiri",
+     "dari": 2166,
+     "sampai": 2206,
+     "o": {
+      "jenis": "bambu"
+     },
      "dariRuas": "junrejo 8"
     },
-    { "k": "rel", "sisi": "dua", "dari": 2176, "sampai": 2196, "o": { "jenis": "kuning-hitam" },
+    {
+     "k": "rel",
+     "sisi": "dua",
+     "dari": 2176,
+     "sampai": 2196,
+     "o": {
+      "jenis": "kuning-hitam"
+     },
      "dariRuas": "junrejo 8"
     },
-    { "k": "pohon", "sisi": "kanan", "dari": 2263, "sampai": 2662, "o": { "jenis": "trembesi", "jarak": 28, "miring": 0.16 },
+    {
+     "k": "pohon",
+     "sisi": "kanan",
+     "dari": 2263,
+     "sampai": 2662,
+     "o": {
+      "jenis": "trembesi",
+      "jarak": 28,
+      "miring": 0.16
+     },
      "dariRuas": "junrejo 7"
     },
-    { "k": "kabel", "sisi": "kiri", "dari": 2263, "sampai": 2662, "o": { "jarak": 28 },
+    {
+     "k": "kabel",
+     "sisi": "kiri",
+     "dari": 2263,
+     "sampai": 2662,
+     "o": {
+      "jarak": 28
+     },
      "dariRuas": "junrejo 7"
     },
-    { "k": "pohon", "sisi": "dua", "dari": 2662, "sampai": 2882, "trotoar": true, "o": { "jenis": "kaki-putih", "jarak": 11 },
+    {
+     "k": "pohon",
+     "sisi": "dua",
+     "dari": 2662,
+     "sampai": 2882,
+     "trotoar": true,
+     "o": {
+      "jenis": "kaki-putih",
+      "jarak": 11
+     },
      "dariRuas": "junrejo 6"
     },
-    { "k": "umbul", "sisi": "kiri", "dari": 2672, "sampai": 2762, "dariRuas": "junrejo 6" },
-    { "k": "kabel", "sisi": "dua", "dari": 2882, "sampai": 3502, "o": { "jarak": 30, "lapis": 8 },
+    {
+     "k": "umbul",
+     "sisi": "kiri",
+     "dari": 2672,
+     "sampai": 2762,
+     "dariRuas": "junrejo 6"
+    },
+    {
+     "k": "kabel",
+     "sisi": "dua",
+     "dari": 2882,
+     "sampai": 3502,
+     "o": {
+      "jarak": 30,
+      "lapis": 8
+     },
      "dariRuas": "junrejo 5"
     },
-    { "k": "pohon", "sisi": "kanan", "dari": 2882, "sampai": 3502, "o": { "jenis": "trembesi", "jarak": 75 },
+    {
+     "k": "pohon",
+     "sisi": "kanan",
+     "dari": 2882,
+     "sampai": 3502,
+     "o": {
+      "jenis": "trembesi",
+      "jarak": 75
+     },
      "dariRuas": "junrejo 5"
     },
-    { "k": "poster", "sisi": "kiri", "dari": 3002, "sampai": 3082, "dariRuas": "junrejo 5" },
-    { "k": "lapak-apel", "sisi": "kiri", "dari": 3142, "sampai": 3202, "o": { "nama": "COBA DULU BU", "sub": "YANG DICOBA TERUS YANG DITAGIH" },
+    {
+     "k": "poster",
+     "sisi": "kiri",
+     "dari": 3002,
+     "sampai": 3082,
      "dariRuas": "junrejo 5"
     },
-    { "k": "pagar", "sisi": "kanan", "dari": 3272, "sampai": 3412, "o": { "jenis": "kampus", "warna": "#f4f1e6", "kaki": "#c9c3b4" },
+    {
+     "k": "lapak-apel",
+     "sisi": "kiri",
+     "dari": 3142,
+     "sampai": 3202,
+     "o": {
+      "nama": "COBA DULU BU",
+      "sub": "YANG DICOBA TERUS YANG DITAGIH"
+     },
      "dariRuas": "junrejo 5"
     },
-    { "k": "kabel", "sisi": "kiri", "dari": 3502, "sampai": 3983, "o": { "jarak": 30 },
+    {
+     "k": "pagar",
+     "sisi": "kanan",
+     "dari": 3272,
+     "sampai": 3412,
+     "o": {
+      "jenis": "kampus",
+      "warna": "#f4f1e6",
+      "kaki": "#c9c3b4"
+     },
+     "dariRuas": "junrejo 5"
+    },
+    {
+     "k": "kabel",
+     "sisi": "kiri",
+     "dari": 3502,
+     "sampai": 3983,
+     "o": {
+      "jarak": 30
+     },
      "dariRuas": "junrejo 4"
     },
-    { "k": "halte", "sisi": "kanan", "dari": 3552, "sampai": 3564, "o": { "buah": "jagung" },
+    {
+     "k": "halte",
+     "sisi": "kanan",
+     "dari": 3552,
+     "sampai": 3564,
+     "o": {
+      "buah": "jagung"
+     },
      "dariRuas": "junrejo 4"
     },
-    { "k": "tembok", "sisi": "kanan", "dari": 3684, "sampai": 3794, "o": { "jenis": "kali", "tinggi": 1 },
+    {
+     "k": "tembok",
+     "sisi": "kanan",
+     "dari": 3684,
+     "sampai": 3794,
+     "o": {
+      "jenis": "kali",
+      "tinggi": 1
+     },
      "dariRuas": "junrejo 4"
     },
-    { "k": "baliho", "sisi": "kanan", "dari": 3925, "sampai": 3933, "lebar": 9, "o": { "tinggi": 4.4 },
+    {
+     "k": "baliho",
+     "sisi": "kanan",
+     "dari": 3925,
+     "sampai": 3933,
+     "lebar": 9,
+     "o": {
+      "tinggi": 4.4
+     },
      "dariRuas": "junrejo 4"
     },
-    { "k": "pagar", "sisi": "kanan", "dari": 4031, "sampai": 4101, "o": { "jenis": "seng" },
+    {
+     "k": "pagar",
+     "sisi": "kanan",
+     "dari": 4031,
+     "sampai": 4101,
+     "o": {
+      "jenis": "seng"
+     },
      "dariRuas": "junrejo 3"
     },
-    { "k": "pagar", "sisi": "kiri", "dari": 4071, "sampai": 4151, "o": { "jenis": "kawat" },
+    {
+     "k": "pagar",
+     "sisi": "kiri",
+     "dari": 4071,
+     "sampai": 4151,
+     "o": {
+      "jenis": "kawat"
+     },
      "dariRuas": "junrejo 3"
     },
-    { "k": "pohon", "sisi": "dua", "dari": 4161, "sampai": 4562, "trotoar": true, "o": { "jenis": "kaki-putih", "jarak": 10, "miring": 0.1 },
+    {
+     "k": "pohon",
+     "sisi": "dua",
+     "dari": 4161,
+     "sampai": 4562,
+     "trotoar": true,
+     "o": {
+      "jenis": "kaki-putih",
+      "jarak": 9,
+      "miring": 0.24,
+      "besar": 1.35
+     },
      "dariRuas": "junrejo 2"
     },
-    { "k": "ladang", "sisi": "kanan", "dari": 4181, "sampai": 4532, "d": 36, "o": { "isi": "apel" },
+    {
+     "k": "ladang",
+     "sisi": "kanan",
+     "dari": 4181,
+     "sampai": 4532,
+     "d": 36,
+     "o": {
+      "isi": "apel"
+     },
      "dariRuas": "junrejo 2"
     },
-    { "k": "tikungan", "sisi": "kiri", "dari": 4538, "sampai": 4558, "o": { "arah": "kiri", "nama": "TIKUNGAN", "sub": "SETIRNYA DIPAKAI" },
+    {
+     "k": "tikungan",
+     "sisi": "kiri",
+     "dari": 4538,
+     "sampai": 4558,
+     "o": {
+      "arah": "kiri",
+      "nama": "TIKUNGAN",
+      "sub": "SETIRNYA DIPAKAI"
+     },
      "dariRuas": "junrejo 2"
     },
-    { "k": "pohon", "sisi": "dua", "dari": 4562, "sampai": 4911, "trotoar": true, "o": { "jenis": "kaki-putih", "jarak": 9, "miring": 0.13, "besar": 1.1 },
+    {
+     "k": "pohon",
+     "sisi": "dua",
+     "dari": 4562,
+     "sampai": 4911,
+     "trotoar": true,
+     "o": {
+      "jenis": "kaki-putih",
+      "jarak": 9,
+      "miring": 0.24,
+      "besar": 1.35
+     },
      "dariRuas": "junrejo 1"
     },
-    { "k": "pagar", "sisi": "kiri", "dari": 4572, "sampai": 4907, "o": { "jenis": "kampus" },
+    {
+     "k": "pagar",
+     "sisi": "kiri",
+     "dari": 4572,
+     "sampai": 4907,
+     "o": {
+      "jenis": "kampus"
+     },
      "dariRuas": "junrejo 1"
     },
-    { "k": "tembok", "sisi": "kanan", "dari": 4661, "sampai": 4791, "o": { "jenis": "semen", "tinggi": 1.9 },
+    {
+     "k": "tembok",
+     "sisi": "kanan",
+     "dari": 4661,
+     "sampai": 4791,
+     "o": {
+      "jenis": "semen",
+      "tinggi": 1.9
+     },
      "dariRuas": "junrejo 1"
     },
-    { "k": "pohon", "sisi": "dua", "dari": 4911, "sampai": 5158, "trotoar": true, "landmark": "Lorong Wit", "o": { "jenis": "kaki-putih", "jarak": 9, "miring": 0.12 },
+    {
+     "k": "pohon",
+     "sisi": "dua",
+     "dari": 4911,
+     "sampai": 5158,
+     "trotoar": true,
+     "landmark": "Lorong Wit",
+     "o": {
+      "jenis": "kaki-putih",
+      "jarak": 10,
+      "miring": 0.24,
+      "besar": 1.35
+     },
      "dariRuas": "junrejo 0"
     },
-    { "k": "pohon", "sisi": "kiri", "dari": 5033, "sampai": 5039, "o": { "jenis": "cemara" },
+    {
+     "k": "pohon",
+     "sisi": "kiri",
+     "dari": 5033,
+     "sampai": 5039,
+     "o": {
+      "jenis": "cemara"
+     },
      "dariRuas": "junrejo 0"
+    },
+    {
+     "k": "umbul",
+     "sisi": "kanan",
+     "dari": 980,
+     "sampai": 1060,
+     "o": {},
+     "dariRuas": "uji-1"
+    },
+    {
+     "k": "umbul",
+     "sisi": "dua",
+     "dari": 2100,
+     "sampai": 2250,
+     "o": {},
+     "dariRuas": "uji-1"
+    },
+    {
+     "k": "umbul",
+     "sisi": "kiri",
+     "dari": 2900,
+     "sampai": 3120,
+     "o": {},
+     "dariRuas": "uji-1"
+    },
+    {
+     "k": "umbul",
+     "sisi": "dua",
+     "dari": 3220,
+     "sampai": 3420,
+     "o": {},
+     "dariRuas": "uji-1"
+    },
+    {
+     "k": "umbul",
+     "sisi": "dua",
+     "dari": 3700,
+     "sampai": 3900,
+     "o": {},
+     "dariRuas": "uji-1"
     }
    ]
   },
@@ -300,49 +1095,168 @@
    "nama": "Jalan Lewat Sini Saja",
    "panjangAsli": 4484,
    "ruas": [
-    { "k": "ladang", "sisi": "kanan", "dari": 10, "sampai": 280, "d": 36, "o": { "isi": "sawah" },
+    {
+     "k": "ladang",
+     "sisi": "kanan",
+     "dari": 10,
+     "sampai": 280,
+     "d": 36,
+     "o": {
+      "isi": "sawah"
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "selokan", "sisi": "kiri", "dari": 20, "sampai": 1488, "o": { "jenis": "sawah" },
+    {
+     "k": "selokan",
+     "sisi": "kiri",
+     "dari": 20,
+     "sampai": 1488,
+     "o": {
+      "jenis": "sawah"
+     },
      "dariRuas": "junrejo 37"
     },
-    { "k": "ladang", "sisi": "kiri", "dari": 20, "sampai": 1488, "masuk": 1.5, "d": 45, "o": { "isi": "bawang" },
+    {
+     "k": "ladang",
+     "sisi": "kiri",
+     "dari": 20,
+     "sampai": 1488,
+     "masuk": 1.5,
+     "d": 45,
+     "o": {
+      "isi": "bawang"
+     },
      "dariRuas": "junrejo 37"
     },
-    { "k": "ladang", "sisi": "kanan", "dari": 300, "sampai": 1488, "d": 45, "o": { "isi": "bawang" },
+    {
+     "k": "ladang",
+     "sisi": "kanan",
+     "dari": 300,
+     "sampai": 1488,
+     "d": 45,
+     "o": {
+      "isi": "bawang"
+     },
      "dariRuas": "junrejo 37"
     },
-    { "k": "pagar-tanaman", "sisi": "kanan", "dari": 1510, "sampai": 1830, "o": { "jenis": "liar" },
+    {
+     "k": "pagar-tanaman",
+     "sisi": "kanan",
+     "dari": 1510,
+     "sampai": 1830,
+     "o": {
+      "jenis": "liar"
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "pohon", "sisi": "kiri", "dari": 1640, "sampai": 1830, "o": { "jenis": "bambu", "jarak": 11 },
+    {
+     "k": "pohon",
+     "sisi": "kiri",
+     "dari": 1640,
+     "sampai": 1830,
+     "o": {
+      "jenis": "bambu",
+      "jarak": 11
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "ladang", "sisi": "kanan", "dari": 1838, "sampai": 2389, "d": 45, "o": { "isi": "bawang" },
+    {
+     "k": "ladang",
+     "sisi": "kanan",
+     "dari": 1838,
+     "sampai": 2389,
+     "d": 45,
+     "o": {
+      "isi": "bawang"
+     },
      "dariRuas": "junrejo 36"
     },
-    { "k": "ladang", "sisi": "kiri", "dari": 1838, "sampai": 2339, "d": 40, "o": { "isi": "bawang" },
+    {
+     "k": "ladang",
+     "sisi": "kiri",
+     "dari": 1838,
+     "sampai": 2339,
+     "d": 40,
+     "o": {
+      "isi": "bawang"
+     },
      "dariRuas": "junrejo 36"
     },
-    { "k": "pohon", "sisi": "kanan", "dari": 2409, "sampai": 2987, "o": { "jenis": "bambu", "jarak": 10 },
+    {
+     "k": "pohon",
+     "sisi": "kanan",
+     "dari": 2409,
+     "sampai": 2987,
+     "o": {
+      "jenis": "bambu",
+      "jarak": 10
+     },
      "dariRuas": "junrejo 35"
     },
-    { "k": "ladang", "sisi": "kiri", "dari": 2409, "sampai": 2987, "d": 45, "o": { "isi": "bawang" },
+    {
+     "k": "ladang",
+     "sisi": "kiri",
+     "dari": 2409,
+     "sampai": 2987,
+     "d": 45,
+     "o": {
+      "isi": "bawang"
+     },
      "dariRuas": "junrejo 35"
     },
-    { "k": "ladang", "sisi": "kiri", "dari": 3007, "sampai": 4018, "d": 45, "o": { "isi": "sawah" },
+    {
+     "k": "ladang",
+     "sisi": "kiri",
+     "dari": 3007,
+     "sampai": 4018,
+     "d": 45,
+     "o": {
+      "isi": "sawah"
+     },
      "dariRuas": "junrejo 34"
     },
-    { "k": "ladang", "sisi": "kanan", "dari": 3037, "sampai": 4018, "masuk": 1.5, "d": 45, "o": { "isi": "sawah" },
+    {
+     "k": "ladang",
+     "sisi": "kanan",
+     "dari": 3037,
+     "sampai": 4018,
+     "masuk": 1.5,
+     "d": 45,
+     "o": {
+      "isi": "sawah"
+     },
      "dariRuas": "junrejo 34"
     },
-    { "k": "selokan", "sisi": "kanan", "dari": 3037, "sampai": 4018, "o": { "jenis": "sawah" },
+    {
+     "k": "selokan",
+     "sisi": "kanan",
+     "dari": 3037,
+     "sampai": 4018,
+     "o": {
+      "jenis": "sawah"
+     },
      "dariRuas": "junrejo 34"
     },
-    { "k": "pohon", "sisi": "kiri", "dari": 3056, "sampai": 3969, "o": { "jenis": "kelapa", "jarak": 34 },
+    {
+     "k": "pohon",
+     "sisi": "kiri",
+     "dari": 3056,
+     "sampai": 3969,
+     "o": {
+      "jenis": "kelapa",
+      "jarak": 34
+     },
      "dariRuas": "junrejo 34"
     },
-    { "k": "ladang", "sisi": "dua", "dari": 4038, "sampai": 4470, "d": 45, "o": { "isi": "sawah" },
+    {
+     "k": "ladang",
+     "sisi": "dua",
+     "dari": 4038,
+     "sampai": 4470,
+     "d": 45,
+     "o": {
+      "isi": "sawah"
+     },
      "dariRuas": "junrejo 33"
     }
    ]
@@ -351,136 +1265,476 @@
    "nama": "Jalan Srebet",
    "panjangAsli": 4132,
    "ruas": [
-    { "k": "pohon", "sisi": "dua", "dari": 0, "sampai": 900, "o": { "jenis": "peneduh", "jarak": 26 },
+    {
+     "k": "pohon",
+     "sisi": "dua",
+     "dari": 0,
+     "sampai": 900,
+     "o": {
+      "jenis": "peneduh",
+      "jarak": 26
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "ladang", "sisi": "kiri", "dari": 60, "sampai": 600, "d": 40, "o": { "isi": "sayur" },
+    {
+     "k": "ladang",
+     "sisi": "kiri",
+     "dari": 60,
+     "sampai": 600,
+     "d": 40,
+     "o": {
+      "isi": "sayur"
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "ladang", "sisi": "kanan", "dari": 100, "sampai": 520, "d": 36, "o": { "isi": "jagung" },
+    {
+     "k": "ladang",
+     "sisi": "kanan",
+     "dari": 100,
+     "sampai": 520,
+     "d": 36,
+     "o": {
+      "isi": "jagung"
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "rel", "sisi": "kanan", "dari": 640, "sampai": 1200, "o": { "jenis": "patok" },
+    {
+     "k": "rel",
+     "sisi": "kanan",
+     "dari": 640,
+     "sampai": 1200,
+     "o": {
+      "jenis": "patok"
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "tembok", "sisi": "kiri", "dari": 700, "sampai": 1150, "o": { "jenis": "lumut", "tinggi": 1.3 },
+    {
+     "k": "tembok",
+     "sisi": "kiri",
+     "dari": 700,
+     "sampai": 1150,
+     "o": {
+      "jenis": "lumut",
+      "tinggi": 1.3
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "pohon", "sisi": "dua", "dari": 950, "sampai": 2600, "masuk": 1, "o": { "jenis": "pinus", "jarak": 12 },
+    {
+     "k": "pohon",
+     "sisi": "dua",
+     "dari": 950,
+     "sampai": 2600,
+     "masuk": 1,
+     "o": {
+      "jenis": "pinus",
+      "jarak": 12
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "lapak-jagung", "sisi": "kanan", "dari": 1560, "sampai": 1700, "o": { "jarak": 14 },
+    {
+     "k": "lapak-jagung",
+     "sisi": "kanan",
+     "dari": 1560,
+     "sampai": 1700,
+     "o": {
+      "jarak": 14
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "rel", "sisi": "kanan", "dari": 1760, "sampai": 2560, "o": { "jenis": "hitam-putih" },
+    {
+     "k": "rel",
+     "sisi": "kanan",
+     "dari": 1760,
+     "sampai": 2560,
+     "o": {
+      "jenis": "hitam-putih"
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "tembok", "sisi": "kiri", "dari": 1800, "sampai": 2100, "o": { "jenis": "semen" },
+    {
+     "k": "tembok",
+     "sisi": "kiri",
+     "dari": 1800,
+     "sampai": 2100,
+     "o": {
+      "jenis": "semen"
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "ladang", "sisi": "kanan", "dari": 2660, "sampai": 3240, "d": 40, "o": { "isi": "sayur" },
+    {
+     "k": "ladang",
+     "sisi": "kanan",
+     "dari": 2660,
+     "sampai": 3240,
+     "d": 40,
+     "o": {
+      "isi": "sayur"
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "ladang", "sisi": "kiri", "dari": 2660, "sampai": 3080, "d": 36, "o": { "isi": "apel" },
+    {
+     "k": "ladang",
+     "sisi": "kiri",
+     "dari": 2660,
+     "sampai": 3080,
+     "d": 36,
+     "o": {
+      "isi": "apel"
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "pagar-tanaman", "sisi": "kiri", "dari": 3120, "sampai": 3400, "dariRuas": "rekaan" },
-    { "k": "pohon", "sisi": "dua", "dari": 3260, "sampai": 4120, "o": { "jenis": "peneduh", "jarak": 22 },
+    {
+     "k": "pagar-tanaman",
+     "sisi": "kiri",
+     "dari": 3120,
+     "sampai": 3400,
      "dariRuas": "rekaan"
     },
-    { "k": "pagar", "sisi": "kanan", "dari": 3420, "sampai": 3640, "o": { "jenis": "bambu" },
+    {
+     "k": "pohon",
+     "sisi": "dua",
+     "dari": 3260,
+     "sampai": 4120,
+     "o": {
+      "jenis": "peneduh",
+      "jarak": 22
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "kabel", "sisi": "kiri", "dari": 3420, "sampai": 4120, "dariRuas": "rekaan" }
+    {
+     "k": "pagar",
+     "sisi": "kanan",
+     "dari": 3420,
+     "sampai": 3640,
+     "o": {
+      "jenis": "bambu"
+     },
+     "dariRuas": "rekaan"
+    },
+    {
+     "k": "kabel",
+     "sisi": "kiri",
+     "dari": 3420,
+     "sampai": 4120,
+     "dariRuas": "rekaan"
+    }
    ]
   },
   "payung": {
    "nama": "Jalan Mantol",
    "panjangAsli": 3985,
    "ruas": [
-    { "k": "rel", "sisi": "kanan", "dari": 14, "sampai": 477, "o": { "jenis": "hitam-putih" },
+    {
+     "k": "rel",
+     "sisi": "kanan",
+     "dari": 14,
+     "sampai": 477,
+     "o": {
+      "jenis": "hitam-putih"
+     },
      "dariRuas": "batu 37"
     },
-    { "k": "tembok", "sisi": "kiri", "dari": 20, "sampai": 471, "o": { "jenis": "hitam" },
+    {
+     "k": "tembok",
+     "sisi": "kiri",
+     "dari": 20,
+     "sampai": 471,
+     "o": {
+      "jenis": "hitam"
+     },
      "dariRuas": "batu 37"
     },
-    { "k": "pohon", "sisi": "kanan", "dari": 34, "sampai": 471, "masuk": 1, "o": { "jenis": "kaki-putih", "jarak": 13, "miring": 0.13 },
+    {
+     "k": "pohon",
+     "sisi": "kanan",
+     "dari": 34,
+     "sampai": 471,
+     "masuk": 1,
+     "o": {
+      "jenis": "kaki-putih",
+      "jarak": 13,
+      "miring": 0.13
+     },
      "dariRuas": "batu 37"
     },
-    { "k": "pohon", "sisi": "kiri", "dari": 34, "sampai": 471, "masuk": 4, "o": { "jenis": "pinus", "jarak": 8 },
+    {
+     "k": "pohon",
+     "sisi": "kiri",
+     "dari": 34,
+     "sampai": 471,
+     "masuk": 4,
+     "o": {
+      "jenis": "pinus",
+      "jarak": 8
+     },
      "dariRuas": "batu 37"
     },
-    { "k": "tikungan", "sisi": "kanan", "dari": 253, "sampai": 271, "landmark": "Tanjakan Kopling", "o": { "nama": "GIGI SATU", "sub": "KOPLING SUDAH DIPERINGATKAN" },
+    {
+     "k": "tikungan",
+     "sisi": "kanan",
+     "dari": 253,
+     "sampai": 271,
+     "landmark": "Tanjakan Kopling",
+     "o": {
+      "nama": "GIGI SATU",
+      "sub": "KOPLING SUDAH DIPERINGATKAN"
+     },
      "dariRuas": "batu 37"
     },
-    { "k": "rel", "sisi": "kanan", "dari": 485, "sampai": 537, "o": { "jenis": "hitam-putih" },
+    {
+     "k": "rel",
+     "sisi": "kanan",
+     "dari": 485,
+     "sampai": 537,
+     "o": {
+      "jenis": "hitam-putih"
+     },
      "dariRuas": "batu 38"
     },
-    { "k": "tembok", "sisi": "kiri", "dari": 487, "sampai": 1243, "o": { "jenis": "kali" },
+    {
+     "k": "tembok",
+     "sisi": "kiri",
+     "dari": 487,
+     "sampai": 1243,
+     "o": {
+      "jenis": "kali"
+     },
      "dariRuas": "batu 38"
     },
-    { "k": "pohon", "sisi": "kiri", "dari": 491, "sampai": 1243, "masuk": 4, "o": { "jenis": "pinus", "jarak": 8 },
+    {
+     "k": "pohon",
+     "sisi": "kiri",
+     "dari": 491,
+     "sampai": 1243,
+     "masuk": 4,
+     "o": {
+      "jenis": "pinus",
+      "jarak": 8
+     },
      "dariRuas": "batu 38"
     },
-    { "k": "warung-lembah", "sisi": "kanan", "dari": 541, "sampai": 1046, "landmark": "Mantol Loro", "dariRuas": "batu 38" },
-    { "k": "rel", "sisi": "kanan", "dari": 1050, "sampai": 1243, "o": { "jenis": "hitam-putih" },
+    {
+     "k": "warung-lembah",
+     "sisi": "kanan",
+     "dari": 541,
+     "sampai": 1046,
+     "landmark": "Mantol Loro",
      "dariRuas": "batu 38"
     },
-    { "k": "lapak-jagung", "sisi": "kanan", "dari": 1060, "sampai": 1179, "masuk": 0.8, "o": { "jarak": 14 },
+    {
+     "k": "rel",
+     "sisi": "kanan",
+     "dari": 1050,
+     "sampai": 1243,
+     "o": {
+      "jenis": "hitam-putih"
+     },
      "dariRuas": "batu 38"
     },
-    { "k": "rel", "sisi": "kanan", "dari": 1255, "sampai": 1441, "o": { "jenis": "hitam-putih" },
+    {
+     "k": "lapak-jagung",
+     "sisi": "kanan",
+     "dari": 1060,
+     "sampai": 1179,
+     "masuk": 0.8,
+     "o": {
+      "jarak": 14
+     },
+     "dariRuas": "batu 38"
+    },
+    {
+     "k": "rel",
+     "sisi": "kanan",
+     "dari": 1255,
+     "sampai": 1441,
+     "o": {
+      "jenis": "hitam-putih"
+     },
      "dariRuas": "batu 39"
     },
-    { "k": "tembok", "sisi": "kiri", "dari": 1255, "sampai": 1573, "o": { "jenis": "kali" },
+    {
+     "k": "tembok",
+     "sisi": "kiri",
+     "dari": 1255,
+     "sampai": 1573,
+     "o": {
+      "jenis": "kali"
+     },
      "dariRuas": "batu 39"
     },
-    { "k": "lapak-jagung", "sisi": "kanan", "dari": 1445, "sampai": 1524, "o": { "jarak": 12 },
+    {
+     "k": "lapak-jagung",
+     "sisi": "kanan",
+     "dari": 1445,
+     "sampai": 1524,
+     "o": {
+      "jarak": 12
+     },
      "dariRuas": "batu 39"
     },
-    { "k": "pohon", "sisi": "kiri", "dari": 1583, "sampai": 2132, "masuk": 1, "o": { "jenis": "pinus", "jarak": 6 },
+    {
+     "k": "pohon",
+     "sisi": "kiri",
+     "dari": 1583,
+     "sampai": 2132,
+     "masuk": 1,
+     "o": {
+      "jenis": "pinus",
+      "jarak": 6
+     },
      "dariRuas": "batu 39"
     },
-    { "k": "warung-lembah", "sisi": "kanan", "dari": 1651, "sampai": 1710, "o": { "mulai": 6 },
+    {
+     "k": "warung-lembah",
+     "sisi": "kanan",
+     "dari": 1651,
+     "sampai": 1710,
+     "o": {
+      "mulai": 6
+     },
      "dariRuas": "batu 39"
     },
-    { "k": "rel", "sisi": "kanan", "dari": 1714, "sampai": 2136, "o": { "jenis": "hitam-putih" },
+    {
+     "k": "rel",
+     "sisi": "kanan",
+     "dari": 1714,
+     "sampai": 2136,
+     "o": {
+      "jenis": "hitam-putih"
+     },
      "dariRuas": "batu 39"
     },
-    { "k": "pohon", "sisi": "kanan", "dari": 1720, "sampai": 2136, "masuk": 1.2, "o": { "jenis": "pinus", "jarak": 7 },
+    {
+     "k": "pohon",
+     "sisi": "kanan",
+     "dari": 1720,
+     "sampai": 2136,
+     "masuk": 1.2,
+     "o": {
+      "jenis": "pinus",
+      "jarak": 7
+     },
      "dariRuas": "batu 39"
     },
-    { "k": "tikungan", "sisi": "kanan", "dari": 1877, "sampai": 1895, "o": { "nama": "TIKUNGAN LAGI", "sub": "YANG TADI PEMANASAN" },
+    {
+     "k": "tikungan",
+     "sisi": "kanan",
+     "dari": 1877,
+     "sampai": 1895,
+     "o": {
+      "nama": "TIKUNGAN LAGI",
+      "sub": "YANG TADI PEMANASAN"
+     },
      "dariRuas": "batu 39"
     },
-    { "k": "tembok", "sisi": "kiri", "dari": 2160, "sampai": 2900, "o": { "jenis": "kali" },
+    {
+     "k": "tembok",
+     "sisi": "kiri",
+     "dari": 2160,
+     "sampai": 2900,
+     "o": {
+      "jenis": "kali"
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "pohon", "sisi": "kiri", "dari": 2160, "sampai": 3960, "masuk": 3.6, "o": { "jenis": "pinus", "jarak": 8 },
+    {
+     "k": "pohon",
+     "sisi": "kiri",
+     "dari": 2160,
+     "sampai": 3960,
+     "masuk": 3.6,
+     "o": {
+      "jenis": "pinus",
+      "jarak": 8
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "rel", "sisi": "kanan", "dari": 2165, "sampai": 2600, "o": { "jenis": "hitam-putih" },
+    {
+     "k": "rel",
+     "sisi": "kanan",
+     "dari": 2165,
+     "sampai": 2600,
+     "o": {
+      "jenis": "hitam-putih"
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "warung-lembah", "sisi": "kanan", "dari": 2620, "sampai": 2720, "o": { "mulai": 2, "nama": "ROTI BAKAR TERAKHIR", "sub": "HABIS INI HUTAN" },
+    {
+     "k": "warung-lembah",
+     "sisi": "kanan",
+     "dari": 2620,
+     "sampai": 2720,
+     "o": {
+      "mulai": 2,
+      "nama": "ROTI BAKAR TERAKHIR",
+      "sub": "HABIS INI HUTAN"
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "rel", "sisi": "kanan", "dari": 2730, "sampai": 3500, "o": { "jenis": "hitam-putih" },
+    {
+     "k": "rel",
+     "sisi": "kanan",
+     "dari": 2730,
+     "sampai": 3500,
+     "o": {
+      "jenis": "hitam-putih"
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "pohon", "sisi": "kanan", "dari": 2740, "sampai": 3960, "masuk": 1.3, "o": { "jenis": "pinus", "jarak": 8 },
+    {
+     "k": "pohon",
+     "sisi": "kanan",
+     "dari": 2740,
+     "sampai": 3960,
+     "masuk": 1.3,
+     "o": {
+      "jenis": "pinus",
+      "jarak": 8
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "tembok", "sisi": "kiri", "dari": 2960, "sampai": 3900, "o": { "jenis": "lumut" },
+    {
+     "k": "tembok",
+     "sisi": "kiri",
+     "dari": 2960,
+     "sampai": 3900,
+     "o": {
+      "jenis": "lumut"
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "tikungan", "sisi": "kanan", "dari": 3120, "sampai": 3140, "o": { "nama": "TERAKHIR", "sub": "KATANYA" },
+    {
+     "k": "tikungan",
+     "sisi": "kanan",
+     "dari": 3120,
+     "sampai": 3140,
+     "o": {
+      "nama": "TERAKHIR",
+      "sub": "KATANYA"
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "baliho", "sisi": "kiri", "dari": 3300, "sampai": 3310, "o": { "nama": "SELAMAT TINGGAL", "sub": "JANGAN LUPA BAYAR PARKIR", "dasar": "#1f8a3b", "huruf": "#fff6da" },
+    {
+     "k": "baliho",
+     "sisi": "kiri",
+     "dari": 3300,
+     "sampai": 3310,
+     "o": {
+      "nama": "SELAMAT TINGGAL",
+      "sub": "JANGAN LUPA BAYAR PARKIR",
+      "dasar": "#1f8a3b",
+      "huruf": "#fff6da"
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "rel", "sisi": "kanan", "dari": 3510, "sampai": 3960, "o": { "jenis": "patok" },
+    {
+     "k": "rel",
+     "sisi": "kanan",
+     "dari": 3510,
+     "sampai": 3960,
+     "o": {
+      "jenis": "patok"
+     },
      "dariRuas": "rekaan"
     }
    ]
@@ -489,59 +1743,219 @@
    "nama": "Jalan Areng Sate",
    "panjangAsli": 3692,
    "ruas": [
-    { "k": "kabel", "sisi": "kanan", "dari": 0, "sampai": 490, "dariRuas": "rekaan" },
-    { "k": "pagar-tanaman", "sisi": "kanan", "dari": 20, "sampai": 240, "dariRuas": "rekaan" },
-    { "k": "pagar-tanaman", "sisi": "kiri", "dari": 100, "sampai": 420, "dariRuas": "junrejo 27" },
-    { "k": "pohon", "sisi": "kiri", "dari": 431, "sampai": 1003, "o": { "jenis": "peneduh", "jarak": 22 },
+    {
+     "k": "kabel",
+     "sisi": "kanan",
+     "dari": 0,
+     "sampai": 490,
      "dariRuas": "rekaan"
     },
-    { "k": "pohon", "sisi": "kanan", "dari": 500, "sampai": 760, "o": { "jenis": "bambu", "jarak": 12 },
+    {
+     "k": "pagar-tanaman",
+     "sisi": "kanan",
+     "dari": 20,
+     "sampai": 240,
+     "dariRuas": "rekaan"
+    },
+    {
+     "k": "pagar-tanaman",
+     "sisi": "kiri",
+     "dari": 100,
+     "sampai": 420,
      "dariRuas": "junrejo 27"
     },
-    { "k": "pagar", "sisi": "kiri", "dari": 600, "sampai": 760, "o": { "jenis": "bambu" },
+    {
+     "k": "pohon",
+     "sisi": "kiri",
+     "dari": 431,
+     "sampai": 1003,
+     "o": {
+      "jenis": "peneduh",
+      "jarak": 22
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "tembok", "sisi": "kanan", "dari": 780, "sampai": 900, "o": { "jenis": "kali", "tinggi": 1.2 },
+    {
+     "k": "pohon",
+     "sisi": "kanan",
+     "dari": 500,
+     "sampai": 760,
+     "o": {
+      "jenis": "bambu",
+      "jarak": 12
+     },
+     "dariRuas": "junrejo 27"
+    },
+    {
+     "k": "pagar",
+     "sisi": "kiri",
+     "dari": 600,
+     "sampai": 760,
+     "o": {
+      "jenis": "bambu"
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "kabel", "sisi": "kiri", "dari": 1131, "sampai": 1519, "dariRuas": "rekaan" },
-    { "k": "pagar", "sisi": "kanan", "dari": 1229, "sampai": 1369, "o": { "jenis": "kampus", "warna": "#f0c9a4" },
+    {
+     "k": "tembok",
+     "sisi": "kanan",
+     "dari": 780,
+     "sampai": 900,
+     "o": {
+      "jenis": "kali",
+      "tinggi": 1.2
+     },
+     "dariRuas": "rekaan"
+    },
+    {
+     "k": "kabel",
+     "sisi": "kiri",
+     "dari": 1131,
+     "sampai": 1519,
+     "dariRuas": "rekaan"
+    },
+    {
+     "k": "pagar",
+     "sisi": "kanan",
+     "dari": 1229,
+     "sampai": 1369,
+     "o": {
+      "jenis": "kampus",
+      "warna": "#f0c9a4"
+     },
      "dariRuas": "junrejo 28"
     },
-    { "k": "ladang", "sisi": "kanan", "dari": 1400, "sampai": 1690, "d": 36, "o": { "isi": "jagung" },
+    {
+     "k": "ladang",
+     "sisi": "kanan",
+     "dari": 1400,
+     "sampai": 1690,
+     "d": 36,
+     "o": {
+      "isi": "jagung"
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "ladang", "sisi": "kiri", "dari": 1529, "sampai": 2139, "d": 40, "o": { "isi": "jagung" },
+    {
+     "k": "ladang",
+     "sisi": "kiri",
+     "dari": 1529,
+     "sampai": 2139,
+     "d": 40,
+     "o": {
+      "isi": "jagung"
+     },
      "dariRuas": "junrejo 29"
     },
-    { "k": "pohon", "sisi": "kanan", "dari": 1699, "sampai": 2099, "o": { "jenis": "bambu", "jarak": 16 },
+    {
+     "k": "pohon",
+     "sisi": "kanan",
+     "dari": 1699,
+     "sampai": 2099,
+     "o": {
+      "jenis": "bambu",
+      "jarak": 16
+     },
      "dariRuas": "junrejo 29"
     },
-    { "k": "ladang", "sisi": "kanan", "dari": 2110, "sampai": 2440, "d": 36, "o": { "isi": "sayur" },
+    {
+     "k": "ladang",
+     "sisi": "kanan",
+     "dari": 2110,
+     "sampai": 2440,
+     "d": 36,
+     "o": {
+      "isi": "sayur"
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "pohon", "sisi": "kiri", "dari": 2160, "sampai": 2450, "o": { "jenis": "bambu", "jarak": 13 },
+    {
+     "k": "pohon",
+     "sisi": "kiri",
+     "dari": 2160,
+     "sampai": 2450,
+     "o": {
+      "jenis": "bambu",
+      "jarak": 13
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "pagar-tanaman", "sisi": "kanan", "dari": 2450, "sampai": 2620, "o": { "jenis": "liar" },
+    {
+     "k": "pagar-tanaman",
+     "sisi": "kanan",
+     "dari": 2450,
+     "sampai": 2620,
+     "o": {
+      "jenis": "liar"
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "pohon", "sisi": "kiri", "dari": 2468, "sampai": 3007, "masuk": 0.8, "o": { "jenis": "pinus", "jarak": 6 },
+    {
+     "k": "pohon",
+     "sisi": "kiri",
+     "dari": 2468,
+     "sampai": 3007,
+     "masuk": 0.8,
+     "o": {
+      "jenis": "pinus",
+      "jarak": 6
+     },
      "dariRuas": "junrejo 30"
     },
-    { "k": "ladang", "sisi": "kanan", "dari": 2628, "sampai": 2967, "d": 36, "o": { "isi": "jagung" },
+    {
+     "k": "ladang",
+     "sisi": "kanan",
+     "dari": 2628,
+     "sampai": 2967,
+     "d": 36,
+     "o": {
+      "isi": "jagung"
+     },
      "dariRuas": "junrejo 30"
     },
-    { "k": "pohon", "sisi": "kanan", "dari": 2980, "sampai": 3300, "masuk": 1, "o": { "jenis": "pinus", "jarak": 9 },
+    {
+     "k": "pohon",
+     "sisi": "kanan",
+     "dari": 2980,
+     "sampai": 3300,
+     "masuk": 1,
+     "o": {
+      "jenis": "pinus",
+      "jarak": 9
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "rel", "sisi": "kiri", "dari": 3030, "sampai": 3250, "o": { "jenis": "patok" },
+    {
+     "k": "rel",
+     "sisi": "kiri",
+     "dari": 3030,
+     "sampai": 3250,
+     "o": {
+      "jenis": "patok"
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "ladang", "sisi": "kanan", "dari": 3320, "sampai": 3680, "d": 36, "o": { "isi": "jagung" },
+    {
+     "k": "ladang",
+     "sisi": "kanan",
+     "dari": 3320,
+     "sampai": 3680,
+     "d": 36,
+     "o": {
+      "isi": "jagung"
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "pohon", "sisi": "kiri", "dari": 3320, "sampai": 3680, "masuk": 1, "o": { "jenis": "pinus", "jarak": 8 },
+    {
+     "k": "pohon",
+     "sisi": "kiri",
+     "dari": 3320,
+     "sampai": 3680,
+     "masuk": 1,
+     "o": {
+      "jenis": "pinus",
+      "jarak": 8
+     },
      "dariRuas": "rekaan"
     }
    ]
@@ -550,29 +1964,100 @@
    "nama": "Jalan Raya Sumber Wangi",
    "panjangAsli": 3540,
    "ruas": [
-    { "k": "kabel", "sisi": "kanan", "dari": 0, "sampai": 900, "dariRuas": "rekaan" },
-    { "k": "ladang", "sisi": "kiri", "dari": 100, "sampai": 900, "d": 40, "o": { "isi": "apel" },
+    {
+     "k": "kabel",
+     "sisi": "kanan",
+     "dari": 0,
+     "sampai": 900,
      "dariRuas": "rekaan"
     },
-    { "k": "ladang", "sisi": "kanan", "dari": 940, "sampai": 1700, "d": 40, "o": { "isi": "sayur" },
+    {
+     "k": "ladang",
+     "sisi": "kiri",
+     "dari": 100,
+     "sampai": 900,
+     "d": 40,
+     "o": {
+      "isi": "apel"
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "tembok", "sisi": "kiri", "dari": 960, "sampai": 1300, "o": { "jenis": "kali", "tinggi": 1.2 },
+    {
+     "k": "ladang",
+     "sisi": "kanan",
+     "dari": 940,
+     "sampai": 1700,
+     "d": 40,
+     "o": {
+      "isi": "sayur"
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "ladang", "sisi": "kiri", "dari": 1340, "sampai": 2200, "d": 40, "o": { "isi": "sayur" },
+    {
+     "k": "tembok",
+     "sisi": "kiri",
+     "dari": 960,
+     "sampai": 1300,
+     "o": {
+      "jenis": "kali",
+      "tinggi": 1.2
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "pohon", "sisi": "kanan", "dari": 1720, "sampai": 2480, "o": { "jenis": "gelang", "jarak": 11 },
+    {
+     "k": "ladang",
+     "sisi": "kiri",
+     "dari": 1340,
+     "sampai": 2200,
+     "d": 40,
+     "o": {
+      "isi": "sayur"
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "pohon", "sisi": "kiri", "dari": 2260, "sampai": 2900, "o": { "jenis": "bambu", "jarak": 14 },
+    {
+     "k": "pohon",
+     "sisi": "kanan",
+     "dari": 1720,
+     "sampai": 2480,
+     "o": {
+      "jenis": "gelang",
+      "jarak": 11
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "tembok", "sisi": "kiri", "dari": 2920, "sampai": 3500, "o": { "jenis": "lumut", "tinggi": 1.3 },
+    {
+     "k": "pohon",
+     "sisi": "kiri",
+     "dari": 2260,
+     "sampai": 2900,
+     "o": {
+      "jenis": "bambu",
+      "jarak": 14
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "pohon", "sisi": "kiri", "dari": 2920, "sampai": 3500, "masuk": 2, "o": { "jenis": "pinus", "jarak": 7 },
+    {
+     "k": "tembok",
+     "sisi": "kiri",
+     "dari": 2920,
+     "sampai": 3500,
+     "o": {
+      "jenis": "lumut",
+      "tinggi": 1.3
+     },
+     "dariRuas": "rekaan"
+    },
+    {
+     "k": "pohon",
+     "sisi": "kiri",
+     "dari": 2920,
+     "sampai": 3500,
+     "masuk": 2,
+     "o": {
+      "jenis": "pinus",
+      "jarak": 7
+     },
      "dariRuas": "rekaan"
     }
    ]
@@ -581,77 +2066,295 @@
    "nama": "Jalan Raya Purna Tugas",
    "panjangAsli": 3460,
    "ruas": [
-    { "k": "tembok", "sisi": "kiri", "dari": 28, "sampai": 428, "o": { "jenis": "kali" },
+    {
+     "k": "tembok",
+     "sisi": "kiri",
+     "dari": 28,
+     "sampai": 428,
+     "o": {
+      "jenis": "kali"
+     },
      "dariRuas": "bumiaji 36"
     },
-    { "k": "ladang", "sisi": "kanan", "dari": 168, "sampai": 428, "d": 30, "o": { "isi": "jagung" },
+    {
+     "k": "ladang",
+     "sisi": "kanan",
+     "dari": 168,
+     "sampai": 428,
+     "d": 30,
+     "o": {
+      "isi": "jagung"
+     },
      "dariRuas": "bumiaji 36"
     },
-    { "k": "pohon", "sisi": "kiri", "dari": 440, "sampai": 840, "o": { "jenis": "kelapa", "jarak": 22 },
+    {
+     "k": "pohon",
+     "sisi": "kiri",
+     "dari": 440,
+     "sampai": 840,
+     "o": {
+      "jenis": "kelapa",
+      "jarak": 22
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "kabel", "sisi": "kiri", "dari": 440, "sampai": 840, "dariRuas": "rekaan" },
-    { "k": "pohon", "sisi": "kanan", "dari": 448, "sampai": 828, "o": { "jenis": "pisang", "jarak": 9 },
-     "dariRuas": "bumiaji 36"
-    },
-    { "k": "pagar", "sisi": "kiri", "dari": 450, "sampai": 620, "o": { "jenis": "bambu" },
+    {
+     "k": "kabel",
+     "sisi": "kiri",
+     "dari": 440,
+     "sampai": 840,
      "dariRuas": "rekaan"
     },
-    { "k": "kabel", "sisi": "kanan", "dari": 834, "sampai": 1084, "dariRuas": "rekaan" },
-    { "k": "kabel", "sisi": "kiri", "dari": 853, "sampai": 1532, "o": { "jarak": 28 },
+    {
+     "k": "pohon",
+     "sisi": "kanan",
+     "dari": 448,
+     "sampai": 828,
+     "o": {
+      "jenis": "pisang",
+      "jarak": 9
+     },
+     "dariRuas": "bumiaji 36"
+    },
+    {
+     "k": "pagar",
+     "sisi": "kiri",
+     "dari": 450,
+     "sampai": 620,
+     "o": {
+      "jenis": "bambu"
+     },
+     "dariRuas": "rekaan"
+    },
+    {
+     "k": "kabel",
+     "sisi": "kanan",
+     "dari": 834,
+     "sampai": 1084,
+     "dariRuas": "rekaan"
+    },
+    {
+     "k": "kabel",
+     "sisi": "kiri",
+     "dari": 853,
+     "sampai": 1532,
+     "o": {
+      "jarak": 28
+     },
      "dariRuas": "bumiaji 37"
     },
-    { "k": "halte", "sisi": "kanan", "dari": 1092, "sampai": 1104, "o": { "buah": "nanas" },
+    {
+     "k": "halte",
+     "sisi": "kanan",
+     "dari": 1092,
+     "sampai": 1104,
+     "o": {
+      "buah": "nanas"
+     },
      "dariRuas": "bumiaji 37"
     },
-    { "k": "pohon", "sisi": "kanan", "dari": 1180, "sampai": 1540, "o": { "jenis": "pisang", "jarak": 11 },
+    {
+     "k": "pohon",
+     "sisi": "kanan",
+     "dari": 1180,
+     "sampai": 1540,
+     "o": {
+      "jenis": "pisang",
+      "jarak": 11
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "poster", "sisi": "kiri", "dari": 1272, "sampai": 1352, "dariRuas": "bumiaji 37" },
-    { "k": "tembok", "sisi": "kanan", "dari": 1562, "sampai": 1842, "o": { "jenis": "kali" },
+    {
+     "k": "poster",
+     "sisi": "kiri",
+     "dari": 1272,
+     "sampai": 1352,
+     "dariRuas": "bumiaji 37"
+    },
+    {
+     "k": "tembok",
+     "sisi": "kanan",
+     "dari": 1562,
+     "sampai": 1842,
+     "o": {
+      "jenis": "kali"
+     },
      "dariRuas": "bumiaji 38"
     },
-    { "k": "lapak-jagung", "sisi": "kiri", "dari": 1562, "sampai": 1662, "o": { "jarak": 12 },
+    {
+     "k": "lapak-jagung",
+     "sisi": "kiri",
+     "dari": 1562,
+     "sampai": 1662,
+     "o": {
+      "jarak": 12
+     },
      "dariRuas": "bumiaji 38"
     },
-    { "k": "rel", "sisi": "kiri", "dari": 1692, "sampai": 2241, "o": { "jenis": "hitam-putih" },
+    {
+     "k": "rel",
+     "sisi": "kiri",
+     "dari": 1692,
+     "sampai": 2241,
+     "o": {
+      "jenis": "hitam-putih"
+     },
      "dariRuas": "bumiaji 38"
     },
-    { "k": "tikungan", "sisi": "kanan", "dari": 1844, "sampai": 1860, "o": { "nama": "PELAN", "sub": "JEMBATANNYA TIDAK KE MANA-MANA" },
+    {
+     "k": "tikungan",
+     "sisi": "kanan",
+     "dari": 1844,
+     "sampai": 1860,
+     "o": {
+      "nama": "PELAN",
+      "sub": "JEMBATANNYA TIDAK KE MANA-MANA"
+     },
      "dariRuas": "bumiaji 38"
     },
-    { "k": "rel", "sisi": "kanan", "dari": 1862, "sampai": 2241, "o": { "jenis": "hitam-putih" },
+    {
+     "k": "rel",
+     "sisi": "kanan",
+     "dari": 1862,
+     "sampai": 2241,
+     "o": {
+      "jenis": "hitam-putih"
+     },
      "dariRuas": "bumiaji 38"
     },
-    { "k": "pohon", "sisi": "kanan", "dari": 2012, "sampai": 2231, "masuk": 1.2, "o": { "jenis": "bambu" },
+    {
+     "k": "pohon",
+     "sisi": "kanan",
+     "dari": 2012,
+     "sampai": 2231,
+     "masuk": 1.2,
+     "o": {
+      "jenis": "kelapa",
+      "jarak": 11
+     },
      "dariRuas": "bumiaji 38"
     },
-    { "k": "rel", "sisi": "kanan", "dari": 2261, "sampai": 2720, "o": { "jenis": "hitam-putih" },
+    {
+     "k": "rel",
+     "sisi": "kanan",
+     "dari": 2261,
+     "sampai": 2720,
+     "o": {
+      "jenis": "hitam-putih"
+     },
      "dariRuas": "bumiaji 39"
     },
-    { "k": "pohon", "sisi": "kiri", "dari": 2271, "sampai": 2441, "masuk": 1, "o": { "jenis": "bambu" },
+    {
+     "k": "pohon",
+     "sisi": "kiri",
+     "dari": 2271,
+     "sampai": 2441,
+     "masuk": 1,
+     "o": {
+      "jenis": "kelapa",
+      "jarak": 11
+     },
      "dariRuas": "bumiaji 39"
     },
-    { "k": "baliho", "sisi": "kiri", "dari": 2451, "sampai": 2461, "o": { "nama": "RUANG IKLAN INI KOSONG", "sub": "SEJAK LEBARAN YANG LALU", "dasar": "#ffffff", "huruf": "#c4161c" },
+    {
+     "k": "baliho",
+     "sisi": "kiri",
+     "dari": 2451,
+     "sampai": 2461,
+     "o": {
+      "nama": "RUANG IKLAN INI KOSONG",
+      "sub": "SEJAK LEBARAN YANG LALU",
+      "dasar": "#ffffff",
+      "huruf": "#c4161c"
+     },
      "dariRuas": "bumiaji 39"
     },
-    { "k": "tembok", "sisi": "kiri", "dari": 2471, "sampai": 2710, "o": { "jenis": "kali" },
+    {
+     "k": "tembok",
+     "sisi": "kiri",
+     "dari": 2471,
+     "sampai": 2710,
+     "o": {
+      "jenis": "kali"
+     },
      "dariRuas": "bumiaji 39"
     },
-    { "k": "halte", "sisi": "kanan", "dari": 2690, "sampai": 2702, "o": { "buah": "jambu", "nama": "HALTE JAMBU", "sub": "BIJINYA JANGAN DIHITUNG" },
+    {
+     "k": "halte",
+     "sisi": "kanan",
+     "dari": 2690,
+     "sampai": 2702,
+     "o": {
+      "buah": "jambu",
+      "nama": "HALTE JAMBU",
+      "sub": "BIJINYA JANGAN DIHITUNG"
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "tembok", "sisi": "kiri", "dari": 2720, "sampai": 3000, "o": { "jenis": "kali", "tinggi": 1.6 },
+    {
+     "k": "tembok",
+     "sisi": "kiri",
+     "dari": 2720,
+     "sampai": 3000,
+     "o": {
+      "jenis": "kali",
+      "tinggi": 1.6
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "rel", "sisi": "kanan", "dari": 2740, "sampai": 3060, "o": { "jenis": "hitam-putih" },
+    {
+     "k": "rel",
+     "sisi": "kanan",
+     "dari": 2740,
+     "sampai": 3060,
+     "o": {
+      "jenis": "hitam-putih"
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "pohon", "sisi": "kiri", "dari": 3020, "sampai": 3440, "o": { "jenis": "trembesi", "jarak": 20 },
+    {
+     "k": "pohon",
+     "sisi": "kiri",
+     "dari": 3020,
+     "sampai": 3440,
+     "o": {
+      "jenis": "kelapa",
+      "jarak": 11
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "ladang", "sisi": "kanan", "dari": 3080, "sampai": 3440, "d": 30, "o": { "isi": "jagung" },
+    {
+     "k": "ladang",
+     "sisi": "kanan",
+     "dari": 3080,
+     "sampai": 3440,
+     "d": 30,
+     "o": {
+      "isi": "jagung"
+     },
      "dariRuas": "rekaan"
+    },
+    {
+     "k": "pohon",
+     "sisi": "dua",
+     "dari": 1662,
+     "sampai": 2000,
+     "o": {
+      "jenis": "kelapa",
+      "jarak": 12
+     },
+     "dariRuas": "uji-1"
+    },
+    {
+     "k": "pohon",
+     "sisi": "kiri",
+     "dari": 2450,
+     "sampai": 3000,
+     "o": {
+      "jenis": "kelapa",
+      "jarak": 12
+     },
+     "dariRuas": "uji-1"
     }
    ]
   },
@@ -659,61 +2362,213 @@
    "nama": "Jalan Raya Sumber Berantas",
    "panjangAsli": 3069,
    "ruas": [
-    { "k": "warung-lembah", "sisi": "kanan", "dari": 0, "sampai": 67, "landmark": "Warung Tutup Sak Deret", "o": { "tutup": "ya" },
+    {
+     "k": "warung-lembah",
+     "sisi": "kanan",
+     "dari": 0,
+     "sampai": 67,
+     "landmark": "Warung Tutup Sak Deret",
+     "o": {
+      "tutup": "ya"
+     },
      "dariRuas": "bumiaji 25"
     },
-    { "k": "pohon", "sisi": "kanan", "dari": 0, "sampai": 155, "masuk": 6.5, "o": { "jenis": "trembesi", "jarak": 17 },
+    {
+     "k": "pohon",
+     "sisi": "kanan",
+     "dari": 0,
+     "sampai": 155,
+     "masuk": 6.5,
+     "o": {
+      "jenis": "trembesi",
+      "jarak": 17
+     },
      "dariRuas": "bumiaji 25"
     },
-    { "k": "tembok", "sisi": "kiri", "dari": 0, "sampai": 194, "o": { "jenis": "lumut", "tinggi": 1.5 },
+    {
+     "k": "tembok",
+     "sisi": "kiri",
+     "dari": 0,
+     "sampai": 194,
+     "o": {
+      "jenis": "lumut",
+      "tinggi": 1.5
+     },
      "dariRuas": "bumiaji 25"
     },
-    { "k": "pohon", "sisi": "kiri", "dari": 0, "sampai": 194, "masuk": 2, "o": { "jenis": "pinus", "jarak": 6 },
+    {
+     "k": "pohon",
+     "sisi": "kiri",
+     "dari": 0,
+     "sampai": 194,
+     "masuk": 2,
+     "o": {
+      "jenis": "pinus",
+      "jarak": 6
+     },
      "dariRuas": "bumiaji 25"
     },
-    { "k": "ladang", "sisi": "kiri", "dari": 203, "sampai": 910, "d": 45, "o": { "isi": "sayur" },
+    {
+     "k": "ladang",
+     "sisi": "kiri",
+     "dari": 203,
+     "sampai": 910,
+     "d": 45,
+     "o": {
+      "isi": "sayur"
+     },
      "dariRuas": "bumiaji 26"
     },
-    { "k": "pohon", "sisi": "kanan", "dari": 233, "sampai": 880, "o": { "jenis": "pinus", "jarak": 40 },
+    {
+     "k": "pohon",
+     "sisi": "kanan",
+     "dari": 233,
+     "sampai": 880,
+     "o": {
+      "jenis": "pinus",
+      "jarak": 40
+     },
      "dariRuas": "bumiaji 26"
     },
-    { "k": "ladang", "sisi": "kanan", "dari": 468, "sampai": 910, "d": 45, "o": { "isi": "sayur" },
+    {
+     "k": "ladang",
+     "sisi": "kanan",
+     "dari": 468,
+     "sampai": 910,
+     "d": 45,
+     "o": {
+      "isi": "sayur"
+     },
      "dariRuas": "bumiaji 26"
     },
-    { "k": "ladang", "sisi": "kiri", "dari": 929, "sampai": 1552, "d": 45, "o": { "isi": "sayur" },
+    {
+     "k": "ladang",
+     "sisi": "kiri",
+     "dari": 929,
+     "sampai": 1552,
+     "d": 45,
+     "o": {
+      "isi": "sayur"
+     },
      "dariRuas": "bumiaji 27"
     },
-    { "k": "rel", "sisi": "kanan", "dari": 949, "sampai": 1542, "o": { "jenis": "patok" },
+    {
+     "k": "rel",
+     "sisi": "kanan",
+     "dari": 949,
+     "sampai": 1542,
+     "o": {
+      "jenis": "patok"
+     },
      "dariRuas": "bumiaji 27"
     },
-    { "k": "pohon", "sisi": "kanan", "dari": 979, "sampai": 1552, "masuk": 1.2, "o": { "jenis": "pinus", "jarak": 14 },
+    {
+     "k": "pohon",
+     "sisi": "kanan",
+     "dari": 979,
+     "sampai": 1552,
+     "masuk": 1.2,
+     "o": {
+      "jenis": "pinus",
+      "jarak": 14
+     },
      "dariRuas": "bumiaji 27"
     },
-    { "k": "pagar", "sisi": "kanan", "dari": 1643, "sampai": 2029, "o": { "jenis": "kawat" },
+    {
+     "k": "pagar",
+     "sisi": "kanan",
+     "dari": 1643,
+     "sampai": 2029,
+     "o": {
+      "jenis": "kawat"
+     },
      "dariRuas": "bumiaji 28"
     },
-    { "k": "lapak-jagung", "sisi": "kiri", "dari": 1643, "sampai": 1760, "o": { "jarak": 11 },
+    {
+     "k": "lapak-jagung",
+     "sisi": "kiri",
+     "dari": 1643,
+     "sampai": 1760,
+     "o": {
+      "jarak": 11
+     },
      "dariRuas": "bumiaji 28"
     },
-    { "k": "pohon", "sisi": "kiri", "dari": 1778, "sampai": 2272, "masuk": 1, "o": { "jenis": "pinus", "jarak": 6 },
+    {
+     "k": "pohon",
+     "sisi": "kiri",
+     "dari": 1778,
+     "sampai": 2272,
+     "masuk": 1,
+     "o": {
+      "jenis": "pinus",
+      "jarak": 6
+     },
      "dariRuas": "bumiaji 28"
     },
-    { "k": "pkl-malam", "sisi": "kanan", "dari": 2065, "sampai": 2146, "o": { "mulai": 2 },
+    {
+     "k": "pkl-malam",
+     "sisi": "kanan",
+     "dari": 2065,
+     "sampai": 2146,
+     "o": {
+      "mulai": 2
+     },
      "dariRuas": "bumiaji 28"
     },
-    { "k": "pohon", "sisi": "kiri", "dari": 2281, "sampai": 2796, "masuk": 0.8, "o": { "jenis": "pinus", "jarak": 5 },
+    {
+     "k": "pohon",
+     "sisi": "kiri",
+     "dari": 2281,
+     "sampai": 2796,
+     "masuk": 0.8,
+     "o": {
+      "jenis": "pinus",
+      "jarak": 5
+     },
      "dariRuas": "bumiaji 29"
     },
-    { "k": "pohon", "sisi": "kanan", "dari": 2313, "sampai": 2365, "o": { "jenis": "palem", "cat": "tidak" },
+    {
+     "k": "pohon",
+     "sisi": "kanan",
+     "dari": 2313,
+     "sampai": 2365,
+     "o": {
+      "jenis": "palem",
+      "cat": "tidak"
+     },
      "dariRuas": "bumiaji 29"
     },
-    { "k": "rel", "sisi": "kanan", "dari": 2421, "sampai": 2786, "o": { "jenis": "hitam-putih" },
+    {
+     "k": "rel",
+     "sisi": "kanan",
+     "dari": 2421,
+     "sampai": 2786,
+     "o": {
+      "jenis": "hitam-putih"
+     },
      "dariRuas": "bumiaji 29"
     },
-    { "k": "rel", "sisi": "kanan", "dari": 2796, "sampai": 3069, "o": { "jenis": "hitam-putih" },
+    {
+     "k": "rel",
+     "sisi": "kanan",
+     "dari": 2796,
+     "sampai": 3069,
+     "o": {
+      "jenis": "hitam-putih"
+     },
      "dariRuas": "bumiaji 30"
     },
-    { "k": "pohon", "sisi": "kiri", "dari": 2796, "sampai": 3069, "masuk": 0.8, "o": { "jenis": "pinus", "jarak": 5 },
+    {
+     "k": "pohon",
+     "sisi": "kiri",
+     "dari": 2796,
+     "sampai": 3069,
+     "masuk": 0.8,
+     "o": {
+      "jenis": "pinus",
+      "jarak": 5
+     },
      "dariRuas": "bumiaji 30"
     }
    ]
@@ -722,49 +2577,171 @@
    "nama": "Jalan Kungkum",
    "panjangAsli": 3038,
    "ruas": [
-    { "k": "kerb", "sisi": "dua", "dari": 0, "sampai": 178, "trotoar": true, "o": { "warna": "biru" },
+    {
+     "k": "kerb",
+     "sisi": "dua",
+     "dari": 0,
+     "sampai": 178,
+     "trotoar": true,
+     "o": {
+      "warna": "biru"
+     },
      "dariRuas": "bumiaji 46"
     },
-    { "k": "pohon", "sisi": "kiri", "dari": 0, "sampai": 178, "trotoar": true, "o": { "jenis": "cemara", "jarak": 4.5 },
+    {
+     "k": "pohon",
+     "sisi": "kiri",
+     "dari": 0,
+     "sampai": 178,
+     "trotoar": true,
+     "o": {
+      "jenis": "cemara",
+      "jarak": 4.5
+     },
      "dariRuas": "bumiaji 46"
     },
-    { "k": "tembok", "sisi": "kanan", "dari": 1, "sampai": 105, "landmark": "Watu Ngadeg", "o": { "jenis": "hitam", "tinggi": 3.4 },
+    {
+     "k": "tembok",
+     "sisi": "kanan",
+     "dari": 1,
+     "sampai": 105,
+     "landmark": "Watu Ngadeg",
+     "o": {
+      "jenis": "hitam",
+      "tinggi": 3.4
+     },
      "dariRuas": "bumiaji 46"
     },
-    { "k": "ladang", "sisi": "kiri", "dari": 198, "sampai": 773, "d": 45, "o": { "isi": "sayur" },
+    {
+     "k": "ladang",
+     "sisi": "kiri",
+     "dari": 198,
+     "sampai": 773,
+     "d": 45,
+     "o": {
+      "isi": "sayur"
+     },
      "dariRuas": "bumiaji 45"
     },
-    { "k": "pohon", "sisi": "kanan", "dari": 217, "sampai": 723, "masuk": 1, "o": { "jenis": "cemara", "jarak": 4.5 },
+    {
+     "k": "pohon",
+     "sisi": "kanan",
+     "dari": 217,
+     "sampai": 723,
+     "masuk": 1,
+     "o": {
+      "jenis": "cemara",
+      "jarak": 4.5
+     },
      "dariRuas": "bumiaji 45"
     },
-    { "k": "tembok", "sisi": "kanan", "dari": 416, "sampai": 723, "o": { "jenis": "semen", "tinggi": 2.2 },
+    {
+     "k": "tembok",
+     "sisi": "kanan",
+     "dari": 416,
+     "sampai": 723,
+     "o": {
+      "jenis": "semen",
+      "tinggi": 2.2
+     },
      "dariRuas": "bumiaji 45"
     },
-    { "k": "pohon", "sisi": "kanan", "dari": 838, "sampai": 2034, "masuk": 1.8, "o": { "jenis": "pinus", "jarak": 7 },
+    {
+     "k": "pohon",
+     "sisi": "kanan",
+     "dari": 838,
+     "sampai": 2034,
+     "masuk": 1.8,
+     "o": {
+      "jenis": "pinus",
+      "jarak": 7
+     },
      "dariRuas": "bumiaji 44"
     },
-    { "k": "rel", "sisi": "kiri", "dari": 902, "sampai": 1970, "o": { "jenis": "patok" },
+    {
+     "k": "rel",
+     "sisi": "kiri",
+     "dari": 902,
+     "sampai": 1970,
+     "o": {
+      "jenis": "patok"
+     },
      "dariRuas": "bumiaji 44"
     },
-    { "k": "pohon", "sisi": "kiri", "dari": 1116, "sampai": 1863, "o": { "jenis": "bambu", "jarak": 14 },
+    {
+     "k": "pohon",
+     "sisi": "kiri",
+     "dari": 1116,
+     "sampai": 1863,
+     "o": {
+      "jenis": "bambu",
+      "jarak": 14
+     },
      "dariRuas": "bumiaji 44"
     },
-    { "k": "tembok", "sisi": "kanan", "dari": 1329, "sampai": 2034, "o": { "jenis": "lumut", "tinggi": 1.3 },
+    {
+     "k": "tembok",
+     "sisi": "kanan",
+     "dari": 1329,
+     "sampai": 2034,
+     "o": {
+      "jenis": "lumut",
+      "tinggi": 1.3
+     },
      "dariRuas": "bumiaji 44"
     },
-    { "k": "ladang", "sisi": "kiri", "dari": 2172, "sampai": 2719, "d": 30, "o": { "isi": "apel" },
+    {
+     "k": "ladang",
+     "sisi": "kiri",
+     "dari": 2172,
+     "sampai": 2719,
+     "d": 30,
+     "o": {
+      "isi": "apel"
+     },
      "dariRuas": "bumiaji 43"
     },
-    { "k": "tembok", "sisi": "kanan", "dari": 2312, "sampai": 2719, "o": { "jenis": "kali" },
+    {
+     "k": "tembok",
+     "sisi": "kanan",
+     "dari": 2312,
+     "sampai": 2719,
+     "o": {
+      "jenis": "kali"
+     },
      "dariRuas": "bumiaji 43"
     },
-    { "k": "ladang", "sisi": "kanan", "dari": 2749, "sampai": 3038, "d": 40, "o": { "isi": "bunga" },
+    {
+     "k": "ladang",
+     "sisi": "kanan",
+     "dari": 2749,
+     "sampai": 3038,
+     "d": 40,
+     "o": {
+      "isi": "bunga"
+     },
      "dariRuas": "bumiaji 42"
     },
-    { "k": "pohon", "sisi": "kiri", "dari": 2749, "sampai": 3008, "masuk": 0.8, "o": { "jenis": "bambu" },
+    {
+     "k": "pohon",
+     "sisi": "kiri",
+     "dari": 2749,
+     "sampai": 3008,
+     "masuk": 0.8,
+     "o": {
+      "jenis": "bambu"
+     },
      "dariRuas": "bumiaji 42"
     },
-    { "k": "pohon", "sisi": "kiri", "dari": 3028, "sampai": 3038, "o": { "jenis": "pisang", "jarak": 10 },
+    {
+     "k": "pohon",
+     "sisi": "kiri",
+     "dari": 3028,
+     "sampai": 3038,
+     "o": {
+      "jenis": "pisang",
+      "jarak": 10
+     },
      "dariRuas": "bumiaji 42"
     }
    ]
@@ -773,76 +2750,296 @@
    "nama": "Jalan Kembang",
    "panjangAsli": 3036,
    "ruas": [
-    { "k": "kerb", "sisi": "dua", "dari": 0, "sampai": 700, "trotoar": true, "o": { "warna": "hitam" },
+    {
+     "k": "kerb",
+     "sisi": "dua",
+     "dari": 0,
+     "sampai": 700,
+     "trotoar": true,
+     "o": {
+      "warna": "hitam"
+     },
      "dariRuas": "batu 23"
     },
-    { "k": "pohon", "sisi": "kiri", "dari": 0, "sampai": 700, "trotoar": true, "o": { "jenis": "cemara", "jarak": 9 },
+    {
+     "k": "pohon",
+     "sisi": "kiri",
+     "dari": 0,
+     "sampai": 700,
+     "trotoar": true,
+     "o": {
+      "jenis": "cemara",
+      "jarak": 9
+     },
      "dariRuas": "batu 23"
     },
-    { "k": "kios-bunga", "sisi": "kanan", "dari": 4, "sampai": 320, "o": { "mulai": 4 },
+    {
+     "k": "kios-bunga",
+     "sisi": "kanan",
+     "dari": 4,
+     "sampai": 320,
+     "o": {
+      "mulai": 4
+     },
      "dariRuas": "batu 23"
     },
-    { "k": "kios-bunga", "sisi": "kiri", "dari": 4, "sampai": 690, "landmark": "Kembang Sakdalan", "dariRuas": "batu 23" },
-    { "k": "hotel", "sisi": "kanan", "dari": 335, "sampai": 365, "lebar": 22, "o": { "nama": "Wisma Betah", "sub": "Sarapan sampai jam tujuh" },
+    {
+     "k": "kios-bunga",
+     "sisi": "kiri",
+     "dari": 4,
+     "sampai": 690,
+     "landmark": "Kembang Sakdalan",
      "dariRuas": "batu 23"
     },
-    { "k": "kios-bunga", "sisi": "kanan", "dari": 372, "sampai": 540, "o": { "mulai": 7 },
+    {
+     "k": "hotel",
+     "sisi": "kanan",
+     "dari": 335,
+     "sampai": 365,
+     "lebar": 22,
+     "o": {
+      "nama": "Wisma Betah",
+      "sub": "Sarapan sampai jam tujuh"
+     },
      "dariRuas": "batu 23"
     },
-    { "k": "bibit", "sisi": "kanan", "dari": 548, "sampai": 690, "dariRuas": "batu 23" },
-    { "k": "pohon", "sisi": "kanan", "dari": 700, "sampai": 1150, "trotoar": true, "o": { "jenis": "cemara", "jarak": 5 },
+    {
+     "k": "kios-bunga",
+     "sisi": "kanan",
+     "dari": 372,
+     "sampai": 540,
+     "o": {
+      "mulai": 7
+     },
+     "dariRuas": "batu 23"
+    },
+    {
+     "k": "bibit",
+     "sisi": "kanan",
+     "dari": 548,
+     "sampai": 690,
+     "dariRuas": "batu 23"
+    },
+    {
+     "k": "pohon",
+     "sisi": "kanan",
+     "dari": 700,
+     "sampai": 1150,
+     "trotoar": true,
+     "o": {
+      "jenis": "cemara",
+      "jarak": 5
+     },
      "dariRuas": "batu 24"
     },
-    { "k": "kerb", "sisi": "kiri", "dari": 700, "sampai": 1150, "trotoar": true, "o": { "warna": "hitam" },
+    {
+     "k": "kerb",
+     "sisi": "kiri",
+     "dari": 700,
+     "sampai": 1150,
+     "trotoar": true,
+     "o": {
+      "warna": "hitam"
+     },
      "dariRuas": "batu 24"
     },
-    { "k": "kios-bunga", "sisi": "kiri", "dari": 704, "sampai": 1140, "o": { "mulai": 2 },
+    {
+     "k": "kios-bunga",
+     "sisi": "kiri",
+     "dari": 704,
+     "sampai": 1140,
+     "o": {
+      "mulai": 2
+     },
      "dariRuas": "batu 24"
     },
-    { "k": "bibit", "sisi": "kanan", "dari": 730, "sampai": 890, "dariRuas": "batu 24" },
-    { "k": "ladang", "sisi": "kanan", "dari": 900, "sampai": 1140, "d": 30, "o": { "isi": "bunga" },
+    {
+     "k": "bibit",
+     "sisi": "kanan",
+     "dari": 730,
+     "sampai": 890,
      "dariRuas": "batu 24"
     },
-    { "k": "kabel", "sisi": "kanan", "dari": 1150, "sampai": 1715, "o": { "jarak": 28 },
+    {
+     "k": "ladang",
+     "sisi": "kanan",
+     "dari": 900,
+     "sampai": 1140,
+     "d": 30,
+     "o": {
+      "isi": "bunga"
+     },
+     "dariRuas": "batu 24"
+    },
+    {
+     "k": "kabel",
+     "sisi": "kanan",
+     "dari": 1150,
+     "sampai": 1715,
+     "o": {
+      "jarak": 28
+     },
      "dariRuas": "bumiaji 2"
     },
-    { "k": "bibit", "sisi": "kiri", "dari": 1200, "sampai": 1300, "dariRuas": "bumiaji 2" },
-    { "k": "kios-bunga", "sisi": "kanan", "dari": 1260, "sampai": 1340, "o": { "mulai": 5 },
+    {
+     "k": "bibit",
+     "sisi": "kiri",
+     "dari": 1200,
+     "sampai": 1300,
      "dariRuas": "bumiaji 2"
     },
-    { "k": "umbul", "sisi": "kanan", "dari": 1376, "sampai": 1440, "dariRuas": "bumiaji 2" },
-    { "k": "halte", "sisi": "kiri", "dari": 1450, "sampai": 1462, "o": { "buah": "stroberi" },
+    {
+     "k": "kios-bunga",
+     "sisi": "kanan",
+     "dari": 1260,
+     "sampai": 1340,
+     "o": {
+      "mulai": 5
+     },
      "dariRuas": "bumiaji 2"
     },
-    { "k": "pohon", "sisi": "kiri", "dari": 1715, "sampai": 2165, "trotoar": true, "o": { "jenis": "palem", "jarak": 14, "cat": "tidak" },
+    {
+     "k": "umbul",
+     "sisi": "kanan",
+     "dari": 1376,
+     "sampai": 1440,
+     "dariRuas": "bumiaji 2"
+    },
+    {
+     "k": "halte",
+     "sisi": "kiri",
+     "dari": 1450,
+     "sampai": 1462,
+     "o": {
+      "buah": "stroberi"
+     },
+     "dariRuas": "bumiaji 2"
+    },
+    {
+     "k": "pohon",
+     "sisi": "kiri",
+     "dari": 1715,
+     "sampai": 2165,
+     "trotoar": true,
+     "o": {
+      "jenis": "palem",
+      "jarak": 14,
+      "cat": "tidak"
+     },
      "dariRuas": "bumiaji 3"
     },
-    { "k": "pohon", "sisi": "kiri", "dari": 1825, "sampai": 1915, "o": { "jenis": "bugenvil" },
+    {
+     "k": "pohon",
+     "sisi": "kiri",
+     "dari": 1825,
+     "sampai": 1915,
+     "o": {
+      "jenis": "bugenvil"
+     },
      "dariRuas": "bumiaji 3"
     },
-    { "k": "tembok", "sisi": "kanan", "dari": 1905, "sampai": 2145, "o": { "jenis": "kali", "tinggi": 1.2 },
+    {
+     "k": "tembok",
+     "sisi": "kanan",
+     "dari": 1905,
+     "sampai": 2145,
+     "o": {
+      "jenis": "kali",
+      "tinggi": 1.2
+     },
      "dariRuas": "bumiaji 3"
     },
-    { "k": "tembok", "sisi": "kanan", "dari": 2171, "sampai": 2289, "o": { "jenis": "kali" },
+    {
+     "k": "tembok",
+     "sisi": "kanan",
+     "dari": 2171,
+     "sampai": 2289,
+     "o": {
+      "jenis": "kali"
+     },
      "dariRuas": "bumiaji 4"
     },
-    { "k": "pkl-malam", "sisi": "kiri", "dari": 2173, "sampai": 2237, "o": { "mulai": 1 },
+    {
+     "k": "pkl-malam",
+     "sisi": "kiri",
+     "dari": 2173,
+     "sampai": 2237,
+     "o": {
+      "mulai": 1
+     },
      "dariRuas": "bumiaji 4"
     },
-    { "k": "kerb", "sisi": "kiri", "dari": 2295, "sampai": 2535, "trotoar": true, "o": { "warna": "hitam" },
+    {
+     "k": "kerb",
+     "sisi": "kiri",
+     "dari": 2295,
+     "sampai": 2535,
+     "trotoar": true,
+     "o": {
+      "warna": "hitam"
+     },
      "dariRuas": "bumiaji 5"
     },
-    { "k": "pohon", "sisi": "kiri", "dari": 2319, "sampai": 2435, "o": { "jenis": "palem", "jarak": 7 },
+    {
+     "k": "pohon",
+     "sisi": "kiri",
+     "dari": 2319,
+     "sampai": 2435,
+     "o": {
+      "jenis": "palem",
+      "jarak": 7
+     },
      "dariRuas": "bumiaji 5"
     },
-    { "k": "pagar-tanaman", "sisi": "kiri", "dari": 2319, "sampai": 2505, "masuk": 2.2, "dariRuas": "bumiaji 5" },
-    { "k": "pohon", "sisi": "kiri", "dari": 2325, "sampai": 2495, "masuk": 3.4, "o": { "jenis": "cemara", "jarak": 6 },
+    {
+     "k": "pagar-tanaman",
+     "sisi": "kiri",
+     "dari": 2319,
+     "sampai": 2505,
+     "masuk": 2.2,
      "dariRuas": "bumiaji 5"
     },
-    { "k": "lapak-jagung", "sisi": "kanan", "dari": 2335, "sampai": 2435, "dariRuas": "bumiaji 5" },
-    { "k": "pagar-tanaman", "sisi": "kiri", "dari": 2539, "sampai": 2665, "dariRuas": "bumiaji 6" },
-    { "k": "pos-polisi", "sisi": "kiri", "dari": 2771, "sampai": 2785, "dariRuas": "bumiaji 6" },
-    { "k": "kabel", "sisi": "kanan", "dari": 2785, "sampai": 3035, "o": { "lapis": 7 },
+    {
+     "k": "pohon",
+     "sisi": "kiri",
+     "dari": 2325,
+     "sampai": 2495,
+     "masuk": 3.4,
+     "o": {
+      "jenis": "cemara",
+      "jarak": 6
+     },
+     "dariRuas": "bumiaji 5"
+    },
+    {
+     "k": "lapak-jagung",
+     "sisi": "kanan",
+     "dari": 2335,
+     "sampai": 2435,
+     "dariRuas": "bumiaji 5"
+    },
+    {
+     "k": "pagar-tanaman",
+     "sisi": "kiri",
+     "dari": 2539,
+     "sampai": 2665,
+     "dariRuas": "bumiaji 6"
+    },
+    {
+     "k": "pos-polisi",
+     "sisi": "kiri",
+     "dari": 2771,
+     "sampai": 2785,
+     "dariRuas": "bumiaji 6"
+    },
+    {
+     "k": "kabel",
+     "sisi": "kanan",
+     "dari": 2785,
+     "sampai": 3035,
+     "o": {
+      "lapis": 7
+     },
      "dariRuas": "bumiaji 6"
     }
    ]
@@ -851,79 +3048,325 @@
    "nama": "Jalan Raya Jembar",
    "panjangAsli": 2644,
    "ruas": [
-    { "k": "kerb", "sisi": "dua", "dari": 0, "sampai": 440, "trotoar": true, "o": { "warna": "biru" },
+    {
+     "k": "kerb",
+     "sisi": "dua",
+     "dari": 0,
+     "sampai": 440,
+     "trotoar": true,
+     "o": {
+      "warna": "biru"
+     },
      "dariRuas": "batu 45"
     },
-    { "k": "pohon", "sisi": "kanan", "dari": 0, "sampai": 440, "trotoar": true, "o": { "jenis": "trembesi", "jarak": 15 },
+    {
+     "k": "pohon",
+     "sisi": "kanan",
+     "dari": 0,
+     "sampai": 440,
+     "trotoar": true,
+     "o": {
+      "jenis": "palem",
+      "jarak": 11
+     },
      "dariRuas": "batu 45"
     },
-    { "k": "lampu", "sisi": "kiri", "dari": 0, "sampai": 440, "trotoar": true, "o": { "jenis": "antik", "jarak": 24 },
+    {
+     "k": "lampu",
+     "sisi": "kiri",
+     "dari": 0,
+     "sampai": 440,
+     "trotoar": true,
+     "o": {
+      "jenis": "antik",
+      "jarak": 24
+     },
      "dariRuas": "batu 45"
     },
-    { "k": "tembok", "sisi": "kanan", "dari": 8, "sampai": 424, "o": { "jenis": "kali" },
+    {
+     "k": "tembok",
+     "sisi": "kanan",
+     "dari": 8,
+     "sampai": 424,
+     "o": {
+      "jenis": "kali"
+     },
      "dariRuas": "batu 45"
     },
-    { "k": "kerb", "sisi": "dua", "dari": 440, "sampai": 842, "trotoar": true, "o": { "warna": "biru" },
+    {
+     "k": "kerb",
+     "sisi": "dua",
+     "dari": 440,
+     "sampai": 842,
+     "trotoar": true,
+     "o": {
+      "warna": "biru"
+     },
      "dariRuas": "batu 46"
     },
-    { "k": "pohon", "sisi": "kanan", "dari": 440, "sampai": 842, "trotoar": true, "o": { "jenis": "palem", "jarak": 9 },
+    {
+     "k": "pohon",
+     "sisi": "kanan",
+     "dari": 440,
+     "sampai": 842,
+     "trotoar": true,
+     "o": {
+      "jenis": "palem",
+      "jarak": 9
+     },
      "dariRuas": "batu 46"
     },
-    { "k": "pohon", "sisi": "kiri", "dari": 440, "sampai": 842, "trotoar": true, "o": { "jenis": "muda", "jarak": 10 },
+    {
+     "k": "pohon",
+     "sisi": "kiri",
+     "dari": 440,
+     "sampai": 842,
+     "trotoar": true,
+     "o": {
+      "jenis": "palem",
+      "jarak": 11
+     },
      "dariRuas": "batu 46"
     },
-    { "k": "median", "sisi": "tengah", "dari": 440, "sampai": 842, "o": { "isi": "taman" },
+    {
+     "k": "median",
+     "sisi": "tengah",
+     "dari": 440,
+     "sampai": 842,
+     "o": {
+      "isi": "taman"
+     },
      "dariRuas": "batu 46"
     },
-    { "k": "halte", "sisi": "kiri", "dari": 621, "sampai": 633, "o": { "buah": "semangka" },
+    {
+     "k": "halte",
+     "sisi": "kiri",
+     "dari": 621,
+     "sampai": 633,
+     "o": {
+      "buah": "semangka"
+     },
      "dariRuas": "batu 46"
     },
-    { "k": "pohon", "sisi": "kiri", "dari": 860, "sampai": 1070, "trotoar": true, "o": { "jenis": "peneduh", "jarak": 14 },
+    {
+     "k": "pohon",
+     "sisi": "kiri",
+     "dari": 860,
+     "sampai": 1070,
+     "trotoar": true,
+     "o": {
+      "jenis": "palem",
+      "jarak": 11
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "papan-arah", "sisi": "kanan", "dari": 877, "sampai": 887, "o": { "lurus": "BALAI DESA", "kiri": "LEMBAH", "kanan": "LINGKAR" },
+    {
+     "k": "papan-arah",
+     "sisi": "kanan",
+     "dari": 877,
+     "sampai": 887,
+     "o": {
+      "lurus": "BALAI DESA",
+      "kiri": "LEMBAH",
+      "kanan": "LINGKAR"
+     },
      "dariRuas": "batu 47"
     },
-    { "k": "tembok", "sisi": "kanan", "dari": 930, "sampai": 1120, "o": { "jenis": "kali", "tinggi": 1.8 },
+    {
+     "k": "tembok",
+     "sisi": "kanan",
+     "dari": 930,
+     "sampai": 1120,
+     "o": {
+      "jenis": "kali",
+      "tinggi": 1.8
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "rel", "sisi": "kiri", "dari": 1071, "sampai": 1280, "o": { "jenis": "hitam-putih" },
+    {
+     "k": "rel",
+     "sisi": "kiri",
+     "dari": 1071,
+     "sampai": 1280,
+     "o": {
+      "jenis": "hitam-putih"
+     },
      "dariRuas": "batu 47"
     },
-    { "k": "pohon", "sisi": "kanan", "dari": 1140, "sampai": 1370, "o": { "jenis": "bugenvil", "jarak": 9 },
+    {
+     "k": "pohon",
+     "sisi": "kanan",
+     "dari": 1140,
+     "sampai": 1370,
+     "o": {
+      "jenis": "bugenvil",
+      "jarak": 9
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "kabel", "sisi": "kiri", "dari": 1300, "sampai": 1560, "o": { "jarak": 28 },
+    {
+     "k": "kabel",
+     "sisi": "kiri",
+     "dari": 1300,
+     "sampai": 1560,
+     "o": {
+      "jarak": 28
+     },
      "dariRuas": "batu 48"
     },
-    { "k": "spanduk", "sisi": "lintang", "dari": 1435, "sampai": 1435, "dariRuas": "batu 48" },
-    { "k": "pohon", "sisi": "kanan", "dari": 1560, "sampai": 1950, "landmark": "Lorong Trembesi", "o": { "jenis": "trembesi", "jarak": 15 },
+    {
+     "k": "spanduk",
+     "sisi": "lintang",
+     "dari": 1435,
+     "sampai": 1435,
+     "dariRuas": "batu 48"
+    },
+    {
+     "k": "pohon",
+     "sisi": "kanan",
+     "dari": 1560,
+     "sampai": 1950,
+     "landmark": "Lorong Trembesi",
+     "o": {
+      "jenis": "palem",
+      "jarak": 11
+     },
      "dariRuas": "batu 49"
     },
-    { "k": "lampu", "sisi": "kiri", "dari": 1566, "sampai": 1800, "o": { "jenis": "antik", "jarak": 16 },
+    {
+     "k": "lampu",
+     "sisi": "kiri",
+     "dari": 1566,
+     "sampai": 1800,
+     "o": {
+      "jenis": "antik",
+      "jarak": 16
+     },
      "dariRuas": "batu 49"
     },
-    { "k": "pagar-tanaman", "sisi": "kanan", "dari": 1570, "sampai": 1940, "masuk": 2.6, "o": { "jenis": "liar" },
+    {
+     "k": "pagar-tanaman",
+     "sisi": "kanan",
+     "dari": 1570,
+     "sampai": 1940,
+     "masuk": 2.6,
+     "o": {
+      "jenis": "liar"
+     },
      "dariRuas": "batu 49"
     },
-    { "k": "pkl-malam", "sisi": "kiri", "dari": 1810, "sampai": 1936, "o": { "mulai": 7 },
+    {
+     "k": "pkl-malam",
+     "sisi": "kiri",
+     "dari": 1810,
+     "sampai": 1936,
+     "o": {
+      "mulai": 7
+     },
      "dariRuas": "batu 49"
     },
-    { "k": "ladang", "sisi": "kiri", "dari": 1956, "sampai": 2137, "d": 40, "o": { "isi": "sayur" },
+    {
+     "k": "ladang",
+     "sisi": "kiri",
+     "dari": 1956,
+     "sampai": 2137,
+     "d": 40,
+     "o": {
+      "isi": "sayur"
+     },
      "dariRuas": "batu 50"
     },
-    { "k": "pohon", "sisi": "kanan", "dari": 1970, "sampai": 2400, "o": { "jenis": "peneduh", "jarak": 17 },
+    {
+     "k": "pohon",
+     "sisi": "kanan",
+     "dari": 1970,
+     "sampai": 2400,
+     "o": {
+      "jenis": "palem",
+      "jarak": 11
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "pagar-tanaman", "sisi": "kanan", "dari": 1980, "sampai": 2160, "dariRuas": "rekaan" },
-    { "k": "pohon", "sisi": "kiri", "dari": 2147, "sampai": 2265, "masuk": 0.8, "o": { "jenis": "bambu" },
+    {
+     "k": "pagar-tanaman",
+     "sisi": "kanan",
+     "dari": 1980,
+     "sampai": 2160,
+     "dariRuas": "rekaan"
+    },
+    {
+     "k": "pohon",
+     "sisi": "kiri",
+     "dari": 2147,
+     "sampai": 2265,
+     "masuk": 0.8,
+     "o": {
+      "jenis": "bambu"
+     },
      "dariRuas": "batu 50"
     },
-    { "k": "pohon", "sisi": "kiri", "dari": 2275, "sampai": 2630, "o": { "jenis": "peneduh", "jarak": 16 },
+    {
+     "k": "pohon",
+     "sisi": "kiri",
+     "dari": 2275,
+     "sampai": 2630,
+     "o": {
+      "jenis": "palem",
+      "jarak": 11
+     },
      "dariRuas": "batu 50"
     },
-    { "k": "tembok", "sisi": "kanan", "dari": 2413, "sampai": 2590, "o": { "jenis": "semen" },
+    {
+     "k": "tembok",
+     "sisi": "kanan",
+     "dari": 2413,
+     "sampai": 2590,
+     "o": {
+      "jenis": "semen"
+     },
      "dariRuas": "batu 50"
+    },
+    {
+     "k": "ladang",
+     "sisi": "kiri",
+     "dari": 2150,
+     "sampai": 2268,
+     "d": 34,
+     "o": {
+      "isi": "jagung"
+     },
+     "dariRuas": "uji-1"
+    },
+    {
+     "k": "ladang",
+     "sisi": "kiri",
+     "dari": 1130,
+     "sampai": 1262,
+     "d": 40,
+     "o": {
+      "isi": "jagung"
+     },
+     "dariRuas": "uji-1"
+    },
+    {
+     "k": "lampu",
+     "sisi": "kiri",
+     "dari": 1140,
+     "sampai": 1560,
+     "o": {
+      "jenis": "antik"
+     },
+     "dariRuas": "uji-1"
+    },
+    {
+     "k": "lampu",
+     "sisi": "kiri",
+     "dari": 2300,
+     "sampai": 2630,
+     "o": {
+      "jenis": "antik"
+     },
+     "dariRuas": "uji-1"
     }
    ]
   },
@@ -931,99 +3374,352 @@
    "nama": "Jalan Ayam Jantan Kidul",
    "panjangAsli": 2469,
    "ruas": [
-    { "k": "pohon", "sisi": "dua", "dari": 21, "sampai": 1520, "o": { "jenis": "peneduh", "jarak": 24 },
+    {
+     "k": "pohon",
+     "sisi": "dua",
+     "dari": 21,
+     "sampai": 1520,
+     "o": {
+      "jenis": "peneduh",
+      "jarak": 24
+     },
      "dariRuas": "junrejo 25"
     },
-    { "k": "ladang", "sisi": "kiri", "dari": 191, "sampai": 661, "d": 40, "o": { "isi": "jagung" },
+    {
+     "k": "ladang",
+     "sisi": "kiri",
+     "dari": 191,
+     "sampai": 661,
+     "d": 40,
+     "o": {
+      "isi": "jagung"
+     },
      "dariRuas": "junrejo 25"
     },
-    { "k": "ladang", "sisi": "kanan", "dari": 801, "sampai": 1260, "d": 40, "o": { "isi": "jagung" },
+    {
+     "k": "ladang",
+     "sisi": "kanan",
+     "dari": 801,
+     "sampai": 1260,
+     "d": 40,
+     "o": {
+      "isi": "jagung"
+     },
      "dariRuas": "junrejo 25"
     },
-    { "k": "pohon", "sisi": "kiri", "dari": 1520, "sampai": 1770, "o": { "jenis": "peneduh", "jarak": 9 },
+    {
+     "k": "pohon",
+     "sisi": "kiri",
+     "dari": 1520,
+     "sampai": 1770,
+     "o": {
+      "jenis": "peneduh",
+      "jarak": 9
+     },
      "dariRuas": "junrejo 24"
     },
-    { "k": "pohon", "sisi": "dua", "dari": 1530, "sampai": 2469, "o": { "jenis": "peneduh", "jarak": 20 },
+    {
+     "k": "pohon",
+     "sisi": "dua",
+     "dari": 1530,
+     "sampai": 2469,
+     "o": {
+      "jenis": "peneduh",
+      "jarak": 20
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "ladang", "sisi": "kanan", "dari": 1560, "sampai": 1800, "d": 30, "o": { "isi": "jagung" },
+    {
+     "k": "ladang",
+     "sisi": "kanan",
+     "dari": 1560,
+     "sampai": 1800,
+     "d": 30,
+     "o": {
+      "isi": "jagung"
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "pagar", "sisi": "kiri", "dari": 1570, "sampai": 1756, "masuk": 1.6, "o": { "jenis": "kawat" },
+    {
+     "k": "pagar",
+     "sisi": "kiri",
+     "dari": 1570,
+     "sampai": 1756,
+     "masuk": 1.6,
+     "o": {
+      "jenis": "kawat"
+     },
      "dariRuas": "junrejo 24"
     },
-    { "k": "pagar", "sisi": "kiri", "dari": 1790, "sampai": 1960, "o": { "jenis": "bambu" },
+    {
+     "k": "pagar",
+     "sisi": "kiri",
+     "dari": 1790,
+     "sampai": 1960,
+     "o": {
+      "jenis": "bambu"
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "tembok", "sisi": "kanan", "dari": 1900, "sampai": 2060, "o": { "jenis": "kali", "tinggi": 1 },
+    {
+     "k": "tembok",
+     "sisi": "kanan",
+     "dari": 1900,
+     "sampai": 2060,
+     "o": {
+      "jenis": "kali",
+      "tinggi": 1
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "poster", "sisi": "kiri", "dari": 2100, "sampai": 2179, "dariRuas": "junrejo 23" },
-    { "k": "kabel", "sisi": "kiri", "dari": 2183, "sampai": 2469, "dariRuas": "rekaan" },
-    { "k": "pos-polisi", "sisi": "kanan", "dari": 2381, "sampai": 2395, "dariRuas": "junrejo 23" },
-    { "k": "spanduk", "sisi": "lintang", "dari": 2409, "sampai": 2409, "dariRuas": "junrejo 23" }
+    {
+     "k": "poster",
+     "sisi": "kiri",
+     "dari": 2100,
+     "sampai": 2179,
+     "dariRuas": "junrejo 23"
+    },
+    {
+     "k": "kabel",
+     "sisi": "kiri",
+     "dari": 2183,
+     "sampai": 2469,
+     "dariRuas": "rekaan"
+    },
+    {
+     "k": "pos-polisi",
+     "sisi": "kanan",
+     "dari": 2381,
+     "sampai": 2395,
+     "dariRuas": "junrejo 23"
+    },
+    {
+     "k": "spanduk",
+     "sisi": "lintang",
+     "dari": 2409,
+     "sampai": 2409,
+     "dariRuas": "junrejo 23"
+    }
    ]
   },
   "pandanrejo": {
    "nama": "Jalan Raya Pandan Wangi",
    "panjangAsli": 2462,
    "ruas": [
-    { "k": "tembok", "sisi": "kiri", "dari": 30, "sampai": 300, "o": { "jenis": "kali", "tinggi": 1.1 },
+    {
+     "k": "tembok",
+     "sisi": "kiri",
+     "dari": 30,
+     "sampai": 300,
+     "o": {
+      "jenis": "kali",
+      "tinggi": 1.1
+     },
      "dariRuas": "bumiaji 31"
     },
-    { "k": "pohon", "sisi": "kanan", "dari": 60, "sampai": 700, "masuk": 1, "o": { "jenis": "bambu", "jarak": 16 },
+    {
+     "k": "pohon",
+     "sisi": "kanan",
+     "dari": 60,
+     "sampai": 700,
+     "masuk": 1,
+     "o": {
+      "jenis": "bambu",
+      "jarak": 16
+     },
      "dariRuas": "bumiaji 31"
     },
-    { "k": "rel", "sisi": "kanan", "dari": 280, "sampai": 620, "o": { "jenis": "patok" },
+    {
+     "k": "rel",
+     "sisi": "kanan",
+     "dari": 280,
+     "sampai": 620,
+     "o": {
+      "jenis": "patok"
+     },
      "dariRuas": "bumiaji 31"
     },
-    { "k": "tembok", "sisi": "kiri", "dari": 310, "sampai": 500, "o": { "jenis": "kali", "tinggi": 1.3 },
+    {
+     "k": "tembok",
+     "sisi": "kiri",
+     "dari": 310,
+     "sampai": 500,
+     "o": {
+      "jenis": "kali",
+      "tinggi": 1.3
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "pohon", "sisi": "kiri", "dari": 520, "sampai": 720, "o": { "jenis": "bugenvil", "jarak": 8 },
+    {
+     "k": "pohon",
+     "sisi": "kiri",
+     "dari": 520,
+     "sampai": 720,
+     "o": {
+      "jenis": "bugenvil",
+      "jarak": 8
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "tembok", "sisi": "kiri", "dari": 735, "sampai": 1015, "o": { "jenis": "kali", "tinggi": 1 },
+    {
+     "k": "tembok",
+     "sisi": "kiri",
+     "dari": 735,
+     "sampai": 1015,
+     "o": {
+      "jenis": "kali",
+      "tinggi": 1
+     },
      "dariRuas": "bumiaji 32"
     },
-    { "k": "pagar", "sisi": "kanan", "dari": 745, "sampai": 905, "o": { "jenis": "kampus", "warna": "#b8d8b4", "kaki": "#2f7a5a" },
+    {
+     "k": "pagar",
+     "sisi": "kanan",
+     "dari": 745,
+     "sampai": 905,
+     "o": {
+      "jenis": "kampus",
+      "warna": "#b8d8b4",
+      "kaki": "#2f7a5a"
+     },
      "dariRuas": "bumiaji 32"
     },
-    { "k": "pohon", "sisi": "kanan", "dari": 915, "sampai": 1205, "o": { "jenis": "trembesi", "jarak": 18 },
+    {
+     "k": "pohon",
+     "sisi": "kanan",
+     "dari": 915,
+     "sampai": 1205,
+     "o": {
+      "jenis": "trembesi",
+      "jarak": 18
+     },
      "dariRuas": "bumiaji 32"
     },
-    { "k": "lapak-jagung", "sisi": "kiri", "dari": 1040, "sampai": 1120, "o": { "jarak": 13 },
+    {
+     "k": "lapak-jagung",
+     "sisi": "kiri",
+     "dari": 1040,
+     "sampai": 1120,
+     "o": {
+      "jarak": 13
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "pagar", "sisi": "kiri", "dari": 1130, "sampai": 1250, "o": { "jenis": "bambu" },
+    {
+     "k": "pagar",
+     "sisi": "kiri",
+     "dari": 1130,
+     "sampai": 1250,
+     "o": {
+      "jenis": "bambu"
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "pohon", "sisi": "kanan", "dari": 1215, "sampai": 1865, "o": { "jenis": "peneduh", "jarak": 10 },
+    {
+     "k": "pohon",
+     "sisi": "kanan",
+     "dari": 1215,
+     "sampai": 1865,
+     "o": {
+      "jenis": "bambu",
+      "jarak": 11
+     },
      "dariRuas": "bumiaji 33"
     },
-    { "k": "pagar-tanaman", "sisi": "kanan", "dari": 1265, "sampai": 1605, "masuk": 1.6, "dariRuas": "bumiaji 33" },
-    { "k": "ladang", "sisi": "kanan", "dari": 1265, "sampai": 1605, "masuk": 2.8, "d": 40, "o": { "isi": "sayur" },
+    {
+     "k": "pagar-tanaman",
+     "sisi": "kanan",
+     "dari": 1265,
+     "sampai": 1605,
+     "masuk": 1.6,
      "dariRuas": "bumiaji 33"
     },
-    { "k": "oleh-oleh", "sisi": "kiri", "dari": 1265, "sampai": 1305, "lebar": 26, "o": { "nama": "Pusat Kripik", "sub": "Apel nangka salak dan udara" },
+    {
+     "k": "ladang",
+     "sisi": "kanan",
+     "dari": 1265,
+     "sampai": 1605,
+     "masuk": 2.8,
+     "d": 40,
+     "o": {
+      "isi": "sayur"
+     },
      "dariRuas": "bumiaji 33"
     },
-    { "k": "oleh-oleh", "sisi": "kiri", "dari": 1325, "sampai": 1365, "lebar": 26, "o": { "nama": "Oleh-Oleh Terakhir", "sub": "Setelah ini ada lagi" },
+    {
+     "k": "oleh-oleh",
+     "sisi": "kiri",
+     "dari": 1265,
+     "sampai": 1305,
+     "lebar": 26,
+     "o": {
+      "nama": "Pusat Kripik",
+      "sub": "Apel nangka salak dan udara"
+     },
      "dariRuas": "bumiaji 33"
     },
-    { "k": "kios-bunga", "sisi": "kiri", "dari": 1755, "sampai": 1845, "o": { "mulai": 6 },
+    {
+     "k": "oleh-oleh",
+     "sisi": "kiri",
+     "dari": 1325,
+     "sampai": 1365,
+     "lebar": 26,
+     "o": {
+      "nama": "Oleh-Oleh Terakhir",
+      "sub": "Setelah ini ada lagi"
+     },
      "dariRuas": "bumiaji 33"
     },
-    { "k": "bibit", "sisi": "kiri", "dari": 1879, "sampai": 1965, "o": { "mulai": 1 },
+    {
+     "k": "kios-bunga",
+     "sisi": "kiri",
+     "dari": 1755,
+     "sampai": 1845,
+     "o": {
+      "mulai": 6
+     },
+     "dariRuas": "bumiaji 33"
+    },
+    {
+     "k": "bibit",
+     "sisi": "kiri",
+     "dari": 1879,
+     "sampai": 1965,
+     "o": {
+      "mulai": 1
+     },
      "dariRuas": "bumiaji 34"
     },
-    { "k": "rel", "sisi": "kanan", "dari": 1915, "sampai": 2275, "o": { "jenis": "hitam-putih" },
+    {
+     "k": "rel",
+     "sisi": "kanan",
+     "dari": 1915,
+     "sampai": 2275,
+     "o": {
+      "jenis": "hitam-putih"
+     },
      "dariRuas": "bumiaji 34"
     },
-    { "k": "pohon", "sisi": "dua", "dari": 1925, "sampai": 2275, "o": { "jenis": "peneduh", "jarak": 11 },
+    {
+     "k": "pohon",
+     "sisi": "dua",
+     "dari": 1925,
+     "sampai": 2275,
+     "o": {
+      "jenis": "bugenvil",
+      "jarak": 7
+     },
      "dariRuas": "bumiaji 34"
     },
-    { "k": "pohon", "sisi": "kanan", "dari": 2290, "sampai": 2450, "o": { "jenis": "bambu", "jarak": 12 },
+    {
+     "k": "pohon",
+     "sisi": "kanan",
+     "dari": 2290,
+     "sampai": 2450,
+     "o": {
+      "jenis": "bambu",
+      "jarak": 12
+     },
      "dariRuas": "rekaan"
     }
    ]
@@ -1032,86 +3728,292 @@
    "nama": "Jalan Raya Sumber Kabar",
    "panjangAsli": 2402,
    "ruas": [
-    { "k": "ladang", "sisi": "kanan", "dari": 40, "sampai": 600, "d": 40, "o": { "isi": "sayur" },
+    {
+     "k": "ladang",
+     "sisi": "kanan",
+     "dari": 40,
+     "sampai": 600,
+     "d": 40,
+     "o": {
+      "isi": "sayur"
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "pohon", "sisi": "kiri", "dari": 60, "sampai": 500, "o": { "jenis": "bambu", "jarak": 15 },
+    {
+     "k": "pohon",
+     "sisi": "kiri",
+     "dari": 60,
+     "sampai": 500,
+     "o": {
+      "jenis": "bambu",
+      "jarak": 15
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "tembok", "sisi": "kiri", "dari": 520, "sampai": 760, "o": { "jenis": "kali", "tinggi": 1.3 },
+    {
+     "k": "tembok",
+     "sisi": "kiri",
+     "dari": 520,
+     "sampai": 760,
+     "o": {
+      "jenis": "kali",
+      "tinggi": 1.3
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "ladang", "sisi": "kiri", "dari": 800, "sampai": 1300, "d": 36, "o": { "isi": "bunga" },
+    {
+     "k": "ladang",
+     "sisi": "kiri",
+     "dari": 800,
+     "sampai": 1300,
+     "d": 36,
+     "o": {
+      "isi": "bunga"
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "bibit", "sisi": "kanan", "dari": 820, "sampai": 960, "dariRuas": "rekaan" },
-    { "k": "rel", "sisi": "kanan", "dari": 1000, "sampai": 1500, "o": { "jenis": "patok" },
+    {
+     "k": "bibit",
+     "sisi": "kanan",
+     "dari": 820,
+     "sampai": 960,
      "dariRuas": "rekaan"
     },
-    { "k": "kabel", "sisi": "kiri", "dari": 1340, "sampai": 2400, "dariRuas": "rekaan" },
-    { "k": "pohon", "sisi": "kanan", "dari": 1540, "sampai": 2000, "o": { "jenis": "kelapa", "jarak": 24 },
+    {
+     "k": "rel",
+     "sisi": "kanan",
+     "dari": 1000,
+     "sampai": 1500,
+     "o": {
+      "jenis": "patok"
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "pagar-tanaman", "sisi": "kanan", "dari": 2040, "sampai": 2380, "dariRuas": "rekaan" }
+    {
+     "k": "kabel",
+     "sisi": "kiri",
+     "dari": 1340,
+     "sampai": 2400,
+     "dariRuas": "rekaan"
+    },
+    {
+     "k": "pohon",
+     "sisi": "kanan",
+     "dari": 1540,
+     "sampai": 2000,
+     "o": {
+      "jenis": "kelapa",
+      "jarak": 24
+     },
+     "dariRuas": "rekaan"
+    },
+    {
+     "k": "pagar-tanaman",
+     "sisi": "kanan",
+     "dari": 2040,
+     "sampai": 2380,
+     "dariRuas": "rekaan"
+    }
    ]
   },
   "hatta": {
    "nama": "Jalan Koperasi",
    "panjangAsli": 2284,
    "ruas": [
-    { "k": "pohon", "sisi": "dua", "dari": 0, "sampai": 384, "masuk": 1, "o": { "jenis": "bambu", "jarak": 11 },
+    {
+     "k": "pohon",
+     "sisi": "dua",
+     "dari": 0,
+     "sampai": 384,
+     "masuk": 1,
+     "o": {
+      "jenis": "trembesi",
+      "jarak": 15
+     },
      "dariRuas": "junrejo 20"
     },
-    { "k": "rel", "sisi": "dua", "dari": 85, "sampai": 295, "o": { "jenis": "hitam-putih" },
+    {
+     "k": "rel",
+     "sisi": "dua",
+     "dari": 85,
+     "sampai": 295,
+     "o": {
+      "jenis": "hitam-putih"
+     },
      "dariRuas": "junrejo 20"
     },
-    { "k": "kabel", "sisi": "kiri", "dari": 384, "sampai": 994, "o": { "jarak": 30 },
+    {
+     "k": "kabel",
+     "sisi": "kiri",
+     "dari": 384,
+     "sampai": 994,
+     "o": {
+      "jarak": 30
+     },
      "dariRuas": "junrejo 19"
     },
-    { "k": "ladang", "sisi": "kiri", "dari": 474, "sampai": 764, "d": 40, "o": { "isi": "sawah" },
+    {
+     "k": "ladang",
+     "sisi": "kiri",
+     "dari": 474,
+     "sampai": 764,
+     "d": 40,
+     "o": {
+      "isi": "sawah"
+     },
      "dariRuas": "junrejo 19"
     },
-    { "k": "ladang", "sisi": "kanan", "dari": 574, "sampai": 904, "d": 40, "o": { "isi": "sawah" },
+    {
+     "k": "ladang",
+     "sisi": "kanan",
+     "dari": 574,
+     "sampai": 904,
+     "d": 40,
+     "o": {
+      "isi": "sawah"
+     },
      "dariRuas": "junrejo 19"
     },
-    { "k": "kabel", "sisi": "kanan", "dari": 994, "sampai": 1435, "dariRuas": "junrejo 18" },
-    { "k": "umbul", "sisi": "kiri", "dari": 1034, "sampai": 1104, "dariRuas": "junrejo 18" },
-    { "k": "pagar-tanaman", "sisi": "kiri", "dari": 1150, "sampai": 1290, "dariRuas": "rekaan" },
-    { "k": "pohon", "sisi": "kiri", "dari": 1435, "sampai": 2284, "trotoar": true, "o": { "jenis": "trembesi", "jarak": 15 },
+    {
+     "k": "kabel",
+     "sisi": "kanan",
+     "dari": 994,
+     "sampai": 1435,
+     "dariRuas": "junrejo 18"
+    },
+    {
+     "k": "umbul",
+     "sisi": "kiri",
+     "dari": 1034,
+     "sampai": 1104,
+     "dariRuas": "junrejo 18"
+    },
+    {
+     "k": "pagar-tanaman",
+     "sisi": "kiri",
+     "dari": 1150,
+     "sampai": 1290,
+     "dariRuas": "rekaan"
+    },
+    {
+     "k": "pohon",
+     "sisi": "kiri",
+     "dari": 1435,
+     "sampai": 2284,
+     "trotoar": true,
+     "o": {
+      "jenis": "trembesi",
+      "jarak": 15
+     },
      "dariRuas": "junrejo 17"
     },
-    { "k": "pagar", "sisi": "kiri", "dari": 1441, "sampai": 2278, "o": { "jenis": "barak" },
+    {
+     "k": "pagar",
+     "sisi": "kiri",
+     "dari": 1441,
+     "sampai": 2278,
+     "o": {
+      "jenis": "barak"
+     },
      "dariRuas": "junrejo 17"
     },
-    { "k": "selokan", "sisi": "kanan", "dari": 1465, "sampai": 1964, "o": { "jenis": "sawah" },
+    {
+     "k": "selokan",
+     "sisi": "kanan",
+     "dari": 1465,
+     "sampai": 1964,
+     "o": {
+      "jenis": "sawah"
+     },
      "dariRuas": "junrejo 17"
     },
-    { "k": "ladang", "sisi": "kanan", "dari": 1465, "sampai": 1964, "masuk": 1.5, "d": 45, "o": { "isi": "sawah" },
+    {
+     "k": "ladang",
+     "sisi": "kanan",
+     "dari": 1465,
+     "sampai": 1964,
+     "masuk": 1.5,
+     "d": 45,
+     "o": {
+      "isi": "sawah"
+     },
      "dariRuas": "junrejo 17"
     },
-    { "k": "pagar-tanaman", "sisi": "kanan", "dari": 1984, "sampai": 2244, "dariRuas": "junrejo 17" }
+    {
+     "k": "pagar-tanaman",
+     "sisi": "kanan",
+     "dari": 1984,
+     "sampai": 2244,
+     "dariRuas": "junrejo 17"
+    }
    ]
   },
   "puhan": {
    "nama": "Jalan Puhan",
    "panjangAsli": 2176,
    "ruas": [
-    { "k": "kabel", "sisi": "kiri", "dari": 0, "sampai": 435, "o": { "jarak": 28 },
+    {
+     "k": "kabel",
+     "sisi": "kiri",
+     "dari": 0,
+     "sampai": 435,
+     "o": {
+      "jarak": 28
+     },
      "dariRuas": "batu 58"
     },
-    { "k": "ladang", "sisi": "kiri", "dari": 455, "sampai": 870, "d": 30, "o": { "isi": "sayur" },
+    {
+     "k": "ladang",
+     "sisi": "kiri",
+     "dari": 455,
+     "sampai": 870,
+     "d": 30,
+     "o": {
+      "isi": "sayur"
+     },
      "dariRuas": "batu 58"
     },
-    { "k": "pohon", "sisi": "kanan", "dari": 947, "sampai": 1561, "o": { "jenis": "bambu", "jarak": 15 },
+    {
+     "k": "pohon",
+     "sisi": "kanan",
+     "dari": 947,
+     "sampai": 1561,
+     "o": {
+      "jenis": "bambu",
+      "jarak": 15
+     },
      "dariRuas": "batu 59"
     },
-    { "k": "ladang", "sisi": "kiri", "dari": 1177, "sampai": 1657, "d": 34, "o": { "isi": "sayur" },
+    {
+     "k": "ladang",
+     "sisi": "kiri",
+     "dari": 1177,
+     "sampai": 1657,
+     "d": 34,
+     "o": {
+      "isi": "sayur"
+     },
      "dariRuas": "batu 59"
     },
-    { "k": "rel", "sisi": "kanan", "dari": 1561, "sampai": 2136, "o": { "jenis": "patok" },
+    {
+     "k": "rel",
+     "sisi": "kanan",
+     "dari": 1561,
+     "sampai": 2136,
+     "o": {
+      "jenis": "patok"
+     },
      "dariRuas": "batu 59"
     },
-    { "k": "pohon", "sisi": "dua", "dari": 2136, "sampai": 2176, "o": { "jenis": "pinus", "jarak": 7 },
+    {
+     "k": "pohon",
+     "sisi": "dua",
+     "dari": 2136,
+     "sampai": 2176,
+     "o": {
+      "jenis": "pinus",
+      "jarak": 7
+     },
      "dariRuas": "batu 59"
     }
    ]
@@ -1120,34 +4022,111 @@
    "nama": "Jalan Lingkar Kidul",
    "panjangAsli": 2116,
    "ruas": [
-    { "k": "selokan", "sisi": "kanan", "dari": 0, "sampai": 897, "o": { "jenis": "got" },
+    {
+     "k": "selokan",
+     "sisi": "kanan",
+     "dari": 0,
+     "sampai": 897,
+     "o": {
+      "jenis": "got"
+     },
      "dariRuas": "batu 66"
     },
-    { "k": "pohon", "sisi": "kiri", "dari": 0, "sampai": 897, "o": { "jenis": "pinus", "jarak": 11 },
+    {
+     "k": "pohon",
+     "sisi": "kiri",
+     "dari": 0,
+     "sampai": 897,
+     "o": {
+      "jenis": "pinus",
+      "jarak": 11
+     },
      "dariRuas": "batu 66"
     },
-    { "k": "median", "sisi": "tengah", "dari": 0, "sampai": 897, "o": { "isi": "rumput" },
+    {
+     "k": "median",
+     "sisi": "tengah",
+     "dari": 0,
+     "sampai": 897,
+     "o": {
+      "isi": "rumput"
+     },
      "dariRuas": "batu 66"
     },
-    { "k": "tembok", "sisi": "kanan", "dari": 60, "sampai": 698, "masuk": 1.2, "o": { "jenis": "semen" },
+    {
+     "k": "tembok",
+     "sisi": "kanan",
+     "dari": 60,
+     "sampai": 698,
+     "masuk": 1.2,
+     "o": {
+      "jenis": "semen"
+     },
      "dariRuas": "batu 66"
     },
-    { "k": "rel", "sisi": "kiri", "dari": 100, "sampai": 857, "o": { "jenis": "hitam-putih" },
+    {
+     "k": "rel",
+     "sisi": "kiri",
+     "dari": 100,
+     "sampai": 857,
+     "o": {
+      "jenis": "hitam-putih"
+     },
      "dariRuas": "batu 66"
     },
-    { "k": "pohon", "sisi": "kanan", "dari": 897, "sampai": 2116, "masuk": 1, "o": { "jenis": "pinus", "jarak": 8 },
+    {
+     "k": "pohon",
+     "sisi": "kanan",
+     "dari": 897,
+     "sampai": 2116,
+     "masuk": 1,
+     "o": {
+      "jenis": "pinus",
+      "jarak": 8
+     },
      "dariRuas": "batu 67"
     },
-    { "k": "median", "sisi": "tengah", "dari": 897, "sampai": 2116, "o": { "isi": "rumput" },
+    {
+     "k": "median",
+     "sisi": "tengah",
+     "dari": 897,
+     "sampai": 2116,
+     "o": {
+      "isi": "rumput"
+     },
      "dariRuas": "batu 67"
     },
-    { "k": "pohon", "sisi": "kiri", "dari": 900, "sampai": 1146, "o": { "jenis": "pinus", "jarak": 11 },
+    {
+     "k": "pohon",
+     "sisi": "kiri",
+     "dari": 900,
+     "sampai": 1146,
+     "o": {
+      "jenis": "pinus",
+      "jarak": 11
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "lapak-jagung", "sisi": "kiri", "dari": 1160, "sampai": 1464, "o": { "jarak": 26 },
+    {
+     "k": "lapak-jagung",
+     "sisi": "kiri",
+     "dari": 1160,
+     "sampai": 1464,
+     "o": {
+      "jarak": 26
+     },
      "dariRuas": "batu 67"
     },
-    { "k": "pohon", "sisi": "kiri", "dari": 1606, "sampai": 2116, "masuk": 1, "o": { "jenis": "pinus", "jarak": 14 },
+    {
+     "k": "pohon",
+     "sisi": "kiri",
+     "dari": 1606,
+     "sampai": 2116,
+     "masuk": 1,
+     "o": {
+      "jenis": "pinus",
+      "jarak": 14
+     },
      "dariRuas": "batu 67"
     }
    ]
@@ -1156,81 +4135,285 @@
    "nama": "Jalan Raya Njaluk Tulung",
    "panjangAsli": 1958,
    "ruas": [
-    { "k": "rel", "sisi": "kiri", "dari": 29, "sampai": 146, "o": { "jenis": "patok" },
+    {
+     "k": "rel",
+     "sisi": "kiri",
+     "dari": 29,
+     "sampai": 146,
+     "o": {
+      "jenis": "patok"
+     },
      "dariRuas": "bumiaji 9"
     },
-    { "k": "lapak-apel", "sisi": "kanan", "dari": 39, "sampai": 230, "landmark": "Lapak Kantong Kuning", "o": { "nama": "KANTONG KUNING", "sub": "ISINYA APEL, JANGAN KHAWATIR" },
+    {
+     "k": "lapak-apel",
+     "sisi": "kanan",
+     "dari": 39,
+     "sampai": 230,
+     "landmark": "Lapak Kantong Kuning",
+     "o": {
+      "nama": "KANTONG KUNING",
+      "sub": "ISINYA APEL, JANGAN KHAWATIR"
+     },
      "dariRuas": "bumiaji 9"
     },
-    { "k": "umbul", "sisi": "kanan", "dari": 234, "sampai": 256, "dariRuas": "bumiaji 9" },
-    { "k": "papan-arah", "sisi": "kanan", "dari": 376, "sampai": 383, "o": { "lurus": "PALING PUCUK", "kiri": "TAMAN LAWAS", "kanan": "-" },
+    {
+     "k": "umbul",
+     "sisi": "kanan",
+     "dari": 234,
+     "sampai": 256,
+     "dariRuas": "bumiaji 9"
+    },
+    {
+     "k": "papan-arah",
+     "sisi": "kanan",
+     "dari": 376,
+     "sampai": 383,
+     "o": {
+      "lurus": "PALING PUCUK",
+      "kiri": "TAMAN LAWAS",
+      "kanan": "-"
+     },
      "dariRuas": "bumiaji 10"
     },
-    { "k": "pagar", "sisi": "kanan", "dari": 496, "sampai": 586, "o": { "jenis": "kampus", "warna": "#f2dc8c" },
+    {
+     "k": "pagar",
+     "sisi": "kanan",
+     "dari": 496,
+     "sampai": 586,
+     "o": {
+      "jenis": "kampus",
+      "warna": "#f2dc8c"
+     },
      "dariRuas": "bumiaji 11"
     },
-    { "k": "vila", "sisi": "kiri", "dari": 506, "sampai": 526, "lebar": 13, "o": { "nama": "Vila Bebas Kabut", "sub": "Kabutnya yang bebas" },
+    {
+     "k": "vila",
+     "sisi": "kiri",
+     "dari": 506,
+     "sampai": 526,
+     "lebar": 13,
+     "o": {
+      "nama": "Vila Bebas Kabut",
+      "sub": "Kabutnya yang bebas"
+     },
      "dariRuas": "bumiaji 11"
     },
-    { "k": "vila", "sisi": "kiri", "dari": 546, "sampai": 566, "lebar": 13, "dariRuas": "bumiaji 11" },
-    { "k": "tembok", "sisi": "kanan", "dari": 600, "sampai": 720, "o": { "jenis": "kali", "tinggi": 1.4 },
+    {
+     "k": "vila",
+     "sisi": "kiri",
+     "dari": 546,
+     "sampai": 566,
+     "lebar": 13,
+     "dariRuas": "bumiaji 11"
+    },
+    {
+     "k": "tembok",
+     "sisi": "kanan",
+     "dari": 600,
+     "sampai": 720,
+     "o": {
+      "jenis": "kali",
+      "tinggi": 1.4
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "pohon", "sisi": "kanan", "dari": 730, "sampai": 880, "o": { "jenis": "bugenvil" },
+    {
+     "k": "pohon",
+     "sisi": "kanan",
+     "dari": 730,
+     "sampai": 880,
+     "o": {
+      "jenis": "bugenvil"
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "rel", "sisi": "kiri", "dari": 736, "sampai": 866, "o": { "jenis": "kuning-hitam" },
+    {
+     "k": "rel",
+     "sisi": "kiri",
+     "dari": 736,
+     "sampai": 866,
+     "o": {
+      "jenis": "kuning-hitam"
+     },
      "dariRuas": "bumiaji 11"
     },
-    { "k": "bibit", "sisi": "kanan", "dari": 916, "sampai": 1086, "dariRuas": "bumiaji 11" },
-    { "k": "pohon", "sisi": "kiri", "dari": 936, "sampai": 1296, "o": { "jenis": "cemara", "jarak": 9 },
+    {
+     "k": "bibit",
+     "sisi": "kanan",
+     "dari": 916,
+     "sampai": 1086,
      "dariRuas": "bumiaji 11"
     },
-    { "k": "halte", "sisi": "kanan", "dari": 1136, "sampai": 1148, "o": { "buah": "apel" },
+    {
+     "k": "pohon",
+     "sisi": "kiri",
+     "dari": 936,
+     "sampai": 1296,
+     "o": {
+      "jenis": "cemara",
+      "jarak": 9
+     },
      "dariRuas": "bumiaji 11"
     },
-    { "k": "pohon", "sisi": "kiri", "dari": 1545, "sampai": 1958, "o": { "jenis": "gelang", "jarak": 8 },
+    {
+     "k": "halte",
+     "sisi": "kanan",
+     "dari": 1136,
+     "sampai": 1148,
+     "o": {
+      "buah": "apel"
+     },
+     "dariRuas": "bumiaji 11"
+    },
+    {
+     "k": "pohon",
+     "sisi": "kiri",
+     "dari": 1545,
+     "sampai": 1958,
+     "o": {
+      "jenis": "gelang",
+      "jarak": 8
+     },
      "dariRuas": "bumiaji 12"
     },
-    { "k": "ladang", "sisi": "kiri", "dari": 1555, "sampai": 1954, "masuk": 2, "d": 40, "o": { "isi": "sayur" },
+    {
+     "k": "ladang",
+     "sisi": "kiri",
+     "dari": 1555,
+     "sampai": 1954,
+     "masuk": 2,
+     "d": 40,
+     "o": {
+      "isi": "sayur"
+     },
      "dariRuas": "bumiaji 12"
     },
-    { "k": "lapak-sayur", "sisi": "kanan", "dari": 1565, "sampai": 1779, "landmark": "Juragan Kol", "o": { "nama": "JURAGAN KOL", "sub": "BUKAN KOL YANG DITELEPON" },
+    {
+     "k": "lapak-sayur",
+     "sisi": "kanan",
+     "dari": 1565,
+     "sampai": 1779,
+     "landmark": "Juragan Kol",
+     "o": {
+      "nama": "JURAGAN KOL",
+      "sub": "BUKAN KOL YANG DITELEPON"
+     },
      "dariRuas": "bumiaji 12"
     },
-    { "k": "bibit", "sisi": "kanan", "dari": 1794, "sampai": 1884, "dariRuas": "bumiaji 12" }
+    {
+     "k": "bibit",
+     "sisi": "kanan",
+     "dari": 1794,
+     "sampai": 1884,
+     "dariRuas": "bumiaji 12"
+    }
    ]
   },
   "junrejo-kidul": {
    "nama": "Jalan Ijo Rejo Kidul",
    "panjangAsli": 1890,
    "ruas": [
-    { "k": "kabel", "sisi": "kanan", "dari": 0, "sampai": 733, "o": { "jarak": 28 },
+    {
+     "k": "kabel",
+     "sisi": "kanan",
+     "dari": 0,
+     "sampai": 733,
+     "o": {
+      "jarak": 28
+     },
      "dariRuas": "junrejo 32"
     },
-    { "k": "kabel", "sisi": "kiri", "dari": 45, "sampai": 848, "dariRuas": "rekaan" },
-    { "k": "pohon", "sisi": "dua", "dari": 60, "sampai": 1890, "o": { "jenis": "peneduh", "jarak": 24 },
+    {
+     "k": "kabel",
+     "sisi": "kiri",
+     "dari": 45,
+     "sampai": 848,
      "dariRuas": "rekaan"
     },
-    { "k": "selokan", "sisi": "kanan", "dari": 740, "sampai": 950, "o": { "jenis": "got" },
+    {
+     "k": "pohon",
+     "sisi": "dua",
+     "dari": 60,
+     "sampai": 1890,
+     "o": {
+      "jenis": "peneduh",
+      "jarak": 24
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "pohon", "sisi": "kiri", "dari": 853, "sampai": 1172, "o": { "jenis": "bambu", "jarak": 13 },
+    {
+     "k": "selokan",
+     "sisi": "kanan",
+     "dari": 740,
+     "sampai": 950,
+     "o": {
+      "jenis": "got"
+     },
+     "dariRuas": "rekaan"
+    },
+    {
+     "k": "pohon",
+     "sisi": "kiri",
+     "dari": 853,
+     "sampai": 1172,
+     "o": {
+      "jenis": "bambu",
+      "jarak": 13
+     },
      "dariRuas": "junrejo 31"
     },
-    { "k": "pagar", "sisi": "kanan", "dari": 972, "sampai": 1232, "o": { "jenis": "kampus" },
+    {
+     "k": "pagar",
+     "sisi": "kanan",
+     "dari": 972,
+     "sampai": 1232,
+     "o": {
+      "jenis": "kampus"
+     },
      "dariRuas": "junrejo 31"
     },
-    { "k": "ladang", "sisi": "kiri", "dari": 1200, "sampai": 1480, "d": 34, "o": { "isi": "jagung" },
+    {
+     "k": "ladang",
+     "sisi": "kiri",
+     "dari": 1200,
+     "sampai": 1480,
+     "d": 34,
+     "o": {
+      "isi": "jagung"
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "ladang", "sisi": "kanan", "dari": 1260, "sampai": 1700, "d": 40, "o": { "isi": "sawah" },
+    {
+     "k": "ladang",
+     "sisi": "kanan",
+     "dari": 1260,
+     "sampai": 1700,
+     "d": 40,
+     "o": {
+      "isi": "sawah"
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "pagar", "sisi": "kiri", "dari": 1520, "sampai": 1620, "o": { "jenis": "seng" },
+    {
+     "k": "pagar",
+     "sisi": "kiri",
+     "dari": 1520,
+     "sampai": 1620,
+     "o": {
+      "jenis": "seng"
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "pohon", "sisi": "kiri", "dari": 1650, "sampai": 1870, "o": { "jenis": "bambu", "jarak": 14 },
+    {
+     "k": "pohon",
+     "sisi": "kiri",
+     "dari": 1650,
+     "sampai": 1870,
+     "o": {
+      "jenis": "bambu",
+      "jarak": 14
+     },
      "dariRuas": "rekaan"
     }
    ]
@@ -1239,43 +4422,136 @@
    "nama": "Jalan Mojok Warna",
    "panjangAsli": 1857,
    "ruas": [
-    { "k": "kabel", "sisi": "kanan", "dari": 0, "sampai": 180, "dariRuas": "rekaan" },
-    { "k": "kabel", "sisi": "kiri", "dari": 3, "sampai": 1856, "o": { "jarak": 28 },
+    {
+     "k": "kabel",
+     "sisi": "kanan",
+     "dari": 0,
+     "sampai": 180,
+     "dariRuas": "rekaan"
+    },
+    {
+     "k": "kabel",
+     "sisi": "kiri",
+     "dari": 3,
+     "sampai": 1856,
+     "o": {
+      "jarak": 28
+     },
      "dariRuas": "junrejo 41"
     },
-    { "k": "pagar-tanaman", "sisi": "kanan", "dari": 202, "sampai": 501, "dariRuas": "junrejo 41" },
-    { "k": "pohon", "sisi": "kanan", "dari": 510, "sampai": 1857, "o": { "jenis": "peneduh", "jarak": 26 },
+    {
+     "k": "pagar-tanaman",
+     "sisi": "kanan",
+     "dari": 202,
+     "sampai": 501,
+     "dariRuas": "junrejo 41"
+    },
+    {
+     "k": "pohon",
+     "sisi": "kanan",
+     "dari": 510,
+     "sampai": 1857,
+     "o": {
+      "jenis": "peneduh",
+      "jarak": 26
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "selokan", "sisi": "kanan", "dari": 520, "sampai": 1300, "o": { "jenis": "got" },
+    {
+     "k": "selokan",
+     "sisi": "kanan",
+     "dari": 520,
+     "sampai": 1300,
+     "o": {
+      "jenis": "got"
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "pagar-tanaman", "sisi": "kiri", "dari": 900, "sampai": 1100, "dariRuas": "rekaan" }
+    {
+     "k": "pagar-tanaman",
+     "sisi": "kiri",
+     "dari": 900,
+     "sampai": 1100,
+     "dariRuas": "rekaan"
+    }
    ]
   },
   "wukir": {
    "nama": "Jalan Ukir",
    "panjangAsli": 1818,
    "ruas": [
-    { "k": "kabel", "sisi": "kanan", "dari": 0, "sampai": 1818, "o": { "jarak": 28 },
+    {
+     "k": "kabel",
+     "sisi": "kanan",
+     "dari": 0,
+     "sampai": 1818,
+     "o": {
+      "jarak": 28
+     },
      "dariRuas": "batu 65"
     },
-    { "k": "ladang", "sisi": "kiri", "dari": 160, "sampai": 698, "d": 30, "o": { "isi": "sawah" },
+    {
+     "k": "ladang",
+     "sisi": "kiri",
+     "dari": 160,
+     "sampai": 698,
+     "d": 30,
+     "o": {
+      "isi": "sawah"
+     },
      "dariRuas": "batu 65"
     },
-    { "k": "pohon", "sisi": "kanan", "dari": 220, "sampai": 918, "o": { "jenis": "bambu", "jarak": 15 },
+    {
+     "k": "pohon",
+     "sisi": "kanan",
+     "dari": 220,
+     "sampai": 918,
+     "o": {
+      "jenis": "bambu",
+      "jarak": 15
+     },
      "dariRuas": "junrejo 38"
     },
-    { "k": "ladang", "sisi": "kiri", "dari": 519, "sampai": 1517, "d": 40, "o": { "isi": "sawah" },
+    {
+     "k": "ladang",
+     "sisi": "kiri",
+     "dari": 519,
+     "sampai": 1517,
+     "d": 40,
+     "o": {
+      "isi": "sawah"
+     },
      "dariRuas": "junrejo 38"
     },
-    { "k": "rel", "sisi": "kiri", "dari": 758, "sampai": 1197, "o": { "jenis": "patok" },
+    {
+     "k": "rel",
+     "sisi": "kiri",
+     "dari": 758,
+     "sampai": 1197,
+     "o": {
+      "jenis": "patok"
+     },
      "dariRuas": "batu 65"
     },
-    { "k": "pohon", "sisi": "kiri", "dari": 1197, "sampai": 1696, "o": { "jenis": "bambu", "jarak": 14 },
+    {
+     "k": "pohon",
+     "sisi": "kiri",
+     "dari": 1197,
+     "sampai": 1696,
+     "o": {
+      "jenis": "bambu",
+      "jarak": 14
+     },
      "dariRuas": "batu 65"
     },
-    { "k": "rel", "sisi": "kiri", "dari": 1537, "sampai": 1797, "o": { "jenis": "patok" },
+    {
+     "k": "rel",
+     "sisi": "kiri",
+     "dari": 1537,
+     "sampai": 1797,
+     "o": {
+      "jenis": "patok"
+     },
      "dariRuas": "junrejo 38"
     }
    ]
@@ -1284,11 +4560,33 @@
    "nama": "Jalan Gelombang Asmara",
    "panjangAsli": 1458,
    "ruas": [
-    { "k": "ladang", "sisi": "kiri", "dari": 31, "sampai": 628, "d": 40, "o": { "isi": "apel" },
+    {
+     "k": "ladang",
+     "sisi": "kiri",
+     "dari": 31,
+     "sampai": 628,
+     "d": 40,
+     "o": {
+      "isi": "apel"
+     },
      "dariRuas": "batu 62"
     },
-    { "k": "pagar-tanaman", "sisi": "kanan", "dari": 523, "sampai": 941, "dariRuas": "batu 62" },
-    { "k": "ladang", "sisi": "kiri", "dari": 690, "sampai": 1234, "d": 40, "o": { "isi": "apel" },
+    {
+     "k": "pagar-tanaman",
+     "sisi": "kanan",
+     "dari": 523,
+     "sampai": 941,
+     "dariRuas": "batu 62"
+    },
+    {
+     "k": "ladang",
+     "sisi": "kiri",
+     "dari": 690,
+     "sampai": 1234,
+     "d": 40,
+     "o": {
+      "isi": "apel"
+     },
      "dariRuas": "batu 62"
     }
    ]
@@ -1297,42 +4595,152 @@
    "nama": "Jalan Truna Jaya",
    "panjangAsli": 1452,
    "ruas": [
-    { "k": "pohon", "sisi": "kanan", "dari": 0, "sampai": 380, "trotoar": true, "o": { "jenis": "kaki-putih", "jarak": 11, "besar": 0.7 },
+    {
+     "k": "pohon",
+     "sisi": "kanan",
+     "dari": 0,
+     "sampai": 380,
+     "trotoar": true,
+     "o": {
+      "jenis": "kaki-putih",
+      "jarak": 11,
+      "besar": 0.7
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "kabel", "sisi": "kanan", "dari": 0, "sampai": 380, "dariRuas": "rekaan" },
-    { "k": "pohon", "sisi": "kiri", "dari": 15, "sampai": 387, "trotoar": true, "o": { "jenis": "kaki-putih", "jarak": 8, "besar": 0.62 },
+    {
+     "k": "kabel",
+     "sisi": "kanan",
+     "dari": 0,
+     "sampai": 380,
+     "dariRuas": "rekaan"
+    },
+    {
+     "k": "pohon",
+     "sisi": "kiri",
+     "dari": 15,
+     "sampai": 387,
+     "trotoar": true,
+     "o": {
+      "jenis": "kaki-putih",
+      "jarak": 8,
+      "besar": 0.62
+     },
      "dariRuas": "batu 33"
     },
-    { "k": "tembok", "sisi": "kiri", "dari": 19, "sampai": 372, "o": { "jenis": "kali", "tinggi": 3 },
+    {
+     "k": "tembok",
+     "sisi": "kiri",
+     "dari": 19,
+     "sampai": 372,
+     "o": {
+      "jenis": "kali",
+      "tinggi": 3
+     },
      "dariRuas": "batu 33"
     },
-    { "k": "pohon", "sisi": "kanan", "dari": 387, "sampai": 687, "trotoar": true, "o": { "jenis": "peneduh", "jarak": 18 },
+    {
+     "k": "pohon",
+     "sisi": "kanan",
+     "dari": 387,
+     "sampai": 687,
+     "trotoar": true,
+     "o": {
+      "jenis": "kaki-putih",
+      "jarak": 10
+     },
      "dariRuas": "batu 34"
     },
-    { "k": "selokan", "sisi": "kiri", "dari": 401, "sampai": 679, "o": { "jenis": "sawah" },
+    {
+     "k": "selokan",
+     "sisi": "kiri",
+     "dari": 401,
+     "sampai": 679,
+     "o": {
+      "jenis": "sawah"
+     },
      "dariRuas": "batu 34"
     },
-    { "k": "ladang", "sisi": "kiri", "dari": 401, "sampai": 679, "masuk": 1.5, "d": 45, "o": { "isi": "sawah" },
+    {
+     "k": "ladang",
+     "sisi": "kiri",
+     "dari": 401,
+     "sampai": 679,
+     "masuk": 1.5,
+     "d": 45,
+     "o": {
+      "isi": "sawah"
+     },
      "dariRuas": "batu 34"
     },
-    { "k": "pohon", "sisi": "kanan", "dari": 691, "sampai": 779, "o": { "jenis": "cemara", "jarak": 5 },
+    {
+     "k": "pohon",
+     "sisi": "kanan",
+     "dari": 691,
+     "sampai": 779,
+     "o": {
+      "jenis": "kaki-putih",
+      "jarak": 10
+     },
      "dariRuas": "batu 35"
     },
-    { "k": "calo-vila", "sisi": "kanan", "dari": 783, "sampai": 937, "o": { "jarak": 20 },
+    {
+     "k": "calo-vila",
+     "sisi": "kanan",
+     "dari": 783,
+     "sampai": 937,
+     "o": {
+      "jarak": 20
+     },
      "dariRuas": "batu 35"
     },
-    { "k": "pohon", "sisi": "kiri", "dari": 807, "sampai": 825, "o": { "jenis": "trembesi", "besar": 1.25 },
+    {
+     "k": "pohon",
+     "sisi": "kiri",
+     "dari": 807,
+     "sampai": 825,
+     "o": {
+      "jenis": "kaki-putih",
+      "jarak": 10
+     },
      "dariRuas": "batu 35"
     },
-    { "k": "baliho", "sisi": "kiri", "dari": 847, "sampai": 855, "dariRuas": "batu 35" },
-    { "k": "pohon", "sisi": "dua", "dari": 987, "sampai": 1452, "o": { "jenis": "kaki-putih", "jarak": 12 },
+    {
+     "k": "baliho",
+     "sisi": "kiri",
+     "dari": 847,
+     "sampai": 855,
+     "dariRuas": "batu 35"
+    },
+    {
+     "k": "pohon",
+     "sisi": "dua",
+     "dari": 987,
+     "sampai": 1452,
+     "o": {
+      "jenis": "kaki-putih",
+      "jarak": 12
+     },
      "dariRuas": "batu 36"
     },
-    { "k": "tembok", "sisi": "kiri", "dari": 1181, "sampai": 1446, "o": { "jenis": "kali" },
+    {
+     "k": "tembok",
+     "sisi": "kiri",
+     "dari": 1181,
+     "sampai": 1446,
+     "o": {
+      "jenis": "kali"
+     },
      "dariRuas": "batu 36"
     },
-    { "k": "rel", "sisi": "kanan", "dari": 1313, "sampai": 1448, "o": { "jenis": "hitam-putih" },
+    {
+     "k": "rel",
+     "sisi": "kanan",
+     "dari": 1313,
+     "sampai": 1448,
+     "o": {
+      "jenis": "hitam-putih"
+     },
      "dariRuas": "batu 36"
     }
    ]
@@ -1341,64 +4749,240 @@
    "nama": "Jalan Gerilya",
    "panjangAsli": 1397,
    "ruas": [
-    { "k": "pohon", "sisi": "dua", "dari": 0, "sampai": 280, "trotoar": true, "o": { "jenis": "kaki-putih", "jarak": 10 },
+    {
+     "k": "pohon",
+     "sisi": "dua",
+     "dari": 0,
+     "sampai": 280,
+     "trotoar": true,
+     "o": {
+      "jenis": "kaki-putih",
+      "jarak": 10
+     },
      "dariRuas": "batu 27"
     },
-    { "k": "kerb", "sisi": "dua", "dari": 0, "sampai": 280, "trotoar": true, "o": { "warna": "hitam" },
+    {
+     "k": "kerb",
+     "sisi": "dua",
+     "dari": 0,
+     "sampai": 280,
+     "trotoar": true,
+     "o": {
+      "warna": "hitam"
+     },
      "dariRuas": "batu 27"
     },
-    { "k": "pagar", "sisi": "kiri", "dari": 0, "sampai": 92, "o": { "jenis": "biara", "tinggi": 1.7 },
+    {
+     "k": "pagar",
+     "sisi": "kiri",
+     "dari": 0,
+     "sampai": 92,
+     "o": {
+      "jenis": "biara",
+      "tinggi": 1.7
+     },
      "dariRuas": "batu 27"
     },
-    { "k": "pkl-malam", "sisi": "kiri", "dari": 130, "sampai": 214, "dariRuas": "batu 27" },
-    { "k": "pohon", "sisi": "dua", "dari": 280, "sampai": 590, "trotoar": true, "o": { "jenis": "kaki-putih", "jarak": 10 },
+    {
+     "k": "pkl-malam",
+     "sisi": "kiri",
+     "dari": 130,
+     "sampai": 214,
+     "dariRuas": "batu 27"
+    },
+    {
+     "k": "pohon",
+     "sisi": "dua",
+     "dari": 280,
+     "sampai": 590,
+     "trotoar": true,
+     "o": {
+      "jenis": "kaki-putih",
+      "jarak": 10
+     },
      "dariRuas": "batu 28"
     },
-    { "k": "kerb", "sisi": "dua", "dari": 280, "sampai": 590, "trotoar": true, "o": { "warna": "hitam" },
+    {
+     "k": "kerb",
+     "sisi": "dua",
+     "dari": 280,
+     "sampai": 590,
+     "trotoar": true,
+     "o": {
+      "warna": "hitam"
+     },
      "dariRuas": "batu 28"
     },
-    { "k": "pagar", "sisi": "kiri", "dari": 300, "sampai": 570, "o": { "jenis": "biara" },
+    {
+     "k": "pagar",
+     "sisi": "kiri",
+     "dari": 300,
+     "sampai": 570,
+     "o": {
+      "jenis": "biara"
+     },
      "dariRuas": "batu 28"
     },
-    { "k": "pohon", "sisi": "dua", "dari": 590, "sampai": 759, "trotoar": true, "o": { "jenis": "kaki-putih", "jarak": 10 },
+    {
+     "k": "pohon",
+     "sisi": "dua",
+     "dari": 590,
+     "sampai": 759,
+     "trotoar": true,
+     "o": {
+      "jenis": "kaki-putih",
+      "jarak": 10
+     },
      "dariRuas": "batu 29"
     },
-    { "k": "rel", "sisi": "kanan", "dari": 608, "sampai": 630, "o": { "jenis": "kuning-hitam" },
+    {
+     "k": "rel",
+     "sisi": "kanan",
+     "dari": 608,
+     "sampai": 630,
+     "o": {
+      "jenis": "kuning-hitam"
+     },
      "dariRuas": "batu 29"
     },
-    { "k": "pagar", "sisi": "kanan", "dari": 649, "sampai": 747, "o": { "jenis": "biara", "tinggi": 1.5 },
+    {
+     "k": "pagar",
+     "sisi": "kanan",
+     "dari": 649,
+     "sampai": 747,
+     "o": {
+      "jenis": "biara",
+      "tinggi": 1.5
+     },
      "dariRuas": "batu 29"
     },
-    { "k": "pohon", "sisi": "kiri", "dari": 655, "sampai": 673, "masuk": 1, "landmark": "Cemara Peng-pengan", "o": { "jenis": "araukaria" },
+    {
+     "k": "pohon",
+     "sisi": "kiri",
+     "dari": 655,
+     "sampai": 673,
+     "masuk": 1,
+     "landmark": "Cemara Peng-pengan",
+     "o": {
+      "jenis": "araukaria"
+     },
      "dariRuas": "batu 29"
     },
-    { "k": "pohon", "sisi": "dua", "dari": 759, "sampai": 1059, "trotoar": true, "o": { "jenis": "muda", "jarak": 9 },
+    {
+     "k": "pohon",
+     "sisi": "dua",
+     "dari": 759,
+     "sampai": 1059,
+     "trotoar": true,
+     "o": {
+      "jenis": "kaki-putih",
+      "jarak": 10
+     },
      "dariRuas": "batu 30"
     },
-    { "k": "lampu", "sisi": "dua", "dari": 759, "sampai": 1059, "trotoar": true, "o": { "jenis": "apel", "jarak": 30 },
+    {
+     "k": "lampu",
+     "sisi": "dua",
+     "dari": 759,
+     "sampai": 1059,
+     "trotoar": true,
+     "o": {
+      "jenis": "apel",
+      "jarak": 30
+     },
      "dariRuas": "batu 30"
     },
-    { "k": "median", "sisi": "tengah", "dari": 759, "sampai": 1059, "o": { "isi": "merah" },
+    {
+     "k": "median",
+     "sisi": "tengah",
+     "dari": 759,
+     "sampai": 1059,
+     "o": {
+      "isi": "merah"
+     },
      "dariRuas": "batu 30"
     },
-    { "k": "umbul", "sisi": "kanan", "dari": 909, "sampai": 1045, "dariRuas": "batu 30" },
-    { "k": "pohon", "sisi": "dua", "dari": 1059, "sampai": 1279, "trotoar": true, "o": { "jenis": "trembesi", "jarak": 15 },
+    {
+     "k": "umbul",
+     "sisi": "kanan",
+     "dari": 909,
+     "sampai": 1045,
+     "dariRuas": "batu 30"
+    },
+    {
+     "k": "pohon",
+     "sisi": "dua",
+     "dari": 1059,
+     "sampai": 1279,
+     "trotoar": true,
+     "o": {
+      "jenis": "kaki-putih",
+      "jarak": 10
+     },
      "dariRuas": "batu 31"
     },
-    { "k": "median", "sisi": "tengah", "dari": 1059, "sampai": 1279, "o": { "isi": "merah" },
+    {
+     "k": "median",
+     "sisi": "tengah",
+     "dari": 1059,
+     "sampai": 1279,
+     "o": {
+      "isi": "merah"
+     },
      "dariRuas": "batu 31"
     },
-    { "k": "pagar-tanaman", "sisi": "kiri", "dari": 1073, "sampai": 1265, "o": { "tinggi": 1.3 },
+    {
+     "k": "pagar-tanaman",
+     "sisi": "kiri",
+     "dari": 1073,
+     "sampai": 1265,
+     "o": {
+      "tinggi": 1.3
+     },
      "dariRuas": "batu 31"
     },
-    { "k": "umbul", "sisi": "kanan", "dari": 1089, "sampai": 1209, "o": { "jarak": 4 },
+    {
+     "k": "umbul",
+     "sisi": "kanan",
+     "dari": 1089,
+     "sampai": 1209,
+     "o": {
+      "jarak": 4
+     },
      "dariRuas": "batu 31"
     },
-    { "k": "median", "sisi": "tengah", "dari": 1279, "sampai": 1397, "o": { "isi": "kuning" },
+    {
+     "k": "median",
+     "sisi": "tengah",
+     "dari": 1279,
+     "sampai": 1397,
+     "o": {
+      "isi": "kuning"
+     },
      "dariRuas": "batu 32"
     },
-    { "k": "tembok", "sisi": "kiri", "dari": 1283, "sampai": 1389, "o": { "jenis": "kali", "tinggi": 2 },
+    {
+     "k": "tembok",
+     "sisi": "kiri",
+     "dari": 1283,
+     "sampai": 1389,
+     "o": {
+      "jenis": "kali",
+      "tinggi": 2
+     },
      "dariRuas": "batu 32"
+    },
+    {
+     "k": "pohon",
+     "sisi": "dua",
+     "dari": 1279,
+     "sampai": 1390,
+     "trotoar": true,
+     "o": {
+      "jenis": "kaki-putih",
+      "jarak": 10
+     },
+     "dariRuas": "uji-1"
     }
    ]
   },
@@ -1406,20 +4990,66 @@
    "nama": "Jalan Raya Mojok Rejo",
    "panjangAsli": 1389,
    "ruas": [
-    { "k": "pohon", "sisi": "dua", "dari": 0, "sampai": 867, "trotoar": true, "o": { "jenis": "muda", "jarak": 9 },
+    {
+     "k": "pohon",
+     "sisi": "dua",
+     "dari": 0,
+     "sampai": 867,
+     "trotoar": true,
+     "o": {
+      "jenis": "muda",
+      "jarak": 9
+     },
      "dariRuas": "junrejo 42"
     },
-    { "k": "ladang", "sisi": "kiri", "dari": 14, "sampai": 430, "d": 40, "o": { "isi": "sawah" },
+    {
+     "k": "ladang",
+     "sisi": "kiri",
+     "dari": 14,
+     "sampai": 430,
+     "d": 40,
+     "o": {
+      "isi": "sawah"
+     },
      "dariRuas": "junrejo 42"
     },
-    { "k": "pagar", "sisi": "kanan", "dari": 190, "sampai": 250, "o": { "jenis": "kawat" },
+    {
+     "k": "pagar",
+     "sisi": "kanan",
+     "dari": 190,
+     "sampai": 250,
+     "o": {
+      "jenis": "kawat"
+     },
      "dariRuas": "junrejo 42"
     },
-    { "k": "ladang", "sisi": "kiri", "dari": 440, "sampai": 799, "d": 40, "o": { "isi": "jagung" },
+    {
+     "k": "ladang",
+     "sisi": "kiri",
+     "dari": 440,
+     "sampai": 799,
+     "d": 40,
+     "o": {
+      "isi": "jagung"
+     },
      "dariRuas": "junrejo 42"
     },
-    { "k": "kabel", "sisi": "kiri", "dari": 871, "sampai": 1389, "dariRuas": "rekaan" },
-    { "k": "pohon", "sisi": "kanan", "dari": 880, "sampai": 1380, "o": { "jenis": "peneduh", "jarak": 17 },
+    {
+     "k": "kabel",
+     "sisi": "kiri",
+     "dari": 871,
+     "sampai": 1389,
+     "dariRuas": "rekaan"
+    },
+    {
+     "k": "pohon",
+     "sisi": "kanan",
+     "dari": 880,
+     "sampai": 1380,
+     "o": {
+      "jenis": "peneduh",
+      "jarak": 17
+     },
      "dariRuas": "rekaan"
     }
    ]
@@ -1428,20 +5058,103 @@
    "nama": "Jalan Untung Terus",
    "panjangAsli": 1333,
    "ruas": [
-    { "k": "pohon", "sisi": "dua", "dari": 0, "sampai": 1333, "trotoar": true, "o": { "jenis": "peneduh", "jarak": 14 },
+    {
+     "k": "pohon",
+     "sisi": "kiri",
+     "dari": 0,
+     "sampai": 1333,
+     "trotoar": true,
+     "o": {
+      "jenis": "peneduh",
+      "jarak": 14
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "kabel", "sisi": "kiri", "dari": 0, "sampai": 600, "dariRuas": "rekaan" },
-    { "k": "pagar", "sisi": "kanan", "dari": 200, "sampai": 420, "o": { "jenis": "biara", "tinggi": 1.6 },
+    {
+     "k": "kabel",
+     "sisi": "kiri",
+     "dari": 0,
+     "sampai": 600,
      "dariRuas": "rekaan"
     },
-    { "k": "poster", "sisi": "kanan", "dari": 640, "sampai": 720, "dariRuas": "rekaan" },
-    { "k": "pkl-malam", "sisi": "kiri", "dari": 700, "sampai": 790, "o": { "mulai": 2 },
+    {
+     "k": "pagar",
+     "sisi": "kanan",
+     "dari": 200,
+     "sampai": 420,
+     "o": {
+      "jenis": "biara",
+      "tinggi": 1.6
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "kabel", "sisi": "kanan", "dari": 800, "sampai": 1333, "dariRuas": "rekaan" },
-    { "k": "pagar", "sisi": "kiri", "dari": 860, "sampai": 1010, "o": { "jenis": "kampus", "warna": "#c9dbe4" },
+    {
+     "k": "poster",
+     "sisi": "kanan",
+     "dari": 640,
+     "sampai": 720,
      "dariRuas": "rekaan"
+    },
+    {
+     "k": "pkl-malam",
+     "sisi": "kiri",
+     "dari": 700,
+     "sampai": 790,
+     "o": {
+      "mulai": 2
+     },
+     "dariRuas": "rekaan"
+    },
+    {
+     "k": "kabel",
+     "sisi": "kanan",
+     "dari": 800,
+     "sampai": 1333,
+     "dariRuas": "rekaan"
+    },
+    {
+     "k": "pagar",
+     "sisi": "kiri",
+     "dari": 860,
+     "sampai": 1010,
+     "o": {
+      "jenis": "kampus",
+      "warna": "#c9dbe4"
+     },
+     "dariRuas": "rekaan"
+    },
+    {
+     "k": "pohon",
+     "sisi": "kanan",
+     "dari": 0,
+     "sampai": 1333,
+     "o": {
+      "jenis": "bugenvil",
+      "jarak": 7
+     },
+     "dariRuas": "uji-1"
+    },
+    {
+     "k": "tembok",
+     "sisi": "kanan",
+     "dari": 440,
+     "sampai": 620,
+     "o": {
+      "jenis": "kali",
+      "tinggi": 1.2
+     },
+     "dariRuas": "uji-1"
+    },
+    {
+     "k": "tembok",
+     "sisi": "kiri",
+     "dari": 1030,
+     "sampai": 1210,
+     "o": {
+      "jenis": "kali",
+      "tinggi": 1.6
+     },
+     "dariRuas": "uji-1"
     }
    ]
   },
@@ -1449,22 +5162,68 @@
    "nama": "Jalan Wong Sabar",
    "panjangAsli": 1290,
    "ruas": [
-    { "k": "ladang", "sisi": "kiri", "dari": 20, "sampai": 360, "d": 36, "o": { "isi": "bunga" },
+    {
+     "k": "ladang",
+     "sisi": "kiri",
+     "dari": 20,
+     "sampai": 360,
+     "d": 36,
+     "o": {
+      "isi": "bunga"
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "bibit", "sisi": "kanan", "dari": 30, "sampai": 260, "o": { "mulai": 4 },
+    {
+     "k": "bibit",
+     "sisi": "kanan",
+     "dari": 30,
+     "sampai": 260,
+     "o": {
+      "mulai": 4
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "ladang", "sisi": "kanan", "dari": 300, "sampai": 760, "d": 36, "o": { "isi": "bunga" },
+    {
+     "k": "ladang",
+     "sisi": "kanan",
+     "dari": 300,
+     "sampai": 760,
+     "d": 36,
+     "o": {
+      "isi": "bunga"
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "pagar", "sisi": "kiri", "dari": 760, "sampai": 960, "o": { "jenis": "bambu" },
+    {
+     "k": "pagar",
+     "sisi": "kiri",
+     "dari": 760,
+     "sampai": 960,
+     "o": {
+      "jenis": "bambu"
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "pohon", "sisi": "kanan", "dari": 800, "sampai": 1240, "o": { "jenis": "pisang", "jarak": 11 },
+    {
+     "k": "pohon",
+     "sisi": "kanan",
+     "dari": 800,
+     "sampai": 1240,
+     "o": {
+      "jenis": "pisang",
+      "jarak": 11
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "ladang", "sisi": "kiri", "dari": 1000, "sampai": 1270, "d": 34, "o": { "isi": "sayur" },
+    {
+     "k": "ladang",
+     "sisi": "kiri",
+     "dari": 1000,
+     "sampai": 1270,
+     "d": 34,
+     "o": {
+      "isi": "sayur"
+     },
      "dariRuas": "rekaan"
     }
    ]
@@ -1473,24 +5232,81 @@
    "nama": "Jalan Gunung Sore",
    "panjangAsli": 1286,
    "ruas": [
-    { "k": "bibit", "sisi": "kiri", "dari": 30, "sampai": 308, "o": { "mulai": 3 },
+    {
+     "k": "bibit",
+     "sisi": "kiri",
+     "dari": 30,
+     "sampai": 308,
+     "o": {
+      "mulai": 3
+     },
      "dariRuas": "bumiaji 40"
     },
-    { "k": "bibit", "sisi": "kanan", "dari": 50, "sampai": 417, "dariRuas": "bumiaji 40" },
-    { "k": "pagar-tanaman", "sisi": "kiri", "dari": 328, "sampai": 417, "dariRuas": "bumiaji 40" },
-    { "k": "bibit", "sisi": "kanan", "dari": 440, "sampai": 600, "o": { "mulai": 1 },
+    {
+     "k": "bibit",
+     "sisi": "kanan",
+     "dari": 50,
+     "sampai": 417,
+     "dariRuas": "bumiaji 40"
+    },
+    {
+     "k": "pagar-tanaman",
+     "sisi": "kiri",
+     "dari": 328,
+     "sampai": 417,
+     "dariRuas": "bumiaji 40"
+    },
+    {
+     "k": "bibit",
+     "sisi": "kanan",
+     "dari": 440,
+     "sampai": 600,
+     "o": {
+      "mulai": 1
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "ladang", "sisi": "kiri", "dari": 563, "sampai": 985, "d": 40, "o": { "isi": "bunga" },
+    {
+     "k": "ladang",
+     "sisi": "kiri",
+     "dari": 563,
+     "sampai": 985,
+     "d": 40,
+     "o": {
+      "isi": "bunga"
+     },
      "dariRuas": "bumiaji 41"
     },
-    { "k": "pagar", "sisi": "kanan", "dari": 616, "sampai": 816, "o": { "jenis": "bambu" },
+    {
+     "k": "pagar",
+     "sisi": "kanan",
+     "dari": 616,
+     "sampai": 816,
+     "o": {
+      "jenis": "bambu"
+     },
      "dariRuas": "bumiaji 41"
     },
-    { "k": "ladang", "sisi": "kiri", "dari": 1025, "sampai": 1285, "d": 40, "o": { "isi": "bunga" },
+    {
+     "k": "ladang",
+     "sisi": "kiri",
+     "dari": 1025,
+     "sampai": 1285,
+     "d": 40,
+     "o": {
+      "isi": "bunga"
+     },
      "dariRuas": "bumiaji 42"
     },
-    { "k": "pohon", "sisi": "kanan", "dari": 1035, "sampai": 1285, "o": { "jenis": "pisang", "jarak": 10 },
+    {
+     "k": "pohon",
+     "sisi": "kanan",
+     "dari": 1035,
+     "sampai": 1285,
+     "o": {
+      "jenis": "pisang",
+      "jarak": 10
+     },
      "dariRuas": "bumiaji 42"
     }
    ]
@@ -1499,30 +5315,105 @@
    "nama": "Jalan Raya Ijo Rejo",
    "panjangAsli": 1277,
    "ruas": [
-    { "k": "pohon", "sisi": "kiri", "dari": 0, "sampai": 346, "o": { "jenis": "peneduh", "jarak": 16 },
+    {
+     "k": "pohon",
+     "sisi": "kiri",
+     "dari": 0,
+     "sampai": 346,
+     "o": {
+      "jenis": "peneduh",
+      "jarak": 16
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "kabel", "sisi": "kiri", "dari": 0, "sampai": 346, "dariRuas": "rekaan" },
-    { "k": "pagar", "sisi": "kanan", "dari": 10, "sampai": 336, "o": { "jenis": "kampus" },
+    {
+     "k": "kabel",
+     "sisi": "kiri",
+     "dari": 0,
+     "sampai": 346,
+     "dariRuas": "rekaan"
+    },
+    {
+     "k": "pagar",
+     "sisi": "kanan",
+     "dari": 10,
+     "sampai": 336,
+     "o": {
+      "jenis": "kampus"
+     },
      "dariRuas": "junrejo 21"
     },
-    { "k": "kabel", "sisi": "kiri", "dari": 350, "sampai": 1249, "o": { "jarak": 28 },
+    {
+     "k": "kabel",
+     "sisi": "kiri",
+     "dari": 350,
+     "sampai": 1249,
+     "o": {
+      "jarak": 28
+     },
      "dariRuas": "junrejo 22"
     },
-    { "k": "pohon", "sisi": "kanan", "dari": 360, "sampai": 560, "o": { "jenis": "pisang", "jarak": 10 },
+    {
+     "k": "pohon",
+     "sisi": "kanan",
+     "dari": 360,
+     "sampai": 560,
+     "o": {
+      "jenis": "pisang",
+      "jarak": 10
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "pagar", "sisi": "kiri", "dari": 550, "sampai": 610, "o": { "jenis": "seng" },
+    {
+     "k": "pagar",
+     "sisi": "kiri",
+     "dari": 550,
+     "sampai": 610,
+     "o": {
+      "jenis": "seng"
+     },
      "dariRuas": "junrejo 22"
     },
-    { "k": "pagar", "sisi": "kanan", "dari": 580, "sampai": 760, "o": { "jenis": "bambu" },
+    {
+     "k": "pagar",
+     "sisi": "kanan",
+     "dari": 580,
+     "sampai": 760,
+     "o": {
+      "jenis": "bambu"
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "pohon", "sisi": "kanan", "dari": 829, "sampai": 1069, "o": { "jenis": "bambu" },
+    {
+     "k": "pohon",
+     "sisi": "kanan",
+     "dari": 829,
+     "sampai": 1069,
+     "o": {
+      "jenis": "bambu"
+     },
      "dariRuas": "junrejo 22"
     },
-    { "k": "bibit", "sisi": "kanan", "dari": 1090, "sampai": 1190, "o": { "mulai": 2 },
+    {
+     "k": "bibit",
+     "sisi": "kanan",
+     "dari": 1090,
+     "sampai": 1190,
+     "o": {
+      "mulai": 2
+     },
      "dariRuas": "rekaan"
+    },
+    {
+     "k": "pohon",
+     "sisi": "kiri",
+     "dari": 620,
+     "sampai": 1249,
+     "o": {
+      "jenis": "pisang",
+      "jarak": 9
+     },
+     "dariRuas": "uji-1"
     }
    ]
   },
@@ -1530,25 +5421,81 @@
    "nama": "Jalan Gending Atas",
    "panjangAsli": 1150,
    "ruas": [
-    { "k": "pohon", "sisi": "dua", "dari": 14, "sampai": 272, "trotoar": true, "o": { "jenis": "trembesi", "jarak": 14 },
+    {
+     "k": "pohon",
+     "sisi": "dua",
+     "dari": 14,
+     "sampai": 272,
+     "trotoar": true,
+     "o": {
+      "jenis": "trembesi",
+      "jarak": 14
+     },
      "dariRuas": "batu 60"
     },
-    { "k": "pagar", "sisi": "kanan", "dari": 22, "sampai": 255, "o": { "jenis": "kampus", "warna": "#d8d2c4" },
+    {
+     "k": "pagar",
+     "sisi": "kanan",
+     "dari": 156,
+     "sampai": 255,
+     "o": {
+      "jenis": "kampus",
+      "warna": "#d8d2c4"
+     },
      "dariRuas": "batu 60"
     },
-    { "k": "lapak-jagung", "sisi": "kiri", "dari": 65, "sampai": 151, "o": { "jarak": 14 },
+    {
+     "k": "lapak-jagung",
+     "sisi": "kiri",
+     "dari": 65,
+     "sampai": 151,
+     "o": {
+      "jarak": 14
+     },
      "dariRuas": "batu 60"
     },
-    { "k": "pohon", "sisi": "kiri", "dari": 276, "sampai": 771, "o": { "jenis": "cemara", "jarak": 4.5 },
+    {
+     "k": "pohon",
+     "sisi": "kiri",
+     "dari": 276,
+     "sampai": 771,
+     "o": {
+      "jenis": "trembesi",
+      "jarak": 14
+     },
      "dariRuas": "batu 61"
     },
-    { "k": "tembok", "sisi": "kanan", "dari": 302, "sampai": 701, "o": { "jenis": "hitam", "tinggi": 3.2 },
+    {
+     "k": "tembok",
+     "sisi": "kanan",
+     "dari": 302,
+     "sampai": 701,
+     "o": {
+      "jenis": "hitam",
+      "tinggi": 3.2
+     },
      "dariRuas": "batu 61"
     },
-    { "k": "pohon", "sisi": "kiri", "dari": 790, "sampai": 1140, "o": { "jenis": "trembesi", "jarak": 18 },
+    {
+     "k": "pohon",
+     "sisi": "kiri",
+     "dari": 790,
+     "sampai": 1140,
+     "o": {
+      "jenis": "trembesi",
+      "jarak": 14
+     },
      "dariRuas": "batu 61"
     },
-    { "k": "ladang", "sisi": "kanan", "dari": 830, "sampai": 1130, "d": 36, "o": { "isi": "apel" },
+    {
+     "k": "ladang",
+     "sisi": "kanan",
+     "dari": 830,
+     "sampai": 1130,
+     "d": 36,
+     "o": {
+      "isi": "apel"
+     },
      "dariRuas": "batu 61"
     }
    ]
@@ -1557,19 +5504,60 @@
    "nama": "Jalan Lingkar Kulon",
    "panjangAsli": 1141,
    "ruas": [
-    { "k": "pohon", "sisi": "kanan", "dari": 0, "sampai": 420, "o": { "jenis": "peneduh", "jarak": 18 },
+    {
+     "k": "pohon",
+     "sisi": "kanan",
+     "dari": 0,
+     "sampai": 420,
+     "o": {
+      "jenis": "peneduh",
+      "jarak": 18
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "ladang", "sisi": "kiri", "dari": 10, "sampai": 330, "d": 36, "o": { "isi": "sayur" },
+    {
+     "k": "ladang",
+     "sisi": "kiri",
+     "dari": 10,
+     "sampai": 330,
+     "d": 36,
+     "o": {
+      "isi": "sayur"
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "pohon", "sisi": "kiri", "dari": 334, "sampai": 1141, "masuk": 1, "o": { "jenis": "pinus", "jarak": 8 },
+    {
+     "k": "pohon",
+     "sisi": "kiri",
+     "dari": 334,
+     "sampai": 1141,
+     "masuk": 1,
+     "o": {
+      "jenis": "pinus",
+      "jarak": 8
+     },
      "dariRuas": "batu 67"
     },
-    { "k": "pohon", "sisi": "kanan", "dari": 435, "sampai": 1141, "masuk": 1, "o": { "jenis": "pinus", "jarak": 14 },
+    {
+     "k": "pohon",
+     "sisi": "kanan",
+     "dari": 435,
+     "sampai": 1141,
+     "masuk": 1,
+     "o": {
+      "jenis": "pinus",
+      "jarak": 14
+     },
      "dariRuas": "batu 67"
     },
-    { "k": "median", "sisi": "tengah", "dari": 536, "sampai": 1141, "o": { "isi": "rumput" },
+    {
+     "k": "median",
+     "sisi": "tengah",
+     "dari": 536,
+     "sampai": 1141,
+     "o": {
+      "isi": "rumput"
+     },
      "dariRuas": "batu 67"
     }
    ]
@@ -1578,14 +5566,57 @@
    "nama": "Jalan Raya Kandang Lor",
    "panjangAsli": 1080,
    "ruas": [
-    { "k": "pohon", "sisi": "dua", "dari": 0, "sampai": 1080, "masuk": 1, "o": { "jenis": "pinus", "jarak": 7 },
+    {
+     "k": "pohon",
+     "sisi": "dua",
+     "dari": 0,
+     "sampai": 1080,
+     "masuk": 1,
+     "o": {
+      "jenis": "pakis",
+      "jarak": 7
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "rel", "sisi": "kanan", "dari": 40, "sampai": 700, "o": { "jenis": "hitam-putih" },
+    {
+     "k": "rel",
+     "sisi": "kanan",
+     "dari": 40,
+     "sampai": 700,
+     "o": {
+      "jenis": "hitam-putih"
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "tembok", "sisi": "kiri", "dari": 40, "sampai": 900, "o": { "jenis": "lumut" },
+    {
+     "k": "tembok",
+     "sisi": "kiri",
+     "dari": 40,
+     "sampai": 900,
+     "o": {
+      "jenis": "lumut"
+     },
      "dariRuas": "rekaan"
+    },
+    {
+     "k": "lapak-jagung",
+     "sisi": "kiri",
+     "dari": 330,
+     "sampai": 430,
+     "o": {
+      "jarak": 12
+     },
+     "dariRuas": "uji-1"
+    },
+    {
+     "k": "lapak-jagung",
+     "sisi": "kanan",
+     "dari": 560,
+     "sampai": 640,
+     "o": {
+      "jarak": 12
+     },
+     "dariRuas": "uji-1"
     }
    ]
   },
@@ -1593,13 +5624,47 @@
    "nama": "Jalan Lima Ribuan Atas",
    "panjangAsli": 1010,
    "ruas": [
-    { "k": "pohon", "sisi": "kanan", "dari": 0, "sampai": 539, "o": { "jenis": "peneduh", "jarak": 16 },
+    {
+     "k": "pohon",
+     "sisi": "kanan",
+     "dari": 0,
+     "sampai": 539,
+     "o": {
+      "jenis": "peneduh",
+      "jarak": 16
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "kabel", "sisi": "kiri", "dari": 0, "sampai": 254, "dariRuas": "rekaan" },
-    { "k": "pagar-tanaman", "sisi": "kanan", "dari": 650, "sampai": 820, "dariRuas": "rekaan" },
-    { "k": "kabel", "sisi": "kiri", "dari": 673, "sampai": 1009, "dariRuas": "rekaan" },
-    { "k": "pohon", "sisi": "kanan", "dari": 840, "sampai": 1000, "o": { "jenis": "bugenvil", "jarak": 8 },
+    {
+     "k": "kabel",
+     "sisi": "kiri",
+     "dari": 0,
+     "sampai": 254,
+     "dariRuas": "rekaan"
+    },
+    {
+     "k": "pagar-tanaman",
+     "sisi": "kanan",
+     "dari": 650,
+     "sampai": 820,
+     "dariRuas": "rekaan"
+    },
+    {
+     "k": "kabel",
+     "sisi": "kiri",
+     "dari": 673,
+     "sampai": 1009,
+     "dariRuas": "rekaan"
+    },
+    {
+     "k": "pohon",
+     "sisi": "kanan",
+     "dari": 840,
+     "sampai": 1000,
+     "o": {
+      "jenis": "bugenvil",
+      "jarak": 8
+     },
      "dariRuas": "rekaan"
     }
    ]
@@ -1608,51 +5673,176 @@
    "nama": "Jalan Seribuan",
    "panjangAsli": 984,
    "ruas": [
-    { "k": "pohon", "sisi": "kanan", "dari": 39, "sampai": 329, "o": { "jenis": "trembesi", "jarak": 16 },
+    {
+     "k": "pohon",
+     "sisi": "kanan",
+     "dari": 39,
+     "sampai": 329,
+     "o": {
+      "jenis": "trembesi",
+      "jarak": 16
+     },
      "dariRuas": "batu 3"
     },
-    { "k": "lapak-apel", "sisi": "kiri", "dari": 89, "sampai": 124, "o": { "nama": "APEL SAK KERANJANG", "sub": "KERANJANGNYA KEMBALIKAN" },
+    {
+     "k": "lapak-apel",
+     "sisi": "kiri",
+     "dari": 89,
+     "sampai": 124,
+     "o": {
+      "nama": "APEL SAK KERANJANG",
+      "sub": "KERANJANGNYA KEMBALIKAN"
+     },
      "dariRuas": "batu 3"
     },
-    { "k": "pkl-malam", "sisi": "kiri", "dari": 149, "sampai": 229, "dariRuas": "batu 3" },
-    { "k": "kabel", "sisi": "kiri", "dari": 240, "sampai": 590, "dariRuas": "rekaan" },
-    { "k": "lampu", "sisi": "kanan", "dari": 339, "sampai": 588, "trotoar": true, "o": { "jenis": "antik", "jarak": 26 },
+    {
+     "k": "pkl-malam",
+     "sisi": "kiri",
+     "dari": 149,
+     "sampai": 229,
+     "dariRuas": "batu 3"
+    },
+    {
+     "k": "kabel",
+     "sisi": "kiri",
+     "dari": 240,
+     "sampai": 590,
+     "dariRuas": "rekaan"
+    },
+    {
+     "k": "lampu",
+     "sisi": "kanan",
+     "dari": 339,
+     "sampai": 588,
+     "trotoar": true,
+     "o": {
+      "jenis": "antik",
+      "jarak": 26
+     },
      "dariRuas": "batu 2"
     },
-    { "k": "median", "sisi": "tengah", "dari": 339, "sampai": 588, "o": { "isi": "pot" },
+    {
+     "k": "median",
+     "sisi": "tengah",
+     "dari": 339,
+     "sampai": 588,
+     "o": {
+      "isi": "pot"
+     },
      "dariRuas": "batu 2"
     },
-    { "k": "pohon", "sisi": "kanan", "dari": 588, "sampai": 928, "trotoar": true, "o": { "jenis": "kaki-putih", "jarak": 10 },
+    {
+     "k": "pohon",
+     "sisi": "kanan",
+     "dari": 588,
+     "sampai": 928,
+     "trotoar": true,
+     "o": {
+      "jenis": "kaki-putih",
+      "jarak": 10
+     },
      "dariRuas": "batu 1"
     },
-    { "k": "pagar", "sisi": "kiri", "dari": 598, "sampai": 733, "o": { "jenis": "kampus", "warna": "#e6d8b4" },
+    {
+     "k": "pagar",
+     "sisi": "kiri",
+     "dari": 598,
+     "sampai": 733,
+     "o": {
+      "jenis": "kampus",
+      "warna": "#e6d8b4"
+     },
      "dariRuas": "batu 1"
     },
-    { "k": "pagar", "sisi": "kiri", "dari": 748, "sampai": 908, "o": { "jenis": "biara" },
+    {
+     "k": "pagar",
+     "sisi": "kiri",
+     "dari": 748,
+     "sampai": 908,
+     "o": {
+      "jenis": "biara"
+     },
      "dariRuas": "batu 1"
     },
-    { "k": "pohon", "sisi": "kanan", "dari": 943, "sampai": 973, "o": { "jenis": "trembesi" },
+    {
+     "k": "pohon",
+     "sisi": "kanan",
+     "dari": 943,
+     "sampai": 973,
+     "o": {
+      "jenis": "trembesi"
+     },
      "dariRuas": "batu 0"
     },
-    { "k": "baliho", "sisi": "kiri", "dari": 959, "sampai": 967, "dariRuas": "batu 0" }
+    {
+     "k": "baliho",
+     "sisi": "kiri",
+     "dari": 959,
+     "sampai": 967,
+     "dariRuas": "batu 0"
+    }
    ]
   },
   "dadaprejo": {
    "nama": "Jalan Pranata",
    "panjangAsli": 978,
    "ruas": [
-    { "k": "kabel", "sisi": "kiri", "dari": 0, "sampai": 150, "dariRuas": "rekaan" },
-    { "k": "ladang", "sisi": "kanan", "dari": 20, "sampai": 290, "d": 36, "o": { "isi": "sawah" },
+    {
+     "k": "kabel",
+     "sisi": "kiri",
+     "dari": 0,
+     "sampai": 150,
      "dariRuas": "rekaan"
     },
-    { "k": "bibit", "sisi": "kanan", "dari": 309, "sampai": 449, "o": { "nama": "ANGGREK MANJA", "sub": "JANGAN DISENTUH, DIA TAHU" },
+    {
+     "k": "ladang",
+     "sisi": "kanan",
+     "dari": 20,
+     "sampai": 290,
+     "d": 36,
+     "o": {
+      "isi": "sawah"
+     },
+     "dariRuas": "rekaan"
+    },
+    {
+     "k": "bibit",
+     "sisi": "kanan",
+     "dari": 309,
+     "sampai": 449,
+     "o": {
+      "nama": "ANGGREK MANJA",
+      "sub": "JANGAN DISENTUH, DIA TAHU"
+     },
      "dariRuas": "junrejo 40"
     },
-    { "k": "pohon", "sisi": "kiri", "dari": 440, "sampai": 890, "o": { "jenis": "peneduh", "jarak": 17 },
+    {
+     "k": "pohon",
+     "sisi": "kiri",
+     "dari": 440,
+     "sampai": 890,
+     "o": {
+      "jenis": "peneduh",
+      "jarak": 17
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "kabel", "sisi": "kanan", "dari": 543, "sampai": 978, "dariRuas": "rekaan" },
-    { "k": "ladang", "sisi": "kiri", "dari": 896, "sampai": 978, "d": 45, "o": { "isi": "sawah" },
+    {
+     "k": "kabel",
+     "sisi": "kanan",
+     "dari": 543,
+     "sampai": 978,
+     "dariRuas": "rekaan"
+    },
+    {
+     "k": "ladang",
+     "sisi": "kiri",
+     "dari": 896,
+     "sampai": 978,
+     "d": 45,
+     "o": {
+      "isi": "sawah"
+     },
      "dariRuas": "junrejo 39"
     }
    ]
@@ -1661,17 +5851,54 @@
    "nama": "Jalan Raya Kota Besar",
    "panjangAsli": 962,
    "ruas": [
-    { "k": "pohon", "sisi": "dua", "dari": 0, "sampai": 962, "trotoar": true, "o": { "jenis": "kaki-putih", "jarak": 11 },
+    {
+     "k": "pohon",
+     "sisi": "dua",
+     "dari": 0,
+     "sampai": 962,
+     "trotoar": true,
+     "o": {
+      "jenis": "kaki-putih",
+      "jarak": 11
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "kabel", "sisi": "dua", "dari": 0, "sampai": 962, "o": { "lapis": 8 },
+    {
+     "k": "kabel",
+     "sisi": "dua",
+     "dari": 0,
+     "sampai": 962,
+     "o": {
+      "lapis": 8
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "umbul", "sisi": "kiri", "dari": 80, "sampai": 240, "dariRuas": "rekaan" },
-    { "k": "pagar", "sisi": "kanan", "dari": 200, "sampai": 560, "o": { "jenis": "kampus" },
+    {
+     "k": "umbul",
+     "sisi": "kiri",
+     "dari": 80,
+     "sampai": 240,
      "dariRuas": "rekaan"
     },
-    { "k": "baliho", "sisi": "kiri", "dari": 420, "sampai": 432, "lebar": 9, "o": { "tinggi": 4.4 },
+    {
+     "k": "pagar",
+     "sisi": "kanan",
+     "dari": 200,
+     "sampai": 560,
+     "o": {
+      "jenis": "kampus"
+     },
+     "dariRuas": "rekaan"
+    },
+    {
+     "k": "baliho",
+     "sisi": "kiri",
+     "dari": 420,
+     "sampai": 432,
+     "lebar": 9,
+     "o": {
+      "tinggi": 4.4
+     },
      "dariRuas": "rekaan"
     }
    ]
@@ -1680,24 +5907,80 @@
    "nama": "Jalan Pangeran",
    "panjangAsli": 938,
    "ruas": [
-    { "k": "poster", "sisi": "kiri", "dari": 60, "sampai": 130, "dariRuas": "rekaan" },
-    { "k": "kabel", "sisi": "kanan", "dari": 80, "sampai": 240, "o": { "lapis": 8 },
+    {
+     "k": "poster",
+     "sisi": "kiri",
+     "dari": 60,
+     "sampai": 130,
+     "dariRuas": "rekaan"
+    },
+    {
+     "k": "kabel",
+     "sisi": "kanan",
+     "dari": 80,
+     "sampai": 240,
+     "o": {
+      "lapis": 8
+     },
      "dariRuas": "batu 42"
     },
-    { "k": "pohon", "sisi": "dua", "dari": 244, "sampai": 440, "trotoar": true, "o": { "jenis": "peneduh", "jarak": 11 },
+    {
+     "k": "pohon",
+     "sisi": "dua",
+     "dari": 244,
+     "sampai": 440,
+     "trotoar": true,
+     "o": {
+      "jenis": "peneduh",
+      "jarak": 11
+     },
      "dariRuas": "batu 41"
     },
-    { "k": "pagar", "sisi": "kiri", "dari": 258, "sampai": 374, "o": { "jenis": "barak" },
+    {
+     "k": "pagar",
+     "sisi": "kiri",
+     "dari": 258,
+     "sampai": 374,
+     "o": {
+      "jenis": "barak"
+     },
      "dariRuas": "batu 41"
     },
-    { "k": "poster", "sisi": "kanan", "dari": 464, "sampai": 520, "dariRuas": "batu 41" },
-    { "k": "kabel", "sisi": "kanan", "dari": 610, "sampai": 938, "o": { "jarak": 26 },
+    {
+     "k": "poster",
+     "sisi": "kanan",
+     "dari": 464,
+     "sampai": 520,
+     "dariRuas": "batu 41"
+    },
+    {
+     "k": "kabel",
+     "sisi": "kanan",
+     "dari": 610,
+     "sampai": 938,
+     "o": {
+      "jarak": 26
+     },
      "dariRuas": "batu 40"
     },
-    { "k": "halte", "sisi": "kiri", "dari": 688, "sampai": 700, "o": { "buah": "apel-ijo" },
+    {
+     "k": "halte",
+     "sisi": "kiri",
+     "dari": 688,
+     "sampai": 700,
+     "o": {
+      "buah": "apel-ijo"
+     },
      "dariRuas": "batu 40"
     },
-    { "k": "spanduk", "sisi": "lintang", "dari": 730, "sampai": 730, "o": { "lapis": 3 },
+    {
+     "k": "spanduk",
+     "sisi": "lintang",
+     "dari": 730,
+     "sampai": 730,
+     "o": {
+      "lapis": 3
+     },
      "dariRuas": "batu 40"
     }
    ]
@@ -1706,42 +5989,168 @@
    "nama": "Jalan Sumuk",
    "panjangAsli": 925,
    "ruas": [
-    { "k": "calo-vila", "sisi": "kanan", "dari": 206, "sampai": 286, "o": { "jarak": 22 },
+    {
+     "k": "calo-vila",
+     "sisi": "kanan",
+     "dari": 206,
+     "sampai": 286,
+     "o": {
+      "jarak": 22
+     },
      "dariRuas": "batu 57"
     },
-    { "k": "pohon", "sisi": "kanan", "dari": 296, "sampai": 456, "o": { "jenis": "palem", "cat": "tidak" },
+    {
+     "k": "pohon",
+     "sisi": "kanan",
+     "dari": 296,
+     "sampai": 456,
+     "o": {
+      "jenis": "palem",
+      "cat": "tidak"
+     },
      "dariRuas": "batu 57"
     },
-    { "k": "pohon", "sisi": "kiri", "dari": 366, "sampai": 496, "o": { "jenis": "cemara", "jarak": 6 },
+    {
+     "k": "pohon",
+     "sisi": "kiri",
+     "dari": 366,
+     "sampai": 496,
+     "o": {
+      "jenis": "cemara",
+      "jarak": 6
+     },
      "dariRuas": "batu 57"
     },
-    { "k": "hotel", "sisi": "kanan", "dari": 476, "sampai": 506, "lebar": 18, "o": { "nama": "Hotel Melati Jaya", "sub": "Air panas jam tertentu" },
+    {
+     "k": "hotel",
+     "sisi": "kanan",
+     "dari": 476,
+     "sampai": 506,
+     "lebar": 18,
+     "o": {
+      "nama": "Hotel Melati Jaya",
+      "sub": "Air panas jam tertentu"
+     },
      "dariRuas": "batu 57"
     },
-    { "k": "vila", "sisi": "kiri", "dari": 510, "sampai": 530, "lebar": 13, "dariRuas": "batu 57" },
-    { "k": "vila", "sisi": "kanan", "dari": 550, "sampai": 570, "lebar": 13, "o": { "nama": "Vila Teras Dua", "sub": "Yang satu lagi dicor" },
+    {
+     "k": "vila",
+     "sisi": "kiri",
+     "dari": 510,
+     "sampai": 530,
+     "lebar": 13,
      "dariRuas": "batu 57"
     },
-    { "k": "vila", "sisi": "kiri", "dari": 566, "sampai": 586, "lebar": 13, "dariRuas": "batu 57" },
-    { "k": "vila", "sisi": "kanan", "dari": 576, "sampai": 596, "lebar": 13, "dariRuas": "batu 57" },
-    { "k": "kerb", "sisi": "kanan", "dari": 626, "sampai": 925, "trotoar": true, "o": { "warna": "hitam" },
+    {
+     "k": "vila",
+     "sisi": "kanan",
+     "dari": 550,
+     "sampai": 570,
+     "lebar": 13,
+     "o": {
+      "nama": "Vila Teras Dua",
+      "sub": "Yang satu lagi dicor"
+     },
+     "dariRuas": "batu 57"
+    },
+    {
+     "k": "vila",
+     "sisi": "kiri",
+     "dari": 566,
+     "sampai": 586,
+     "lebar": 13,
+     "dariRuas": "batu 57"
+    },
+    {
+     "k": "vila",
+     "sisi": "kanan",
+     "dari": 576,
+     "sampai": 596,
+     "lebar": 13,
+     "dariRuas": "batu 57"
+    },
+    {
+     "k": "kerb",
+     "sisi": "kanan",
+     "dari": 626,
+     "sampai": 925,
+     "trotoar": true,
+     "o": {
+      "warna": "hitam"
+     },
      "dariRuas": "batu 56"
     },
-    { "k": "pagar-tanaman", "sisi": "kanan", "dari": 634, "sampai": 917, "masuk": 3.2, "dariRuas": "batu 56" },
-    { "k": "pohon", "sisi": "kanan", "dari": 634, "sampai": 917, "o": { "jenis": "peneduh", "jarak": 11 },
+    {
+     "k": "pagar-tanaman",
+     "sisi": "kanan",
+     "dari": 634,
+     "sampai": 917,
+     "masuk": 3.2,
      "dariRuas": "batu 56"
     },
-    { "k": "calo-vila", "sisi": "kanan", "dari": 695, "sampai": 885, "o": { "jarak": 24 },
+    {
+     "k": "pohon",
+     "sisi": "kanan",
+     "dari": 634,
+     "sampai": 917,
+     "o": {
+      "jenis": "peneduh",
+      "jarak": 11
+     },
      "dariRuas": "batu 56"
     },
-    { "k": "vila", "sisi": "kiri", "dari": 765, "sampai": 785, "lebar": 13, "dariRuas": "batu 56" },
-    { "k": "vila", "sisi": "kiri", "dari": 815, "sampai": 835, "lebar": 13, "o": { "nama": "Vila Air Panas", "sub": "Panasnya direbus" },
+    {
+     "k": "calo-vila",
+     "sisi": "kanan",
+     "dari": 695,
+     "sampai": 885,
+     "o": {
+      "jarak": 24
+     },
      "dariRuas": "batu 56"
     },
-    { "k": "vila", "sisi": "kiri", "dari": 861, "sampai": 881, "lebar": 13, "o": { "nama": "Vila Keluarga", "sub": "Buktinya dibawa" },
+    {
+     "k": "vila",
+     "sisi": "kiri",
+     "dari": 765,
+     "sampai": 785,
+     "lebar": 13,
      "dariRuas": "batu 56"
     },
-    { "k": "vila", "sisi": "kiri", "dari": 885, "sampai": 905, "lebar": 13, "o": { "nama": "Vila Murah", "sub": "Murahnya hari Selasa" },
+    {
+     "k": "vila",
+     "sisi": "kiri",
+     "dari": 815,
+     "sampai": 835,
+     "lebar": 13,
+     "o": {
+      "nama": "Vila Air Panas",
+      "sub": "Panasnya direbus"
+     },
+     "dariRuas": "batu 56"
+    },
+    {
+     "k": "vila",
+     "sisi": "kiri",
+     "dari": 861,
+     "sampai": 881,
+     "lebar": 13,
+     "o": {
+      "nama": "Vila Keluarga",
+      "sub": "Buktinya dibawa"
+     },
+     "dariRuas": "batu 56"
+    },
+    {
+     "k": "vila",
+     "sisi": "kiri",
+     "dari": 885,
+     "sampai": 905,
+     "lebar": 13,
+     "o": {
+      "nama": "Vila Murah",
+      "sub": "Murahnya hari Selasa"
+     },
      "dariRuas": "batu 56"
     }
    ]
@@ -1750,29 +6159,69 @@
    "nama": "Jalan Raya Nuwun Sewu",
    "panjangAsli": 867,
    "ruas": [
-    { "k": "rel", "sisi": "kiri", "dari": 8, "sampai": 213, "o": { "jenis": "hitam-putih" },
+    {
+     "k": "rel",
+     "sisi": "kiri",
+     "dari": 8,
+     "sampai": 213,
+     "o": {
+      "jenis": "hitam-putih"
+     },
      "dariRuas": "bumiaji 7"
     },
-    { "k": "pohon", "sisi": "kanan", "dari": 104, "sampai": 129, "o": { "jenis": "trembesi" },
+    {
+     "k": "halte",
+     "sisi": "kanan",
+     "dari": 179,
+     "sampai": 191,
+     "o": {
+      "buah": "jeruk"
+     },
      "dariRuas": "bumiaji 7"
     },
-    { "k": "pohon", "sisi": "kiri", "dari": 149, "sampai": 249, "masuk": 1.2, "o": { "jenis": "cemara", "jarak": 7 },
-     "dariRuas": "bumiaji 7"
-    },
-    { "k": "halte", "sisi": "kanan", "dari": 179, "sampai": 191, "o": { "buah": "jeruk" },
-     "dariRuas": "bumiaji 7"
-    },
-    { "k": "tembok", "sisi": "kiri", "dari": 288, "sampai": 538, "o": { "jenis": "kali", "tinggi": 1.1 },
+    {
+     "k": "tembok",
+     "sisi": "kiri",
+     "dari": 288,
+     "sampai": 538,
+     "o": {
+      "jenis": "kali",
+      "tinggi": 1.1
+     },
      "dariRuas": "bumiaji 8"
     },
-    { "k": "ladang", "sisi": "kiri", "dari": 288, "sampai": 538, "masuk": 1, "d": 32, "o": { "isi": "apel" },
+    {
+     "k": "ladang",
+     "sisi": "kiri",
+     "dari": 288,
+     "sampai": 538,
+     "masuk": 1,
+     "d": 32,
+     "o": {
+      "isi": "apel"
+     },
      "dariRuas": "bumiaji 8"
     },
-    { "k": "pkl-malam", "sisi": "kanan", "dari": 348, "sampai": 408, "o": { "mulai": 6 },
+    {
+     "k": "pkl-malam",
+     "sisi": "kanan",
+     "dari": 348,
+     "sampai": 408,
+     "o": {
+      "mulai": 6
+     },
      "dariRuas": "bumiaji 8"
     },
-    { "k": "pohon", "sisi": "kanan", "dari": 418, "sampai": 678, "o": { "jenis": "cemara", "jarak": 13 },
-     "dariRuas": "bumiaji 8"
+    {
+     "k": "pohon",
+     "sisi": "dua",
+     "dari": 20,
+     "sampai": 690,
+     "o": {
+      "jenis": "araukaria",
+      "jarak": 17
+     },
+     "dariRuas": "uji-1"
     }
    ]
   },
@@ -1780,38 +6229,131 @@
    "nama": "Jalan Sultan",
    "panjangAsli": 865,
    "ruas": [
-    { "k": "pohon", "sisi": "dua", "dari": 0, "sampai": 218, "trotoar": true, "o": { "jenis": "muda", "jarak": 12 },
+    {
+     "k": "pohon",
+     "sisi": "dua",
+     "dari": 0,
+     "sampai": 218,
+     "trotoar": true,
+     "o": {
+      "jenis": "muda",
+      "jarak": 12
+     },
      "dariRuas": "batu 10"
     },
-    { "k": "median", "sisi": "tengah", "dari": 0, "sampai": 218, "o": { "isi": "taman" },
+    {
+     "k": "median",
+     "sisi": "tengah",
+     "dari": 0,
+     "sampai": 218,
+     "o": {
+      "isi": "taman"
+     },
      "dariRuas": "batu 10"
     },
-    { "k": "pohon", "sisi": "dua", "dari": 218, "sampai": 468, "trotoar": true, "o": { "jenis": "peneduh", "jarak": 11 },
+    {
+     "k": "pohon",
+     "sisi": "dua",
+     "dari": 218,
+     "sampai": 468,
+     "trotoar": true,
+     "o": {
+      "jenis": "peneduh",
+      "jarak": 11
+     },
      "dariRuas": "batu 11"
     },
-    { "k": "median", "sisi": "tengah", "dari": 218, "sampai": 468, "o": { "isi": "taman" },
+    {
+     "k": "median",
+     "sisi": "tengah",
+     "dari": 218,
+     "sampai": 468,
+     "o": {
+      "isi": "taman"
+     },
      "dariRuas": "batu 11"
     },
-    { "k": "pohon", "sisi": "kiri", "dari": 468, "sampai": 668, "trotoar": true, "o": { "jenis": "palem", "jarak": 9, "cat": "tidak" },
+    {
+     "k": "pohon",
+     "sisi": "kiri",
+     "dari": 468,
+     "sampai": 668,
+     "trotoar": true,
+     "o": {
+      "jenis": "palem",
+      "jarak": 9,
+      "cat": "tidak"
+     },
      "dariRuas": "batu 12"
     },
-    { "k": "median", "sisi": "tengah", "dari": 468, "sampai": 668, "o": { "isi": "taman" },
+    {
+     "k": "median",
+     "sisi": "tengah",
+     "dari": 468,
+     "sampai": 668,
+     "o": {
+      "isi": "taman"
+     },
      "dariRuas": "batu 12"
     },
-    { "k": "pkl-malam", "sisi": "kanan", "dari": 572, "sampai": 666, "o": { "nama": "WARUNG LAMPU KOTA", "sub": "KOTANYA DI BAWAH, BAYARNYA DI ATAS" },
+    {
+     "k": "pkl-malam",
+     "sisi": "kanan",
+     "dari": 572,
+     "sampai": 666,
+     "o": {
+      "nama": "WARUNG LAMPU KOTA",
+      "sub": "KOTANYA DI BAWAH, BAYARNYA DI ATAS"
+     },
      "dariRuas": "batu 12"
     },
-    { "k": "baliho", "sisi": "kiri", "dari": 590, "sampai": 598, "dariRuas": "batu 12" },
-    { "k": "pohon", "sisi": "kiri", "dari": 668, "sampai": 842, "trotoar": true, "o": { "jenis": "trembesi", "jarak": 14 },
+    {
+     "k": "baliho",
+     "sisi": "kiri",
+     "dari": 590,
+     "sampai": 598,
+     "dariRuas": "batu 12"
+    },
+    {
+     "k": "pohon",
+     "sisi": "kiri",
+     "dari": 668,
+     "sampai": 842,
+     "trotoar": true,
+     "o": {
+      "jenis": "trembesi",
+      "jarak": 14
+     },
      "dariRuas": "batu 13"
     },
-    { "k": "median", "sisi": "tengah", "dari": 668, "sampai": 842, "o": { "isi": "taman" },
+    {
+     "k": "median",
+     "sisi": "tengah",
+     "dari": 668,
+     "sampai": 842,
+     "o": {
+      "isi": "taman"
+     },
      "dariRuas": "batu 13"
     },
-    { "k": "pkl-malam", "sisi": "kiri", "dari": 682, "sampai": 818, "o": { "mulai": 5 },
+    {
+     "k": "pkl-malam",
+     "sisi": "kiri",
+     "dari": 682,
+     "sampai": 818,
+     "o": {
+      "mulai": 5
+     },
      "dariRuas": "batu 13"
     },
-    { "k": "pkl-malam", "sisi": "kanan", "dari": 730, "sampai": 860, "o": { "mulai": 6 },
+    {
+     "k": "pkl-malam",
+     "sisi": "kanan",
+     "dari": 730,
+     "sampai": 860,
+     "o": {
+      "mulai": 6
+     },
      "dariRuas": "rekaan"
     }
    ]
@@ -1820,39 +6362,134 @@
    "nama": "Jalan Bu Guru",
    "panjangAsli": 854,
    "ruas": [
-    { "k": "kabel", "sisi": "kiri", "dari": 0, "sampai": 185, "dariRuas": "rekaan" },
-    { "k": "bibit", "sisi": "kanan", "dari": 13, "sampai": 42, "o": { "nama": "POJOK POT", "sub": "BELOK KANAN KALAU TIDAK BELI" },
+    {
+     "k": "kabel",
+     "sisi": "kiri",
+     "dari": 0,
+     "sampai": 185,
+     "dariRuas": "rekaan"
+    },
+    {
+     "k": "bibit",
+     "sisi": "kanan",
+     "dari": 13,
+     "sampai": 42,
+     "o": {
+      "nama": "POJOK POT",
+      "sub": "BELOK KANAN KALAU TIDAK BELI"
+     },
      "dariRuas": "batu 4"
     },
-    { "k": "baliho", "sisi": "kanan", "dari": 46, "sampai": 53, "dariRuas": "batu 4" },
-    { "k": "lapak-apel", "sisi": "kanan", "dari": 80, "sampai": 120, "o": { "mulai": 1 },
+    {
+     "k": "baliho",
+     "sisi": "kanan",
+     "dari": 46,
+     "sampai": 53,
+     "dariRuas": "batu 4"
+    },
+    {
+     "k": "lapak-apel",
+     "sisi": "kanan",
+     "dari": 80,
+     "sampai": 120,
+     "o": {
+      "mulai": 1
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "pagar", "sisi": "kiri", "dari": 198, "sampai": 253, "o": { "jenis": "seng" },
+    {
+     "k": "pagar",
+     "sisi": "kiri",
+     "dari": 198,
+     "sampai": 253,
+     "o": {
+      "jenis": "seng"
+     },
      "dariRuas": "batu 5"
     },
-    { "k": "pohon", "sisi": "dua", "dari": 263, "sampai": 561, "trotoar": true, "o": { "jenis": "peneduh", "jarak": 11 },
+    {
+     "k": "pohon",
+     "sisi": "dua",
+     "dari": 263,
+     "sampai": 561,
+     "trotoar": true,
+     "o": {
+      "jenis": "peneduh",
+      "jarak": 11
+     },
      "dariRuas": "batu 6"
     },
-    { "k": "median", "sisi": "tengah", "dari": 263, "sampai": 561, "o": { "isi": "bunga" },
+    {
+     "k": "median",
+     "sisi": "tengah",
+     "dari": 263,
+     "sampai": 561,
+     "o": {
+      "isi": "bunga"
+     },
      "dariRuas": "batu 6"
     },
-    { "k": "halte", "sisi": "kanan", "dari": 323, "sampai": 333, "o": { "buah": "tomat" },
+    {
+     "k": "halte",
+     "sisi": "kanan",
+     "dari": 323,
+     "sampai": 333,
+     "o": {
+      "buah": "tomat"
+     },
      "dariRuas": "batu 6"
     },
-    { "k": "lapak-sayur", "sisi": "kiri", "dari": 462, "sampai": 548, "o": { "nama": "TURUN DARI TRUK", "sub": "NAIK KE HARGA" },
+    {
+     "k": "lapak-sayur",
+     "sisi": "kiri",
+     "dari": 462,
+     "sampai": 548,
+     "o": {
+      "nama": "TURUN DARI TRUK",
+      "sub": "NAIK KE HARGA"
+     },
      "dariRuas": "batu 6"
     },
-    { "k": "pohon", "sisi": "kanan", "dari": 561, "sampai": 854, "o": { "jenis": "trembesi", "jarak": 16 },
+    {
+     "k": "pohon",
+     "sisi": "kanan",
+     "dari": 561,
+     "sampai": 854,
+     "o": {
+      "jenis": "trembesi",
+      "jarak": 16
+     },
      "dariRuas": "batu 7"
     },
-    { "k": "pkl-malam", "sisi": "kiri", "dari": 567, "sampai": 657, "o": { "mulai": 3 },
+    {
+     "k": "pkl-malam",
+     "sisi": "kiri",
+     "dari": 567,
+     "sampai": 657,
+     "o": {
+      "mulai": 3
+     },
      "dariRuas": "batu 7"
     },
-    { "k": "pohon", "sisi": "kiri", "dari": 670, "sampai": 850, "o": { "jenis": "trembesi", "jarak": 16 },
+    {
+     "k": "pohon",
+     "sisi": "kiri",
+     "dari": 670,
+     "sampai": 850,
+     "o": {
+      "jenis": "trembesi",
+      "jarak": 16
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "lapak-apel", "sisi": "kanan", "dari": 681, "sampai": 737, "o": { "mulai": 2 },
+    {
+     "k": "lapak-apel",
+     "sisi": "kanan",
+     "dari": 681,
+     "sampai": 737,
+     "o": {
+      "mulai": 2
+     },
      "dariRuas": "batu 7"
     }
    ]
@@ -1861,15 +6498,51 @@
    "nama": "Jalan Agustusan",
    "panjangAsli": 852,
    "ruas": [
-    { "k": "kabel", "sisi": "kanan", "dari": 0, "sampai": 590, "dariRuas": "rekaan" },
-    { "k": "pohon", "sisi": "kiri", "dari": 0, "sampai": 850, "trotoar": true, "o": { "jenis": "peneduh", "jarak": 15 },
+    {
+     "k": "kabel",
+     "sisi": "kanan",
+     "dari": 0,
+     "sampai": 590,
      "dariRuas": "rekaan"
     },
-    { "k": "spanduk", "sisi": "lintang", "dari": 300, "sampai": 300, "dariRuas": "rekaan" },
-    { "k": "tembok", "sisi": "kiri", "dari": 560, "sampai": 740, "o": { "jenis": "kali", "tinggi": 1.6 },
+    {
+     "k": "pohon",
+     "sisi": "kiri",
+     "dari": 0,
+     "sampai": 850,
+     "trotoar": true,
+     "o": {
+      "jenis": "peneduh",
+      "jarak": 15
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "lapak-apel", "sisi": "kanan", "dari": 760, "sampai": 800, "o": { "mulai": 4 },
+    {
+     "k": "spanduk",
+     "sisi": "lintang",
+     "dari": 300,
+     "sampai": 300,
+     "dariRuas": "rekaan"
+    },
+    {
+     "k": "tembok",
+     "sisi": "kiri",
+     "dari": 560,
+     "sampai": 740,
+     "o": {
+      "jenis": "kali",
+      "tinggi": 1.6
+     },
+     "dariRuas": "rekaan"
+    },
+    {
+     "k": "lapak-apel",
+     "sisi": "kanan",
+     "dari": 760,
+     "sampai": 800,
+     "o": {
+      "mulai": 4
+     },
      "dariRuas": "rekaan"
     }
    ]
@@ -1878,30 +6551,88 @@
    "nama": "Jalan Caping Wetan",
    "panjangAsli": 840,
    "ruas": [
-    { "k": "pohon", "sisi": "kanan", "dari": 0, "sampai": 840, "o": { "jenis": "peneduh", "jarak": 20 },
+    {
+     "k": "pohon",
+     "sisi": "kanan",
+     "dari": 0,
+     "sampai": 840,
+     "o": {
+      "jenis": "peneduh",
+      "jarak": 20
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "kabel", "sisi": "kiri", "dari": 0, "sampai": 840, "dariRuas": "rekaan" },
-    { "k": "pagar-tanaman", "sisi": "kiri", "dari": 300, "sampai": 460, "dariRuas": "rekaan" }
+    {
+     "k": "kabel",
+     "sisi": "kiri",
+     "dari": 0,
+     "sampai": 840,
+     "dariRuas": "rekaan"
+    },
+    {
+     "k": "pagar-tanaman",
+     "sisi": "kiri",
+     "dari": 300,
+     "sampai": 460,
+     "dariRuas": "rekaan"
+    }
    ]
   },
   "indragiri": {
    "nama": "Jalan Indra Keenam",
    "panjangAsli": 768,
    "ruas": [
-    { "k": "ladang", "sisi": "kanan", "dari": 9, "sampai": 181, "d": 36, "o": { "isi": "sayur" },
+    {
+     "k": "ladang",
+     "sisi": "kanan",
+     "dari": 9,
+     "sampai": 181,
+     "d": 36,
+     "o": {
+      "isi": "sayur"
+     },
      "dariRuas": "batu 55"
     },
-    { "k": "pagar", "sisi": "kanan", "dari": 219, "sampai": 495, "o": { "jenis": "bambu" },
+    {
+     "k": "pagar",
+     "sisi": "kanan",
+     "dari": 219,
+     "sampai": 495,
+     "o": {
+      "jenis": "bambu"
+     },
      "dariRuas": "batu 54"
     },
-    { "k": "tembok", "sisi": "kiri", "dari": 225, "sampai": 501, "o": { "jenis": "hitam", "tinggi": 2.4 },
+    {
+     "k": "tembok",
+     "sisi": "kiri",
+     "dari": 225,
+     "sampai": 501,
+     "o": {
+      "jenis": "hitam",
+      "tinggi": 2.4
+     },
      "dariRuas": "batu 54"
     },
-    { "k": "pohon", "sisi": "kanan", "dari": 305, "sampai": 465, "masuk": 1.4, "o": { "jenis": "bambu" },
+    {
+     "k": "pohon",
+     "sisi": "kanan",
+     "dari": 305,
+     "sampai": 465,
+     "masuk": 1.4,
+     "o": {
+      "jenis": "bambu"
+     },
      "dariRuas": "batu 54"
     },
-    { "k": "kabel", "sisi": "kanan", "dari": 515, "sampai": 765, "o": { "jarak": 26 },
+    {
+     "k": "kabel",
+     "sisi": "kanan",
+     "dari": 515,
+     "sampai": 765,
+     "o": {
+      "jarak": 26
+     },
      "dariRuas": "batu 53"
     }
    ]
@@ -1910,19 +6641,60 @@
    "nama": "Jalan Ayam Jantan",
    "panjangAsli": 753,
    "ruas": [
-    { "k": "pohon", "sisi": "dua", "dari": 5, "sampai": 355, "trotoar": true, "o": { "jenis": "trembesi", "jarak": 12 },
+    {
+     "k": "pohon",
+     "sisi": "dua",
+     "dari": 5,
+     "sampai": 355,
+     "trotoar": true,
+     "o": {
+      "jenis": "trembesi",
+      "jarak": 14
+     },
      "dariRuas": "batu 51"
     },
-    { "k": "pagar", "sisi": "kiri", "dari": 19, "sampai": 341, "o": { "jenis": "biara" },
+    {
+     "k": "pagar",
+     "sisi": "kiri",
+     "dari": 19,
+     "sampai": 341,
+     "o": {
+      "jenis": "biara"
+     },
      "dariRuas": "batu 51"
     },
-    { "k": "tembok", "sisi": "kanan", "dari": 41, "sampai": 211, "o": { "jenis": "hitam", "tinggi": 1.8 },
+    {
+     "k": "tembok",
+     "sisi": "kanan",
+     "dari": 41,
+     "sampai": 211,
+     "o": {
+      "jenis": "hitam",
+      "tinggi": 1.8
+     },
      "dariRuas": "batu 51"
     },
-    { "k": "pohon", "sisi": "dua", "dari": 355, "sampai": 752, "trotoar": true, "o": { "jenis": "peneduh", "jarak": 15 },
+    {
+     "k": "pohon",
+     "sisi": "dua",
+     "dari": 355,
+     "sampai": 752,
+     "trotoar": true,
+     "o": {
+      "jenis": "trembesi",
+      "jarak": 14
+     },
      "dariRuas": "batu 52"
     },
-    { "k": "pagar", "sisi": "kanan", "dari": 375, "sampai": 571, "o": { "jenis": "biara", "tinggi": 1.7 },
+    {
+     "k": "pagar",
+     "sisi": "kanan",
+     "dari": 375,
+     "sampai": 571,
+     "o": {
+      "jenis": "biara",
+      "tinggi": 1.7
+     },
      "dariRuas": "batu 52"
     }
    ]
@@ -1931,14 +6703,38 @@
    "nama": "Jalan Raya Mlengkung",
    "panjangAsli": 639,
    "ruas": [
-    { "k": "tembok", "sisi": "kiri", "dari": 40, "sampai": 465, "o": { "jenis": "kali", "tinggi": 1.6 },
+    {
+     "k": "tembok",
+     "sisi": "kiri",
+     "dari": 40,
+     "sampai": 465,
+     "o": {
+      "jenis": "kali",
+      "tinggi": 1.6
+     },
      "dariRuas": "junrejo 26"
     },
-    { "k": "pohon", "sisi": "kiri", "dari": 40, "sampai": 465, "masuk": 1.6, "o": { "jenis": "pinus", "jarak": 5 },
+    {
+     "k": "ladang",
+     "sisi": "kanan",
+     "dari": 98,
+     "sampai": 562,
+     "d": 40,
+     "o": {
+      "isi": "sayur"
+     },
      "dariRuas": "junrejo 26"
     },
-    { "k": "ladang", "sisi": "kanan", "dari": 98, "sampai": 562, "d": 40, "o": { "isi": "sayur" },
-     "dariRuas": "junrejo 26"
+    {
+     "k": "pohon",
+     "sisi": "dua",
+     "dari": 40,
+     "sampai": 900,
+     "o": {
+      "jenis": "payung",
+      "jarak": 12
+     },
+     "dariRuas": "uji-1"
     }
    ]
   },
@@ -1946,20 +6742,67 @@
    "nama": "Jalan Lima Ribuan",
    "panjangAsli": 614,
    "ruas": [
-    { "k": "kabel", "sisi": "kanan", "dari": 0, "sampai": 390, "o": { "jarak": 26 },
+    {
+     "k": "kabel",
+     "sisi": "kanan",
+     "dari": 0,
+     "sampai": 390,
+     "o": {
+      "jarak": 26
+     },
      "dariRuas": "batu 43"
     },
-    { "k": "pohon", "sisi": "kanan", "dari": 0, "sampai": 614, "trotoar": true, "o": { "jenis": "peneduh", "jarak": 16 },
+    {
+     "k": "pohon",
+     "sisi": "kanan",
+     "dari": 0,
+     "sampai": 614,
+     "trotoar": true,
+     "o": {
+      "jenis": "peneduh",
+      "jarak": 16
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "kabel", "sisi": "kiri", "dari": 0, "sampai": 614, "o": { "lapis": 8 },
+    {
+     "k": "kabel",
+     "sisi": "kiri",
+     "dari": 0,
+     "sampai": 614,
+     "o": {
+      "lapis": 8
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "spanduk", "sisi": "lintang", "dari": 180, "sampai": 180, "dariRuas": "rekaan" },
-    { "k": "hotel", "sisi": "kanan", "dari": 520, "sampai": 550, "lebar": 24, "o": { "nama": "Hotel Puncak Sepi", "sub": "Sepinya kalau hari biasa" },
+    {
+     "k": "spanduk",
+     "sisi": "lintang",
+     "dari": 180,
+     "sampai": 180,
+     "dariRuas": "rekaan"
+    },
+    {
+     "k": "hotel",
+     "sisi": "kanan",
+     "dari": 520,
+     "sampai": 550,
+     "lebar": 24,
+     "o": {
+      "nama": "Hotel Puncak Sepi",
+      "sub": "Sepinya kalau hari biasa"
+     },
      "dariRuas": "batu 44"
     },
-    { "k": "hotel", "sisi": "kanan", "dari": 562, "sampai": 585, "lebar": 18, "o": { "nama": "Grand Menengah", "sub": "Bintangnya masih diurus" },
+    {
+     "k": "hotel",
+     "sisi": "kanan",
+     "dari": 562,
+     "sampai": 585,
+     "lebar": 18,
+     "o": {
+      "nama": "Grand Menengah",
+      "sub": "Bintangnya masih diurus"
+     },
      "dariRuas": "batu 44"
     }
    ]
@@ -1968,23 +6811,77 @@
    "nama": "Jalan Berantas",
    "panjangAsli": 482,
    "ruas": [
-    { "k": "kabel", "sisi": "kiri", "dari": 0, "sampai": 175, "o": { "jarak": 28, "lapis": 8 },
+    {
+     "k": "kabel",
+     "sisi": "kiri",
+     "dari": 0,
+     "sampai": 175,
+     "o": {
+      "jarak": 28,
+      "lapis": 8
+     },
      "dariRuas": "batu 20"
     },
-    { "k": "spanduk", "sisi": "lintang", "dari": 45, "sampai": 45, "dariRuas": "batu 20" },
-    { "k": "tembok", "sisi": "kanan", "dari": 181, "sampai": 329, "o": { "jenis": "kali", "tinggi": 3.2 },
+    {
+     "k": "spanduk",
+     "sisi": "lintang",
+     "dari": 45,
+     "sampai": 45,
+     "dariRuas": "batu 20"
+    },
+    {
+     "k": "tembok",
+     "sisi": "kanan",
+     "dari": 181,
+     "sampai": 329,
+     "o": {
+      "jenis": "kali",
+      "tinggi": 3.2
+     },
      "dariRuas": "batu 21"
     },
-    { "k": "tembok", "sisi": "kiri", "dari": 181, "sampai": 325, "o": { "jenis": "kali", "tinggi": 2 },
+    {
+     "k": "tembok",
+     "sisi": "kiri",
+     "dari": 181,
+     "sampai": 325,
+     "o": {
+      "jenis": "kali",
+      "tinggi": 2
+     },
      "dariRuas": "batu 21"
     },
-    { "k": "papan-arah", "sisi": "kiri", "dari": 340, "sampai": 350, "o": { "lurus": "KEMBANG", "kiri": "-", "kanan": "PANDAN" },
+    {
+     "k": "papan-arah",
+     "sisi": "kiri",
+     "dari": 340,
+     "sampai": 350,
+     "o": {
+      "lurus": "KEMBANG",
+      "kiri": "-",
+      "kanan": "PANDAN"
+     },
      "dariRuas": "batu 22"
     },
-    { "k": "rel", "sisi": "dua", "dari": 356, "sampai": 406, "o": { "jenis": "kuning-hitam" },
+    {
+     "k": "rel",
+     "sisi": "dua",
+     "dari": 356,
+     "sampai": 406,
+     "o": {
+      "jenis": "kuning-hitam"
+     },
      "dariRuas": "batu 22"
     },
-    { "k": "pagar", "sisi": "kanan", "dari": 410, "sampai": 466, "o": { "jenis": "kampus", "warna": "#c9dbe4" },
+    {
+     "k": "pagar",
+     "sisi": "kanan",
+     "dari": 410,
+     "sampai": 466,
+     "o": {
+      "jenis": "kampus",
+      "warna": "#c9dbe4"
+     },
      "dariRuas": "batu 22"
     }
    ]
@@ -1993,30 +6890,70 @@
    "nama": "Jalan Gending Bawah",
    "panjangAsli": 409,
    "ruas": [
-    { "k": "pohon", "sisi": "kanan", "dari": 0, "sampai": 0, "o": { "jenis": "peneduh" },
+    {
+     "k": "pohon",
+     "sisi": "kanan",
+     "dari": 0,
+     "sampai": 0,
+     "o": {
+      "jenis": "peneduh"
+     },
      "dariRuas": "batu 16"
     },
-    { "k": "kabel", "sisi": "kiri", "dari": 0, "sampai": 250, "dariRuas": "rekaan" },
-    { "k": "kabel", "sisi": "kanan", "dari": 1, "sampai": 230, "o": { "jarak": 26, "lapis": 8 },
+    {
+     "k": "kabel",
+     "sisi": "kiri",
+     "dari": 0,
+     "sampai": 250,
+     "dariRuas": "rekaan"
+    },
+    {
+     "k": "kabel",
+     "sisi": "kanan",
+     "dari": 1,
+     "sampai": 230,
+     "o": {
+      "jarak": 26,
+      "lapis": 8
+     },
      "dariRuas": "batu 15"
-    },
-    { "k": "pagar", "sisi": "kiri", "dari": 260, "sampai": 401, "o": { "jenis": "seng" },
-     "dariRuas": "batu 14"
-    },
-    { "k": "poster", "sisi": "kanan", "dari": 349, "sampai": 399, "dariRuas": "batu 14" }
+    }
    ]
   },
   "selecta": {
    "nama": "Jalan Raya Seleksi",
    "panjangAsli": 402,
    "ruas": [
-    { "k": "pohon", "sisi": "kanan", "dari": 20, "sampai": 280, "o": { "jenis": "cemara", "jarak": 6 },
+    {
+     "k": "pohon",
+     "sisi": "kanan",
+     "dari": 20,
+     "sampai": 280,
+     "o": {
+      "jenis": "cemara",
+      "jarak": 6
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "tembok", "sisi": "kiri", "dari": 80, "sampai": 280, "o": { "jenis": "kali", "tinggi": 1.5 },
+    {
+     "k": "tembok",
+     "sisi": "kiri",
+     "dari": 80,
+     "sampai": 280,
+     "o": {
+      "jenis": "kali",
+      "tinggi": 1.5
+     },
      "dariRuas": "rekaan"
     },
-    { "k": "pohon", "sisi": "kiri", "dari": 300, "sampai": 400, "o": { "jenis": "bugenvil" },
+    {
+     "k": "pohon",
+     "sisi": "kiri",
+     "dari": 300,
+     "sampai": 400,
+     "o": {
+      "jenis": "bugenvil"
+     },
      "dariRuas": "rekaan"
     }
    ]
@@ -2025,23 +6962,67 @@
    "nama": "Jalan Seribuan Atas",
    "panjangAsli": 375,
    "ruas": [
-    { "k": "pohon", "sisi": "dua", "dari": 0, "sampai": 375, "trotoar": true, "o": { "jenis": "peneduh", "jarak": 13 },
+    {
+     "k": "kabel",
+     "sisi": "kiri",
+     "dari": 0,
+     "sampai": 375,
      "dariRuas": "rekaan"
     },
-    { "k": "kabel", "sisi": "kiri", "dari": 0, "sampai": 375, "dariRuas": "rekaan" }
+    {
+     "k": "lampu",
+     "sisi": "dua",
+     "dari": 5,
+     "sampai": 370,
+     "o": {
+      "jenis": "antik",
+      "jarak": 15
+     },
+     "dariRuas": "uji-1"
+    },
+    {
+     "k": "umbul",
+     "sisi": "dua",
+     "dari": 60,
+     "sampai": 300,
+     "o": {},
+     "dariRuas": "uji-1"
+    }
    ]
   },
   "agus-salim-ngisor": {
    "nama": "Jalan Agustusan Ngisor",
    "panjangAsli": 255,
    "ruas": [
-    { "k": "tembok", "sisi": "kiri", "dari": 4, "sampai": 204, "o": { "jenis": "kali" },
+    {
+     "k": "tembok",
+     "sisi": "kiri",
+     "dari": 4,
+     "sampai": 204,
+     "o": {
+      "jenis": "kali"
+     },
      "dariRuas": "batu 8"
     },
-    { "k": "pagar", "sisi": "kanan", "dari": 20, "sampai": 179, "o": { "jenis": "biara", "tinggi": 1.4 },
+    {
+     "k": "pagar",
+     "sisi": "kanan",
+     "dari": 20,
+     "sampai": 179,
+     "o": {
+      "jenis": "biara",
+      "tinggi": 1.4
+     },
      "dariRuas": "batu 8"
     },
-    { "k": "pohon", "sisi": "kanan", "dari": 185, "sampai": 203, "o": { "jenis": "trembesi" },
+    {
+     "k": "pohon",
+     "sisi": "kanan",
+     "dari": 185,
+     "sampai": 203,
+     "o": {
+      "jenis": "trembesi"
+     },
      "dariRuas": "batu 8"
     }
    ]
@@ -2050,7 +7031,13 @@
    "nama": "Jalan Sultan",
    "panjangAsli": 130,
    "ruas": [
-    { "k": "umbul", "sisi": "kiri", "dari": 10, "sampai": 80, "dariRuas": "rekaan" }
+    {
+     "k": "umbul",
+     "sisi": "kiri",
+     "dari": 10,
+     "sampai": 80,
+     "dariRuas": "rekaan"
+    }
    ]
   }
  }

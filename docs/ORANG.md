@@ -1,6 +1,6 @@
 # Orang baru: 17 tokoh tambahan
 
-**Permintaan user, 25 Des 2026 jam 10.20:** "tambah model orang juga", dengan daftar di bawah ini. Gaya tubuh, wajah, dan kain harus sama dengan 40 tokoh di `cast.html` yang sudah dia setujui.
+**Permintaan user, 25 Des 2026 jam 10.20:** "tambah model orang juga", dengan daftar di bawah ini. Gaya tubuh, wajah, dan kain harus sama dengan 42 tokoh di `cast.html` yang sudah dia setujui.
 
 ## Aturan
 - **Siluet dulu.** Dari 25 meter, tanpa nama, orang harus langsung tahu ini siapa. Kalau cuma beda warna baju, gagal.

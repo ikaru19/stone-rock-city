@@ -26,6 +26,10 @@ export class Homes {
   set hour(h: number) { this.maker.hour = h }
   has(key: string) { return this.all.has(key) }
   add(sq: Square, net: Net) { if (this.all.has(sq.key) || !(sq.plots.length || sq.alleys.length || sq.land.length || sq.things.length || sq.pinggir?.length)) return; const [ix, iz] = sq.key.split('_').map(Number); this.all.set(sq.key, { key: sq.key, ix, iz, sq, net, view: null, over: 0, rays: null, state: 'waits' }) }
+  /** Somebody comes back (an old save, another map) to a spot that is somebody's house or walled yard now: he would be locked in. The street in front of its gate, or null if it is free ground. */
+  keluar(x: number, z: number): { x: number; z: number; a: number } | null {
+    for (const h of this.all.values()) { if (Math.abs((h.ix + .5) * 250 - x) > 160 || Math.abs((h.iz + .5) * 250 - z) > 160) continue; for (const q of h.sq.plots) { if (q.id.startsWith('s-') || !q.door) continue; const o = q.home ?? { x: q.p.reduce((n, e) => n + e[0], 0) / q.p.length, z: q.p.reduce((n, e) => n + e[1], 0) / q.p.length }; let dalam = false; for (let i = 0, j = q.p.length - 1; i < q.p.length; j = i++) { const A = q.p[i], B = q.p[j]; if ((A[1] > z) !== (B[1] > z) && x < ((B[0] - A[0]) * (z - A[1])) / (B[1] - A[1]) + A[0]) dalam = !dalam } if (!dalam) continue; const u = q.door[0] - o.x, v = q.door[1] - o.z, L = Math.hypot(u, v) || 1; return { x: q.door[0] + u / L * 1.1, z: q.door[1] + v / L * 1.1, a: Math.atan2(u, v) } } } return null
+  }
   drop(h: Home) { this.all.delete(h.key); if (h.view) { this.onView?.(h, false); h.view.dispose() } h.view = null }
   update(x: number, z: number, gap: (ix: number, iz: number) => number) {
     let best: Home | null = null, b = 1e9; for (const h of [...this.all.values()]) { const d = gap(h.ix, h.iz); if (d > HOMES.out) { this.drop(h); continue } if (h.state === 'waits' && d < b) { b = d; best = h } } if (!best || this.busy > 1) return

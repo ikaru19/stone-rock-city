@@ -3,7 +3,7 @@ import type { Ground } from './fields.ts'
 import { type Isi, Jalur, type Opsi, type Ruas, muka } from './pinggir-alat.ts'
 import { kebunBibit, kiosBunga, median, pagarTanaman, pohonJalan, tepiLadang } from './pinggir-tanam.ts'
 import { lapakApel, lapakJagung, lapakSayur, pklMalam, warungLembah } from './pinggir-lapak.ts'
-import { aspal, baliho, gapura, halte, kabel, kerb, lampuJalan, pagar, papanArah, posPolisi, poster, rel, selokan, spanduk, tembok, tikungan, umbul } from './pinggir-jalan.ts'
+import { aspal, baliho, gapura, halte, kabel, kerb, lampuJalan, pagar, papanArah, posPolisi, poster, rangka, rel, selokan, setrum, spanduk, tembok, tikungan, umbul } from './pinggir-jalan.ts'
 import { caloVila, hotel, olehOleh, vila } from './pinggir-tempat.ts'
 
 /* ------------------------------------------------------------------ *
@@ -18,7 +18,7 @@ import { caloVila, hotel, olehOleh, vila } from './pinggir-tempat.ts'
  * ------------------------------------------------------------------ */
 export const PINGGIR: Record<string, Isi> = {
   'kios-bunga': kiosBunga, bibit: kebunBibit, 'lapak-apel': lapakApel, 'lapak-sayur': lapakSayur, 'warung-lembah': warungLembah, 'lapak-jagung': lapakJagung, 'pkl-malam': pklMalam, 'oleh-oleh': olehOleh, hotel, vila, 'calo-vila': caloVila,
-  pohon: pohonJalan, median, ladang: tepiLadang, 'pagar-tanaman': pagarTanaman, tembok, pagar, rel, tikungan, selokan, kerb, gapura, halte, baliho, spanduk, poster, umbul, 'papan-arah': papanArah, kabel, 'pos-polisi': posPolisi, lampu: lampuJalan, aspal,
+  pohon: pohonJalan, median, ladang: tepiLadang, 'pagar-tanaman': pagarTanaman, tembok, pagar, rel, tikungan, selokan, kerb, gapura, halte, baliho, spanduk, poster, umbul, 'papan-arah': papanArah, kabel, setrum, rangka, 'pos-polisi': posPolisi, lampu: lampuJalan, aspal,
 }
 /** Fills one stretch of roadside. */
 export function pinggir(c: Ctx, q: Ruas) { const go = PINGGIR[q.k]; if (!go) { c.unknown.add('pinggir: ' + q.k); return } if (q.p.length < 2) return; const j = new Jalur(c, q); if (j.L > .5) go(c, j) }

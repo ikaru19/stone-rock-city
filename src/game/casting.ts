@@ -1,5 +1,5 @@
 import { Rng, inPoly } from '../util'
-import { BLOCKS, ROADS, SITES, SQUARE } from '../layout'
+import { BLOCKS, QUARTERS, ROADS, SITES, SQUARE } from '../layout'
 import { CAST, CastLook, Crowd, KINDS, Kind, PLAYER, VARIANTS, castAs, castLook, isOut, together, underHelmet, wardrobe, whoFits } from '../cast'
 import { paintsOf } from '../cast/loom'
 import type { Place } from '../cast'
@@ -15,12 +15,12 @@ type Mixed = readonly (readonly [Place, number])[]
 const PARTS: Record<string, Mixed> = {
   square: [['alun-alun', 6], ['wisata', 2], ['taman', 2]], plaza: [['toko', 5], ['wisata', 3], ['jalan', 2]], mosque: [['musholla', 7], ['jalan', 2]], klenteng: [['wisata', 5], ['jalan', 4]], hospital: [['kantor', 6], ['jalan', 3]], bank: [['kantor', 6], ['jalan', 3]], police: [['kantor', 5], ['jalan', 4]], monument: [['jalan', 1]],
   ruko: [['toko', 5], ['jalan', 4], ['wisata', 1]], kuliner: [['kafe', 6], ['pasar', 2], ['wisata', 2]], kampung: [['kampung', 9], ['musholla', 1]], rumah: [['kampung', 6], ['taman', 2], ['jalan', 2]], kebun: [['kebun', 6], ['lereng', 4]], sawah: [['kebun', 1]],
-  gm: [['jalan', 5], ['toko', 4], ['wisata', 2]], ay: [['jalan', 5], ['kantor', 5]], sd: [['alun-alun', 5], ['jalan', 3], ['wisata', 2]], as: [['jalan', 4], ['taman', 3], ['alun-alun', 2]], asn: [['jalan', 1]], kt: [['sekolah', 5], ['kampung', 4], ['jalan', 1]], mn: [['kafe', 6], ['alun-alun', 2], ['jalan', 2]], pd: [['kampung', 5], ['toko', 3], ['jalan', 2]], sp: [['bengkel', 3], ['proyek', 2], ['terminal', 2], ['jalan', 3]], kb: [['lereng', 6], ['kebun', 3]],
+  gm: [['jalan', 5], ['toko', 4], ['wisata', 2]], gr: [['jalan', 5], ['toko', 3], ['kantor', 2]], ay: [['jalan', 5], ['kantor', 5]], sd: [['alun-alun', 5], ['jalan', 3], ['wisata', 2]], as: [['jalan', 4], ['taman', 3], ['alun-alun', 2]], asn: [['jalan', 1]], kt: [['sekolah', 5], ['kampung', 4], ['jalan', 1]], mn: [['kafe', 6], ['alun-alun', 2], ['jalan', 2]], pd: [['kampung', 5], ['toko', 3], ['jalan', 2]], sp: [['bengkel', 3], ['proyek', 2], ['terminal', 2], ['jalan', 3]], sw: [['bengkel', 2], ['toko', 3], ['jalan', 5]], dp: [['toko', 5], ['jalan', 4], ['terminal', 2]], kb: [['lereng', 6], ['kebun', 3]],
 }, at = (id: string): Mixed => PARTS[id] ?? PARTS.asn
 /** Never a passer-by: they stand behind a counter with their hands full, are the real police (police.ts), or come with somebody. */
 const BUSY = new Set<Kind>(['bakso', 'jagung', 'mart', 'polisi', 'bocah', 'keluarga', 'pasangan', 'rombongan', PLAYER])
 /** In uniform and at work: only where their work is. */
-const DUTY: Partial<Record<Kind, readonly string[]>> = { medis: ['hospital'], perawat: ['hospital', 'ay', 'br', 'kt'], damkar: ['kampung', 'hospital', 'ay'], pns: ['ay', 'bank', 'hospital', 'mn', 'gm', 'kt', 'kuliner'], satpam: ['plaza', 'bank', 'hospital', 'gm', 'klenteng'], tertib: ['square', 'sd', 'gm', 'mn'], ronda: ['kampung', 'g1', 'g2', 'g3', 'pd'], tukang: ['kampung', 'g1', 'g2', 'pd', 'sp', 'kt', 'rumah'], montir: ['sp', 'pd', 'as'], petani: ['kebun', 'sawah', 'kb', 'sp', 'kampung'], angkot: ['gm', 'as', 'sp', 'ay', 'sd'], calon: ['square', 'gm', 'kampung', 'kuliner'], pengawal: ['square', 'gm', 'kuliner', 'plaza'] }
+const DUTY: Partial<Record<Kind, readonly string[]>> = { medis: ['hospital'], perawat: ['hospital', 'ay', 'br', 'kt'], damkar: ['kampung', 'hospital', 'ay'], pns: ['ay', 'bank', 'hospital', 'mn', 'gm', 'kt', 'kuliner'], satpam: ['plaza', 'bank', 'hospital', 'gm', 'klenteng'], tertib: ['square', 'sd', 'gm', 'mn'], ronda: ['kampung', 'g1', 'g2', 'g3', 'pd'], tukang: ['kampung', 'g1', 'g2', 'pd', 'sp', 'kt', 'rumah'], montir: ['sp', 'pd', 'as', 'dp'], petani: ['kebun', 'sawah', 'kb', 'sp', 'kampung'], angkot: ['gm', 'as', 'sp', 'ay', 'sd', 'dp', 'sw'], calon: ['square', 'gm', 'kampung', 'kuliner'], pengawal: ['square', 'gm', 'kuliner', 'plaza'] }
 /** On a scooter, and how often. Skirts, trays and tall loads stay on foot. */
 const RIDERS: readonly (readonly [Kind, number])[] = [['ojol', 7], ['kurir', 3], ['bapak', 3], ['mahasiswa', 3], ['tongkrong', 3], ['anakbuah', 1.5], ['montir', 1.5], ['tukang', 2], ['pns', 2], ['petani', 1.5], ['pasangan', 2], ['angkot', 1], ['jawara', .8]]
 const WHEEL: Record<string, readonly Kind[]> = { angkot: ['angkot'], pickup: ['petani', 'tukang', 'montir', 'angkot'], sedan: ['calon', 'bandar', 'bapak', 'pns', 'pengawal'], hatch: ['mahasiswa', 'pasangan', 'wisata', 'bapak', 'pns', 'tongkrong'], mpv: ['keluarga', 'bapak', 'keluarga', 'wisata', 'pasangan', 'bapak'] }
@@ -40,7 +40,7 @@ export class Casting {
     const b = this.beyond?.(x, z); if (b) return b
     for (const s of SITES) if (inPoly(s.p, x, z)) return s.id; for (const b of BLOCKS) if (inPoly(b.p, x, z)) return b.use
     let id = '', best = 12; for (const r of ROADS) for (let i = 1; i < r.pts.length; i++) { const [ax, az] = r.pts[i - 1], [bx, bz] = r.pts[i], dx = bx - ax, dz = bz - az, t = Math.min(1, Math.max(0, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz))), d = Math.hypot(ax + dx * t - x, az + dz * t - z) - r.w / 2; if (d < best) { best = d; id = r.id } }
-    if (id === 'gm' && Math.hypot(x - SQUARE.north.x, z - SQUARE.north.z) < 26) return 'plaza'; return id[0] === 'g' && id !== 'gm' ? 'kampung' : id
+    if (id === 'gm' && Math.hypot(x - SQUARE.north.x, z - SQUARE.north.z) < 26) return 'plaza'; return id[0] === 'g' && id !== 'gm' && id !== 'gr' ? 'kampung' : id || QUARTERS.find(q => inPoly(q.p, x, z))?.use || id
   }
   /** A passer-by for this spot, at this hour. `near` = who stands close by. */
   walker(x: number, z: number, near: { look: import('../people').Look }[] = [], play = false): CastLook {

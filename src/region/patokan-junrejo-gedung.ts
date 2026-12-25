@@ -175,4 +175,4 @@ const pom: Landmark = (c, g) => {
   if (s.w > 74) part(c, () => { for (let i = 0; i < 2; i++) bis(c, F, s.w / 2 - 13 - i * 4, -s.d * .5, 0, ['#8d9296', '#c9b27a'][i], '#d8382c') })
 }
 
-export const GEDUNG: [RegExp, Landmark][] = [[/masjid kubah ijo/i, masjid], [/vihara stupa/i, vihara], [/kripik sak gudang/i, kripik], [/cerobong dele/i, cerobong], [/jembatan muter/i, jembatanMuter], [/nambah maneh/i, nambah], [/lawuh gunung/i, lawuh], [/kendi gedhe/i, kendi], [/deretan.*asli/i, deretAsli], [/kampung ulek/i, ulek], [/puskesmas (dele|ngisor)/i, puskesmas], [/^pom (ngos|kurang|turah|ngampir)/i, pom]]
+export const GEDUNG: [RegExp, Landmark][] = [[/masjid kubah ijo/i, masjid], [/vihara stupa/i, vihara], [/kripik sak gudang/i, kripik], [/cerobong dele/i, cerobong], [/jembatan muter/i, jembatanMuter], [/nambah maneh/i, nambah], [/lawuh gunung/i, lawuh], [/kendi gedhe/i, kendi], [/deretan.*asli/i, deretAsli], [/kampung ulek/i, ulek], [/puskesmas (dele|ngisor)/i, puskesmas], [/^pom (ngos|kurang|turah|ngampir|sisa|terakhir)/i, pom]]

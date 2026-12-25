@@ -1,0 +1,11 @@
+// Does the ground anywhere come through the asphalt? Builds every square with a road in it and compares the drawn faces with the road: node scripts/peta/asli/uji_tembus.mjs [map folder] [part of 4]
+import { join, resolve } from 'node:path'
+import { pathToFileURL } from 'node:url'
+import { muat } from '../muat.mjs'
+import { ROOT } from './bumi.mjs'
+import { build, heightIn, CELLS } from '../../../src/region/build.ts'
+import { SQUARE, inTown, middle, HALF } from '../../../src/region/land.ts'
+const L = muat(pathToFileURL(resolve(process.argv[2] ?? join(ROOT, 'public/peta')) + '/')), part = process.argv[3], by = new Map(), n1 = CELLS + 1
+for (const r of L.roads) { if (r.kind === 'farm' || r.kind === 'path') continue; for (let i = 0; i < r.p.length - 1; i++) { const a = r.p[i], b = r.p[i + 1], l = Math.hypot(b[0] - a[0], b[2] - a[2]) || 1, N = Math.ceil(l / 2); for (let q = 0; q < N; q++) { const t = q / N, s = r.s[i] + l * t, m = middle(r, s), x = a[0] + (b[0] - a[0]) * t, z = a[2] + (b[2] - a[2]) * t, dx = (b[0] - a[0]) / l, dz = (b[2] - a[2]) / l; for (const o of m > .3 ? [-m - .5, -m - r.hw + .3, m + .5, m + r.hw - .3] : [0, -r.hw / 2, r.hw / 2, -r.hw + .3, r.hw - .3]) { const X = x - dz * o, Z = z + dx * o, k = Math.floor(X / SQUARE) + '_' + Math.floor(Z / SQUARE); if (inTown(X, Z) || Math.max(Math.abs(X), Math.abs(Z)) >= HALF) continue; const e = by.get(k); e ? e.push([r.id, s, X, Z]) : by.set(k, [[r.id, s, X, Z]]) } } } }
+let n = 0, bad = [], worst = {}; [...by].forEach(([k, list], i) => { if (part !== undefined && i % 4 !== +part) return; const [ix, iz] = k.split('_').map(Number), b = build(L, ix, iz); if (!b.ground) return; const g = new Float32Array(n1 * n1); for (let q = 0; q < n1 * n1; q++) g[q] = b.ground.pos[q * 3 + 1]; for (const [id, s, x, z] of list) { n++; const d = heightIn(g, ix * SQUARE, iz * SQUARE, x, z) - L.h(x, z); if (d > -.02) { bad.push(d); const w = worst[id] ??= { n: 0, d: -9 }; w.n++; if (d > w.d) Object.assign(w, { d: +d.toFixed(2), s: Math.round(s), x: Math.round(x), z: Math.round(z) }) } } })
+console.log('points on the asphalt', n, 'where the ground comes through', bad.length, 'worst', bad.length ? Math.max(...bad).toFixed(2) : 0); for (const [id, w] of Object.entries(worst).sort((a, b) => b[1].n - a[1].n).slice(0, 14)) console.log('  ', id, JSON.stringify(w))

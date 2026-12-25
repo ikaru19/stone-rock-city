@@ -1,4 +1,4 @@
-import { bed, inTown } from './land.ts'
+import { bed, inTown, middle } from './land.ts'
 import type { Bed, Land, LandUse } from './land.ts'
 import { clamp, hash, lerp, noise, smooth } from './line.ts'
 /* ------------------------------------------------------------------ *
@@ -13,6 +13,7 @@ const rgb = (h: string): RGB => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3
 const mixTo = (c: RGB, d: RGB, t: number) => { c[0] += (d[0] - c[0]) * t; c[1] += (d[1] - c[1]) * t; c[2] += (d[2] - c[2]) * t }
 const T = {
   grass: rgb('#a2c968'), grass2: rgb('#8fbf5c'), dry: rgb('#c9cb7e'), earth: rgb('#d2b98d'), dark: rgb('#b08a60'), bund: rgb('#9cc060'), leafy: rgb('#5f8f45'), needles: rgb('#8a7f4e'), moss: rgb('#76984a'), gravel: rgb('#d6cbb2'), rock: rgb('#a8a08e'), swept: rgb('#dccba6'),
+  bawang: ['#8fc87a', '#7dbd86', '#a9cf74', '#c9a07e'].map(rgb), wet: rgb('#8fa79a'),
   sawah: ['#bfd9d2', '#cbe57f', '#a4d062', '#8cc455', '#d9d873', '#ecd070'].map(rgb), sayur: ['#c6a67c', '#9fd06a', '#7fc05e', '#86c79a', '#b8d864', '#a34f66', '#d6ba8c'].map(rgb), corn: ['#a9cf5a', '#8fc04c', '#d8cc74'].map(rgb), apel: rgb('#96c061'), teh: ['#64a851', '#55984a', '#76b65a'].map(rgb), bunga: ['#e0567c', '#f0c23c', '#f4f0e2', '#a76fd0', '#e8843a', '#c23c4c', '#7fc05e'].map(rgb), padang: rgb('#a9d068'), air: rgb('#5f9fae'), pitch: rgb('#93c65a'),
 }
 const B: Bed = { a: 0, tone: 0, stage: 0, id: 0, edge: 0, u: 0, v: 0, long: 0, wide: 0 }
@@ -28,6 +29,7 @@ export function dot(L: Land, slope: (x: number, z: number) => [number, number], 
     case 'sawah': { bed(u, x, z, slope, B); const q = Math.floor(B.stage * 6); set(T.sawah[q], .95 + .1 * B.tone); o.pat = q === 0 ? PAT.wet : PAT.paddy; o.a = row ?? B.a; if (fine && B.edge < .55) { set(T.bund); o.pat = PAT.grass } break }
     case 'kebun-sayur': { bed(u, x, z, slope, B); set(T.sayur[Math.floor(B.stage * 7)], .94 + .12 * B.tone); o.pat = PAT.rows; o.a = row ?? B.a; if (fine) { if (B.edge < .45) { set(T.earth, .95); o.pat = PAT.plain } } else mixTo(c, T.dark, .22); break }
     case 'jagung': { bed(u, x, z, slope, B); set(T.corn[Math.floor(B.stage * 3)], .95 + .1 * B.tone); o.pat = PAT.corn; o.a = row ?? B.a; if (fine && B.edge < .6) { set(T.bund); o.pat = PAT.grass } break }
+    case 'bawang': { bed(u, x, z, slope, B); set(T.bawang[Math.floor(B.stage * 4)], .95 + .1 * B.tone); o.pat = PAT.rows; o.a = row ?? B.a; if (fine) { if (B.edge < .5) { set(T.wet, .95); o.pat = PAT.wet } } else mixTo(c, T.dark, .2); break } // raised beds with water standing between them
     case 'kebun-apel': { bed(u, x, z, slope, B); set(T.apel, .96 + .1 * B.tone); mixTo(c, T.dry, .25 + .25 * n); o.pat = PAT.grass; o.a = row ?? B.a; if (!fine) mixTo(c, T.leafy, .35); break }
     case 'teh': { bed(u, x, z, slope, B); set(T.teh[Math.floor(B.stage * 3)]); o.pat = PAT.rows; o.a = row ?? B.a; if (fine && B.edge < .8) { set(T.earth); o.pat = PAT.plain } break }
     case 'kebun-bunga': { bed(u, x, z, slope, B); set(T.bunga[Math.floor(B.stage * 7)], .98); if (!fine) mixTo(c, T.leafy, .3); o.pat = PAT.rows; o.a = row ?? B.a; if (fine && B.edge < .5) { set(T.swept); o.pat = PAT.plain } break }
@@ -49,7 +51,9 @@ export function dot(L: Land, slope: (x: number, z: number) => [number, number], 
 }
 /** What a road does to the ground beside it: a strip of gravel, trodden earth in town, grass that is cut short. */
 export function verge(L: Land, x: number, z: number, o: Dot) {
+  if (L.kerb(x, z) > 0 && L.islands.some(m => x > m.box[0] && x < m.box[2] && z > m.box[1] && z < m.box[3])) { o.c[0] = T.grass[0]; o.c[1] = T.grass[1]; o.c[2] = T.grass[2]; o.pat = PAT.grass; return }
   const q = L.road(x, z), r = q.r; if (!r || q.bridge) return; const d = q.d - r.walk, dense = !!r.dense?.some(e => q.s >= e[0] && q.s <= e[1]), foot = r.kind === 'path' || r.kind === 'lane'
+  if (r.md && q.d < 0 && Math.abs(q.o) < middle(r, q.s) - .15) { o.c[0] = T.grass[0]; o.c[1] = T.grass[1]; o.c[2] = T.grass[2]; o.pat = PAT.grass; return } // the strip in the middle
   if (d < 0) { mixTo(o.c, T.swept, .9); o.pat = r.kind === 'farm' ? PAT.grass : PAT.gravel; return }
   const w = (dense ? 5.5 : foot ? .7 : 1.25) + .5 * noise(x * .35, z * .35, 13); if (d < w) { mixTo(o.c, dense ? T.swept : T.gravel, .85 * (1 - smooth(w * .55, w, d))); o.pat = PAT.gravel } else if (d < w + 2.4) { mixTo(o.c, T.grass, .6 * (1 - smooth(w, w + 2.4, d))); if (o.pat !== PAT.forest) o.pat = PAT.grass }
 }

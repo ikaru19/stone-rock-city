@@ -8,11 +8,12 @@ export type RoadKind = 'main' | 'street' | 'lane' | 'hill'
 export type RoadPlan = { id: string; name: string; kind: RoadKind; w: number; walk: number; oneway: boolean; parking: 'none' | 'south' | 'north' | 'both'; pts: P2[]; feel: string }
 export const ROUNDABOUT = { x: 71, z: -52, r: 9, road: 9 }
 export const ROADS: RoadPlan[] = [
-  { id: 'gm', name: 'Jalan Gajah Madang', kind: 'main', w: 11, walk: 2.5, oneway: true, parking: 'south', pts: [[57, -52], [0, -51], [-71, -50], [-125, -45], [-180, -47], [-236, -52], [-300, -58], [-380, -72]], feel: 'busy heart of town: old shops, motorbikes, cables, striped kerbs' },
+  { id: 'gm', name: 'Jalan Gajah Madang', kind: 'main', w: 11, walk: 2.5, oneway: true, parking: 'south', pts: [[57, -52], [0, -51], [-71, -50], [-125, -45], [-180, -47], [-236, -52]], feel: 'busy heart of town: old shops, motorbikes, cables, striped kerbs' },
+  { id: 'gr', name: 'Jalan Gerilya', kind: 'main', w: 11, walk: 2.2, oneway: false, parking: 'none', pts: [[-236, -52], [-300, -58], [-380, -72]], feel: 'west of the bank corner the same street goes on under another name, both ways. Who comes from the west may only turn left into Berantas (the user, 24 Dec 2026)' },
   { id: 'ay', name: 'Jalan Ahad Pagi', kind: 'main', w: 10, walk: 2.5, oneway: false, parking: 'none', pts: [[-236, -52], [-245, 20], [-243, 80], [-240, 128]], feel: 'wide and calmer: big trees, hospital, offices. Starts at the bank corner; north of it the street is called Berantas' },
   // The one-way round the user knows from the real town, on purpose shorter: Gajah Madang, Berantas, Bromocorah, Semringah and back to the roundabout. Points run WITH the traffic.
   { id: 'br', name: 'Jalan Berantas', kind: 'main', w: 10, walk: 2.5, oneway: true, parking: 'none', pts: [[-236, -52], [-230, -120], [-226.2, -166]], feel: 'from the bank corner steeply down to the north, one way' },
-  { id: 'bu', name: 'Jalan Berantas', kind: 'main', w: 10, walk: 2.5, oneway: false, parking: 'none', pts: [[-222, -210], [-226.2, -166]], feel: 'the main road out to the river and the north, both ways' },
+  { id: 'bu', name: 'Jalan Berantas', kind: 'main', w: 10, walk: 2.2, oneway: false, parking: 'none', pts: [[-222, -210], [-226.2, -166]], feel: 'the main road out to the river and the north, both ways' },
   { id: 'bm', name: 'Jalan Bromocorah', kind: 'main', w: 9, walk: 2, oneway: true, parking: 'none', pts: [[-226.2, -166], [-170, -162.5], [-116, -165], [-61.5, -168], [10, -170.5], [85.8, -168]], feel: 'one way from Berantas to Semringah: homes, small shops, food carts in the evening. Gang Mawas and Gang Sudi Mampir come out here' },
   { id: 'sd', name: 'Jalan Sudi Mampir', kind: 'street', w: 8, walk: 2, oneway: false, parking: 'none', pts: [[-71, -50], [-73, 15], [-71, 70], [-68, 128]], feel: 'beside the square: snack stalls, families on foot. Ends at Gajah Madang: beside the mosque it is only an alley, see g4 (user, from memory)' },
   { id: 'asn', name: 'Jalan Semringah', kind: 'main', w: 9, walk: 2.2, oneway: true, parking: 'none', pts: [[85.8, -168], [80, -130], [72, -67]], feel: 'one way from Bromocorah back up to the roundabout' },
@@ -21,8 +22,11 @@ export const ROADS: RoadPlan[] = [
   { id: 'kt', name: 'Jalan Habis Gelap', kind: 'street', w: 6.5, walk: 1.5, oneway: false, parking: 'none', pts: [[-245, 20], [-190, 19], [-150, 13], [-110, 15], [-73, 15]], feel: 'small slightly crooked street: homes, warungs, school fence' },
   { id: 'mn', name: 'Jalan Manut', kind: 'street', w: 6, walk: 1.5, oneway: false, parking: 'both', pts: [[-72, 38], [-20, 39], [35, 38], [81, 38]], feel: 'food street behind the square, best in the evening' },
   { id: 'pd', name: 'Jalan Caping', kind: 'street', w: 6, walk: 1.2, oneway: false, parking: 'none', pts: [[75, 0], [120, -5], [170, -4], [240, -22], [320, -30]], feel: 'tight homes with small shops, mountain view west' },
-  { id: 'sp', name: 'Jalan Biola', kind: 'main', w: 9, walk: 2, oneway: false, parking: 'none', pts: [[-380, 150], [-300, 138], [-240, 128], [-150, 126], [-68, 128], [84, 128], [170, 122], [320, 104]], feel: 'southern edge: workshops, garden walls, then open fields' },
-  { id: 'kb', name: 'Jalan Kebun Apel', kind: 'hill', w: 6, walk: 0, oneway: false, parking: 'none', pts: [[-68, 128], [-72, 165], [-50, 200], [-5, 218], [30, 245], [15, 285], [-45, 305], [-85, 335], [-70, 375], [-20, 400]], feel: 'winding climb through orchards to a viewpoint over the town' },
+  // Biola is one way, westwards, like the real street: whoever comes in from Pangeran has to go left here and never gets straight to the square. Out of town you leave by the slanting street from the corner of the square (the user, 24 Dec 2026).
+  { id: 'sw', name: 'Jalan Untung Terus', kind: 'main', w: 9, walk: 1.8, oneway: false, parking: 'none', pts: [[-380, 150], [-300, 138], [-240, 128]], feel: 'west of Ahad Pagi the southern street goes on under another name, both ways' },
+  { id: 'sp', name: 'Jalan Biola', kind: 'main', w: 9, walk: 2, oneway: true, parking: 'none', pts: [[320, 106], [170, 122], [84, 128], [-68, 128], [-150, 126], [-240, 128]], feel: 'one way to the west: workshops, food, homes on both sides' },
+  { id: 'dp', name: 'Jalan Pangeran', kind: 'main', w: 7.5, walk: 2, oneway: true, parking: 'none', pts: [[83.7, 57], [87.5, 66], [97, 74], [114, 80.5], [145, 85], [187, 87.5], [240, 88.5], [285, 91], [320, 102]], feel: 'slants away from the south-east corner of the square and only leads out of town: shops shoulder to shoulder, then the two streets become one' },
+  { id: 'kb', name: 'Jalan Sudi Mampir Kidul', kind: 'street', w: 5.5, walk: 1, oneway: false, parking: 'none', pts: [[-68, 128], [-70, 147.5]], feel: 'the mouth of the street that goes on into the southern kampung; the land draws the rest. The invented hill with its orchard is gone (the user, 24 Dec 2026)' },
   { id: 'g1', name: 'Gang Melar', kind: 'lane', w: 2.6, walk: 0, oneway: false, parking: 'none', pts: [[-108, 15], [-106, 45], [-112, 72], [-104, 98], [-106, 126]], feel: 'kampung alley: laundry, pots, chickens, prayer house' },
   { id: 'g2', name: 'Gang Kenangan', kind: 'lane', w: 2.6, walk: 0, oneway: false, parking: 'none', pts: [[112, -4], [116, 30], [108, 62], [118, 92], [114, 126]], feel: 'kampung alley with steps and garden walls' },
   { id: 'g3', name: 'Gang Mawas', kind: 'lane', w: 2.6, walk: 0, oneway: false, parking: 'none', pts: [[-112, -46], [-114, -80], [-108, -112], [-116, -150], [-116, -165]], feel: 'narrow passage between old shops, through to Bromocorah' },
@@ -34,7 +38,14 @@ export const ROADS: RoadPlan[] = [
   { id: 'g8', name: 'Undakan Satus', kind: 'lane', w: 2.6, walk: 0, oneway: false, parking: 'none', pts: [[-62, -210], [-61.5, -168]], feel: 'straight on from Gang Sudi Mampir: down to the hundred steps' },
   { id: 'g9', name: 'Gang Tembus', kind: 'lane', w: 2.6, walk: 0, oneway: false, parking: 'none', pts: [[-181, -101], [-160, -111], [-133, -113.5], [-108, -112], [-84, -114.5], [-62.3, -118]], feel: 'across the kampung, from behind the temple to the mosque' },
   { id: 'g10', name: 'Gang Semriwing', kind: 'lane', w: 2.6, walk: 0, oneway: false, parking: 'none', pts: [[-62.3, -118], [-48, -124.5], [-20, -126], [5.4, -125], [36, -124], [79.4, -126]], feel: 'behind the mosque and the plaza, out to Semringah' },
+  // West of the bank and behind the police post there was nothing but grass: kampung now, and every alley leads through.
+  { id: 'g11', name: 'Gang Kesasar', kind: 'lane', w: 2.6, walk: 0, oneway: false, parking: 'none', pts: [[-345, -65.8], [-349, -38], [-343, -12], [-346, 14], [-338, 42], [-341, 72], [-349, 101], [-342, 144.3]], feel: 'behind the bank, from Gerilya to Untung Terus: it bends more often than anybody needs' },
+  { id: 'g12', name: 'Gang Potong Kompas', kind: 'lane', w: 2.6, walk: 0, oneway: false, parking: 'none', pts: [[-381.5, 101.5], [-368, 99], [-349, 101]], feel: 'short cut into the kampung west of it' },
+  { id: 'g13', name: 'Gang Adem Ayem', kind: 'lane', w: 2.6, walk: 0, oneway: false, parking: 'none', pts: [[90.2, -197.5], [112, -193], [136, -188], [147, -168], [146, -142], [155, -114], [164, -84], [166, -62], [177, -42], [177.6, -5.2]], feel: 'behind the police post, from Gang Kagok down to Caping' },
+  { id: 'g14', name: 'Gang Mlipir', kind: 'lane', w: 2.6, walk: 0, oneway: false, parking: 'none', pts: [[146, -142], [164, -146], [187.6, -143]], feel: 'on into the kampung to the east' },
 ]
+/** Biola and Untung Terus as one line, the way they were laid out: every front along them is measured on it, see World.rd. */
+export const SOUTH: P2[] = [[-380, 150], [-300, 138], [-240, 128], [-150, 126], [-68, 128], [84, 128], [170, 122], [320, 106]]
 export type SiteId = 'square' | 'hospital' | 'police' | 'monument' | 'bank' | 'mosque' | 'plaza' | 'klenteng'
 export type Site = { id: SiteId; label: string; p: P2[]; front: P2; note: string }
 const box = (x0: number, z0: number, x1: number, z1: number): P2[] => [[x0, z0], [x1, z0], [x1, z1], [x0, z1]]
@@ -74,16 +85,23 @@ export const BLOCKS: Block[] = [
   { id: 'kampung-timur', use: 'kampung', p: box(95, 6, 176, 113), note: 'dense kampung around Gang Kenangan' },
   { id: 'rumah-barat', use: 'rumah', p: box(-306, 14, -258, 116), note: 'larger homes with gardens' },
   { id: 'rumah-utara', use: 'rumah', p: box(-306, -122, -246, -72), note: 'larger homes, one small office' },
-  { id: 'kebun-apel', use: 'kebun', p: [[-160, 142], [150, 142], [180, 420], [-200, 420]], note: 'apple rows, vegetable terraces, farm huts, viewpoint at the end of the road' },
-  { id: 'sawah-barat', use: 'sawah', p: [[-380, 160], [-165, 142], [-205, 420], [-420, 420]], note: 'terraced fields with small water channels' },
+]
+/** The kampungs that grew around the blocks, up to the edge of the old plan: names, the paper of the maps and who lives there. Nothing is built by this list. */
+export const QUARTERS: (Block & { name: string })[] = [
+  { id: 'k-kesasar', name: 'Kampung Kesasar', use: 'kampung', p: [[-381, -58], [-309, -46], [-309, 128], [-381, 140]], note: 'behind the bank, Gang Kesasar' },
+  { id: 'k-adem', name: 'Kampung Adem Ayem', use: 'kampung', p: [[94, -212], [187, -212], [187, -10], [177, -10], [177, -60], [134, -62], [134, -106], [92, -106]], note: 'behind the police post, Gang Adem Ayem' },
+  { id: 'k-bromo', name: 'Kampung Bromocorah', use: 'kampung', p: [[-216, -212], [84, -212], [76, -124], [-60, -122], [-222, -122]], note: 'both sides of Jalan Bromocorah' },
+  { id: 'k-caping', name: 'Kampung Caping', use: 'rumah', p: [[178, -59], [331, -59], [331, 18], [178, 18]], note: 'along Jalan Caping' },
+  { id: 'k-pamitan', name: 'Kampung Pamitan', use: 'kampung', p: [[178, 83], [331, 83], [331, 146], [178, 146]], note: 'around the fork of Pangeran and Biola' },
+  { id: 'k-biola', name: 'Kampung Biola', use: 'kampung', p: [[-306, 132], [178, 132], [178, 146], [-306, 146]], note: 'south side of Biola' },
 ]
 export const VIEWPOINT = { x: -20, z: 400 }
 /** Start on the pavement across Jalan Manut, facing north through the gate to the wheel. */
 export const SPAWN = { x: -14, z: 42.4, heading: Math.PI }
 export const TOWN = { x0: -306, x1: 176, z0: -122, z1: 134 }
 const sm = (a: number, b: number, v: number) => { const t = Math.min(1, Math.max(0, (v - a) / (b - a))); return t * t * (3 - 2 * t) }
-/** Small rise under the east kampung, so Gang Kenangan needs its steps. Zero on every street around it. */
-const knoll = (x: number, z: number) => 3.8 * sm(6, 46, z) * (1 - sm(64, 106, z)) * sm(94, 116, x) * (1 - sm(168, 215, x))
+/** Small rise under the east kampung, so Gang Kenangan needs its steps. Hardly anything is left of it where Pangeran runs past, and nothing on the other streets around it. */
+const knoll = (x: number, z: number) => { const e = sm(140, 184, x), end = 1 - sm(64, 106, z); return 3.8 * sm(6, 46, z) * (e * end + (1 - e) * (.8 * (1 - sm(40, 72, z)) + .2 * end)) * sm(94, 116, x) * (1 - sm(168, 215, x)) }
 /**
  * Heights of the old town: x, z, metres above the square. The order of high and low is that of the real town, measured from the open
  * height data at the matching junctions (docs/peta-besar/ELEVASI.md) and made smaller, because our streets are shorter (user, 24 Dec 2026):
@@ -111,8 +129,8 @@ const SHEET = (() => {
   const cub = (a: number, b: number, c: number, d: number, t: number) => b + .5 * t * (c - a + t * (2 * a - 5 * b + 4 * c - d + t * (3 * (b - c) + d - a)))
   return (x: number, z: number) => { const u = Math.min(nx - 3.001, Math.max(1, (x - x0) / S)), v = Math.min(nz - 3.001, Math.max(1, (z - z0) / S)), i = Math.floor(u), j = Math.floor(v), t = u - i, q = (k: number) => cub(g[k * nx + i - 1], g[k * nx + i], g[k * nx + i + 1], g[k * nx + i + 2], t); return cub(q(j - 1), q(j), q(j + 1), q(j + 2), v - j) }
 })()
-/** Natural ground: the sheet above, the hill in the south and the little rise under Kampung Kenangan. */
-const natural = (x: number, z: number) => SHEET(x, z) + 46 * sm(138, 430, z) * (1 + 0.12 * Math.sin(x * 0.02)) + knoll(x, z)
+/** Natural ground: the sheet above and the little rise under Kampung Kenangan. */
+const natural = (x: number, z: number) => SHEET(x, z) + knoll(x, z)
 const boxOf = (p: P2[]) => ({ x0: Math.min(...p.map(q => q[0])), x1: Math.max(...p.map(q => q[0])), z0: Math.min(...p.map(q => q[1])), z1: Math.max(...p.map(q => q[1])) })
 const pads = SITES.map(s => { const b = boxOf(s.p); return { ...b, y: natural((b.x0 + b.x1) / 2, (b.z0 + b.z1) / 2) } })
 /** Ground height. Landmark sites are level pads that blend into the slope over 5 m inside their own edge. */

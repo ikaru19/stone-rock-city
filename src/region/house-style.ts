@@ -20,5 +20,11 @@ export const STYLES: Record<string, Style> = {
   Sumuk: S({ walls: [...WHITE, '#cfe0cf'], slope: .7, wood: true, fence: ['batu', 'pagar-tanaman'], yard: 'grass', yardCol: '#c9e08a', trees: ['bunga', 'pinus'] }), 'Tanjakan Mantol': S({ slope: .7, wood: true, raw: .3, fence: ['bambu', 'batu'], yard: 'ground', yardCol: '#c9bfa0', trees: ['pinus'] }),
   Sledren: S({ walls: [...PALE, ...WARM], slope: .68, wood: true, fence: ['batu', 'bambu', 'pagar-tanaman'], yard: 'ground', yardCol: '#d0c8a4', trees: ['buah', 'pinus'] }), 'Dusun Puhan': S({ walls: [...WARM, ...WHITE], roofs: OLD, slope: .74, wood: true, raw: .16, fence: ['batu', 'bambu'], yard: 'ground', yardCol: '#c4c890', trees: ['pinus', 'pisang'] }),
 }
+/* the villages of the dense map (PETA-PADAT.md): which look each of them has */
+const ROMAN: Record<string, string[]> = {
+  Bantaran: ['Jungkat Lor'], 'Pasar Wetan': ['Jungkat', 'Temu Mas'], 'Balai Kota': ['Ngunggah'], Jejer: ['Jungkat Kidul', 'Mojok Rejo'], Kedelai: ['Mbejo', 'Ijo Rejo'], 'Gerbang Ngisor': ['Dadar Rejo'], 'Sawah Jembar': ['Temu Mas Wetan', 'Terong Rejo'], 'Wetan Kali': ['Dhelikan', 'Purna Tugas'], Kenikir: ['Sido Kembang', 'Gunung Sore'], Nduwur: ['Nuwun Sewu', 'Nuwun Sewu Ngisor', 'Kungkum', 'Njaluk Tulung', 'Penginepan'],
+  'Pucuk Adem': ['Nunggu', 'Sumber Berantas', 'Banyu Umeb'], 'Jembar Kidul': ['Oro-Oro Jembar', 'Bulu Tangkis'], Sukoresik: ['Mlengkung'], Sledren: ['Songgo Rejeki', 'Sumber Kabar', 'Bumi Adem', 'Sumber Wangi', 'Pandan Wangi'], 'Dusun Puhan': ['Banyu Merto', 'Prau', 'Jembar Kulon', 'Bukit Ngalamun'],
+}
+for (const [gaya, desa] of Object.entries(ROMAN)) for (const d of desa) STYLES[d] = STYLES[gaya]
 const PLAIN = S({ walls: [...PALE, ...WARM], bold: .14 })
 export const styleOf = (district: string) => STYLES[district] ?? STYLES[Object.keys(STYLES).find(k => district.toLowerCase().includes(k.toLowerCase())) ?? ''] ?? PLAIN

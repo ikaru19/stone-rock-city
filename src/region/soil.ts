@@ -1,12 +1,14 @@
 import * as THREE from 'three'
 import { DOTS } from './build'
-import { HALF, N, STEP, TOWN_BOX } from './land'
+import { HALF, N, STEP, TOWN_BOX, MODE } from './land'
 /* ------------------------------------------------------------------ *
  *  SOIL: the ground close by, with one painted dot per metre and the  *
  *  rows, tufts and litter drawn between them; and FAR: everything     *
  *  beyond, out to the mountains, as one single net that follows the   *
  *  eye and reads its heights from a sheet.                            *
  * ------------------------------------------------------------------ */
+/** Where the forest ends and the bare mountain begins. On the map with the real heights the two in the north are bare from about 2900 m, the ones in the south-west are green to the top. */
+const BARE = (a: number, b: number) => (MODE.templat ? `smoothstep(${a}.,${b}.,vP.y)` : 'smoothstep(880.,1100.,vP.y+270.*smoothstep(200.,-900.,vP.z))')
 /** So many squares can be close by at the same time. */
 export const LAYERS = 24
 export class Soil {
@@ -55,7 +57,7 @@ export class Far {
       vN=normalize(vec3(S(w-vec2(c,0.)).r-S(w+vec2(c,0.)).r,2.*c,S(w-vec2(0.,c)).r-S(w+vec2(0.,c)).r));vP=vec3(w.x,y,w.y);vL=aP.z;gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);}`,
       fragmentShader: `varying vec3 vP;varying vec3 vN;varying float vL;varying float vW;uniform vec4 uAt;uniform sampler2D uC;uniform vec3 uSun,uSunC,uAmb,uHaze;uniform float uK,uMist;${NOISE}${CUT}
       void main(){cut(vP.xz);if(vL>.5){float f=${STEP}*exp2(vL-1.);vec2 m=floor(uAt.xy/(f*2.)+.5)*f*2.;if(all(lessThan(abs(vP.xz-m),vec2(f*${CELLS / 2}.-.01))))discard;}
-      vec3 n=normalize(vN),c=texture2D(uC,(vP.xz+${HALF}.)/${HALF * 2}.).rgb*.58;float r=N(vP.xz*.09),q=N(vP.xz*.023);c*=.72+.34*r+.24*q;c*=1.-.28*smoothstep(3.,9.,vW)*smoothstep(.35,.8,N(vP.xz*.16));c=mix(c,vec3(.30,.26,.20),smoothstep(780.,1080.,vP.y)*.6);c*=uAmb+uSunC*max(dot(n,uSun),0.);${HAZE}}` })); net.frustumCulled = false; net.renderOrder = -2
+      vec3 n=normalize(vN),c=texture2D(uC,(vP.xz+${HALF}.)/${HALF * 2}.).rgb*.58;float r=N(vP.xz*.09),q=N(vP.xz*.023);c*=.72+.34*r+.24*q;c*=1.-.28*smoothstep(3.,9.,vW)*smoothstep(.35,.8,N(vP.xz*.16));c=mix(c,vec3(.30,.26,.20),${BARE(780, 1080)}*.6);c*=uAmb+uSunC*max(dot(n,uSun),0.);${HAZE}}` })); net.frustumCulled = false; net.renderOrder = -2
     // every road, thin and simple, so that you see from a hill where they lead
     const rp: number[] = [], rc: number[] = [], ri: number[] = []; for (const r of roads) { if (r.kind === 'path') continue; const P = r.p, col = new THREE.Color(r.kind === 'farm' ? '#c9c2ae' : r.kind === 'lane' ? '#cfc7b6' : '#8f9090'); for (let i = 0; i < P.length; i += i + 2 < P.length || i === P.length - 1 ? 2 : 1) { const a = P[Math.max(0, i - 2)], b = P[Math.min(P.length - 1, i + 2)], l = Math.hypot(b[0] - a[0], b[2] - a[2]) || 1, w = Math.max(r.w, 4) / 2, x = -(b[2] - a[2]) / l * w, z = (b[0] - a[0]) / l * w, k = rp.length / 3; rp.push(P[i][0] - x, P[i][1], P[i][2] - z, P[i][0] + x, P[i][1], P[i][2] + z); rc.push(col.r, col.g, col.b, col.r, col.g, col.b); if (i) ri.push(k - 2, k, k - 1, k - 1, k, k + 1) } }
     const rg = new THREE.BufferGeometry(); rg.setAttribute('position', new THREE.Float32BufferAttribute(rp, 3)); rg.setAttribute('color', new THREE.Float32BufferAttribute(rc, 3)); rg.setIndex(ri)
@@ -63,7 +65,7 @@ export class Far {
     // the mountains around, from the edge of the ten kilometres outwards
     const mp: number[] = [], mi: number[] = [], A = 288, R = 15; for (let j = 0; j < R; j++) for (let a = 0; a < A; a++) { const t = (a / A) * Math.PI * 2, c = Math.cos(t), s = Math.sin(t), e = HALF / Math.max(Math.abs(c), Math.abs(s)), q = j / (R - 1), r = j === 0 ? e - 60 : THREE.MathUtils.lerp(e, 10000, q ** 1.25), x = c * r, z = s * r; mp.push(x, (j === 0 ? sea(x, z) - 12 : j === 1 ? farH(x, z) : farH(x, z)) + 0, z) } for (let j = 0; j < R - 1; j++) for (let a = 0; a < A; a++) { const q = j * A + a, e = j * A + ((a + 1) % A); mi.push(q, e, q + A, e, e + A, q + A) }
     const mg = new THREE.BufferGeometry(); mg.setAttribute('position', new THREE.Float32BufferAttribute(mp, 3)); mg.setIndex(mi); mg.computeVertexNormals()
-    const rim = new THREE.Mesh(mg, new THREE.ShaderMaterial({ uniforms: this.u as never, vertexShader: 'varying vec3 vP;varying vec3 vN;void main(){vP=position;vN=normal;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: `varying vec3 vP;varying vec3 vN;uniform vec3 uSun,uSunC,uAmb,uHaze;uniform float uK,uMist;${NOISE}void main(){vec3 n=normalize(vN);float a=N(vP.xz*.004)*.6+N(vP.xz*.017)*.4;vec3 field=mix(vec3(.15,.25,.07),vec3(.28,.30,.12),smoothstep(.35,.7,a)),forest=mix(vec3(.05,.13,.045),vec3(.10,.20,.07),a);float f=smoothstep(170.,520.,vP.y+a*260.);vec3 c=mix(field,forest,f);c=mix(c,vec3(.30,.26,.20),smoothstep(1750.,2300.,vP.y)*.7);c*=.75+.5*N(vP.xz*.05);c*=uAmb+uSunC*max(dot(n,uSun),0.);${HAZE}}` })); rim.frustumCulled = false; rim.renderOrder = -2
+    const rim = new THREE.Mesh(mg, new THREE.ShaderMaterial({ uniforms: this.u as never, vertexShader: 'varying vec3 vP;varying vec3 vN;void main(){vP=position;vN=normal;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: `varying vec3 vP;varying vec3 vN;uniform vec3 uSun,uSunC,uAmb,uHaze;uniform float uK,uMist;${NOISE}void main(){vec3 n=normalize(vN);float a=N(vP.xz*.004)*.6+N(vP.xz*.017)*.4;vec3 field=mix(vec3(.15,.25,.07),vec3(.28,.30,.12),smoothstep(.35,.7,a)),forest=mix(vec3(.05,.13,.045),vec3(.10,.20,.07),a);float f=smoothstep(170.,520.,vP.y+a*260.);vec3 c=mix(field,forest,f);c=mix(c,vec3(.30,.26,.20),${BARE(1750, 2300)}*.7);c*=.75+.5*N(vP.xz*.05);c*=uAmb+uSunC*max(dot(n,uSun),0.);${HAZE}}` })); rim.frustumCulled = false; rim.renderOrder = -2
     for (const o of [net, lines, rim]) { o.matrixAutoUpdate = false; this.group.add(o) } this.group.matrixAutoUpdate = false
   }
   /** These squares are drawn close up now: the net leaves them out. */
