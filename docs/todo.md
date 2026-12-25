@@ -2,6 +2,21 @@
 
 Perintah user (24 Des 2026): kerjakan sendiri berurutan. Fokus performa dan mekanik. QA berperan sebagai pemain sungguhan. Kalau mekanik sudah enak, besarkan peta jadi satu kota. Kalau kredit habis, tunggu lalu lanjut. Kabari user kalau sudah benar-benar siap diisi cerita.
 
+## MULAI DI SINI: Senin 28 Des 2026 sesudah 16.00 (jatah terisi lagi)
+User 25 Des 14.27: "suruh percepat join, check sama drive matiin dulu, checknya minggu depan aja, yang penting sekarang gabungin aja semua". SUDAH: semua hasil tim digabung dan terpasang di game utama 25 Des sekitar 15.40 (commit 7e1700f): perbaikan peta, RS Nuwun Sewu dan Polsek Bumi Adem, 17 orang baru, jalan ramai, kendaraan baru. Yang dites cuma: game kebuka (9,7 detik, 60 fps, tanpa error) dan dilihat sebentar di alun-alun dan di utara. Mingguan 54 persen jam 14.37, jadi berhenti sampai Senin. Semua workflow dihentikan, jangan dilanjutkan; yang tersisa daftar ini.
+
+Cek yang ditunda, urut dari yang paling penting:
+- [ ] Peta: tes nyetir buta ketiga (penguji baru, seed baru, bukan 1307, 4211, 90211, 5150227; target 80 persen). Terakhir 13 dari 24 sebelum perbaikan.
+- [ ] Lalu lintas gabungan (`src/traffic.ts`, fungsi `tend` dan `suits` disatukan tangan dari dua tim): mobil berdiri lama di ujung jalur (dulu 86 sampai 100 detik), truk dan bis cuma di jalan besar, angkot tetap di trayek, MBG hilang waktu dikejar polisi, ongkos per gambar (dulu tambah 2,4 sampai 3,2 ms di Jalan Raya Barat).
+- [ ] Parkir gabungan (`src/region/parkplan.ts`, sekarang ikut `src/kendaraan/campur.ts`): jenis dan lukisan yang dilihat dari jauh harus sama dengan yang dari dekat, ukuran jip dan SUV muat di tempatnya.
+- [ ] Orang muncul atau hilang di depan mata, terutama pembeli di warung.
+- [ ] RS dan polsek terdekat: pingsan, ditangkap warga, ditangkap lewat kejaran sungguhan; simpanan lama masih kebuka. Letak asli polsek: user belum bilang tahu atau tidak.
+- [ ] Kendaraan: setel angka di `src/kendaraan/angka.ts` (yang mirip cuma beda 1 sampai 4 km/jam, jip belum paling kuat nanjak), tabel hasil nyetir, suara didengar.
+- [ ] Orang: 42 jenis lama tidak berubah, tentara dan tukang sate di tempatnya, siapa naik apa (`src/game/kemudi.ts` dipakai, daftar naik dan sopir di `src/kendaraan` tidak dipakai lagi).
+- [ ] Pesan dari `tepi.mjs`: 25 bedengan sayur melayang lebih dari 0,45 m; dua petak lewat batas.
+- [ ] Mekanik lama (polisi, misi, simpan, pukulan, petasan) diputar ulang di peta baru.
+Sesudah itu: bengkel, kerja sampingan, serangan dari motor, buang `?peta=templat`, lalu nomor 3 (suara AI), lalu kabari user dan berhenti.
+
 ## SEKARANG, urutan baru dari user 24 Des 2026 siang: PETA BESAR NOMOR SATU
 **Batas kerja (user 24 Des 20.27): "oke sampe 3 dulu. prio utama nomor 1. nanti kabari kalo udah".** Kerjakan 1, 2, 3 berurutan lalu KABARI USER dan berhenti. Nomor 4 (dua misi contoh tamat, paket siap cerita) menunggu kata user.
 1. Peta baru sampai lolos uji nyetir (ARAH BARU di bawah). Tidak ada tim lain yang jalan selama ini kecuali patokan. Kabari user dua kali: waktu gambar peta padat jadi (kabar saja, sudah disetujui), dan waktu peta terpasang.
