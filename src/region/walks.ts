@@ -1,7 +1,7 @@
 import { SQUARE as HEART } from '../layout'
 import type { Walker } from '../traffic'
 import type { P2 } from '../util'
-import { SQUARE, inTown } from './land'
+import { SQUARE, inTown, middle } from './land'
 import type { Region, RegionRoad } from './region'
 import type { Square } from './square.ts'
 /* ------------------------------------------------------------------ *
@@ -51,16 +51,16 @@ export class Walks {
     const add = (line: P2[], w: number, lane: boolean) => this.way(T, line, w, lane, pull)
     for (const l of sq.alleys) yield* add(l.p.map(q => [q[0], q[2]] as P2), Math.max(.9, l.w - .3), true)
     // beside the road where people live along it
-    for (const r of R.roads as unknown as RegionRoad[]) { for (const run of within(r.p, x0, z0)) { if (r.kind === 'lane') { yield* add(run, r.w - .4, true); continue } for (const side of [1, -1]) { const line = shift(run, side * (r.w / 2 + Math.max(r.walk, .7) / 2 + .15)); if (line.some(q => pull(q[0], q[1]) > .4)) yield* add(line, Math.max(.7, r.walk - .3), false) } } yield }
+    for (const r of R.roads as unknown as RegionRoad[]) { for (const run of within(r.p, x0, z0)) { if (r.kind === 'lane') { yield* add(run, r.w - .4, true); continue } const md = r.src.md, strip = md && run.map(q => md[r.p.findIndex(e => e[0] === q[0] && e[1] === q[1])]) /* a strip in the middle moves the pavements outwards */; for (const side of [1, -1]) { const line = shift(run, side * (r.w / 2 + Math.max(r.walk, .7) / 2 + .15), strip); if (line.some(q => pull(q[0], q[1]) > .4)) yield* add(line, Math.max(.7, r.walk - .3), false) } } yield }
     // where ends meet: on along the alley, out onto the road, over the road to the other side
     const all = [...this.tiles.values()].filter(q => q === T || !q.job).flatMap(q => q.ways.map((w, i) => ({ w, o: q.box[i] }))), find = (q: P2, not: Way, max: number) => { let best: { w: Way; s: number; d: number } | null = null; for (const { w, o } of all) { if (w === not || q[0] < o[0] - max || q[0] > o[2] + max || q[1] < o[1] - max || q[1] > o[3] + max) continue; for (let i = 0; i < w.p.length; i++) { const d = hyp(w.p[i][0] - q[0], w.p[i][1] - q[1]); if (d < max && (!best || d < best.d)) best = { w, s: i * w.ds, d } } } return best }
     const join = (x: Way, xs: number, y: Way, ys: number, road: boolean) => { const A = x.p[Math.round(xs / x.ds)], B = y.p[Math.round(ys / y.ds)]; if (!A || !B || x.ports.some(o => o.to === y && Math.abs(o.s - xs) < 1.5)) return; x.ports.push({ s: xs, to: y, ts: ys, a: A, b: B, road }); y.ports.push({ s: ys, to: x, ts: xs, a: B, b: A, road }) }
-    for (const w of [...T.ways]) { for (const e of [0, 1]) { const q = w.p[e ? w.p.length - 1 : 0], f = find(q, w, w.lane ? 6 : 3.5); if (f) { join(w, e ? w.len : 0, f.w, f.s, false); if (w.lane && !f.w.lane) { const c = f.w.p[Math.round(f.s / f.w.ds)], r = R.land.road(c[0], c[1]).r, dx = q[0] - c[0], dz = q[1] - c[1], l = hyp(dx, dz) || 1; if (r) { const o: P2 = [c[0] - (dx / l) * (r.w + 1.2), c[1] - (dz / l) * (r.w + 1.2)], g = find(o, f.w, 2.5); if (g && !g.w.lane) join(f.w, f.s, g.w, g.s, true) } } } yield } }
+    for (const w of [...T.ways]) { for (const e of [0, 1]) { const q = w.p[e ? w.p.length - 1 : 0], f = find(q, w, w.lane ? 6 : 3.5); if (f) { join(w, e ? w.len : 0, f.w, f.s, false); if (w.lane && !f.w.lane) { const c = f.w.p[Math.round(f.s / f.w.ds)], q0 = R.land.road(c[0], c[1]), r = q0.r, dx = q[0] - c[0], dz = q[1] - c[1], l = hyp(dx, dz) || 1; if (r) { const over = r.w + 1.2 + 2 * middle(r, q0.s), o: P2 = [c[0] - (dx / l) * over, c[1] - (dz / l) * over], g = find(o, f.w, 2.5); if (g && !g.w.lane) join(f.w, f.s, g.w, g.s, true) } } } yield } }
   }
 }
 /** Points every metre or so. */
 function even(p: P2[], step: number): P2[] { const o: P2[] = []; let left = 0; for (let i = 1; i < p.length; i++) { const [ax, az] = p[i - 1], [bx, bz] = p[i], l = hyp(bx - ax, bz - az); if (l < 1e-6) continue; let s = left; for (; s < l; s += step) o.push([ax + ((bx - ax) * s) / l, az + ((bz - az) * s) / l]); left = s - l } const e = p[p.length - 1]; if (o.length && hyp(o[o.length - 1][0] - e[0], o[o.length - 1][1] - e[1]) > .3) o.push(e); return o }
-function shift(p: P2[], o: number): P2[] { return p.map((q, i) => { const a = p[Math.max(0, i - 1)], b = p[Math.min(p.length - 1, i + 1)], l = hyp(b[0] - a[0], b[1] - a[1]) || 1; return [q[0] - ((b[1] - a[1]) / l) * o, q[1] + ((b[0] - a[0]) / l) * o] as P2 }) }
+function shift(p: P2[], o0: number, more?: ArrayLike<number> | null): P2[] { return p.map((q, i) => { const o = more ? o0 + Math.sign(o0) * more[i] : o0, a = p[Math.max(0, i - 1)], b = p[Math.min(p.length - 1, i + 1)], l = hyp(b[0] - a[0], b[1] - a[1]) || 1; return [q[0] - ((b[1] - a[1]) / l) * o, q[1] + ((b[0] - a[0]) / l) * o] as P2 }) }
 /** The pieces of a line inside one square. */
 function within(p: P2[], x0: number, z0: number): P2[][] { const out: P2[][] = []; let run: P2[] = []; const end = () => { if (run.length > 1) out.push(run); run = [] }; for (const q of p) { if (q[0] >= x0 && q[0] < x0 + SQUARE && q[1] >= z0 && q[1] < z0 + SQUARE) run.push([q[0], q[1]]); else { if (run.length) run.push([q[0], q[1]]); end() } } end(); return out }
 /** What kind of neighbourhood this is, for casting.ts: names of parts of the old town that have the same sort of people. */

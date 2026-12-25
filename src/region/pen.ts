@@ -86,6 +86,7 @@ export class Pen {
   face3(a: number, b: number, c: number) { for (let i = 0; i < 4; i++) if (this.to & (1 << i)) { const l = this.lists[i]; l.push(a); l.push(b); l.push(c) } }
   /** Four corners in local space: bottom left, bottom right, top right, top left, seen from outside. */
   quad(f: Fr, a: V, b: V, c: V, d: V, s: Skin | Leaf, col: Col = W, uv: readonly [number, number, number, number] = [0, 0, 1, 1], n?: V) {
+    if (Math.abs(uv[0]) > 48 || Math.abs(uv[2]) > 48) { const e = Math.floor(Math.min(uv[0], uv[2]) / 16) * 16; uv = [uv[0] - e, uv[1], uv[2] - e, uv[3]] } // a wall of a hundred metres: the numbers for its picture would not fit any more (UVS) and the stones smear out into ribs
     let nu: number, ny: number, nd: number; if (n) [nu, ny, nd] = n; else {
       const ux = c[0] - a[0], uy = c[1] - a[1], ud = c[2] - a[2], vx = d[0] - b[0], vy = d[1] - b[1], vd = d[2] - b[2]; nu = uy * vd - ud * vy; ny = ud * vx - ux * vd; nd = ux * vy - uy * vx; const L = Math.hypot(nu, ny, nd); if (L < 1e-9) return; nu /= L; ny /= L; nd /= L }
     const X = f.rx * nu + f.nx * nd, Z = f.rz * nu + f.nz * nd, k = this.names[s], P = (p: V, u: number, v: number) => this.vert(f.x(p[0], p[2]), f.oy + p[1], f.z(p[0], p[2]), X, ny, Z, u, v, col, k)

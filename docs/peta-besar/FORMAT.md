@@ -232,3 +232,47 @@ Gajah Mada jadi Gajah Madang, Ahmad Yani jadi Ahad Pagi, Brantas jadi Berantas, 
 
 ## 24 Des 20.50: saklar templat
 `src/region/templat.ts` membaca `?peta=templat` dan menyalakan `MODE.templat` (land.ts, worker.ts, old.ts, ends.ts, main.ts, admin.ts). Dalam mode itu peta dibaca dari `/peta-templat/`, bukit karangan dan empat ujung peta tidak dibuat, dan simpanan hanya di memori. Permainan biasa tidak berubah. Kalau mengubah berkas-berkas itu, biarkan saklarnya tetap jalan sampai peta baru terpasang; sesudah itu hapus semuanya. Nama wilayah Beji sekarang "Mbejo" di samaran.json (ada Jalan Bejo sungguhan).
+
+
+## 24 Des, malam: tanah dan jalan dari peta padat
+`scripts/peta/tanah.mjs [folder keluaran]` membaca `peta.json` dan `lipatan.json` (bukan lagi `rencana.json`), sekitar 10 detik. Menulis `jalan.json`, `tanah.bin`, `guna.bin`, `nama.json`, `terrain.json` (gunung di luar peta, sekarang per peta), dan `warna.raw`.
+Kolom baru di `jalan.json`, semuanya boleh tidak ada:
+- `roads[].w` = lebar aspal **tanpa** taman tengah. `mids: [dari, sampai, lebar][]` = taman tengah dalam meter sepanjang jalan; kedua sisi jalan bergeser keluar setengah lebarnya. `open: [m]` = bukaan taman, lebarnya 18 m (`GAP`). `mid` yang lama masih jalan untuk peta templat.
+- `roads[].oneway: true` = satu arah, searah `p`. `look: 'goyang' | 'rangka'` = bentuk jembatannya. `kampung` = nama kampungnya.
+- `islands: [{name, x, z, p}]` = segitiga rumput berkerb (Tugu Jempol). `signs: [{k: 'masuk', x, z, a, r}]` = tanda dilarang masuk, menghadap arah `a`. `turns: [{x, z, from, to: []}]` = dari jalan `from` cuma boleh ke `to`.
+- `USES` tambah `bawang` di urutan terakhir.
+- `nama.json` tambah `kampung: [{name, x, z, r}]`, dipakai di dalam kawasan.
+Di kode: `middle(r, s)` = setengah lebar taman tengah di meter s. Jarak dari poros jalan ke tepi luar = `r.all + middle(r, s)`, **bukan** `r.all` saja. `Land.strip(x, z)` = di atas taman tengah atau pulau. `Land.road().d` sudah menghitung taman tengah.
+Ujung peta: adegan longsor, piring terbang, truk galon, dan tol pindah ke ujung `pujon`, `sumberbrantas`, `hatta`, dan `kota-besar` (`MOVED` di `ends.ts`). Ujung `junrejo-kidul`, `giripurno`, dan `dadaprejo` ditutup dua portal dan satu papan (`putus` di `ends.ts`).
+
+
+## 25 Des: kavling, gang, dan rumah dari peta padat
+Semua kavling dibuat ulang di atas jalan yang baru. Letak lama (`rencana.json`, id kampung `a6`, `a7`, dan seterusnya) tidak berlaku lagi.
+- **Urutan membuat ulang:** `tanah.mjs`, `warna.py`, `tapak.mjs`, `wilayah.mjs`, `tulis.mjs --bagian 1` sampai `6`, `gabung.mjs`, `penadah.mjs`, `jauh.mjs`, `parkir.mjs`, `cek.mjs`. Semuanya ada di `scripts/peta/semua.sh`. Kalau `wilayah.mjs` dijalankan lagi, nomor kampung berubah dan keenam bagian harus dibuat ulang.
+- **`docs/peta-besar/tapak.json`** (dari `tapak.mjs`) = tanah patokan, dibagi lebih dulu dari rumah: `sites` (petak patokan), `jalur` (jalan masuk), `pita` dan `verge` (tepi jalan milik `pinggir`), `lahan` (sisa tanah patokan), `ruas`. Patokan di daftar `PAS` (Warung Sidak) tidak pernah digeser.
+- **`docs/peta-besar/wilayah.bin` dan `wilayah.json`** = kampung mana yang punya tiap titik tanah. `medan.mjs` membacanya sebagai jarak ke batas kampung.
+- **Kavling patokan:** `id: 's-...'`, `use: 'khusus'`, `what: 'landmark'`, `name` persis sama dengan `ourName` atau nama yang dicari rancangannya. Tidak ada `home`, pagar, atau gerbang. `y` = tinggi jalan di depan pintunya + 0,04 (SMP Ngisor Dalan sengaja 4 m di bawah jalan).
+- **`door` di jalan besar** sekarang tepat di tepi tanah jalan (setengah aspal + trotoar + setengah taman tengah), bukan 0,45 m di depan kavling. Kavlingnya mulai di belakang jalur pohon dan got.
+- **`Square.pinggir`** = ruas tepi jalan, diisi `gabung.mjs` dari `patokan/pinggir.json`. Jenis baru `setrum`: kabel antara dua Dua Menara Setrum. Titik `p`-nya kabel itu sendiri, dengan tingginya, bukan garis di tanah.
+- **`home.type` baru `bengkel-mobil`** (`use: 'bengkel'`, `card.job: 'montir, bengkel mobil'`): pintu paling sempit 3,2 m dan setinggi 2,95 m, satu mobil di atas pengangkat, halaman terbuka ke jalan selebar 3,6 m tanpa tembok. Bengkel yang lain dibedakan dari `card.job`: motor, tambal ban, las.
+- **Muka jalan besar** (sesudah uji jalan 1): `wajah.mjs` menentukan per jalan apa yang berdiri di pinggirnya dan seberapa mundur (rumah berhalaman, toko, gudang, kebun). Dagangan dibagi `gabung.mjs`: tidak ada yang jual barang sama dalam 150 m, oleh-oleh hanya di Raya Oleh-Oleh.
+- **Tiap jalan besar punya satu ciri** (pohon, lampu, atau lapak) yang tidak dipakai jalan lain: `asli/pinggir/tambal.py`, dijalankan sesudah `buat.py`. Menambah pohon di satu jalan? Lihat dulu jalan lain, supaya tidak kembar lagi.
+- **Tiang dan kabel**: `gabung.mjs` memberi tempat tiap tiang (ruas `kabel` dengan `o.titik: 'ya'`, titik `p` = tiangnya). `build.ts` tidak menggambar tiangnya sendiri di kotak yang punya ruas itu.
+- **Taman tengah** mengikuti lebar taman di tiap titik (`taman` di `pinggir-rencana.ts`) dan berhenti di bawah 1 m. **Gang** berhenti di tepi aspal, juga di jalan kembar.
+- **Pandangan**: di depan Jagad Antri dan Hotel Wit Palsu tidak boleh ada rumah (blok "the two biggest sights" di `tapak.mjs`).
+- **`penadah.mjs`** memilih halaman Cak Karat di Jalan Berantas dan menulisnya ke `nama.json`.
+- **Aturan bengkel** ada di `gabung.mjs`: jenis yang sama tidak lebih dekat dari 100 m, tambal ban hanya di jalan utama. Yang kelebihan jadi toko.
+- **`jalan.json`:** nama pulau sekarang `Pulau Jempol`, supaya `build.ts` tidak menggambar jempol lama. Tugu Jempol sudah jadi patokan dengan petak sendiri.
+- **Tanda `luar: 1`** pada kavling dan gang hanya ada di berkas per bagian, dipakai `gabung.mjs`, dan tidak ada di `public/peta`.
+- **`cek.mjs`:** jalan awal `sudirman`; desa di luar kota boleh punya batas gang yang lebih longgar (`DESA`). `--daftar semua` menulis semua temuan, `--batal awalan` menulis id rumah yang gagal supaya `gabung.mjs --batal` menjadikannya kebun.
+- **`pinggir` jenis `rangka`:** rangka baja Jembatan Krayon dan Jembatan Kembar Kakak mengikuti belok dan naik turunnya jalan. Titik `p` = poros jalan, satu titik per petak rangka; `o` = `jenis`, `mulai`, `total`, `setengah`. Dulu rangkanya lurus dan datar, jadi melintang di aspal.
+- **`Plot.lebar`** (patokan yang menjulur di atas jalan) = meter dari sisi depan petak sampai kaki di seberang jalan. Dipakai Lampu Kesepian, Gapura Kok Balik, Jembatan Goyang. Kalau ada `lebar`, jembatan rangka tidak menggambar rangkanya sendiri. Tanpa `lebar` semua rancangan tetap seperti dulu.
+- **`scripts/peta/halang.mjs semua [landmark]`** = benda padat di atas aspal, semua kotak. Yang boleh tersisa cuma patokan di pulau atau taman tengah (Tugu Jempol, Dua Menara Setrum, Limo Dalan).
+- **`cek_rumah.mjs`** untuk semua kotak butuh lebih dari 8 menit kalau sendirian; bagi nama kotaknya ke lima proses, jadi sekitar 1 menit.
+
+
+## 25 Des: lalu lintas, kendaraan dinas, dan lampu di jalan baru
+- **`plots[].parkirDinas`** dan **`nama.json: parkirDinas`** = tempat kendaraan dinas: `[{x, z, a, jenis}]`, meter dunia, `a` = arah hadap. `null` di kavling = jangan ada, walau namanya mirip. Kalau tidak ada kuncinya, `src/region/dinas.ts` mencari tempat sendiri menurut nama kavling. Isinya di `scripts/peta/parkir-dinas.json` (`kavling` dan `lepas`). **Jalankan `node scripts/peta/parkir.mjs` setelah `gabung.mjs` atau `tanah.mjs`**, karena keduanya menulis ulang berkasnya.
+- **`src/region/trayek.ts`** = tiga trayek angkot dari terminal: `lor` (oranye), `kulon` (hijau), `wetan` (ungu muda). Titik lewatnya di `PLAN`: `[jalan, bagian 0 sampai 1, arah]`. Kalau nama jalan di `jalan.json` berubah, ubah juga di sini.
+- **`STOP` di `ends.ts`** = meter tempat lalu lintas berputar sebelum ujung jalan. Panjang jalan berubah berarti angka ini, `MOVED`, dan `putus(...)` ikut diubah.
+- **Lampu jalan:** di jalan `main` tiap tiang berlampu. Kalau tempatnya terhalang, tiang bergeser sampai ujung ruasnya atau pindah sisi (`build.ts`).

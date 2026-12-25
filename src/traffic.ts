@@ -11,12 +11,13 @@ import { ARM, gapTo } from './game/children'
 import type { Actor } from './game/types'
 import type { Region } from './region/region'
 import { About, extend, townRoads } from './region/streets'
+import { type Line, trayek } from './region/trayek'
 
 /** What traffic and people need from the town. Lists that are not built yet are worked out from the plan. */
 type RoadLine = { id: string; name: string; w: number; walk: number; oneway: boolean; kind: RoadKind; p: P2[] }
 type Spot = { x: number; z: number; a: number }
 type Ground = { h(x: number, z: number): number; road(x: number, z: number): { d: number }; inside(x: number, z: number): boolean; collide(p: { x: number; z: number }, r: number): boolean; solids: { x: number; z: number; r: number }[]; carts: Spot[]; parked?: Spot[]; scooters?: Spot[]; roads?: unknown; sidewalks?: { pts: P2[]; w: number }[]; crossings?: { a: P2; b: P2; w: number }[]; outer?: { p: P2[] }[]; lift?: (x: number, z: number, k: number) => number; floor?: (x: number, z: number) => number; seats?: (Spot & { y?: number })[]; mats?: Record<string, THREE.Material>; /** the land around the old town */ region?: Region | null }
-export type At = { x: number; z: number; r?: number; /** somebody walking across: wait, do not steer round */ soft?: boolean; /** a broken down car with its lights blinking: no use waiting for that one */ wreck?: boolean }
+export type At = { x: number; z: number; r?: number; /** somebody walking across: wait, do not steer round */ soft?: boolean; /** where they will be in a moment */ soon?: boolean; /** a broken down car with its lights blinking: no use waiting for that one */ wreck?: boolean; /** a parked scooter: how high it is */ top?: number }
 const TAU = Math.PI * 2, wrap = (a: number) => { a %= TAU; return a > Math.PI ? a - TAU : a < -Math.PI ? a + TAU : a }, hyp = Math.hypot
 /** Streets of the town. Where scenery roads carry on past the edge of town, traffic follows them a while, so nobody sees cars appear. */
 const roadsOf = (w: Ground): RoadLine[] => w.region ? townRoads(w.region, w.roads as RoadLine[]) : (Array.isArray(w.roads) && w.roads.length ? (w.roads as RoadLine[]) : ROADS.map(r => ({ ...r, p: smoothLine(r.pts, 2) }))).map(r => {
@@ -25,6 +26,8 @@ const roadsOf = (w: Ground): RoadLine[] => w.region ? townRoads(w.region, w.road
 })
 /** People who are on a road right now, with their walking speed. Drivers look at this list; walkers look at the drivers. */
 /** circles of a standing car are at least this big (a small hatchback has .83), people and scooters are smaller */ const WIDE = .7, BODIES: At[] = []
+/** Seconds one road goes first at a junction before it is somebody else's turn. */
+const TURN = 7
 const onRoad = new Set<{ x: number; z: number; vx: number; vz: number }>(); let drivers: Mover[] = []
 
 // ------------------------------------------------------------------ lanes
@@ -32,7 +35,7 @@ const onRoad = new Set<{ x: number; z: number; vx: number; vz: number }>(); let 
 type Path = { x: number[]; z: number[]; tx: number[]; tz: number[]; cap: number[]; ds: number; len: number; q: Mover[] }
 type Lane = Path & { road: RoadLine; dir: 1 | -1; idx: number; from: Node; to: Node; outs: Conn[]; rank: number; car: boolean; ring: boolean; vmax: number; /** open road: people drive this much faster than in town */ fast?: number; zebra: { s0: number; s1: number }[]; /** metres between the stop line and the place where turning starts, at the start and end */ over: [number, number] }
 type Conn = Path & { a: Lane; b: Lane; node: Node; /** paths that touch this one, and how far along this path that is over */ clash: Map<Conn, number>; turn: number; fork: number }
-type Node = { x: number; z: number; kind: 'cross' | 'exit' | 'turn' | 'ring'; ins: Lane[]; outs: Lane[]; held: Map<Mover, Conn> }
+type Node = { x: number; z: number; kind: 'cross' | 'exit' | 'turn' | 'ring'; ins: Lane[]; outs: Lane[]; held: Map<Mover, Conn>; /** the lane whose turn it is, and since when: a few go one after the other, that empties a queue much faster than one by one */ turn?: { l: Lane; t: number } }
 function makePath(p: P2[], step = 1): Path {
   const q = resample(p, step), n = q.length, len = lineLen(q), ds = len / (n - 1), P: Path = { x: q.map(a => a[0]), z: q.map(a => a[1]), tx: [], tz: [], cap: [], ds, len, q: [] }
   for (let i = 0; i < n; i++) { const a = q[Math.max(0, i - 1)], b = q[Math.min(n - 1, i + 1)], l = hyp(b[0] - a[0], b[1] - a[1]) || 1; P.tx.push((b[0] - a[0]) / l); P.tz.push((b[1] - a[1]) / l) }
@@ -102,6 +105,16 @@ class Net {
       if (a.road.oneway && ((left && a.idx > 0) || (right && a.idx < 1))) continue; if (many > 1) { if (left && b.idx > 0) continue; if (right && b.idx < 1) continue; if (!left && !right && a.road.oneway && a.idx !== b.idx) continue; if (!left && !right && !a.road.oneway && b.idx > 1) continue }
       const k = lerp(.34, .4, clamp(Math.abs(t) / 1.6)); this.conn(a, b, n, this.bend(a, A, b, B, k, k), t)
     }
+    // where a one-way road of two lanes turns the corner both lanes turn, side by side; nobody in a car ends up with only an alley to go on, or with turning right round
+    if (n.kind !== 'cross') return; const wide = (l: Lane) => l.road.oneway; for (const a of n.ins) if (a.car && !a.outs.some(c => c.node === n && c.b.car && Math.abs(c.turn) < 2.2)) {
+      const A = this.tip(a, true), ways = n.outs.filter(b => b.car && !(b.road === a.road && b.dir !== a.dir)).map(b => { const B = this.tip(b, false); return { b, B, t: wrap(Math.atan2(B.tx, B.tz) - Math.atan2(A.tx, A.tz)) } }).filter(w => Math.abs(w.t) < 2.2); if (!ways.length) continue
+      const go = ways.sort((p, q) => q.b.rank - p.b.rank || Math.abs(p.t) - Math.abs(q.t))[0], same = ways.filter(w => w.b.road === go.b.road && w.b.dir === go.b.dir), w = same.find(w => w.b.idx === a.idx) ?? same.sort((p, q) => Math.abs(p.b.idx - a.idx) - Math.abs(q.b.idx - a.idx))[0], k = lerp(.34, .4, clamp(Math.abs(w.t) / 1.6)); this.conn(a, w.b, n, this.bend(a, A, w.b, w.B, k, k), w.t)
+      if (a.road.oneway) a.outs = a.outs.filter(c => c.node !== n || Math.abs(c.turn) < 2.2)
+    }
+    // the scooter lane on the far right turns right with the cars beside it: going straight on it would cut across them
+    for (const a of n.ins) if (a.road.oneway && !a.car && a.outs.some(c => c.turn < -.5) && n.ins.some(b => b.car && twin(a, b) && b.outs.some(c => c.turn < -.5))) a.outs = a.outs.filter(c => c.turn < -.5)
+    // and no lane of a one-way road stays empty: whoever turns into the lane beside it may take this one too
+    for (const b of n.outs) if (wide(b) && !n.ins.some(a => a.outs.some(c => c.b === b))) { let best: Conn | null = null; for (const a of n.ins) if (a.car) for (const c of a.outs) if (c.node === n && c.b.road === b.road && c.b.car && Math.abs(c.turn) < 2.2 && (!best || Math.abs(c.turn) < Math.abs(best.turn))) best = c; if (best) { const a = best.a, k = lerp(.34, .4, clamp(Math.abs(best.turn) / 1.6)); this.conn(a, b, n, this.bend(a, this.tip(a, true), b, this.tip(b, false), k, k), best.turn) } }
   }
   /** The roundabout: one ring lane going round clockwise on the map, with a way off before each arm and a way on after it. */
   private rounds(arms: { i: number; end: 0 | 1; n: Node; a: number }[], rc: number) {
@@ -114,7 +127,19 @@ class Net {
       else for (const l of s.arm.ins) { s.n.ins.push(l); l.to = s.n; this.conn(l, out, s.n, this.bend(l, this.tip(l, true), null, B, .4, .36), .6) } })
     for (const m of arms) this.nodes.splice(this.nodes.indexOf(m.n), 1)
   }
-  ringLoad() { let n = 0; for (const l of this.lanes) if (l.ring) n += l.q.length; for (const k of this.nodes) if (k.kind === 'ring') for (const c of k.held.values()) if (!c.a.ring) n++; return n }
+  /** Streets that only lead to a place to turn round: who does not live there has no business in them. */
+  private blind: Set<Lane> | null = null; private press = new Map<Lane, number>(); private feelT = 0
+  private ends() { const B = new Set<Lane>(); for (let more = true; more;) { more = false; for (const l of this.lanes) if (!B.has(l) && !l.ring && l.outs.length && l.outs.every(c => c.node.kind === 'turn' || B.has(c.b))) { B.add(l); more = true } } return B }
+  /** Where do they stand still, and which lanes lead there: drivers hear of a jam and take another way. */
+  feel(dt: number) {
+    if ((this.feelT -= dt) > 0) return; this.feelT = .5; const P = this.press; for (const l of this.lanes) {
+      let own = 0; for (const m of l.q) if (m.v < 1.2) own += (m.len + 1.5) / l.len; let on = 0, n = 0; for (const c of l.outs) if (c.b.car === l.car) { on += P.get(c.b) ?? 0; n++ } const p = Math.min(1, own) + (n ? .8 * on / n : 0); if (p > .01) P.set(l, p); else P.delete(l) }
+  }
+  /** 0..1: how much sense it makes to turn into this lane. */
+  lure(l: Lane) { const B = (this.blind ??= this.ends()); return Math.exp(-2.5 * (this.press.get(l) ?? 0)) * (l.road.kind !== 'main' && B.has(l) ? (l.q.length > l.len / 45 ? .01 : .08) : 1) }
+  /** How full a roundabout is: 1 = nobody else should come in. There are several on the map. */
+  ringLoad(road: RoadLine) { let R = this.rings.get(road); if (!R) { const L = this.lanes.filter(l => l.ring && l.road === road), N = [...new Set(L.map(l => l.to))]; let len = 0; for (const l of L) len += l.len + (l.outs.find(c => c.b.ring)?.len ?? 0); this.rings.set(road, (R = { L, N, most: Math.max(3, len / 8) })) } let n = 0; for (const l of R.L) n += l.q.length; for (const k of R.N) for (const c of k.held.values()) if (!c.a.ring) n++; return n / R.most }
+  private rings = new Map<RoadLine, { L: Lane[]; N: Node[]; most: number }>()
 }
 
 // ------------------------------------------------------------------ vehicles on the road
@@ -124,8 +149,9 @@ export type Mover = {
   path: Lane | Conn; s: number; next: Conn | null; front: number; back: number; wb: number; rx: number; rz: number; fx: number; fz: number; lat: number; home: number; dodge: number; /** where we stand aside for a siren, and when to look for room again */ kerb?: number; kerbT?: number; kerbW?: number
   /** the thing we are driving round */ past: { x: number; z: number } | null; pastT: number; /** how long stuck behind something */ jam: number; /** time spent waiting for people to cross */ held: number; wait: number; block: number; stop: number; pause: number; lean: number; wheels: THREE.Mesh[]; detail: THREE.Object3D[]; far: boolean; tint: number; look?: Look; busAt: number
   /** seconds until the driver sees that something happened right in front of them */ numb?: number; /** stands still: somebody is at the door */ kept?: boolean; /** seconds left of hurrying away */ rush?: number; /** somebody else steers it for a moment, but it stays in the list that everybody asks: game/detail/pengendara.ts */ self?: boolean
+  /** a city van keeps to its line, see region/trayek.ts */ line?: Line; /** the stop it has just served */ served?: number; /** junctions its rear is still in, and how far the front is past them: pieces of lane may be shorter than a car */ tail?: { n: Node; s: number }[]
 }
-const isConn = (p: Lane | Conn): p is Conn => (p as Conn).clash !== undefined
+const isConn = (p: Lane | Conn): p is Conn => (p as Conn).clash !== undefined, twin = (a: Lane, b: Lane) => a.road === b.road && a.dir === b.dir
 const PAINT = ['#e9ebea', '#2b2e33', '#a8adb0', '#8e1f1f', '#1f3f73', '#d9d4c6', '#5d6a55', '#c96a26', '#7f8a92', '#3f5c4c'], BUS = ['#2f8f7a', '#e0762a', '#2d6fb0'], BIKES = ['#8f2620', '#232528', '#34557f', '#e4e2da', '#6f7a78', '#a5641f']
 const LIDS = ['#e8e6df', '#2a2c30', '#b32d28', '#2b5d9a', '#d8a13a', '#3b7d62', '#8a8f94', '#d9688a']
 const Q: Pt = { x: 0, z: 0, tx: 0, tz: 1 }
@@ -135,31 +161,31 @@ export class Traffic {
   /** Things left standing on the road that drivers must see, e.g. a car the player has parked. main.ts may fill this. */
   obstacles: At[] = []
   /** All children about, wherever they are and whoever steers them. main.ts keeps the list up to date. */ kids: readonly Actor[] = []; /** how often the last resort had to stop somebody for a child, for tests */ saves = 0
-  /** pieces of lane round the player */ about: About; /** out of the player's sight */ hidden: ((x: number, z: number) => boolean) | null = null
+  /** the lines of the city vans */ lines: Line[] = []; /** pieces of lane round the player */ about: About; /** out of the player's sight */ hidden: ((x: number, z: number) => boolean) | null = null
   private folk: Folk; private t = 0; private idle = 0; private player: At = { x: 1e9, z: 0 }
   constructor(world: object, scene: THREE.Scene, private rng: Rng, count = { cars: 20, scooters: 26 }) {
-    this.w = world as Ground; this.net = new Net(roadsOf(this.w), this.w); if (this.w.region) extend(this.net, this.w.region, { makePath, shift, cutLine }); this.about = new About(this.net.lanes, () => casting.busy()); const r = rng, models: Record<string, Model> = {}, kinds = ['mpv', 'angkot', 'hatch', 'mpv', 'pickup', 'angkot', 'sedan', 'mpv', 'hatch', 'angkot']
+    this.w = world as Ground; this.net = new Net(roadsOf(this.w), this.w); if (this.w.region) extend(this.net, this.w.region, { makePath, shift, cutLine }); if (this.w.region) this.lines = trayek(this.net.lanes, this.w.region); this.about = new About(this.net.lanes, () => casting.busy()); const r = rng, models: Record<string, Model> = {}, kinds = ['mpv', 'angkot', 'hatch', 'mpv', 'pickup', 'angkot', 'sedan', 'mpv', 'hatch', 'angkot']
     for (const k of Object.keys(SPECS)) models[k] = sharedModel(k); const bikes = BIKES.map((c, i) => scooterGeo(c, i % 2 > 0, false)), wheel = scooterWheel(), helmets = LIDS.map(helmetGeo)
     const fleet = Fleet.of(scene); this.folk = new Folk(scene, Math.max(40, count.scooters))
     const add = (m: Partial<Mover> & { g: THREE.Object3D; name: string }, wb: number, front: number, back: number, half: number) => { const q = { v: 0, heading: 0, len: front + wb + back, half, max: 9, path: this.net.lanes[0], s: 0, next: null, front, back: wb + back, wb, rx: 0, rz: 0, fx: 0, fz: 0, lat: 0, home: 0, dodge: 0, wait: 0, block: 0, past: null, pastT: 0, jam: 0, held: 0, stop: 0, pause: 0, lean: 0, wheels: [], detail: [], far: false, tint: 0, busAt: r.range(12, 40), ...m } as Mover; scene.add(q.g); this.movers.push(q); return q }
-    let nc = 0, nb = 0; const looks: CastLook[] = [], car = () => { const i = nc++, n = kinds[i % kinds.length], c = r.pick(n === 'angkot' ? BUS : PAINT), car = new Car(models[n], c), s = models[n].spec; const m = add({ car, g: car.g, name: n, max: r.range(6.8, 9.6), home: r.range(-.12, .18), tint: new THREE.Color(c).getHex() }, s.zf - s.zr, s.L / 2 - s.zf, s.L / 2 + s.zr, s.W / 2); fleet.addCar(car); return m }
+    let nc = 0, nb = 0, vans = 0; const looks: CastLook[] = [], car = () => { const i = nc++, n = kinds[i % kinds.length], line = n === 'angkot' && this.lines.length ? this.lines[vans++ % this.lines.length] : undefined, c = line ? line.paint : r.pick(n === 'angkot' ? BUS : PAINT), car = new Car(models[n], c), s = models[n].spec; const m = add({ car, g: car.g, name: n, max: r.range(6.8, 9.6), home: r.range(-.12, .18), tint: new THREE.Color(c).getHex(), line }, s.zf - s.zr, s.L / 2 - s.zf, s.L / 2 + s.zr, s.W / 2); fleet.addCar(car); return m }
     const bike = () => { // after the first round the same people ride again, so that nothing new has to be made for them
       const i = nb++, g = new THREE.Group(), body = new THREE.Mesh(bikes[i % 6], vmat.bike), lid = (i % 40) % 7 === 3 ? -1 : i % LIDS.length, look = (looks[i % 40] ??= casting.rider(lid >= 0)); body.castShadow = body.receiveShadow = true
       const p = new Cast(look); p.sit = 1; p.g.position.set(0, SCOOTER.seat - .93 * look.height, -.3); p.update(0); cull(p); const hat = lid >= 0 && !OWN_HAT.has(look.kind); if (hat) { const e = new THREE.Mesh(helmets[lid], vmat.trim), k = look.head === 'hijab' ? 1.15 : 1.1; e.position.set(0, .088, .006); e.scale.setScalar(k); e.name = 'lid'; e.castShadow = true; p.bones[4]?.add(e) } const wheels = [SCOOTER.zf, SCOOTER.zr].map(z => { const w = new THREE.Mesh(wheel, vmat.trim), h = new THREE.Group(); w.castShadow = true; h.position.set(0, SCOOTER.R, z); h.add(w); g.add(h); return w }); g.add(body, p.g); hold(g, p)
       const m = add({ g, rider: p, name: 'scooter', max: r.range(6.5, 10.5), home: r.range(-.35, .75), wheels, detail: [p.g], tint: i % 6, look: hat ? { ...look, head: 'short', hair: LIDS[lid] } : look }, SCOOTER.zf - SCOOTER.zr, .33, .4, .38); fleet.addBike(g, body, wheels, BIKES[i % 6], i % 2 > 0); return m
     }
     this.make = c => (c ? car() : bike()); for (let i = 0; i < count.cars; i++) car(); for (let i = 0; i < count.scooters; i++) bike()
-    drivers = this.movers; for (const m of this.movers) this.place(m, 0)
+    drivers = this.movers; for (const m of [...this.movers]) if (!this.place(m, 0)) { this.movers.splice(this.movers.indexOf(m), 1); m.g.visible = false; this.rest.push(m) } // a van whose line does not come by here
   }
   /** Knocked out of their lane: aftermath.ts looks after them. They still count as being about, so nobody new is sent for them. */ readonly astray: Mover[] = []
   /** A vehicle starts somewhere else, where nobody sees it: time to beat out its dents. */ onFresh: ((m: Mover) => void) | null = null
   /** Out of the lane and out of its junction, so nobody waits for a place it no longer needs. Whoever drives close behind needs a moment to understand. */
   drop(m: Mover) {
-    const M = this.movers, i = M.indexOf(m); if (i < 0) return false; M.splice(i, 1); m.self = false; for (const n of this.net.nodes) n.held.delete(m); const q = m.path.q.indexOf(m); if (q >= 0) m.path.q.splice(q, 1); this.astray.push(m); if (m.far) { m.far = false; for (const o of m.detail) o.visible = true }
+    const M = this.movers, i = M.indexOf(m); if (i < 0) return false; M.splice(i, 1); m.self = false; this.letGo(m); const q = m.path.q.indexOf(m); if (q >= 0) m.path.q.splice(q, 1); this.astray.push(m); if (m.far) { m.far = false; for (const o of m.detail) o.visible = true }
     for (const o of M) { const dx = m.fx - o.fx, dz = m.fz - o.fz, s = Math.sin(o.heading), c = Math.cos(o.heading), f = dx * s + dz * c; if (f > 0 && f < 17 && Math.abs(dx * c - dz * s) < 2.4 && o.v > 2) o.numb = this.rng.range(.1, .75) } return true
   }
   /** Out of its lane, but not out of the traffic: others see it and stop for it, and it can be hit, held and taken. Whoever asks steers it until `rejoin`. */
-  lend(m: Mover) { if (m.self || !this.movers.includes(m)) return false; for (const n of this.net.nodes) n.held.delete(m); const q = m.path.q.indexOf(m); if (q >= 0) m.path.q.splice(q, 1); return (m.self = true) }
+  lend(m: Mover) { if (m.self || !this.movers.includes(m)) return false; this.letGo(m); const q = m.path.q.indexOf(m); if (q >= 0) m.path.q.splice(q, 1); return (m.self = true) }
   /** Its mover, when it is in the traffic now. */
   moverOf(g: THREE.Object3D) { return this.movers.find(m => m.g === g) ?? null }
   /** The nearest lane that goes somewhere from here, and a point on it a good way ahead: where somebody heads who was pushed off the road. `a`: which way they face. Null: none within 14 m. */
@@ -184,12 +210,18 @@ export class Traffic {
   private w: Ground; private rest: Mover[] = []; private make: (car: boolean) => Mover
   /** How much is on the road, from the settings; whoever lost their vehicle to the player is replaced too. Vehicles come and go only where the player does not see it. Call it now and then. */
   limit(cars: number, scooters: number) {
-    const M = this.movers, P = this.player, out = !!this.w.region && P.x < 1e8 && !inTown(P.x, P.z); if (out) { this.about.near(P.x, P.z); [cars, scooters] = this.about.wanted(cars, scooters) } for (const car of [true, false]) {
-      const max = car ? cars : scooters; let n = 0; for (const L of [M, this.astray]) for (const m of L) if (!!m.car === car) n++
-      for (let i = M.length; i-- > 0 && n > max;) { const m = M[i]; if (!!m.car !== car || !m.far || m.self || hyp(m.fx - P.x, m.fz - P.z) < 100 || (out && this.seen(m.fx, m.fz))) continue; for (const k of this.net.nodes) k.held.delete(m); const q = m.path.q.indexOf(m); if (q >= 0) m.path.q.splice(q, 1); M.splice(i, 1); m.g.visible = false; this.rest.push(m); n-- }
-      while (n < max) { let i = this.rest.findIndex(m => !!m.car === car); if (i < 0) { this.rest.push(this.make(car)); M.pop(); i = this.rest.length - 1; this.rest[i].g.visible = false; if (!this.place(this.rest[i], 100)) break; this.rest[i].g.visible = true; M.push(this.rest.splice(i, 1)[0]); break /* a new one takes a moment to make: one at a time */ } if (!this.place(this.rest[i], 100)) break; this.rest[i].g.visible = true; M.push(this.rest.splice(i, 1)[0]); n++ }
+    const M = this.movers, P = this.player, out = !!this.w.region && P.x < 1e8 && !inTown(P.x, P.z); if (out) { this.about.near(P.x, P.z); [cars, scooters] = this.about.wanted(cars, scooters); let v = 0, n = 0; for (const m of M) if (m.pause <= 0 && hyp(m.fx - P.x, m.fz - P.z) < 420) { v += m.v; n++ } if (n > 12) this.ease += (clamp(v / n / 4.8, .6, 1) - this.ease) * .12; cars = Math.round(cars * this.ease); scooters = Math.round(scooters * this.ease) /* where they only stand in line fewer come after them */ } for (const car of [true, false]) {
+      const max = car ? cars : scooters; let n = 0; if (car) for (let i = M.length; i-- > 0;) { const m = M[i]; if (m.line && m.far && hyp(m.fx - P.x, m.fz - P.z) > 440) { this.leave(m); M.splice(i, 1); m.g.visible = false; this.rest.push(m) } } for (const L of [M, this.astray]) for (const m of L) if (!!m.car === car) n++
+      for (let i = M.length; i-- > 0 && n > max;) { const m = M[i]; if (!!m.car !== car || !m.far || m.self || hyp(m.fx - P.x, m.fz - P.z) < 100 || (out && this.seen(m.fx, m.fz))) continue; this.letGo(m); const q = m.path.q.indexOf(m); if (q >= 0) m.path.q.splice(q, 1); M.splice(i, 1); m.g.visible = false; this.rest.push(m); n-- }
+      while (n < max) {
+        // a city van only fits where its line runs: then somebody else is sent
+        const van = car && this.rng.chance(.5) ? this.rest.findIndex(m => !!m.line && this.place(m, 100)) : -1, i = van >= 0 ? van : this.rest.findIndex(m => !!m.car === car && !m.line); if (i < 0) { this.rest.push(this.make(car)); M.pop(); const k = this.rest.length - 1; this.rest[k].g.visible = false; if (!this.place(this.rest[k], 100)) break; this.rest[k].g.visible = true; M.push(this.rest.splice(k, 1)[0]); break /* a new one takes a moment to make: one at a time */ } if (van < 0 && !this.place(this.rest[i], 100)) break; this.rest[i].g.visible = true; M.push(this.rest.splice(i, 1)[0]); n++ }
     }
   }
+  /** Out of its lane and out of its junction. */
+  /** Gives up every junction it holds. */
+  private letGo(m: Mover) { for (const n of this.net.nodes) n.held.delete(m); m.tail = undefined }
+  private leave(m: Mover) { this.letGo(m); const q = m.path.q.indexOf(m); if (q >= 0) m.path.q.splice(q, 1) }
   /** Would the player notice something that comes or goes here? */
   private seen(x: number, z: number) { return hyp(x - this.player.x, z - this.player.z) < 330 && !!this.hidden && !this.hidden(x, z) }
   private carOk = (m: Mover, l: Lane) => m.car ? l.car : true
@@ -197,36 +229,45 @@ export class Traffic {
   /** Puts a vehicle on some lane. After the start only out of sight of the player: far away, or driving in from the edge of town. */
   private place(m: Mover, min: number) {
     const r = this.rng, p = this.player, known = p.x < 1e8, L = this.about.near(known ? p.x : 0, known ? p.z : 0); if (!L.length) return false; const wide = !!this.w.region && known && !inTown(p.x, p.z); let best: { l: Lane; s: number; w: number } | null = null
-    for (let i = 0; i < 40; i++) { const bit = r.pick(L), l = bit.l as unknown as Lane; if (l.ring || !this.carOk(m, l) || l.len < m.len + 6) continue; const s = clamp(r.range(bit.s0, bit.s1), m.back + .5, l.len - 6), q = at(l, s, Q), d = hyp(q.x - p.x, q.z - p.z); if (d < min || (min > 0 && wide && this.seen(q.x, q.z)) || l.q.some(o => Math.abs(o.s - s) < o.len + m.len + 5) || l.zebra.some(z => s > z.s0 - 12 && s < z.s1 + m.back + 1) || [...onRoad].some(o => hyp(o.x - q.x, o.z - q.z) < 12) || this.kids.some(o => hyp(o.x - q.x, o.z - q.z) < 14)) continue; const to = (p.x - q.x) * q.tx + (p.z - q.z) * q.tz > 0, w = this.pull(l) * (min ? Math.exp(-Math.abs(d - min - 20) / (wide ? 140 : 45)) * (to ? 2.4 : 1) : Math.exp(-hyp(q.x + 14, q.z) / 170)) * r.next(); if (!best || w > best.w) best = { l, s, w } }
-    if (!best) return false; if (min) this.onFresh?.(m); for (const n of this.net.nodes) n.held.delete(m); const i = m.path.q.indexOf(m); if (i >= 0) m.path.q.splice(i, 1); m.path = best.l; m.s = best.s; best.l.q.push(m); m.lat = best.l.road.kind === 'lane' || best.l.road.oneway ? 0 : m.home; m.dodge = m.wait = m.block = m.stop = m.pause = 0; m.v = Math.min(m.max, best.l.vmax, capAt(best.l, m.s)) * .7
+    for (let i = 0; i < 40; i++) { const bit = r.pick(L), l = bit.l as unknown as Lane; if (l.ring || !this.carOk(m, l) || l.len < m.len + 6 || (m.line && !m.line.on.has(l))) continue; const s = clamp(r.range(bit.s0, bit.s1), m.back + .5, l.len - 6), q = at(l, s, Q), d = hyp(q.x - p.x, q.z - p.z); if (d < min || (min > 0 && wide && this.seen(q.x, q.z)) || l.q.some(o => Math.abs(o.s - s) < o.len + m.len + 5) || l.zebra.some(z => s > z.s0 - 12 && s < z.s1 + m.back + 1) || [...onRoad].some(o => hyp(o.x - q.x, o.z - q.z) < 12) || this.kids.some(o => hyp(o.x - q.x, o.z - q.z) < 14)) continue; const to = (p.x - q.x) * q.tx + (p.z - q.z) * q.tz > 0, w = this.pull(l) * this.net.lure(l) * (min ? Math.exp(-Math.abs(d - min - 20) / (wide ? 140 : 45)) * (to ? 2.4 : 1) : Math.exp(-hyp(q.x + 14, q.z) / 170)) * r.next(); if (!best || w > best.w) best = { l, s, w } }
+    if (!best) return false; if (min) this.onFresh?.(m); this.letGo(m); const i = m.path.q.indexOf(m); if (i >= 0) m.path.q.splice(i, 1); m.path = best.l; m.s = best.s; best.l.q.push(m); m.lat = best.l.road.kind === 'lane' || best.l.road.oneway ? 0 : m.home; m.dodge = m.wait = m.block = m.stop = m.pause = 0; m.v = Math.min(m.max, best.l.vmax, capAt(best.l, m.s)) * .7
     const q = at(m.path, m.s, Q); m.fx = q.x + q.tz * m.lat; m.fz = q.z - q.tx * m.lat; m.rx = m.fx - q.tx * m.wb; m.rz = m.fz - q.tz * m.wb; m.heading = Math.atan2(q.tx, q.tz); m.past = null; m.jam = 0; this.choose(m); return true
   }
   private choose(m: Mover) {
-    const l = m.path as Lane, r = this.rng; let sum = 0; const o = l.outs.filter(c => this.carOk(m, c.b)); const p = this.player, w = o.map(c => { const e = c.b.x.length - 1, d0 = hyp(l.x[0] - p.x, l.z[0] - p.z), d1 = hyp(c.b.x[e] - p.x, c.b.z[e] - p.z), k = this.pull(c.b) * (d1 < d0 ? 1.5 : 1) * (c.b.ring && l.ring ? 1.2 : 1); sum += k; return k }); let q = r.next() * sum; m.next = null; for (let i = 0; i < o.length; i++) { m.next = o[i]; if ((q -= w[i]) <= 0) break }
+    const l = m.path as Lane, r = this.rng; let sum = 0, o = l.outs.filter(c => this.carOk(m, c.b)); const on = m.line?.on.get(l); if (on && o.some(c => on.has(c.b))) o = o.filter(c => on.has(c.b)); else if (m.line && o.some(c => m.line!.on.has(c.b))) o = o.filter(c => m.line!.on.has(c.b)) /* back onto its line */; const p = this.player, w = o.map(c => { const e = c.b.x.length - 1, d0 = hyp(l.x[0] - p.x, l.z[0] - p.z), d1 = hyp(c.b.x[e] - p.x, c.b.z[e] - p.z), k = this.pull(c.b) * (d1 < d0 ? 1.5 : 1) * (c.b.ring && l.ring ? .7 : 1) * (c.node.kind !== 'cross' ? 1 : Math.abs(c.turn) > 2.35 ? .12 /* hardly anybody turns right round into a side street */ : c.turn < -.6 ? .6 /* across the others: only who has to */ : Math.abs(c.turn) < .6 ? 1.7 : 1) * this.net.lure(c.b); sum += k; return k }); let q = r.next() * sum; m.next = null; for (let i = 0; i < o.length; i++) { m.next = o[i]; if ((q -= w[i]) <= 0) break }
   }
   /** Walk along the way ahead: d metres in front of the vehicle's front axle. */
   private ahead(m: Mover, d: number, o: Pt) { let s = m.s + d, P: Lane | Conn = m.path; if (s > P.len) { const c = isConn(P) ? null : m.next; if (c) { s -= P.len; P = c } if (isConn(P) && s > P.len) { s -= P.len; P = P.b } } return at(P, s, o) }
   /** Free distance to whoever drives in front, and their speed. */
-  private lead: Mover | null = null
+  private lead: Mover | null = null; private stood = new WeakMap<object, number>(); private ease = 1
   private leader(m: Mover): [number, number] {
     let gap = 1e9, v = 0; this.lead = null; const see = (o: Mover, d: number) => { const g = d - o.back - m.front; if (o !== m && g < gap) { gap = g; v = o.v; this.lead = o } }, P = m.path
     for (const o of P.q) if (o !== m && (o.s > m.s || (o.s === m.s && this.movers.indexOf(o) > this.movers.indexOf(m)))) see(o, o.s - m.s)
-    const c = isConn(P) ? P : m.next, base = isConn(P) ? -m.s : P.len - m.s; if (c) { if (!isConn(P)) for (const o of c.q) see(o, base + o.s); for (const k of c.a.outs) if (k !== c) for (const o of k.q) if (o.s - o.back < Math.min(k.fork + 1, k.len) && base + o.s > 0) see(o, base + o.s); for (const o of c.b.q) see(o, base + c.len + o.s) } return [gap, v]
+    const c = isConn(P) ? P : m.next, base = isConn(P) ? -m.s : P.len - m.s; if (c) { if (!isConn(P)) for (const o of c.q) see(o, base + o.s); for (const k of c.a.outs) if (k !== c) for (const o of k.q) if (o.s - o.back < Math.min(k.fork + 1, k.len) && base + o.s > 0) see(o, base + o.s); for (const [k] of c.clash) if (k.b === c.b) for (const o of k.q) { const d = base + c.len - k.len + o.s; if (d > 0) see(o, d) } /* from another lane into the same one, a little ahead of us */ for (const o of c.b.q) see(o, base + c.len + o.s) } return [gap, v]
   }
-  private roomOn(m: Mover, c: Conn) { let end = c.b.len + (c.b.ring ? 2 : 6), v = 9; for (const o of c.b.q) if (o.s - o.back < end) { end = o.s - o.back; v = o.v } for (const [o, k] of c.node.held) if (o !== m && k.b === c.b && o.path !== c.b) end -= o.len + 1.4; return end + (c.b.ring ? 0 : Math.min(3, Math.max(0, v - 1.5) * .8)) > m.len + 1.1 }
-  private rankOf(m: Mover, c: Conn) { return c.a.rank - (Math.abs(c.turn) > .5 && !c.a.ring ? .5 : 0) - (c.turn < -.5 ? .2 : 0) + Math.floor(m.wait / 2.5) }
+  private roomOn(m: Mover, c: Conn) {
+    let end = c.b.len + (c.b.ring ? 2 : 6), v = 9; for (const o of c.b.q) if (o.s - o.back < end) { end = o.s - o.back; v = o.v }
+    if (c.b.ring && end > c.b.len) { let l = c.b, L = l.len; while (L < 9) { const k = l.outs.find(q => q.b.ring); if (!k) break; let e = k.len + k.b.len + 2; for (const o of k.q) if (o !== m) e = Math.min(e, o.s - o.back); for (const o of k.b.q) if (o !== m) e = Math.min(e, k.len + o.s - o.back); end = L + e; if (e < k.len + k.b.len) break; L += k.len + k.b.len; l = k.b } } /* short pieces of a small roundabout: look on past them */
+    for (const [o, k] of c.node.held) if (o !== m && k.b === c.b && o.path !== c.b && this.into(o, k) <= k.len) end -= o.len + 1.4; return end + (c.b.ring ? 0 : Math.min(8, Math.max(0, v - 1.5) * 1.3)) > m.len + 1.1 }
+  private rankOf(m: Mover, c: Conn) { return c.a.rank - (Math.abs(c.turn) > .5 && !c.a.ring ? .5 : 0) - (c.turn < -.5 ? .2 : 0) + (c.a.ring ? 1.5 : 0) /* who is on the roundabout goes first */ + (c.node.turn && twin(c.node.turn.l, c.a) && this.t - c.node.turn.t < TURN ? 20 : 0) + Math.floor(m.wait / 2.5) + (m.wait > 8 ? 30 : 0) /* long enough: now the others let this one go */ }
+  /** How far somebody is along the way over a junction that he holds. */
+  private into(o: Mover, k: Conn) { if (o.path === k) return o.s; const e = o.tail?.find(e => e.n === k.node); return e ? k.len + e.s : -1e9 }
+  /** Can he go as soon as the others let him? Somebody who has waited long counts too when only the stream of the others fills his way out. */
+  private due(o: Mover, c: Conn) { if (this.roomOn(o, c)) return true; if (o.wait < 8) return false; let s = 1e9, v = 9; for (const q of c.b.q) if (q.s < s) { s = q.s; v = q.v } return v > 1 }
   /** The roundabout has enough inside: nobody comes in, so nobody has to wait for them either. */
-  private full(c: Conn) { return !c.a.ring && c.b.ring && this.net.ringLoad() > 4 }
+  private full(c: Conn, wait = 0) { return !c.a.ring && c.b.ring && this.net.ringLoad(c.b.road) >= (wait > 7 ? 1.4 : 1) }
   /** May this vehicle enter the junction? One crossing path at a time, room on the far side, and bigger roads first unless you have waited long. */
   private allowed(m: Mover, c: Conn, dist: number) {
-    const n = c.node; if (n.kind === 'turn' && [...n.held.keys()].some(o => o !== m)) return false; for (const [o, k] of n.held) if (o !== m) { const z = k.clash.get(c); if (z === undefined) continue; const at = o.path === k ? o.s : o.path === k.b ? k.len + o.s : -1e9; if (at - o.back < z) return false } if (!this.roomOn(m, c)) return false; if (this.full(c)) return false
-    const mine = this.rankOf(m, c); for (const l of n.ins) { if (l === c.a) continue; for (const o of l.q) { if (!o.next || n.held.has(o) || !c.clash.has(o.next) || this.full(o.next)) continue; const d = l.len - o.s - o.front; if (d > 26) continue; const r = this.rankOf(o, o.next); if (r < mine || (r === mine && (o.wait < m.wait || (o.wait === m.wait && d >= dist)))) continue; if (o.v > .8 ? d / o.v < 3.2 : o.block < .4 && o.pause <= 0 && this.roomOn(o, o.next)) return false } } return true
+    const n = c.node; if (n.kind === 'turn' && [...n.held.keys()].some(o => o !== m)) return false; for (const [o, k] of n.held) if (o !== m) { const z = k.clash.get(c); if (z === undefined) continue; if (k.b === c.b && o.v > 1.2 && this.into(o, k) <= k.len && c.len + dist - (o.path === k ? k.len - o.s : k.len + o.path.len - o.s) - o.back > 2.5) continue /* they go in ahead of us, and we close up behind them */; if (this.into(o, k) - o.back < z) return false } if (!this.roomOn(m, c)) return false; if (this.full(c, m.wait)) return false
+    // whose turn is it, and which ways do they take: whoever has to let them by holds up nobody else meanwhile, so the far side goes along
+    const T = n.turn && this.t - n.turn.t < TURN ? n.turn.l : null, go: Conn[] = []; if (T) for (const l of n.ins) if (twin(l, T)) for (const o of l.q) if (o.next && l.len - o.s - o.front < 14 && o.block < .4 && this.roomOn(o, o.next)) go.push(o.next)
+    const mine = this.rankOf(m, c); for (const l of n.ins) { if (l === c.a) continue; const waits = T && !twin(l, T); for (const o of l.q) { if (!o.next || n.held.has(o) || !c.clash.has(o.next) || this.full(o.next, o.wait) || (waits && go.some(g => g.clash.has(o.next!)))) continue; const d = l.len - o.s - o.front; if (d > 26) continue; const r = this.rankOf(o, o.next); if (r < mine || (r === mine && (o.wait < m.wait || (o.wait === m.wait && d >= dist)))) continue; if (o.v > .8 ? d / o.v < 2.7 : o.block < .4 && o.pause <= 0 && this.due(o, o.next)) return false } } return true
   }
   update(dt: number, player: At) {
     this.t += dt; const M = this.movers, seen: At[] = [player, ...this.obstacles], vx = (player.x - this.player.x) / Math.max(dt, 1e-3), vz = (player.z - this.player.z) / Math.max(dt, 1e-3); this.player = { x: player.x, z: player.z }; this.idle = hyp(vx, vz) < .2 ? this.idle + dt : 0
     // someone walking onto the road is seen a moment before they are in the way
-    if (hyp(vx, vz) < 6) for (const t of [.6, 1.2]) seen.push({ x: player.x + vx * t, z: player.z + vz * t }); for (const o of onRoad) for (const t of [0, .6, 1.2]) seen.push({ x: o.x + o.vx * t, z: o.z + o.vz * t, soft: true })
-    for (const m of M) if (m.self) seen.push({ x: m.g.position.x, z: m.g.position.z, r: .6 }); for (const m of M) if (!m.self) this.think(m, dt, seen); for (const m of M) if (!m.self) this.move(m, dt)
+    if (hyp(vx, vz) < 6) for (const t of [.6, 1.2]) seen.push({ x: player.x + vx * t, z: player.z + vz * t }); for (const o of onRoad) { const still = hyp(o.vx, o.vz) < .15 ? (this.stood.get(o) ?? 0) + dt : 0; this.stood.set(o, still); if (still > 3) seen.push({ x: o.x, z: o.z, r: .3 }) /* somebody who stays standing there: round them */; else for (const t of [0, .6, 1.2]) seen.push({ x: o.x + o.vx * t, z: o.z + o.vz * t, soft: true, soon: t > 0 }) }
+    this.net.feel(dt); for (const m of M) if (m.self) seen.push({ x: m.g.position.x, z: m.g.position.z, r: .6 }); for (const m of M) if (!m.self) this.think(m, dt, seen); for (const m of M) if (!m.self) this.move(m, dt)
     this.folk.begin(); for (const m of M) this.draw(m, dt); this.folk.end()
   }
   /** A vehicle with its siren on, see game/sirene.ts: everybody close by makes room. */ sirene: (At & { a: number }) | null = null
@@ -238,7 +279,7 @@ export class Traffic {
     if (m.v < .3) m.kerbW = (m.kerbW ?? 0) + dt; return Math.abs(m.lat - m.kerb) < .3 && e > m.half + 1 ? (f < 34 ? 0 : 3) : same > 0 ? 2.6 : 2.2
   }
   private think(m: Mover, dt: number, seen: At[]) {
-    const P = m.path, conn = isConn(P), onto = conn ? P.b : P, hot = m.rush ? 1.6 : 1, lim = Math.min(15, m.max * hot * (onto.ring ? .7 : onto.fast ?? 1), conn ? (P.a.ring && P.b.ring ? 5.5 : P.b.road.kind === 'lane' ? 3.4 : 6.5) * (m.rush ? 1.25 : 1) : P.vmax * hot * (m.car ? 1 : 1.08)); let want = Math.min(lim, capAt(P, m.s)), hard = false, yields = false
+    const P = m.path, conn = isConn(P), onto = conn ? P.b : P, hot = m.rush ? 1.6 : 1, lim = Math.min(15, m.max * hot * (onto.ring ? .7 : onto.fast ?? 1), conn ? (P.a.ring && P.b.ring ? 5.5 : P.b.road.kind === 'lane' ? 3.4 : P.a.road.kind === 'main' && Math.abs(P.turn) < .35 ? 8.5 /* straight on along the main road */ : 6.5) * (m.rush ? 1.25 : 1) : P.vmax * hot * (m.car ? 1 : 1.08)); let want = Math.min(lim, capAt(P, m.s)), hard = false, yields = false
     // whoever drives in front
     let [gap, lv] = this.leader(m); const aside = this.aside(m); for (const o of this.movers) if (o !== m && (aside || this.aside(o))) { // or drifts across from the lane next door
       const dx = o.fx - m.fx, dz = o.fz - m.fz; if (dx * dx + dz * dz > 1000 || Math.cos(o.heading - m.heading) < .5) continue; const s = Math.sin(m.heading), c = Math.cos(m.heading), f = dx * s + dz * c, g = f - o.back - m.front; if (f > 0 && g > -.6 && g < gap && Math.abs(dx * c - dz * s) < m.half + o.half + .2) { gap = Math.max(g, .1); lv = o.v }
@@ -248,20 +289,21 @@ export class Traffic {
     if (!conn) {
       const d = P.len - m.s - m.front - (P.to.kind === 'turn' ? 1.6 : 0), c = m.next; if (c) want = Math.min(want, Math.sqrt(c.cap[0] ** 2 + 2 * 2.4 * Math.max(0, P.len - m.s)))
       const stuck = m.v < .1 && m.block > 1.5 && !m.past; if (c && stuck) c.node.held.delete(m) // whoever cannot get to the junction leaves it to the others
-      if (c && !c.node.held.has(m) && d < (m.v * m.v) / 5 + 7) { if (d < 9 && gap > d && !stuck && this.allowed(m, c, d)) { c.node.held.set(m, c); m.wait = 0 } else { want = Math.min(want, Math.sqrt(2 * 3 * Math.max(0, d - .35))); if (d < .35) hard = true; if (m.v < .5) m.wait += dt } }
+      if (c && !c.node.held.has(m) && d < (m.v * m.v) / 5 + 7) { if (d < 9 && gap > d && !stuck && this.allowed(m, c, d)) { const n = c.node; if (n.kind === 'cross' && !(n.turn && twin(n.turn.l, c.a)) && (!n.turn || this.t - n.turn.t > TURN) && !n.ins.some(l => !twin(l, c.a) && l.q.some(o => o.wait > m.wait + 1 && o.next && c.clash.has(o.next) && o.block < .4 && this.due(o, o.next)))) n.turn = { l: c.a, t: this.t }; n.held.set(m, c); m.wait = 0 } else { want = Math.min(want, Math.sqrt(2 * 3 * Math.max(0, d - .35))); if (d < .35) hard = true; if (m.v < .5) { m.wait += dt; if (m.wait > 6 && !m.line && this.rng.chance(dt * .6) && !this.roomOn(m, c)) this.choose(m) /* that way is full: then another */ } } }
     }
     // never queue on a zebra crossing, and stop at the line when somebody is on it
     if (!conn) for (const z of P.zebra) { const d = z.s0 - m.s - m.front; if (d > -.2 && d < 30 && d > (m.v * m.v) / 13 - .3) { const q = at(P, (z.s0 + z.s1) / 2, Q), h = (z.s1 - z.s0) / 2 + .4; for (const o of onRoad) { const dx = o.x - q.x, dz = o.z - q.z, f = dx * q.tx + dz * q.tz, e = dx * q.tz - dz * q.tx, ve = o.vx * q.tz - o.vz * q.tx; if (Math.abs(f) < h && (Math.abs(e) < m.half + .9 || (e * ve < 0 && Math.abs(e) < 5))) { want = Math.min(want, Math.sqrt(2 * 3.2 * Math.max(0, d - .1))); if (d < 1) hard = yields = true; break } } } if (d > -.4 && d < 24 && lv < 1.5 && m.s + m.front + gap - (z.s1 + .2) < m.len + 1.2) want = Math.min(want, Math.sqrt(2 * 3 * Math.max(0, d - .1))) }
     // people and things on the way: look along the real path, not just straight ahead
-    const alley = !conn && P.road.kind === 'lane'; let stop = 1e9, who: At | null = null, close = false; const reach = 7 + (m.v * m.v) / 6; for (const o of seen) {
-      const dx = o.x - m.fx, dz = o.z - m.fz; if (dx * dx + dz * dz > (reach + 4) ** 2) continue; const hw = m.half + (o.r ?? .35) + (alley ? .08 : m.past && (o.r ?? 0) >= WIDE ? .15 : .45)
-      for (let d = 0; d < reach; d += .8) { const q = this.ahead(m, d, Q), lx = o.x - q.x - q.tz * m.lat, lz = o.z - q.z + q.tx * m.lat; if (lx * lx + lz * lz < hw * hw) { const f = Math.max(0, d - m.front); if (f < stop) { stop = f; who = o } break } else if (alley && lx * lx + lz * lz < 1.7) close = true }
+    const alley = !conn && P.road.kind === 'lane'; let stop = 1e9, who: At | null = null, close = false, slim = false, crowd = false; const edge = m.held > (m.car ? 5 : 2); const reach = 7 + (m.v * m.v) / 6; for (const o of seen) {
+      const dx = o.x - m.fx, dz = o.z - m.fz; if (dx * dx + dz * dz > (reach + 4) ** 2) continue; const parked = o !== seen[0] && !o.soft && !o.wreck && (o.top !== undefined || (o.r ?? 0) >= WIDE), hw = m.half + (o.r ?? .35) + (alley ? .08 : parked ? .12 /* what stands parked stays where it is: slowly past it */ : m.past && (o.r ?? 0) >= WIDE ? .15 : .45)
+      if (o.soft && edge) { if (!o.soon) for (let d = 0; d < 4; d += .4) { const q = this.ahead(m, d, Q), l = hyp(o.x - q.x - q.tz * m.lat, o.z - q.z + q.tx * m.lat); if (l < m.half + .8) crowd = true; if (l < m.half + .2) { const f = Math.max(0, d - m.front); if (f < stop) { stop = f; who = o } break } } continue } /* so many people that waiting for a gap is no use: at a walking pace between them, and they step aside */
+      for (let d = 0; d < reach; d += .8) { const q = this.ahead(m, d, Q), lx = o.x - q.x - q.tz * m.lat, lz = o.z - q.z + q.tx * m.lat; if (lx * lx + lz * lz < hw * hw) { const f = Math.max(0, d - m.front); if (f < stop) { stop = f; who = o } break } else if (alley && lx * lx + lz * lz < 1.7) close = true; else if (parked && lx * lx + lz * lz < (hw + .3) ** 2) slim = true }
     }
     if (!conn) for (const o of this.movers) if (o !== m && !isConn(o.path) && o.path.road === P.road && (m.car || o.car || o.lat < -.45 || m.past) && Math.cos(o.heading - m.heading) < -.2) { const dx = o.fx - m.fx, dz = o.fz - m.fz; if (dx * dx + dz * dz > 1600) continue; for (let d = 0; d < 34; d += 1) { const q = this.ahead(m, d, Q); if (hyp(o.fx - q.x - q.tz * m.lat, o.fz - q.z + q.tx * m.lat) < m.half + o.half + .4) { const keep = m.past ? d - m.front - 2 : o.past ? d - 19 : d / 2 - m.front - 1.5; want = Math.min(want, Math.sqrt(2 * 3 * Math.max(0, keep))); break } } }
-    if (close) want = Math.min(want, 1.9); const kid = this.careFor(m); if (kid < want) { want = kid; if (kid < m.v - .4) hard = true }
-    if (who) { want = Math.min(want, stop < .9 ? 0 : Math.sqrt(2 * 3.4 * (stop - .9))); if (stop < 1.4) hard = true; if ((m.v < .6 && !who.soft) || alley) m.block = Math.min(m.block + dt, 60) } else m.block = Math.max(0, m.block - dt * 2)
+    if (close) want = Math.min(want, 1.9); if (slim) want = Math.min(want, 3.6); if (crowd) want = Math.min(want, .9); const kid = this.careFor(m); if (kid < want) { want = kid; if (kid < m.v - .4) hard = true }
+    if (who) { const keep = who.soft && edge ? .3 : .9; want = Math.min(want, stop < keep ? 0 : Math.sqrt(2 * 3.4 * (stop - keep))); if (stop < keep + .5) hard = true; if ((m.v < .6 && !who.soft) || alley) m.block = Math.min(m.block + dt, 60) } else m.block = Math.max(0, m.block - dt * 2)
     // after a while go round someone who just stands there, if the other side is free; on the wide one-way road change lanes in good time
-    if (who && (alley || !who.soft) && m.block > (alley ? .15 : m.car ? (who.wreck ? 1.6 : 5) : 1.4)) { const q = this.ahead(m, stop + m.front, Q), side = (who.x - q.x) * q.tz - (who.z - q.z) * q.tx, big = (who.r ?? 0) >= WIDE, w = who, on = (o: At) => o.x * q.tx + o.z * q.tz
+    if (who && (alley || !who.soft) && m.block > (alley ? .15 : m.car ? (who.wreck ? 1.6 : who.top !== undefined ? .9 /* a parked scooter will not go away */ : 5) : 1.4)) { const q = this.ahead(m, stop + m.front, Q), side = (who.x - q.x) * q.tz - (who.z - q.z) * q.tx, big = (who.r ?? 0) >= WIDE, w = who, on = (o: At) => o.x * q.tx + o.z * q.tz
       // a car somebody left there may be passed closer than a person, and it is only behind us when its far end is
       const end = big ? seen.reduce((a, o) => ((o.r ?? 0) >= WIDE && hyp(o.x - w.x, o.z - w.z) < 2.6 && on(o) > on(a) ? o : a), w) : w
       // all of it counts, not only the nearest corner: a car that stands askew needs more room at its far end
@@ -271,11 +313,11 @@ export class Traffic {
     else if (!who && m.past) { const dx = m.past.x - m.fx, dz = m.past.z - m.fz; m.pastT += dt; if (dx * Math.sin(m.heading) + dz * Math.cos(m.heading) < -m.wb - .5 || hyp(dx, dz) > 16 || m.pastT > 9) { m.past = null; m.block = 0 } }
     if (!m.past) m.dodge = 0; if (this.sirene) want = Math.min(want, this.yieldTo(m, this.sirene, dt)); else m.kerb = 0
     // an angkot pulls over now and then to let people in and out
-    if (m.name === 'angkot' && !conn && !m.car!.m.spec.bed) { if (m.rush) m.pause = 0; if (m.pause > 0) { m.pause -= dt; want = 0 } else if ((m.busAt -= dt) < 0 && P.rank >= 3 && !P.ring && m.s > 16 && P.len - m.s > 24) { m.pause = this.rng.range(2.5, 4.5); m.busAt = this.rng.range(28, 70) } }
+    if (m.name === 'angkot' && !conn && !m.car!.m.spec.bed) { if (m.rush) m.pause = 0; const S = m.line?.stops.get(P), at = S?.find(s => s >= m.s && s < m.s + Math.max(.5, m.v * m.v / 9 + m.v * dt * 2)); if (at !== undefined && m.pause <= 0 && m.served !== at && m.v > .5 && P.rank >= 3) { m.served = at; m.pause = this.rng.range(3, 5.5); m.busAt = this.rng.range(28, 70) } if (m.pause > 0) { m.pause -= dt; want = 0 } else if ((m.busAt -= dt) < 0 && P.rank >= 3 && !P.ring && m.s > 16 && P.len - m.s > 24) { m.pause = this.rng.range(2.5, 4.5); m.busAt = this.rng.range(28, 70) } }
     if (m.rush) m.rush = Math.max(0, m.rush - dt); if (m.kept) { want = 0; hard = m.v > 2 } if (m.numb) { m.numb = Math.max(0, m.numb - dt); if (kid >= m.v && !yields) { want = Math.max(want, m.v); hard = false } }
     m.stop = hard ? 1 : 0; m.v = Math.max(0, m.v + clamp(want - m.v, -(hard ? 11 : 6.5) * dt, (m.car ? 2.1 : 2.9) * (m.rush ? 1.9 : 1) * dt)); if (want < .05 && m.v < .12) m.v = 0
     // something ahead has been standing for a while on the wide one-way road: take the lane next to it in good time
-    m.held = m.v > 1.5 ? 0 : m.v < .3 && (yields || who?.soft) && gap > 3 ? m.held + dt : Math.max(0, m.held - dt * 3)
+    m.held = m.v > 1.5 ? 0 : crowd ? Math.max(m.held, 6) : m.v < .3 && (yields || who?.soft) && gap > 3 ? m.held + dt : Math.max(0, m.held - dt * 3)
     m.jam = m.v < .3 && (who || kid < .5 || m.pause > 0 || (gap < 4 && this.lead && this.lead.jam > .5)) ? m.jam + dt : 0; if (!conn && P.road.oneway && !P.ring && m.v > 1 && ((this.lead && this.lead.jam > 1.5 && gap > 6 && gap < 32) || (who && !who.soft && this.idle > 2 && stop > 5)) && this.rng.chance(dt * 5)) this.sidelane(m, P)
   }
   /** How fast this vehicle may go because of children near its way, now and in the next second: it looks along the real path, brakes early and creeps past. */
@@ -308,9 +350,9 @@ export class Traffic {
     m.s += m.v * dt; let P = m.path
     if (m.s >= P.len) {
       const go = (n: Lane | Conn) => { P.q.splice(P.q.indexOf(m), 1); m.s -= P.len; m.path = P = n; n.q.push(m) }
-      if (isConn(P)) { go(P.b); this.choose(m) } else if (m.next) go(m.next); else { if (!this.place(m, 70)) { m.s = P.len; m.v = 0 } return } // edge of town: drive in again somewhere else
+      if (isConn(P)) { (m.tail ??= []).push({ n: P.node, s: m.s - P.len - m.v * dt }); go(P.b); this.choose(m) } else if (m.next) go(m.next); else { if (!this.place(m, 70)) { m.s = P.len; m.v = 0 } return } // edge of town: drive in again somewhere else
     }
-    for (const n of isConn(P) ? [] : [(P as Lane).from]) if (n.held.has(m) && m.s - m.back > -.2) n.held.delete(m)
+    if (m.tail?.length) { for (const e of m.tail) if ((e.s += m.v * dt) > m.back - .2) e.n.held.delete(m); if (m.tail.some(e => e.s > m.back - .2)) m.tail = m.tail.filter(e => e.s <= m.back - .2) }
     const slim = isConn(P) || P.ring ? .5 : P.road.kind === 'lane' || !P.car ? .1 : 1, home = !isConn(P) && P.road.oneway ? clamp(m.home, -.3, .1) : m.home * slim; const to = near < ARM + .15 ? 0 : (m.dodge || home) - m.lat, sg = Math.sign(to); if (Math.abs(to) < .25 || !this.movers.some(o => { if (o === m) return false; const dx = o.fx - m.fx, dz = o.fz - m.fz; if (dx * dx + dz * dz > 80) return false; const s = Math.sin(m.heading), c = Math.cos(m.heading), f = dx * s + dz * c, e = (dx * c - dz * s) * sg; return e > 0 && e < m.half + o.half + .3 && f > -m.back - o.front - .4 && f < m.front + o.back + .4 })) m.lat += clamp(to * 1.8, -1, 1) * Math.min(1, dt * (m.dodge ? .5 : .15) + dt * m.v * .2); if (m.pause > 0 && m.v > .2) m.lat += .35 * dt
     const q = at(P, m.s, Q); m.fx = q.x + q.tz * m.lat; m.fz = q.z - q.tx * m.lat; const dx = m.fx - m.rx, dz = m.fz - m.rz, l = hyp(dx, dz) || 1; m.rx = m.fx - (dx / l) * m.wb; m.rz = m.fz - (dz / l) * m.wb
     const a = Math.atan2(dx, dz), turn = wrap(a - m.heading); m.heading = a; if (m.car) { m.car.heading = a; m.car.speed = m.v; m.car.st = lerp(m.car.st, clamp(wrap(Math.atan2(q.tx, q.tz) - a), -.6, .6), Math.min(1, dt * 8)) } else m.lean = lerp(m.lean, clamp(-Math.atan((m.v * turn) / Math.max(dt, 1e-3) / 9.8) * .9, -.42, .42), Math.min(1, dt * 6))
@@ -468,7 +510,7 @@ export class Crowd {
     // vehicles that stand in the way: wait a little, then walk round them
     const alley = q.way?.lane; if (onRoad.has(q) || alley) for (const m of drivers) {
       const dx = q.x - m.fx, dz = q.z - m.fz; if (dx * dx + dz * dz > (alley ? 64 : 200)) continue; const s = Math.sin(m.heading), c = Math.cos(m.heading), hs = Math.sin(q.p.heading), hc = Math.cos(q.p.heading), px = q.x + hs * .9 - m.fx, pz = q.z + hc * .9 - m.fz, f = px * s + pz * c, e = px * c - pz * s, e0 = Math.abs(dx * c - dz * s), f0 = dx * s + dz * c
-      if (alley) { if (f0 > -m.back - .6) { const left = -dx * hc + dz * hs; push = left > 0 ? -2.4 : 2.4; if (f > -m.back - .3 && f < m.front + .5 && Math.abs(e) < m.half + .25 && f0 > 0) want = 0 } continue }
+      if (alley) { if (f0 > -m.back - .6) { const left = -dx * hc + dz * hs; push = left > 0 ? -2.4 : 2.4; if (f > -m.back - .3 && f < m.front + .5 && Math.abs(e) < m.half + .25 && f0 > 0) want *= m.v < .3 ? .7 /* it stands: past it on the side */ : 0 } continue }
       if (f < -m.back - .35 || Math.abs(e) > m.half + .35) continue; if (f > m.front + .35) { if (m.v > 1.5 && f < m.front + m.v * .8 && e0 > m.half + .3) want = q.v = 0; continue }
       want = q.v = 0; if (m.v < .3) { const g = f0 > (m.front - m.back) / 2 ? 1 : -1; q.x += s * g * 1.1 * dt; q.z += c * g * 1.1 * dt }
     }

@@ -4,7 +4,7 @@ import { CEMENT, CREAM, type Ctx, FLOWERS, GREENS, INK, STEEL, WOODEN, banana, b
 import { hen } from './house-life.ts'
 
 /** A piece of used land. H: height of its ground. `free`: may something stand here (away from the way in and from houses)? */
-export type Ground = { p: P2[]; H: (x: number, z: number) => number; /** the same height everywhere */ level: boolean; row: number; /** 0..1: how close plants stand, so that a square full of fields stays cheap */ thick: number; seed: number; district: string; /** where the way in arrives */ way?: P2; free: (x: number, z: number, r: number) => boolean; name: string }
+export type Ground = { p: P2[]; H: (x: number, z: number) => number; /** the same height everywhere */ level: boolean; row: number; /** 0..1: how close plants stand, so that a square full of fields stays cheap */ thick: number; seed: number; district: string; /** where the way in arrives */ way?: P2; free: (x: number, z: number, r: number) => boolean; name: string; /** designs that reach over the road: metres from the front of the plot to the foot on the other side; without it they use the width they were made for */ lebar?: number }
 type Field = (c: Ctx, g: Ground) => void
 export const areaOf = (p: P2[]) => { let a = 0; for (let i = 0, j = p.length - 1; i < p.length; j = i++) a += p[j][0] * p[i][1] - p[i][0] * p[j][1]; return Math.abs(a / 2) }
 export const middle = (p: P2[]): P2 => { let x = 0, z = 0; for (const q of p) { x += q[0]; z += q[1] } return [x / p.length, z / p.length] }

@@ -57,7 +57,7 @@ Satuannya meter. x ke timur, z ke selatan, y ke atas.
 
 ## Sumber data
 
-- Data peta (c) OpenStreetMap contributors, lisensi ODbL. Dipakai di versi awal, dan data mentahnya masih ada di `data/raw`.
+- Data peta (c) OpenStreetMap contributors, lisensi ODbL (https://www.openstreetmap.org/copyright). Bentuk jaringan jalan di `public/peta` dan `docs/peta-besar` diturunkan dari data ini, lalu dipadatkan dan diganti namanya. Data mentahnya sebagian ada di `data`.
 - Ketinggian: Mapzen Terrain Tiles lewat AWS (terrarium, zoom 11 dan 13).
 
 Tulisan sumber di layar harus tetap ada.

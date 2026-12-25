@@ -11,8 +11,8 @@ type FarU = { uSun: U<THREE.Vector3>; uSunC: U<THREE.Color>; uAmb: U<THREE.Color
 type SkyU = { uN: U<number>; uT: U<number>; uR: U<number> }
 type Ring = { an: number; radii: number[]; h: number[] }
 const RAD = Math.PI / 180, bell = (a: number, m: number, w: number) => Math.exp(-(((a - m) / w) ** 2))
-/** How tall the city is in a direction (degrees, 0 = east, 90 = south): the old centre in the south-east, the new business quarter due south. */
-const crown = (a: number) => Math.min(1, .86 * bell(a, 61, 9.5) + bell(a, 87, 8) + .5 * bell(a, 73, 11) + .24 * bell(a, 45, 10) + .16 * bell(a, 99, 6))
+/** How tall the city is in a direction (degrees, 0 = east, 90 = south): the towers in the south-east, where the real big city lies (compass 135 and 148), low roofs from there round to the south. Whoever knows the town finds his way by it. */
+const crown = (a: number) => Math.min(1, .8 * bell(a, 45, 8.5) + .62 * bell(a, 58, 8) + .26 * bell(a, 71, 11) + .1 * bell(a, 90, 9))
 
 export function skyline(ring: Ring, far: FarU, sky: SkyU): THREE.Mesh {
   const r = new Rng(3107), P: number[] = [], N: number[] = [], F: number[] = [], K: number[] = [], id: number[] = []
@@ -40,6 +40,10 @@ export function skyline(ring: Ring, far: FarU, sky: SkyU): THREE.Mesh {
   for (let i = 0; i < 250; i++) { const a = 38 + 62 * r.next(), R = 7600 + 2300 * r.next() ** .7, y = farH(a, R); if (y > -60) continue; const h = r.range(26, 74) * (1 + 1.1 * crown(a) * (R > 9000 ? 1 : .3)); box(Math.cos(a * RAD) * R, Math.sin(a * RAD) * R, r.range(28, 90), r.range(24, 60), y - 130, y + h, r.range(0, 3.1), [r.next(), 0, 0]) }
   for (const [R, n, hi, haze] of [[12300, 74, .62, .05], [13300, 66, .86, .1], [14500, 58, 1, .16]] as const) {
     for (let i = 0; i < n; i++) { const a = 34 + ((i + r.range(.1, .9)) / n) * 72, q = crown(a), low = 120 + 150 * r.next(), H = (low + (q ** 1.25) * hi * 1640 * r.range(.32, 1) ** 1.15) - 60, x = Math.cos(a * RAD) * R + r.range(-160, 160), z = Math.sin(a * RAD) * R + r.range(-160, 160); tower(x, z, H, r.range(62, 118) * (1 + .4 * q), haze, a * RAD + r.pick([0, .5, -.4, 1.2])) }
+  }
+  { // the highest mountain of the island, far off in the east-south-east: small, blue, always a little smoke in the mind
+    const a0 = 31 * RAD, R = 15000, cx = Math.cos(a0) * R, cz = Math.sin(a0) * R, ux = -Math.sin(a0), uz = Math.cos(a0), prof = [[-1, -260], [-.62, 40], [-.36, 270], [-.17, 500], [-.05, 660], [.04, 680], [.13, 560], [.33, 300], [.6, 60], [1, -260]], b = P.length / 3
+    prof.forEach(([u, y]) => { for (const h of [-900, y]) { P.push(cx + ux * u * 1500, h, cz + uz * u * 1500); N.push(-Math.cos(a0), .3, -Math.sin(a0)); F.push(0, h); K.push(.7, .24, 1) } }); for (let i = 1; i < prof.length; i++) id.push(b + i * 2 - 2, b + i * 2, b + i * 2 - 1, b + i * 2 - 1, b + i * 2, b + i * 2 + 1)
   }
   { // light over the roofs at night, behind everything
     const n = 30, b = P.length / 3; for (let i = 0; i <= n; i++) { const a = (22 + (i / n) * 98) * RAD; for (const y of [-900, 5200]) { P.push(Math.cos(a) * 15800, y, Math.sin(a) * 15800); N.push(0, 0, 0); F.push(i / n, y); K.push(0, 0, 3) } if (i) id.push(b + i * 2 - 2, b + i * 2, b + i * 2 - 1, b + i * 2 - 1, b + i * 2, b + i * 2 + 1) }

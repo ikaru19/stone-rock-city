@@ -32,6 +32,6 @@ export const BENDA: Record<string, Benda> = {
   semak: { h: .8, r: .35, kena: 'goyang', apa: 'semak pagar' },
 }
 /** Names the house data uses. The plot tool never writes any other. */
-export const TIPE = ['kali', 'kampung', 'joglo-desa', 'tumbuh', 'ruko', 'warung', 'kos', 'vila', 'perumahan', 'tempe', 'kandang', 'bibit', 'bengkel', 'lumbung', 'langgar', 'pos-ronda', 'balai'] as const
+export const TIPE = ['kali', 'kampung', 'joglo-desa', 'tumbuh', 'ruko', 'warung', 'kos', 'vila', 'perumahan', 'tempe', 'kandang', 'bibit', 'bengkel', 'bengkel-mobil', 'lumbung', 'langgar', 'pos-ronda', 'balai'] as const
 export const ATAP = ['pelana', 'pelana-depan', 'limasan', 'dak', 'seng'] as const
 export const BEKAS = ['jemuran', 'sangkar', 'pot', 'kayu-bakar', 'rak-tempe', 'galon', 'sepeda', 'motor', 'ayam', 'bangku', 'karung', 'ember', 'ban', 'antena', 'jagung', 'mainan', 'peti-sayur', 'bunga', 'kaleng-susu', 'parabola', 'bambu', 'helm', 'sapu', 'jala', 'genteng'] as const

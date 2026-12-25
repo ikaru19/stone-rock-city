@@ -50,17 +50,18 @@ export type BoardStyle = 'box' | 'paint' | 'cloth' | 'street' | 'gate' | 'plank'
 const FACES: Record<BoardStyle, string[]> = { box: ['Arial Black, Arial', 'Verdana, Arial', 'Trebuchet MS, Arial'], paint: ['Trebuchet MS, Arial', 'Marker Felt, Trebuchet MS'], cloth: ['Arial Black, Arial', 'Impact, Arial Black'], street: ['Arial, Helvetica'], gate: ['Georgia, serif', 'Trebuchet MS'], plank: ['Marker Felt, Trebuchet MS'], old: ['Georgia, serif', 'Times New Roman, serif'], neon: ['Trebuchet MS, Arial'], print: ['Trebuchet MS, Arial', 'Verdana, Arial'] }
 /** Dark letters need a light rim, light letters a dark one. */
 const dark = (c: string) => { const n = parseInt(c.slice(1), 16); return c.length === 7 && ((n >> 16) * .3 + ((n >> 8) & 255) * .59 + (n & 255) * .11) < 130 }
+/** Height of that sheet. It was 2048 and full: whatever came last, the street names on the corners, stayed blank. */ const BOARDS_H = 3072
 export class Boards {
-  cv = canvas(4096, 2048, (c, w, h) => fill(c, w, h, '#b9b4a8')); tex = tex(this.cv, false)
+  cv = canvas(4096, BOARDS_H, (c, w, h) => fill(c, w, h, '#b9b4a8')); tex = tex(this.cv, false)
   private c = this.cv.getContext('2d')!; private y = 0; private rows = new Map<number, { x: number; y: number }>(); private map = new Map<string, UV>()
   /** Paint one board and get its place on the sheet. `aspect` = width / height of the board in the world. */
   add(text: string, style: BoardStyle = 'box', aspect = 4, bg = '#b3211d', fg = '#fff4d6', sub = '', icon = ''): UV {
     const key = [text, style, aspect.toFixed(1), bg, fg, sub].join('|'), old = this.map.get(key); if (old) return old
     const H = aspect < 1 ? 160 : aspect > 7 ? 48 : 72, W = Math.round(Math.max(32, Math.min(500, H * aspect))), c = this.c
-    let row = this.rows.get(H); if (!row || row.x + W + 4 > 4096) { if (this.y + H > 2048) { console.warn('sign sheet is full:', text); return [0, 0, .01, .01] } this.rows.set(H, (row = { x: 0, y: this.y })); this.y += H + 4 } // one open row per height, so nothing is wasted
+    let row = this.rows.get(H); if (!row || row.x + W + 4 > 4096) { if (this.y + H > BOARDS_H) { console.warn('sign sheet is full:', text); return [0, 0, .01, .01] } this.rows.set(H, (row = { x: 0, y: this.y })); this.y += H + 4 } // one open row per height, so nothing is wasted
     const X = row.x, Y = row.y; row.x += W + 4
     c.save(); c.beginPath(); c.rect(X, Y, W, H); c.clip(); c.translate(X, Y); this.paint(c, W, H, text, style, bg, fg, sub, icon); c.restore()
-    const uv: UV = [(X + .8) / 4096, 1 - (Y + H - .8) / 2048, (X + W - .8) / 4096, 1 - (Y + .8) / 2048]; this.map.set(key, uv); return uv
+    const uv: UV = [(X + .8) / 4096, 1 - (Y + H - .8) / BOARDS_H, (X + W - .8) / 4096, 1 - (Y + .8) / BOARDS_H]; this.map.set(key, uv); return uv
   }
   private paint(c: Ctx, W: number, H: number, text: string, style: BoardStyle, bg: string, fg: string, sub: string, icon: string) {
     const n = text.length + bg.charCodeAt(2), v = n % 4; fill(c, W, H, bg)

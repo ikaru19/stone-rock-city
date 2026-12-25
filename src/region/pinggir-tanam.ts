@@ -80,8 +80,8 @@ const PAKU: [string, string][] = [['SERVIS POMPA', 'AIR KELUAR, UANG KEMBALI'], 
 /** Avenue: one sort of tree, one behind the other. `jenis` picks it, `jarak` is the step. */
 export const pohonJalan: Isi = (c, j) => {
   const what = j.t('jenis', 'kaki-putih'), o = WIT[what], step = j.n('jarak', o ? o.R > 7 ? 15 : o.R > 4.4 ? 10.5 : 8.5 : { cemara: 4.5, palem: 7, kelapa: 9, pinus: 6, araukaria: 16, bugenvil: 3.4, pakis: 6, pisang: 6, bambu: 8 }[what] ?? 8), big = j.n('besar', 1), miring = j.n('miring', 0), off = -Math.min(j.d * .5, j.n('masuk', 1))
-  j.tiap(step, (s, i) => {
-    const r = c.r, f = j.f(s + r.range(-.05, .05) * step, off + r.range(-.12, .12)); if (o) { wit(c, f, o, miring * (i % 3 === 0 ? 1.4 : .7), big); if (what === 'gelang' && i % 3 === 1 && j.t('paku') !== 'tidak') { const [t, sub] = PAKU[(i + hash(j.k + j.s.length)) % PAKU.length]; c.signs.add(f, -.42, .42, 1.75, 2.25, .3, t, i % 2 ? '#fff6da' : '#e8c03a', '#7a1a14', sub, 'papan') } }
+  j.tanam(step, (s, i) => {
+    const r = c.r, f = j.f(s, off + r.range(-.12, .12)); if (o) { wit(c, f, o, miring * (i % 3 === 0 ? 1.4 : .7), big); if (what === 'gelang' && i % 3 === 1 && j.t('paku') !== 'tidak') { const [t, sub] = PAKU[(i + hash(j.k + j.s.length)) % PAKU.length]; c.signs.add(f, -.42, .42, 1.75, 2.25, .3, t, i % 2 ? '#fff6da' : '#e8c03a', '#7a1a14', sub, 'papan') } }
     else if (what === 'cemara') cemara(c, f, r.range(6, 8.2) * big); else if (what === 'palem') palem(c, f, r.range(9.4, 10.6) * big, j.t('cat', 'ya') === 'ya'); else if (what === 'kelapa') palem(c, f, r.range(8.5, 11.5) * big, false); else if (what === 'araukaria') araukaria(c, f, r.range(17, 20) * big); else if (what === 'bugenvil') bugenvil(c, f, r.range(1.3, 1.9) * big, r.pick(['#ff5fae', '#ff7a5a', '#fff2f6', '#e04ac0'])); else if (what === 'pakis') pakis(c, f, r.range(1.8, 3) * big); else if (what === 'pisang') banana(c, f.ox, f.oy, f.oz, r.range(2, 2.8)); else if (what === 'bambu') bamboo(c, f.ox, f.oy, f.oz, r.range(.95, 1.35) * big)
     else pinus(c, f, r.range(12, 16) * big)
   }, what === 'bambu' ? 1 : .35)

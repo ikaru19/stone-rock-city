@@ -1,6 +1,6 @@
 import type { World } from '../world'
 import type { P2 } from '../util'
-import { BLOCKS, SITES } from '../layout'
+import { BLOCKS as CORE, QUARTERS, SITES } from '../layout'
 import { Chart } from '../region/chart'
 import { HALF, TOWN_BOX } from '../region/land'
 
@@ -41,11 +41,11 @@ export class Minimap {
 
   /** The whole town once, on a sheet of paper. */
   private paint(world: World) {
-    const b = this.base, c = b.getContext('2d')!; b.width = (X1 - X0) * K; b.height = (Z1 - Z0) * K; c.fillStyle = '#cfdaa6'; c.fillRect(0, 0, b.width, b.height); c.setTransform(K, 0, 0, K, -X0 * K, -Z0 * K); c.lineJoin = c.lineCap = 'round'
+    const BLOCKS = this.chart ? [...QUARTERS, ...CORE] : CORE, b = this.base, c = b.getContext('2d')!; b.width = (X1 - X0) * K; b.height = (Z1 - Z0) * K; c.fillStyle = '#cfdaa6'; c.fillRect(0, 0, b.width, b.height); c.setTransform(K, 0, 0, K, -X0 * K, -Z0 * K); c.lineJoin = c.lineCap = 'round'
     const poly = (p: P2[], close = true) => { c.beginPath(); p.forEach((q, i) => (i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]))); if (close) c.closePath() }
     // town ground between the blocks, then the blocks themselves
     c.fillStyle = '#efe5cb'; c.strokeStyle = '#efe5cb'; c.lineWidth = 26; for (const q of BLOCKS) if (q.use !== 'kebun' && q.use !== 'sawah') { poly(q.p); c.fill(); c.stroke() } for (const s of SITES) { poly(s.p); c.fill(); c.stroke() }
-    for (const q of BLOCKS) { const now = this.chart && q.id === 'kebun-apel' ? 'kampung' /* the orchard has moved north */ : q.use; c.fillStyle = LAND[now] ?? '#e8dcc0'; poly(q.p); c.fill(); if (now === 'kebun' || now === 'sawah') { c.save(); c.clip(); const xs = q.p.map(p => p[0]), zs = q.p.map(p => p[1]); c.lineWidth = 1; c.strokeStyle = q.use === 'kebun' ? '#94b566' : '#b7c878'; c.beginPath(); for (let z = Math.min(...zs); z < Math.max(...zs); z += 7) { c.moveTo(Math.min(...xs), z); c.lineTo(Math.max(...xs), z + 9) } c.stroke(); c.restore() } }
+    for (const q of BLOCKS) { const now = q.use; c.fillStyle = LAND[now] ?? '#e8dcc0'; poly(q.p); c.fill(); if (now === 'kebun' || now === 'sawah') { c.save(); c.clip(); const xs = q.p.map(p => p[0]), zs = q.p.map(p => p[1]); c.lineWidth = 1; c.strokeStyle = q.use === 'kebun' ? '#94b566' : '#b7c878'; c.beginPath(); for (let z = Math.min(...zs); z < Math.max(...zs); z += 7) { c.moveTo(Math.min(...xs), z); c.lineTo(Math.max(...xs), z + 9) } c.stroke(); c.restore() } }
     for (const s of SITES) { c.fillStyle = SITE[s.id] ?? '#ddd'; poly(s.p); c.fill() }
     const W = world as unknown as { bh: Map<number, { p: P2[] }[]>; outer: { p: P2[]; w: number; kind: string }[]; ring: { p: P2[]; w: number; kind: string } }
     const roads = [...W.outer, ...world.roads, W.ring], order = (k: string) => (k === 'main' ? 2 : k === 'lane' ? 0 : 1), sorted = [...roads].sort((a, q) => order(a.kind) - order(q.kind))

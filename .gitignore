@@ -6,3 +6,4 @@ data/raw/osm.json
 data/asli/*.json
 public/peta-templat
 .vite-sendiri
+__pycache__

@@ -4,13 +4,13 @@ Dari laporan penguji terakhir. Ini klaim agent, cocokkan dengan kode sebelum dip
 
 ## files
 
-- /Users/syafrizal/Projects/rock-stone-city/src/game/takeover.ts
-- /Users/syafrizal/Projects/rock-stone-city/src/game/arena.ts
-- /Users/syafrizal/Projects/rock-stone-city/src/game/heat.ts
-- /Users/syafrizal/Projects/rock-stone-city/src/game/life.ts
-- /Users/syafrizal/Projects/rock-stone-city/src/game/rides.ts
-- /Users/syafrizal/Projects/rock-stone-city/src/game/shops.ts
-- /Users/syafrizal/Projects/rock-stone-city/arena.html
+- src/game/takeover.ts
+- src/game/arena.ts
+- src/game/heat.ts
+- src/game/life.ts
+- src/game/rides.ts
+- src/game/shops.ts
+- arena.html
 
 ## api
 
