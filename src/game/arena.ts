@@ -367,7 +367,7 @@ async function boot() {
   bus.on(e => {
     if (e.t === 'crime' && e.what === 'hit' && e.victim) folk.bump(e.victim, abs(driving?.speed ?? 0) + 2)
     if (e.t === 'crime' && e.what === 'alarm' && !e.ride?.driver) for (let i = 0; i < 3; i++) setTimeout(() => snd.horn(), i * 420)
-    if (e.t === 'caught') { const b = heat.bill; hud.caught(b, () => { heat.reset(); hud.money = max(0, hud.money - b.fine); sky.time += b.hours; const r = driving ?? b.ride; if (driving) off(true); if (r) { const h = homes.get(r) ?? { x: 41.5, z: -10, a: PI }; if (rides.all.includes(r)) rides.put(r, h) } hero.put(POST.x, POST.z, POST.a); pos.x = POST.x; pos.z = POST.z; rig.yaw = POST.a + PI; rig.snap() }) }
+    if (e.t === 'caught') { const b = heat.bill; hud.caught(b, 'Pos Polisi', () => { heat.reset(); hud.money = max(0, hud.money - b.fine); sky.time += b.hours; const r = driving ?? b.ride; if (driving) off(true); if (r) { const h = homes.get(r) ?? { x: 41.5, z: -10, a: PI }; if (rides.all.includes(r)) rides.put(r, h) } hero.put(POST.x, POST.z, POST.a); pos.x = POST.x; pos.z = POST.z; rig.yaw = POST.a + PI; rig.snap() }) }
   })
 
   /* ---- what E does here, in one place, so the line on the screen never lies ---- */

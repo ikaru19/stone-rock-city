@@ -38,7 +38,7 @@ type Line = keyof typeof SAY
 /** Houses of worship and hospitals, in the old town and around it: here it cannot be lit, and one that lands here stays silent. `more`: single buildings of the old town. */
 export function quietPlaces(squares: ReadonlyMap<string, unknown>, more: readonly (XZ & { r: number })[] = []) {
   type Zone = { p: P2[]; x0: number; z0: number; x1: number; z1: number }; const M = 3, zone = (p: P2[]): Zone => { const X = p.map(q => q[0]), Z = p.map(q => q[1]); return { p, x0: min(...X) - M, z0: min(...Z) - M, x1: max(...X) + M, z1: max(...Z) + M } }
-  const old = SITES.filter(s => s.id === 'hospital' || s.id === 'mosque' || s.id === 'klenteng').map(s => zone(s.p)), kept = new WeakMap<object, Zone[]>(), KIND = /langgar|vihara|pura|puskesmas|gereja|masjid|klenteng/, NAME = /biara|kapel|gereja|mushola|musala|langgar|masjid|vihara|\bpura\b|klenteng|puskesmas|rumah sakit/i
+  const old = SITES.filter(s => s.id === 'hospital' || s.id === 'mosque' || s.id === 'klenteng').map(s => zone(s.p)), kept = new WeakMap<object, Zone[]>(), KIND = /langgar|vihara|pura|puskesmas|gereja|masjid|klenteng/, NAME = /biara|kapel|gereja|mushola|musala|langgar|masjid|vihara|\bpura\b|klenteng|puskesmas|rumah sakit|\brs\b/i
   const inside = (l: readonly Zone[], x: number, z: number) => { for (const q of l) { if (x < q.x0 || x > q.x1 || z < q.z0 || z > q.z1) continue; if (inPoly(q.p, x, z)) return true; for (let i = 0; i < q.p.length; i++) if (segGap(x, z, q.p[i], q.p[(i + 1) % q.p.length]) < M) return true } return false }
   return (x: number, z: number) => {
     if (inside(old, x, z)) return true; for (const q of more) if (hypot(q.x - x, q.z - z) < q.r) return true

@@ -12,7 +12,7 @@ const SITE: Record<string, string> = { square: '#93c572', klenteng: '#eab3a0', b
 type Draw = (c: CanvasRenderingContext2D) => void
 const line = (c: CanvasRenderingContext2D, d: string) => c.stroke(new Path2D(d)), fill = (c: CanvasRenderingContext2D, d: string) => c.fill(new Path2D(d))
 /** Little signs, white on a coloured dot, drawn inside a box of -6 to 6. */
-const ICON: Record<string, [string, Draw]> = {
+export const ICON: Record<string, [string, Draw]> = {
   square: ['#d8432f', c => { c.lineWidth = 1.2; line(c, 'M-4.4-.8a4.4 4.4 0 1 0 8.8 0a4.4 4.4 0 1 0-8.8 0M-4.4-.8h8.8M0-5.2v8.8M-3.1-3.9L3.1 2.3M3.1-3.9L-3.1 2.3'); c.lineWidth = 1.6; line(c, 'M-2.8 5.4L0-.8 2.8 5.4') }],
   klenteng: ['#b3392c', c => { fill(c, 'M-5.4-1.2Q-3-1.6 0-4.6Q3-1.6 5.4-1.2L4.4.4h-8.8zM-3.4 1.2h1.8v3.4h-1.8zM1.6 1.2h1.8v3.4H1.6zM-3.4 1.2h6.8v1h-6.8z') }],
   bank: ['#35607c', c => { fill(c, 'M-5-1.8L0-4.9 5-1.8v.9H-5zM-4-.2h1.5v3.4H-4zM-.75-.2h1.5v3.4h-1.5zM2.5-.2H4v3.4H2.5zM-5 3.7H5v1.2H-5z') }],
@@ -26,7 +26,7 @@ const ICON: Record<string, [string, Draw]> = {
 export class Minimap {
   pins: Pin[] = []; /** signs that other modules bring, on both maps; before the first look at `sheet` */ more: { x: number; z: number; label: string; color: string; draw: Draw }[] = []; wide = false; /** the ten kilometres around the town */ chart: Chart | null = null
   private box = document.createElement('div'); private cv = document.createElement('canvas'); private g = this.cv.getContext('2d')!; private base = document.createElement('canvas')
-  private r = 62; private odd = false; private t = 0; private size = 0; private marks = SITES.map(s => ({ id: s.id, x: s.id === 'square' ? -14 : s.p.reduce((a, p) => a + p[0], 0) / s.p.length, z: s.id === 'square' ? -8 : s.p.reduce((a, p) => a + p[1], 0) / s.p.length }))
+  private r = 62; private odd = false; private t = 0; private size = 0; private marks = SITES.map(s => ({ id: s.id, x: s.id === 'square' ? -14 : s.id === 'hospital' ? -208 /* near the way in, where you wake up */ : s.p.reduce((a, p) => a + p[0], 0) / s.p.length, z: s.id === 'square' ? -8 : s.p.reduce((a, p) => a + p[1], 0) / s.p.length }))
 
   constructor(world: World) {
     if (world.region) this.chart = new Chart(world.region); this.paint(world); const css = document.createElement('style')
