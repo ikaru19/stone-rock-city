@@ -20,7 +20,7 @@ export type Stand = { x: number; z: number; a: number; /** name of the model in 
 /** A piece of the map that is planned in one go. */
 export type Tile = { x: number; z: number; r: number; job(): Generator<void>; ready(): boolean; stands: Stand[] | null }
 type Lane = { x: number[]; z: number[]; tx: number[]; tz: number[]; ds: number; len: number; car: boolean; ring: boolean; dir: 1 | -1; road: { id: string } }
-type Road = { id: string; name: string; kind: string; w: number; walk: number; oneway?: boolean; p: P2[] }
+type Road = { id: string; name: string; kind: string; w: number; walk: number; oneway?: boolean; p: P2[]; /** half the strip in the middle, at s metres along it: not part of `w` */ tengah?(s: number): number }
 type NetLike = { roads: unknown[]; lanes: unknown[]; nodes: { x: number; z: number; kind: string; ins: { road: unknown }[]; outs: { road: unknown }[] }[] }
 type World = Town & { h(x: number, z: number): number; road(x: number, z: number): { d: number; r: { id: string; name: string } | null }; collide(p: XZ, r: number): boolean; crossings: { a: P2; b: P2; w: number }[]; fronts: { a: P2; b: P2; kind: string }[]; region: Region | null }
 const hyp = Math.hypot, { sin, cos, abs, max, min, floor, PI } = Math
@@ -115,25 +115,25 @@ export class ParkPlan {
   private *along(road: Road, s0: number, s1: number, id: string): Generator<void> {
     const out = (this.job = [] as Stand[]); if (road.kind === 'path' || road.id === 'ring') return; for (const o of [s0, s1]) { const q = on(road.p, o); this.learn(q.x, q.z) }
     for (const side of [1, -1] as const) {
-      const r = new Rng(seed(id) + (side > 0 ? 3 : 11)), hw = road.w / 2, wide = road.kind !== 'lane' && road.w >= 8.4 && (!road.oneway || side > 0), O = this.O; if (wide) for (let s = s0 + r.range(0, 7); s < s1 - 3;) {
-        const m = on(road.p, s, side * (hw - .9)); this.around.at(m.x, m.z, O); const busy = O.shops > 6 ? .86 : O.shops > 2 ? .68 : O.shops > .5 ? .5 : O.homes > 5 ? .62 : O.homes > 1 ? .3 : 0; if (!r.chance(busy)) { s += r.range(6, 13); yield; continue }
+      const r = new Rng(seed(id) + (side > 0 ? 3 : 11)), kerb = (s: number) => road.w / 2 + (road.tengah?.(s) ?? 0) /* a strip in the middle moves both kerbs outwards */, wide = road.kind !== 'lane' && road.w >= 8.4 && (!road.oneway || side > 0), O = this.O; if (wide) for (let s = s0 + r.range(0, 7); s < s1 - 3;) {
+        const m = on(road.p, s, side * (kerb(s) - .9)); this.around.at(m.x, m.z, O); const busy = O.shops > 6 ? .86 : O.shops > 2 ? .68 : O.shops > .5 ? .5 : O.homes > 5 ? .62 : O.homes > 1 ? .3 : 0; if (!r.chance(busy)) { s += r.range(6, 13); yield; continue }
         const bikes = r.chance(O.shops > .5 ? .55 : .4), n = bikes ? r.int(O.shops > .5 ? 4 : 2, O.shops > .5 ? 9 : 4) : r.int(1, O.shops > 3 ? 3 : 2), who: Whose = O.shops > .5 ? 'jalan' : 'depan', turn = r.range(.75, 1.05) * (r.chance(.5) ? 1 : -1); for (let e = 0; e < n; e++) {
-          s += bikes ? .78 / sin(abs(turn)) : 5.9; if (s > s1 - 1) break; const off = bikes ? .78 : .86, q = on(road.p, s, side * (hw - off)), nx = q.tz * side, nz = -q.tx * side, dir = road.oneway || side > 0 ? 0 : PI, a = Math.atan2(q.tx, q.tz) + dir + (bikes ? turn : 0) + r.range(-.05, .05); yield
+          s += bikes ? .78 / sin(abs(turn)) : 5.9; if (s > s1 - 1) break; const off = bikes ? .78 : .86, q = on(road.p, s, side * (kerb(s) - off)), nx = q.tz * side, nz = -q.tx * side, dir = road.oneway || side > 0 ? 0 : PI, a = Math.atan2(q.tx, q.tz) + dir + (bikes ? turn : 0) + r.range(-.05, .05); yield
           if (!this.open(road, q.x, q.z, nx, nz) || !this.clear(q.x, q.z, a, !bikes, true) || !this.swing(road, q.x, q.z, q.tx, q.tz, bikes ? .95 : .9, bikes ? .6 : 2.15)) continue; this.add(out, r, q.x, q.z, a, bikes ? '' : this.model(r, who), who)
         } s += r.range(5, 13)
       }
       // too narrow for that: a scooter or two, close to the edge
       else if (road.kind !== 'lane' && road.w >= 5.9 && (!road.oneway || road.w >= 8.4)) for (let s = s0 + r.range(0, 9); s < s1 - 2;) {
-        const m = on(road.p, s, side * (hw - .42)); this.around.at(m.x, m.z, O); if (!r.chance(O.shops > 2 ? .62 : O.shops > .5 ? .55 : O.homes > 5 ? .62 : O.homes > 1 ? .3 : 0)) { s += r.range(5, 11); yield; continue }
-        for (let n = r.int(1, O.shops > 2 ? 4 : 2); n > 0; n--, s += 2.05) { if (s > s1 - 1) break; const q = on(road.p, s, side * (hw - .42)), a = Math.atan2(q.tx, q.tz) + (side > 0 || road.oneway ? 0 : PI) + r.range(-.06, .06); yield; if (this.open(road, q.x, q.z, q.tz * side, -q.tx * side) && this.clear(q.x, q.z, a, false, true) && this.swing(road, q.x, q.z, q.tx, q.tz, .36, .95, .2)) this.add(out, r, q.x, q.z, a, '', O.shops > .5 ? 'warung' : 'depan') } s += r.range(4, 11)
+        const m = on(road.p, s, side * (kerb(s) - .42)); this.around.at(m.x, m.z, O); if (!r.chance(O.shops > 2 ? .62 : O.shops > .5 ? .55 : O.homes > 5 ? .62 : O.homes > 1 ? .3 : 0)) { s += r.range(5, 11); yield; continue }
+        for (let n = r.int(1, O.shops > 2 ? 4 : 2); n > 0; n--, s += 2.05) { if (s > s1 - 1) break; const q = on(road.p, s, side * (kerb(s) - .42)), a = Math.atan2(q.tx, q.tz) + (side > 0 || road.oneway ? 0 : PI) + r.range(-.06, .06); yield; if (this.open(road, q.x, q.z, q.tz * side, -q.tx * side) && this.clear(q.x, q.z, a, false, true) && this.swing(road, q.x, q.z, q.tx, q.tz, .36, .95, .2)) this.add(out, r, q.x, q.z, a, '', O.shops > .5 ? 'warung' : 'depan') } s += r.range(4, 11)
       }
       // a narrow village road: on the verge in front of the houses, beside the strip where people walk
       else if (road.kind !== 'lane') for (let s = s0 + r.range(0, 8); s < s1 - 2; s += r.range(4, 12)) {
-        const m = on(road.p, s, side * (hw + 1)); this.around.at(m.x, m.z, O); if (!r.chance(O.shops > .5 ? .6 : O.homes > 4 ? .5 : O.homes > 1 ? .28 : 0)) { yield; continue }
-        for (let n = r.int(1, O.shops > .5 ? 3 : 2); n > 0; n--, s += 2.05) for (const off of [road.walk + .4, road.walk + .85, road.walk + 1.4]) { const q = on(road.p, s, side * (hw + off)), a = Math.atan2(q.tx, q.tz) + (side > 0 ? 0 : PI) + r.range(-.1, .1); yield; if (s < s1 - 1 && this.open(road, q.x, q.z, q.tz * side, -q.tx * side) && this.clear(q.x, q.z, a, false)) { this.add(out, r, q.x, q.z, a, '', O.shops > .5 ? 'warung' : 'rumah'); break } }
+        const m = on(road.p, s, side * (kerb(s) + 1)); this.around.at(m.x, m.z, O); if (!r.chance(O.shops > .5 ? .6 : O.homes > 4 ? .5 : O.homes > 1 ? .28 : 0)) { yield; continue }
+        for (let n = r.int(1, O.shops > .5 ? 3 : 2); n > 0; n--, s += 2.05) for (const off of [road.walk + .4, road.walk + .85, road.walk + 1.4]) { const q = on(road.p, s, side * (kerb(s) + off)), a = Math.atan2(q.tx, q.tz) + (side > 0 ? 0 : PI) + r.range(-.1, .1); yield; if (s < s1 - 1 && this.open(road, q.x, q.z, q.tz * side, -q.tx * side) && this.clear(q.x, q.z, a, false)) { this.add(out, r, q.x, q.z, a, '', O.shops > .5 ? 'warung' : 'rumah'); break } }
       }
       // out in the fields: somebody is at work there, and their scooter waits on the verge
-      if (r.chance(road.kind === 'main' ? .2 : .42)) { const s = r.range(s0 + 6, max(s0 + 7, s1 - 6)), big = road.w > 4.4 && r.chance(.22); for (const off of big ? [1.25, 1.7] : [.62, 1, 1.5]) { const q = on(road.p, s, side * (hw + off)); this.around.at(q.x, q.z, O); if (O.shops + O.homes > 2) break; const a = Math.atan2(q.tx, q.tz) + (side > 0 ? 0 : PI) + r.range(-.2, .2); if (this.open(road, q.x, q.z, q.tz * side, -q.tx * side) && this.clear(q.x, q.z, a, big)) { this.add(out, r, q.x, q.z, a, big ? this.model(r, 'sawah') : '', 'sawah'); break } yield } }
+      if (r.chance(road.kind === 'main' ? .2 : .42)) { const s = r.range(s0 + 6, max(s0 + 7, s1 - 6)), big = road.w > 4.4 && r.chance(.22); for (const off of big ? [1.25, 1.7] : [.62, 1, 1.5]) { const q = on(road.p, s, side * (kerb(s) + off)); this.around.at(q.x, q.z, O); if (O.shops + O.homes > 2) break; const a = Math.atan2(q.tx, q.tz) + (side > 0 ? 0 : PI) + r.range(-.2, .2); if (this.open(road, q.x, q.z, q.tz * side, -q.tx * side) && this.clear(q.x, q.z, a, big)) { this.add(out, r, q.x, q.z, a, big ? this.model(r, 'sawah') : '', 'sawah'); break } yield } }
     }
   }
   private job: Stand[] = []; /** what the last finished job found */ get found() { return this.job }
