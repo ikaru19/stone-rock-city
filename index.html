@@ -38,7 +38,9 @@
 <script type="module">
 // Phones and tablets: their browser closes the page while the town loads (docs/todo.md). Nothing heavy is fetched for them. ?sentuh goes in all the same, for tests.
 const q = m => matchMedia(m).matches, hp = !/[?&]sentuh\b/.test(location.search) && (q('(hover: none) and (pointer: coarse)') || (navigator.maxTouchPoints > 0 && !q('(any-pointer: fine)')))
-if (!hp) import('/src/main.ts'); else {
+// A page from before an update asks for files that are gone: load it again, once a minute at most.
+const ulang = () => { let t = 0; try { t = +sessionStorage.muat || 0; sessionStorage.muat = Date.now() } catch { return false } if (Date.now() - t < 60000) return false; location.reload(); return true }
+if (!hp) import('/src/main.ts').catch(e => { console.error(e); if (!ulang()) document.getElementById('step').textContent = 'Gagal memuat. Coba muat ulang halamannya.' }); else {
   document.documentElement.classList.add('hp'); const box = document.getElementById('hp'), say = box.querySelector('small'), url = location.origin; box.hidden = false; say.textContent = location.host
   box.querySelector('button').onclick = async () => { try { if (navigator.share) await navigator.share({ title: 'CunRaMor', url }); else { await navigator.clipboard.writeText(url); say.textContent = 'Alamatnya sudah disalin: ' + location.host } } catch (e) { if (e.name !== 'AbortError') say.textContent = 'Ketik di laptop: ' + location.host } }
 }
