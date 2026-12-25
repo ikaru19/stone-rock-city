@@ -123,7 +123,7 @@ export type Mover = {
   v: number; heading: number; len: number; half: number; max: number
   path: Lane | Conn; s: number; next: Conn | null; front: number; back: number; wb: number; rx: number; rz: number; fx: number; fz: number; lat: number; home: number; dodge: number; /** where we stand aside for a siren, and when to look for room again */ kerb?: number; kerbT?: number; kerbW?: number
   /** the thing we are driving round */ past: { x: number; z: number } | null; pastT: number; /** how long stuck behind something */ jam: number; /** time spent waiting for people to cross */ held: number; wait: number; block: number; stop: number; pause: number; lean: number; wheels: THREE.Mesh[]; detail: THREE.Object3D[]; far: boolean; tint: number; look?: Look; busAt: number
-  /** seconds until the driver sees that something happened right in front of them */ numb?: number; /** stands still: somebody is at the door */ kept?: boolean; /** seconds left of hurrying away */ rush?: number
+  /** seconds until the driver sees that something happened right in front of them */ numb?: number; /** stands still: somebody is at the door */ kept?: boolean; /** seconds left of hurrying away */ rush?: number; /** somebody else steers it for a moment, but it stays in the list that everybody asks: game/detail/pengendara.ts */ self?: boolean
 }
 const isConn = (p: Lane | Conn): p is Conn => (p as Conn).clash !== undefined
 const PAINT = ['#e9ebea', '#2b2e33', '#a8adb0', '#8e1f1f', '#1f3f73', '#d9d4c6', '#5d6a55', '#c96a26', '#7f8a92', '#3f5c4c'], BUS = ['#2f8f7a', '#e0762a', '#2d6fb0'], BIKES = ['#8f2620', '#232528', '#34557f', '#e4e2da', '#6f7a78', '#a5641f']
@@ -155,9 +155,11 @@ export class Traffic {
   /** A vehicle starts somewhere else, where nobody sees it: time to beat out its dents. */ onFresh: ((m: Mover) => void) | null = null
   /** Out of the lane and out of its junction, so nobody waits for a place it no longer needs. Whoever drives close behind needs a moment to understand. */
   drop(m: Mover) {
-    const M = this.movers, i = M.indexOf(m); if (i < 0) return false; M.splice(i, 1); for (const n of this.net.nodes) n.held.delete(m); const q = m.path.q.indexOf(m); if (q >= 0) m.path.q.splice(q, 1); this.astray.push(m); if (m.far) { m.far = false; for (const o of m.detail) o.visible = true }
+    const M = this.movers, i = M.indexOf(m); if (i < 0) return false; M.splice(i, 1); m.self = false; for (const n of this.net.nodes) n.held.delete(m); const q = m.path.q.indexOf(m); if (q >= 0) m.path.q.splice(q, 1); this.astray.push(m); if (m.far) { m.far = false; for (const o of m.detail) o.visible = true }
     for (const o of M) { const dx = m.fx - o.fx, dz = m.fz - o.fz, s = Math.sin(o.heading), c = Math.cos(o.heading), f = dx * s + dz * c; if (f > 0 && f < 17 && Math.abs(dx * c - dz * s) < 2.4 && o.v > 2) o.numb = this.rng.range(.1, .75) } return true
   }
+  /** Out of its lane, but not out of the traffic: others see it and stop for it, and it can be hit, held and taken. Whoever asks steers it until `rejoin`. */
+  lend(m: Mover) { if (m.self || !this.movers.includes(m)) return false; for (const n of this.net.nodes) n.held.delete(m); const q = m.path.q.indexOf(m); if (q >= 0) m.path.q.splice(q, 1); return (m.self = true) }
   /** Its mover, when it is in the traffic now. */
   moverOf(g: THREE.Object3D) { return this.movers.find(m => m.g === g) ?? null }
   /** The nearest lane that goes somewhere from here, and a point on it a good way ahead: where somebody heads who was pushed off the road. `a`: which way they face. Null: none within 14 m. */
@@ -172,10 +174,10 @@ export class Traffic {
     const l = l0 as Lane, s = Math.sin(a), c = Math.cos(a), zf = m.car ? m.car.m.spec.zf : SCOOTER.zf, fx = x + s * zf, fz = z + c * zf; if (!l || !this.net.lanes.includes(l)) return false; let d = 1e9, i = 0; for (let j = 0; j < l.x.length; j++) { const e = hyp(l.x[j] - fx, l.z[j] - fz); if (e < d) { d = e; i = j } }
     const S = i * l.ds, off = (fx - l.x[i]) * l.tz[i] - (fz - l.z[i]) * l.tx[i]; if (l.tx[i] * s + l.tz[i] * c < .86 || Math.abs(off) > (m.car ? 1.1 : 1.6) + Math.abs(m.home) || S > l.len - m.front - 2.5 || S < .5) return false
     for (const o of l.q) { const g = o.s - S; if (g > 0 ? g < o.back + m.front + .6 : -g < m.back + o.front + 1.2 + o.v * .9) return false } for (const z of l.zebra) if (S + m.front > z.s0 && S - m.back < z.s1) return false
-    const j = this.astray.indexOf(m); if (j >= 0) this.astray.splice(j, 1); m.path = l; m.s = S; m.lat = off; m.fx = fx; m.fz = fz; m.rx = fx - s * m.wb; m.rz = fz - c * m.wb; m.heading = a; m.v = v; m.dodge = m.wait = m.block = m.stop = m.pause = m.jam = m.held = m.lean = 0; m.numb = 0; m.kept = false; m.past = null; m.next = null; l.q.push(m); this.movers.push(m); this.choose(m); return true
+    const j = this.astray.indexOf(m); if (j >= 0) this.astray.splice(j, 1); m.path = l; m.s = S; m.lat = off; m.fx = fx; m.fz = fz; m.rx = fx - s * m.wb; m.rz = fz - c * m.wb; m.heading = a; m.v = v; m.dodge = m.wait = m.block = m.stop = m.pause = m.jam = m.held = m.lean = 0; m.numb = 0; m.kept = false; m.past = null; m.next = null; m.self = false; l.q.push(m); if (!this.movers.includes(m)) this.movers.push(m); this.choose(m); return true
   }
   /** Taken away while nobody looks; `limit` sends it, or another one, back on the road from somewhere else. */
-  shelve(m: Mover) { const j = this.astray.indexOf(m); if (j >= 0) this.astray.splice(j, 1); m.g.visible = false; this.rest.push(m) }
+  shelve(m: Mover) { m.self = false; for (const L of [this.astray, this.movers]) { const j = L.indexOf(m); if (j >= 0) L.splice(j, 1) } m.g.visible = false; this.rest.push(m) }
   /** Gone for good: somebody keeps it. */
   lost(m: Mover) { const j = this.astray.indexOf(m); if (j >= 0) this.astray.splice(j, 1) }
   /** Everything that stands parked or was left somewhere, near a point. */ standing: ((x: number, z: number, r: number, into: At[]) => unknown) | null = null
@@ -184,7 +186,7 @@ export class Traffic {
   limit(cars: number, scooters: number) {
     const M = this.movers, P = this.player, out = !!this.w.region && P.x < 1e8 && !inTown(P.x, P.z); if (out) { this.about.near(P.x, P.z); [cars, scooters] = this.about.wanted(cars, scooters) } for (const car of [true, false]) {
       const max = car ? cars : scooters; let n = 0; for (const L of [M, this.astray]) for (const m of L) if (!!m.car === car) n++
-      for (let i = M.length; i-- > 0 && n > max;) { const m = M[i]; if (!!m.car !== car || !m.far || hyp(m.fx - P.x, m.fz - P.z) < 100 || (out && this.seen(m.fx, m.fz))) continue; for (const k of this.net.nodes) k.held.delete(m); const q = m.path.q.indexOf(m); if (q >= 0) m.path.q.splice(q, 1); M.splice(i, 1); m.g.visible = false; this.rest.push(m); n-- }
+      for (let i = M.length; i-- > 0 && n > max;) { const m = M[i]; if (!!m.car !== car || !m.far || m.self || hyp(m.fx - P.x, m.fz - P.z) < 100 || (out && this.seen(m.fx, m.fz))) continue; for (const k of this.net.nodes) k.held.delete(m); const q = m.path.q.indexOf(m); if (q >= 0) m.path.q.splice(q, 1); M.splice(i, 1); m.g.visible = false; this.rest.push(m); n-- }
       while (n < max) { let i = this.rest.findIndex(m => !!m.car === car); if (i < 0) { this.rest.push(this.make(car)); M.pop(); i = this.rest.length - 1; this.rest[i].g.visible = false; if (!this.place(this.rest[i], 100)) break; this.rest[i].g.visible = true; M.push(this.rest.splice(i, 1)[0]); break /* a new one takes a moment to make: one at a time */ } if (!this.place(this.rest[i], 100)) break; this.rest[i].g.visible = true; M.push(this.rest.splice(i, 1)[0]); n++ }
     }
   }
@@ -224,7 +226,7 @@ export class Traffic {
     this.t += dt; const M = this.movers, seen: At[] = [player, ...this.obstacles], vx = (player.x - this.player.x) / Math.max(dt, 1e-3), vz = (player.z - this.player.z) / Math.max(dt, 1e-3); this.player = { x: player.x, z: player.z }; this.idle = hyp(vx, vz) < .2 ? this.idle + dt : 0
     // someone walking onto the road is seen a moment before they are in the way
     if (hyp(vx, vz) < 6) for (const t of [.6, 1.2]) seen.push({ x: player.x + vx * t, z: player.z + vz * t }); for (const o of onRoad) for (const t of [0, .6, 1.2]) seen.push({ x: o.x + o.vx * t, z: o.z + o.vz * t, soft: true })
-    for (const m of M) this.think(m, dt, seen); for (const m of M) this.move(m, dt)
+    for (const m of M) if (m.self) seen.push({ x: m.g.position.x, z: m.g.position.z, r: .6 }); for (const m of M) if (!m.self) this.think(m, dt, seen); for (const m of M) if (!m.self) this.move(m, dt)
     this.folk.begin(); for (const m of M) this.draw(m, dt); this.folk.end()
   }
   /** A vehicle with its siren on, see game/sirene.ts: everybody close by makes room. */ sirene: (At & { a: number }) | null = null

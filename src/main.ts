@@ -63,7 +63,10 @@ import { Settings, dress } from './game/settings'
 import { FocusPuller } from './game/focus'
 import { MissionView, Missions } from './game/mission'
 import { bekasPukulan, Penadah } from './game/penadah'
+import { KAMI, Orang } from './game/detail/orang'
 import { Admin } from './game/admin'
+import { Benda } from './game/detail/benda'
+import { giliran, sambung } from './game/detail/bersama'
 
 /* ------------------------------------------------------------------ *
  *  THE GAME: loads the town, puts every module of game/ to work in it *
@@ -116,9 +119,9 @@ async function boot() {
   /** People who come after you walk round vehicles too, parked ones and those in traffic. */
   const wade = (p: XZ, r: number) => world.collide(p, r, hero.wet > .04 ? WADE : DRY) /* no basin saves you from people who are after you */, foot: Place = { h: ground.h, collide: (p, r) => { const a = wade(p, r), b = rides.block(p, r); return a || b }, road }, block = (p: XZ, r: number) => { let hit = false; for (const q of drivers.near(p.x, p.z, r + .4)) hit = shove(p, r, q) || hit; return hit }
   const eyes = hero.finder(), hops = new Hops(eyes, (p, r, y) => world.collide(p, r, y), (x, z, y) => exact(x, z, y), (x, z) => space.ready(x, z), a => folk.give(a)), over = (a: Actor, x: number, z: number) => hops.over(a, x, z), manners = new Manners(folk, bus); eyes.taken = (x, z, r) => { const q = { x, z }; return hypot(x - pos.x, z - pos.z) < r + .3 || wade(q, .27) /* they stay there: the way they walk, everything holds */ || rides.block(q, r) || block(q, r) }
-  const heat = new Heat(foot, folk, bus, new Rng(77), { drivers, clear: eye, light: lamp, patrol: true, block, over })
+  const heat = new Heat(foot, folk, bus, new Rng(77), { drivers, clear: eye, light: lamp, patrol: true, block, over, sandal: (a, r, lepas) => orang.sandal.minta(a, r, lepas) })
   const quiet = quietPlaces(region.squares, world['homes'].filter(h => h.k === 'langgar').map(h => ({ x: h.x, z: h.z, r: 9 }))) /* houses of worship and the hospital: nobody fights there, nothing burns there */
-  warmFight(); warmWeapons(); const state = new State(), loosen = (a: Actor) => { if (a.by === 'heat') { heat.lose(a); folk.give(a) } else if (a.by === 'life') life.letGo(a); else if (a.by === 'sopir') drivers.lose(a); else if (a.by === 'penadah' || a.by === 'pemilik') penadah.lose(a); else pol.lose(a); return !a.by || missions.lend(a) }, combat = new Combat({ ...ground, collide: (p, r) => { const a = world.collide(p, r, abs(p.x - hero.x) < 1 && abs(p.z - hero.z) < 1 ? hero.y + (hero.y > world.base(hero.x, hero.z) + .3 ? PERCH : STEP) : undefined), b = rides.block(p, r), c = block(p, r); return a || b || c } } /* a fight on a bench, on a wall or in the fountain stays there */, folk, bus, ray, new Rng(31), { posts: (x, z, r, low) => matter.posts(x, z, r, low), part: (f, reach, arc) => smash.near(f, reach, arc), calm: quiet, free: loosen, stall: a => life.stallOf(a), purse: a => penadah.dompet(a), tough: a => a.by === 'penadah', rides: (x, z, r) => rides.all.filter(q => hypot(q.x - x, q.z - z) < r) }), pistol = new Pistol(combat, ground, folk, ray, new Rng(32), scene), view = new FightView(combat, scene, { worn: true }), vantage = new Vantage(combat, ground, ray), pad = new Pad(); pistol.muzzle = view.muzzle
+  warmFight(); warmWeapons(); const state = new State(), loosen = (a: Actor) => { if (a.by === 'heat') { heat.lose(a); folk.give(a) } else if (a.by === 'life') life.letGo(a); else if (a.by === 'sopir') drivers.lose(a); else if (a.by === 'penadah' || a.by === 'pemilik') penadah.lose(a); else if (a.by === KAMI) orang.lose(a); else if (a.by === 'benda') benda.lose(a); else pol.lose(a); return !a.by || missions.lend(a) }, combat = new Combat({ ...ground, collide: (p, r) => { const a = world.collide(p, r, abs(p.x - hero.x) < 1 && abs(p.z - hero.z) < 1 ? hero.y + (hero.y > world.base(hero.x, hero.z) + .3 ? PERCH : STEP) : undefined), b = rides.block(p, r), c = block(p, r); return a || b || c } } /* a fight on a bench, on a wall or in the fountain stays there */, folk, bus, ray, new Rng(31), { posts: (x, z, r, low) => matter.posts(x, z, r, low), part: (f, reach, arc) => smash.near(f, reach, arc), calm: quiet, free: loosen, stall: a => life.stallOf(a), purse: a => penadah.dompet(a) ?? orang.dompet(a), tough: a => a.by === 'penadah', rides: (x, z, r) => rides.all.filter(q => hypot(q.x - x, q.z - z) < r) }), pistol = new Pistol(combat, ground, folk, ray, new Rng(32), scene), view = new FightView(combat, scene, { worn: true }), vantage = new Vantage(combat, ground, ray), pad = new Pad(); pistol.muzzle = view.muzzle
   const pol: Police = new Police(scene, { ...ground, collide: (p, r) => (r < .4 ? wade(p, r) : world.collide(p, r)) }, traffic.net, rides, folk, bus, heat, new Rng(88), { drivers, over, post: { x: 98.6, z: -84.8, a: -.64 } /* landmarks.ts, police() */, mend: r => matter.crash.mend(r), sirene: () => traffic.sirene, models, clear: eye, light: lamp, armed: () => (combat.me.hand !== 'pistol' ? 0 : clock - shotT < 4 ? 2 : 1), hurt: (n, from) => state.hurt(n, 'tembak', from), shot: (a, b) => { combat.noise('shot', a, 1); pistol['fx']?.shot(a, b, atan2(b.x - a.x, b.z - a.z), rnd) } })
 
   await step('Menaruh barang jatuh'); const keys = new Keys(set.now.keys), hud = new Hud(bus, cam), mini = new Minimap(world), vitals = new Vitals(state, keys), pickups = new Pickups(scene, solid, state, bus, new Rng(5), TOWN, combat.loose); pickups.warm(); state.listen(bus)
@@ -142,11 +145,11 @@ async function boot() {
     hands.go(end ? [{ x: r.x + s * e, z: r.z + c * e }] : around(r, pos, side as 1 | -1, r.car ? .42 : .3, r.car ? doorOf(r.car) : 0), end ? r.heading + (end > 0 ? PI : 0) : r.heading - side * PI / 2, ok => { if (!ok && (r.car || !hands.blocked || reach(r, hero.x, hero.z) > .45) /* right against it is near enough */) { busy = null; if (hands.blocked) { if (tried + 1 < ways.length) borrow(r, tried + 1); else hud.note(BLOCKED) } return } if (!rides.locked(r)) return go(); heat.fiddle = r; void rides.unlock(r, qte).then(won => { heat.fiddle = null; if (won && !frozen() && !driving && !state.out) go(); else busy = null }) })
   }
   const take = new Takeover({ scene, place: ground, people: folk, drivers, rides, cabins, bus, hero, door: () => { if (!doorless(take.ride?.car)) snd.door() }, got: r => { aboard(r); stray(r) }, key: () => keys.name('use'), hid })
-  life.pose = strike; life.keys = { use: () => keys.name('use'), choose: () => keys.name('choose') }; life.onStand = s => hero.put(s.x, s.z, s.a); life.onSay = (who, text) => bus.emit({ t: 'shout', who, text }); life.pay = p => state.pay(p, 'belanja'); life.onMeal = m => state.eat(m.item)
+  life.pose = strike; life.keys = { use: () => keys.name('use'), choose: () => keys.name('choose') }; life.onStand = s => hero.put(s.x, s.z, s.a); life.onSay = (who, text) => { if (giliran(bus).boleh(who, text)) bus.emit({ t: 'shout', who, text }) }; life.segar = s => giliran(bus).segar(s); life.pay = p => state.pay(p, 'belanja'); life.onMeal = m => state.eat(m.item)
   /** Breaks off whatever you were doing with your hands. */
   const stop = () => { qte.cancel(); take.cancel(); hands.stop() }
   /** Put down somewhere, on foot, with nothing in progress. */
-  const calm = () => { stop(); const left = take.stop(); if (left) stray(left); if (life.busy) life.quit(); busy = null; if (driving) off(true); matter.calm(); petasan.clear(); spill = 0; strike(me, '', 0); hero.hidden = false; jog = false; admin.calm(); heat.reset(); pol.reset(); keys.clear() }
+  const calm = () => { stop(); const left = take.stop(); if (left) stray(left); if (life.busy) life.quit(); busy = null; if (driving) off(true); matter.calm(); petasan.clear(); spill = 0; strike(me, '', 0); hero.hidden = false; jog = false; admin.calm(); benda.calm(); heat.reset(); pol.reset(); orang.calm(); keys.clear() }
   let away = false; /* true once the game has begun: from then on whoever is put down far away waits until it is drawn there */ const place = (at: Spot) => { matter.calm(); pos.x = at.x; pos.z = at.z; world.collide(pos, .35); hero.put(pos.x, pos.z, at.a); const P = now.player; P.x = pos.x; P.z = pos.z; P.heading = at.a; P.speed = 0; P.ride = null; state.d.at.x = pos.x; state.d.at.z = pos.z; state.d.at.a = at.a; combat.drive.own = false; rig.yaw = at.a + PI; rig.pitch = .15; rig.snap(); seated = 9; if (away) veil.arrive(pos.x, pos.z) }
   traffic.standing = (x, z, r, into) => rides.bodies(x, z, r, into as Solid[]); rig.veil = life.veil; rig.over = (x, z) => { let y = -Infinity; const at = (r: Ride) => { if (r.car && r !== driving) y = max(y, r.car.g.position.y + r.car.m.spec.H + .75 - max(0, reach(r, x, z)) * .9) }; for (const r of drivers.near(x, z, .8)) at(r); for (const r of rides.all) if (r.car && !r.driver && abs(r.x - x) < 4 && abs(r.z - z) < 4 && reach(r, x, z) < .8) at(r); return max(y, driving ? y : smash.peek(pos, x, z)) }
   /** Both hands free for whatever E means here. */
@@ -155,7 +158,7 @@ async function boot() {
   type Offer = { k: '' | 'off' | 'pick' | 'life' | 'jack' | 'ride'; r: Ride | null }; const offer: Offer = { k: '', r: null }, FIRST = .35
   const see = () => {
     offer.k = ''; offer.r = null; if (!idle()) return offer; if (driving) { offer.k = 'off'; offer.r = driving; return offer } if (life.busy) { offer.k = 'life'; return offer }
-    const a = me.heading, n = life.near(), shop = !!n || life.hint().length > 0; let best = 9; if (shop) { best = n ? worth(pos, a, n.s.keeper, .5) : .9; offer.k = 'life' } if (pickups.near && best > FIRST) { best = FIRST; offer.k = 'pick' }
+    const a = me.heading, n = life.near(), shop = !!n || life.hint().length > 0; let best = 9; if (shop) { best = n ? n.state === 'open' ? worth(pos, a, n.s.keeper, .5) : 8.9 /* closed: only when there is nothing else */ : .9; offer.k = 'life' } if (pickups.near && best > FIRST) { best = FIRST; offer.k = 'pick' }
     const hit = smash.mine, p = hit && rides.all.includes(hit) && reach(hit, pos.x, pos.z) < 2.2 && sin(a) * (hit.x - pos.x) + cos(a) * (hit.z - pos.z) > 0 ? hit : rides.nearest(pos.x, pos.z, 1.5, a); if (p && !p.driver && !penadah.milik(p)) { const w = worth(pos, a, p, reach(p, pos.x, pos.z)); if (w < best) { best = w; offer.k = 'ride'; offer.r = p } }
     for (const j of drivers.near(pos.x, pos.z, 2.1)) if (j.speed < 2.6) { const w = worth(pos, a, j, reach(j, pos.x, pos.z)); if (w < best) { best = w; offer.k = 'jack'; offer.r = j } } return offer
   }
@@ -177,6 +180,17 @@ async function boot() {
     titipan: r => [...missions['vans'].values(), ...missions['loose']].some(v => v.r === r), buang: scrap, sibuk: () => frozen() || menu.open || !!state.out || qte.active, night: () => sky.night, note: s => hud.note(s), simpan: () => saves.soon(),
     naik: r => { if (busy === r && hands.on) stop(); return busy === r || hero.busy }, pandang: () => rig.yaw + PI, layar: p => p.project(cam), ditahan: () => held() || hud.busy || vitals.busy || !!state.out, lawan: a => combat.has(a),
   }); mini.more.push(penadah.tanda); penadah.cacatLain(r => bekasPukulan(smash.wear(r)))
+  /* ---- small details of rain, engines, the horn and one cat, see game/detail/benda.ts ---- */
+  const benda: Benda = new Benda({
+    scene, region, space, tanah: ground.h, collide: solid.collide, road, hid, near, mata: cam.position, rides, people: folk, crowd, traffic, drivers, life, heat, pol, combat, sky, snd, bus, state, me, hero, pos,
+    driving: () => driving, naik: () => busy, rusak: r => { const d = matter.crash.damage(r); return max(d.front, d.smoke) }, jatuh: () => spill > 0, sibuk: () => frozen() || menu.open || !!state.out, misi: () => !!missions.running, soft: (x, z) => hero.green > 0 || soil(x, z) === 'soft' || (road(x, z).d > 1.4 && space.floor(x, z, world.h(x, z) + .6) < world.h(x, z) + .02),
+  }, () => !!driving && keys.held('horn'))
+
+  /* ---- people who remember you, see game/detail/orang.ts ---- */
+  const orang: Orang = new Orang({
+    scene, cam, place: foot, land, block, people: folk, rides, life, shops, pickups, state, bus, snd, ray, siap: (x, z) => space.ready(x, z), nama: (x, z) => world.placeName(x, z), gang: (x, z, tepi = 2.5) => { const q = world.road(x, z); return q.r?.kind === 'lane' && q.d < tepi ? q.r.name : region.alleyAt(x, z) },
+    naik: () => driving, menuju: () => busy, sibuk: () => frozen() || !!state.out || qte.active || spill > 0 || hero.busy, jatuh: () => spill > 0, plak: (x, z, body) => { snd.fight.hear('slap', x, z, body ? .6 : 1, cam.position, rig.yaw, 'slap'); if (body) snd.knock('kardus', near(x, z, 30) * .3); rig.bump(.12 * set.shake) }, gawat: () => heat.level > 0 || held() || !!state.out || combat.still < 6 || missions.freeze || missions.asking, me, kaki: hero, near, pandang: () => rig.yaw + PI,
+  }); sambung(orang, benda)
 
   /* ---- saves and menu ---- */
   const hourNow = () => ((sky.time % 24) + 24) % 24
@@ -186,6 +200,7 @@ async function boot() {
     mobil: part(rec({ x: num(garage.x, -5000, 5000), z: num(garage.z, -5000, 5000), a: num(garage.a) }), () => ({ x: mine.x, z: mine.z, a: mine.heading }), v => { if (driving === mine) off(true); rides.put(mine, v) }),
     misi: part(raw, () => missions.save(), v => missions.load(v)),
     penadah: part((v: unknown) => v ?? null /* games from before he came have none, and that is no damage */, () => penadah.save(), v => penadah.load(v)),
+    orang: orang.bagian(),
   }, () => ({ place: world.placeName(pos.x, pos.z), hour: hourNow(), money: state.d.money }), TEMPLAT ? { store: memory() /* a try-out never touches the real saved game */ } : {})
   const sheet = { ...mini.sheet, streets: [...world.roads, ...region.roads].filter(r => r.name) }
   const menu: Menu = new Menu({
@@ -213,7 +228,7 @@ async function boot() {
   })
   bus.on(e => { if (e.t === 'caught') hud.caught(heat.bill, () => state.arrest(heat.bill)); if (e.t === 'crime' && e.what === 'alarm' && !e.ride?.driver) for (let i = 0; i < 3; i++) setTimeout(() => { if (!menu.paused) snd.horn() }, i * 420) })
   const law = new Law({ bus, heat, pol })
-  combat.onBeaten = b => (beaten = b); /* the fight is still in its update: you are carried off right after it */ combat.onTrouble = (kind, x, z, loud) => { if (hud.busy || state.out) return; if (kind === 'shot') { shotT = clock; drivers.scare(x, z); life.gunshot({ x, z }) } law.trouble(kind, x, z, loud) }; combat.onJolt = (k, x, z, lift) => rig.bump(k * (x || z ? 1 : .8) * set.shake, x, z, lift); combat.onNoise = (n, x, z, k, how, who) => snd.fight.hear(n, x, z, k, cam.position, rig.yaw, how, who?.p.look)
+  combat.onBeaten = b => (beaten = b); /* the fight is still in its update: you are carried off right after it */ combat.onTrouble = (kind, x, z, loud) => { if (hud.busy || state.out) return; if (kind === 'shot') { shotT = clock; drivers.scare(x, z); life.gunshot({ x, z }); benda.tembak(x, z) } law.trouble(kind, x, z, loud); orang.tetangga.ribut(x, z) }; combat.onJolt = (k, x, z, lift) => rig.bump(k * (x || z ? 1 : .8) * set.shake, x, z, lift); combat.onNoise = (n, x, z, k, how, who) => snd.fight.hear(n, x, z, k, cam.position, rig.yaw, how, who?.p.look)
   me.onStep = (_, hard) => (hero.wet > .04 ? snd.splash(hard > 0 ? 1.6 : 1) : snd.step(hard, hero.green ? 'soft' : soil(pos.x, pos.z))); hero.onLand = k => { rig.bump(k * set.shake); snd.thud(k); state.fall(k) }
   /* ---- crashes, falls and loose things: everything with weight ---- */
   const base = envFrom(space, (p, r) => world.collide(p, r), world.h), matter: Matter = new Matter({ // vehicles get the walls that rides.ts knows, people and things the drawn ones too
@@ -228,7 +243,7 @@ async function boot() {
 
   /* ---- keys and mouse ---- */
   addEventListener('keydown', e => { if (!menu.open && !hud.busy && e.code === 'Escape' && (hands.on || take.step === 'walk' || take.step === 'tug')) { stop(); e.preventDefault(); e.stopImmediatePropagation(); return } if (!menu.open && missions.key(e.code, keys.is('use', e.code))) { e.preventDefault(); e.stopImmediatePropagation() } }, true)
-  keys.listen(el); keys.on('use', use); keys.on('horn', () => { snd.horn(); penadah.klakson() }); keys.on('choose', () => { if (!driving && !frozen()) life.browse() }); keys.on('jump', () => { if (!free && !frozen() && !state.out && !qte.active && !hands.on && !take.active && !life.busy && !combat.drive.own && spill <= 0) hero.jump() }); keys.on('jog', () => (jog = !jog)); keys.on('radar', () => (mini.wide = !mini.wide)); keys.on('hide', () => document.body.classList.toggle('clean'))
+  keys.listen(el); keys.on('use', use); keys.on('horn', () => { snd.horn(); penadah.klakson(); benda.tekan() }); keys.on('choose', () => { if (!driving && !frozen()) life.browse() }); keys.on('jump', () => { if (!free && !frozen() && !state.out && !qte.active && !hands.on && !take.active && !life.busy && !combat.drive.own && spill <= 0) hero.jump() }); keys.on('jog', () => (jog = !jog)); keys.on('radar', () => (mini.wide = !mini.wide)); keys.on('hide', () => document.body.classList.toggle('clean'))
   el.addEventListener('pointerdown', () => { snd.start(); drag = true }); addEventListener('pointerup', () => (drag = false)); addEventListener('pointermove', e => { if (!menu.open && (drag || document.pointerLockElement === el)) rig.turn(e.movementX * .0029 * set.mouse, e.movementY * .0023 * set.mouse) }); addEventListener('wheel', e => { if (!menu.open) rig.zoom(e.deltaY * .004) }, { passive: true })
 
   /* ---- the picture ---- */
@@ -275,8 +290,8 @@ async function boot() {
     // the town
     folk.tally(); traffic.kids = folk.kids; const O = traffic.obstacles as Solid[]; O.length = 0; for (const o of rides.obstacles()) O.push(o); folk.onRoad(O, road, pos); pol.solids(pos.x, pos.z, 400, O); traffic.sirene = sirene.update(dt, V, play && keys.held('horn'), sky.night); traffic.update(dt, { x: pos.x, z: pos.z, r: V ? 1.3 : .35 }); drivers.update(dt, pos); ends?.update(dt, pos.x, pos.z, now.hour); if (ends) sky.near = ends.fog; walks?.update(dt, pos.x, pos.z); parking?.update(dt, pos.x, pos.z, now.hour); dinas.update(dt, pos.x, pos.z); crowd.update(dt, { x: pos.x, z: pos.z, r: V ? 1.3 : .35 })
     let a = performance.now(); if (!hud.busy) { heat.update(dt, now); pol.update(dt, now); pol.giveUp(play && keys.held('yield'), dt) } hops.update(dt); if (play && !driving) manners.update(dt, hero); cost.polisi = performance.now() - a; // nobody starts a new chase while you sign the paper
-    life.update(dt, now); rides.update(dt, now); penadah.update(dt, now)
-    folk.draw(dt, pos); hops.draw(dt); heat.gesture(dt); pol.gesture(dt); drivers.gesture(dt); penadah.gesture(dt); view.update(dt, cam.position, dirV); matter.update(dt, sky.rain); patches(); qte.update(dt, busy ? hypot(busy.x - pos.x, busy.z - pos.z) - 1 : 0); cabins.update(dt, drivers.cars as Car[], parked, pos, { night: sky.night, rain: sky.rain, player: V ? null : pos }); smash.update(dt, pos); world.update(clock); sky.time += dt / 90
+    life.update(dt, now); rides.update(dt, now); penadah.update(dt, now); orang.update(dt, now); benda.update(dt)
+    folk.draw(dt, pos); hops.draw(dt); heat.gesture(dt); pol.gesture(dt); drivers.gesture(dt); penadah.gesture(dt); orang.gesture(dt); view.update(dt, cam.position, dirV); matter.update(dt, sky.rain); patches(); qte.update(dt, busy ? hypot(busy.x - pos.x, busy.z - pos.z) - 1 : 0); cabins.update(dt, drivers.cars as Car[], parked, pos, { night: sky.night, rain: sky.rain, player: V ? null : pos }); benda.gesture(dt); smash.update(dt, pos); world.update(clock); sky.time += dt / 90
     petasan.update(dt, pad) // after view.update: it reads where the hand is, and lays the arms of whoever covers their ears
 
     // the record, the finds and the missions
@@ -324,7 +339,7 @@ async function boot() {
   const beside = (r: Ride, side: 1 | -1 = r.car ? -1 : 1) => { const s2 = sin(r.heading), c = cos(r.heading), l = side * ((r.car ? r.car.m.spec.W / 2 : .36) + .6); place({ x: r.x + c * l, z: r.z - s2 * l, a: r.heading - side * PI / 2 }) }
   const hit = (type: string, code: string) => (document.activeElement ?? document.body).dispatchEvent(new KeyboardEvent(type, { code, bubbles: true, cancelable: true }))
   Object.assign(window, { __c: {
-    world, region, ends, walks, parking, dinas, sirene, veil, space, scene, cam, renderer, sky, snd, hero, me, rig, pos, now, bus, rides, traffic, crowd, folk, drivers, heat, pol, combat, pistol, view, state, vitals, pickups, keys, hud, mini, missions, missionView, penadah, qte, hands, matter, smash, petasan, roads, saves, set, menu, mine, cost, use, place, beside, settle, solid, life, take, shops, turned, hops, cabins, comp, puller, strays, homes, see, off, fleet: Fleet.of(scene), loaded: round(performance.now() - t0),
+    world, region, ends, walks, parking, dinas, sirene, veil, space, scene, cam, renderer, sky, snd, hero, me, rig, pos, now, bus, rides, traffic, crowd, folk, drivers, heat, pol, combat, pistol, view, state, vitals, pickups, keys, hud, mini, missions, missionView, penadah, orang, benda, qte, hands, matter, smash, petasan, roads, saves, set, menu, mine, cost, use, place, beside, settle, solid, life, take, shops, turned, hops, cabins, comp, puller, strays, homes, see, off, fleet: Fleet.of(scene), loaded: round(performance.now() - t0),
     /** the page's own clock on or off */ live: (on: boolean) => { live = on; prev = performance.now() }, frame, draw,
     /** runs this many seconds in steps of 1/60 and draws the last one; `each` may end it with false */ run: (sec: number, each?: (i: number) => unknown) => { live = false; const n = round(sec * 60); let i = 0; for (; i < n; i++) { if (each?.(i) === false) break; frame(1 / 60, false) } draw(); return i / 60 },
     press: (code: string) => { hit('keydown', code); hit('keyup', code) }, down: (code: string) => hit('keydown', code), up: (code: string) => hit('keyup', code),

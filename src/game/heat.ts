@@ -25,6 +25,7 @@ export type Help = {
   /** 0 dark, 1 lit: street lamps and stalls at night */ light?(x: number, z: number): number
   /** doors an owner can come out of */ doors?(x: number, z: number, r: number): Spot[]
   /** moving vehicles, so nobody runs out in front of one */ drivers?: Drivers; /** pushes somebody out of a vehicle in traffic */ block?(p: XZ, r: number): boolean
+  /** the owner sees that he cannot catch his vehicle any more: detail/sandal.ts takes him over when it calls `lepas` */ sandal?(a: Actor, r: Ride, lepas: () => void): boolean
   riders?: Riders; /** true when only a low fence is in the way: walk straight at it, game/vault.ts takes them over */ over?(a: Actor, x: number, z: number): boolean
   /** game/police.ts sends its own officers: level 4 only raises the level here */ patrol?: boolean
 }
@@ -253,6 +254,7 @@ export class Heat {
     const P = this.P, a = m.a, r = this.rng, t = this.t, C = this.crumbs, near = t - m.at < .45
     if (this.level < 2) { m.hunt += dt; if (m.hunt > .4 + m.need) this.quit(m, m.cop ? 'copQuit' : 'lost'); return }
     m.wind -= dt * (a.v > 3 ? 1 : -.25); const puffed = m.wind < 0, top = puffed ? 2.5 : m.top; if (m.wind < -4.5 || (d > 70 && !near) || m.jams > 5) { this.quit(m, 'tired'); return }
+    if (near && m.owner && !m.cop && P.ride && P.ride === this.loot && this.help.sandal?.(a, P.ride, () => { this.lose(a); this.people.give(a) })) return
     if (near) {
       // to your side of the ring, a little ahead of where you are going, so the group closes in instead of queueing up
       m.hunt = 0; const R = P.ride ? (P.ride.kind === 'car' ? 1.9 : 1.05) : .95, k = min(.75, d / 9) * abs(P.speed) * (P.speed < 0 ? -1 : 1), s = m.slot, x = P.x + sin(P.heading) * k + sin(s) * R, z = P.z + cos(P.heading) * k + cos(s) * R, e = hypot(x - a.x, z - a.z)

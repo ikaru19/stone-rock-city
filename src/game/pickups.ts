@@ -21,7 +21,7 @@ export type Arm = Exclude<WeaponId, 'fists'>
 export type What = 'uang' | 'nasi' | 'apel' | 'peluru' | Arm
 /** A place in town where something turns up. n: rupiah, rounds, firecrackers, or wear in percent. days: game days until there is a new one. */
 export type Spawn = { id: string; what: What; x: number; z: number; n: number; days: number }
-type Thing = { what: What; n: number; wear: number; x: number; y: number; z: number; a: number; /** seconds it stays, for things somebody dropped */ left: number; spot: Spawn | null; /** it belongs to the fight, we only draw it */ src: Loose | null; g: THREE.Group | null; pin: THREE.Sprite | null; body: THREE.Object3D | null; grow: number; /** still has to be put where it belongs */ air: boolean }
+export type Thing = { /** it fell out of your own pocket: detail/uang-jatuh.ts */ milik?: boolean; what: What; n: number; wear: number; x: number; y: number; z: number; a: number; /** seconds it stays, for things somebody dropped */ left: number; spot: Spawn | null; /** it belongs to the fight, we only draw it */ src: Loose | null; g: THREE.Group | null; pin: THREE.Sprite | null; body: THREE.Object3D | null; grow: number; /** still has to be put where it belongs */ air: boolean }
 
 /** Everything about finding things. Metres and seconds. */
 export const FIND = {
@@ -42,7 +42,7 @@ export const TOWN: readonly Spawn[] = [
   // rare, off the beaten track, and gone for a long time
   at('peluru-mawar', 'peluru', -112, -122, 4, 4), at('peluru-utara', 'peluru', -223, -196, 5, 4), at('peluru-kebun', 'peluru', -80, 338, 6, 5), at('pistol-puncak', 'pistol', -34, 403, 5, 12),
 ]
-const FOUND = ['Nemu uang. Rezeki trotoar.', 'Uang jatuh. Yang jatuhkan sudah ikhlas, semoga.', 'Lumayan, buat parkir.'], MEAL: Partial<Record<What, string>> = { nasi: 'Nasi bungkus', apel: 'Apel jatuhan' }
+const FOUND = ['Nemu uang. Rezeki trotoar.', 'Uang jatuh. Yang jatuhkan sudah ikhlas, semoga.', 'Lumayan, buat parkir.'], OWN = ['Lho, ini kan uangku.', 'Uangku sendiri. Untung belum ada yang lihat.', 'Balik ke saku. Sakunya yang salah.'], MEAL: Partial<Record<What, string>> = { nasi: 'Nasi bungkus', apel: 'Apel jatuhan' }
 
 /** A free spot near q: off the road, clear of walls and poles, with a straight way to the road. Null when there is none within `far`. */
 export function settle(place: Place, q: XZ, far = 7): XZ | null {
@@ -94,6 +94,10 @@ export class Pickups {
     let mine = 0, old = -1; for (let i = 0; i < this.things.length; i++) { const t = this.things[i]; if (!t.spot && !t.src) { mine++; if (old < 0 || t.left < this.things[old].left) old = i } } if (mine >= FIND.most) this.remove(old)
     const t: Thing = { what, n, wear, x: p.x, y: NaN, z: p.z, a: this.rng.range(0, 6.28), left: FIND.stay, spot: null, src: null, g: null, pin: null, body: null, grow: 0, air: false }; this.things.push(t); return t
   }
+  /** Money that somebody lost, still lying there. */
+  uang(): Thing[] { return this.things.filter(t => t.what === 'uang' && !t.spot) }
+  /** Somebody else picks it up. False: too late. */
+  angkat(t: Thing) { const i = this.things.indexOf(t); if (i < 0) return false; this.remove(i); return true }
   private remove(i: number) { const t = this.things[i]; if (t.g) this.root.remove(t.g); t.g = null; if (this.close === t) { this.close = null; this.near = null } this.things.splice(i, 1) }
 
   /** Once per frame, after the player has moved. */
@@ -134,7 +138,7 @@ export class Pickups {
   private note(text: string) { this.bus.emit({ t: 'note', text }) }
   /** Walked over it. False when it stays where it is. */
   private collect(t: Thing) {
-    const s = this.state; if (t.what === 'uang') { s.earn(t.n, 'nemu'); this.note(this.rng.pick(FOUND)) } else if (t.what === 'peluru') { const k = s.addRounds(t.n); if (!k) { if (this.full <= 0) { this.full = 6; this.note('Saku peluru sudah penuh.') } return false } this.note(`${k} butir peluru.`) }
+    const s = this.state; if (t.what === 'uang') { s.earn(t.n, t.milik ? 'balik' : 'nemu'); this.note(this.rng.pick(t.milik ? OWN : FOUND)) } else if (t.what === 'peluru') { const k = s.addRounds(t.n); if (!k) { if (this.full <= 0) { this.full = 6; this.note('Saku peluru sudah penuh.') } return false } this.note(`${k} butir peluru.`) }
     else { const n = MEAL[t.what]!; if (!s.pack(n)) return false; this.note(`${n} masuk tas.`) } this.gone(t); return true
   }
   private gone(t: Thing) { const s = this.state; s.d.stats.found++; if (t.spot) s.d.taken[t.spot.id] = s.hours + t.spot.days * 24 * this.rng.range(.8, 1.3); if (t.src) { const i = this.loose.indexOf(t.src); if (i >= 0) this.loose.splice(i, 1) } }

@@ -248,7 +248,8 @@ const ENDLESS = new Set<PoseName>(['ride', 'drive', 'passenger', 'carryBag', 'ca
  *  Small things in the hand, and an open mouth. Shared by everybody.  *
  * ------------------------------------------------------------------ */
 type Part = [THREE.BufferGeometry, string]
-const prop = new Map<Prop, THREE.BufferGeometry>(), propMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .6, side: THREE.DoubleSide })
+const prop = new Map<Prop, THREE.BufferGeometry>()
+export const propMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .6, side: THREE.DoubleSide })
 function fuse(parts: Part[]) {
   const pos: number[] = [], nor: number[] = [], col: number[] = [], c = new THREE.Color(); for (const [g0, k] of parts) { const g = g0.index ? g0.toNonIndexed() : g0; c.set(k); pos.push(...g.attributes.position.array); nor.push(...g.attributes.normal.array); for (let i = 0; i < g.attributes.position.count; i++) col.push(c.r, c.g, c.b) }
   const o = new THREE.BufferGeometry(); o.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); o.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); o.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); return o
@@ -267,7 +268,8 @@ const MAKE: Record<Prop, () => Part[]> = {
   spatula: () => ([[bx(.012, .016, .26, .0, 0, .1), '#6b4a30'], [bx(.004, .075, .09, 0, 0, .27), '#aeb4b8']] as Part[]).map(([g, k]) => [g.rotateX(1.05).translate(.02, -.02, 0), k]),
   parcel: () => [[bx(.05, .1, .13, .03, -.05, .01), '#b98a52'], [bx(.053, .012, .133, .03, -.05, .01), '#c9432f']],
 }
-const geoOf = (p: Prop) => { let g = prop.get(p); if (!g) prop.set(p, (g = fuse(MAKE[p]()))); return g }, LEVEL = new Set<Prop>(['plate', 'glass', 'bag'])
+export const geoOf = (p: Prop) => { let g = prop.get(p); if (!g) prop.set(p, (g = fuse(MAKE[p]()))); return g }
+const LEVEL = new Set<Prop>(['plate', 'glass', 'bag'])
 let mouthG: THREE.BufferGeometry | null = null; const mouthM = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .7 })
 /** The small things that people get only while playing (an open mouth, something in the hand): for drawing them once while the town is loading. */
 export const smallThings = () => [new THREE.Mesh(mouthGeo(), mouthM), new THREE.Mesh(geoOf('plate'), propMat)]
