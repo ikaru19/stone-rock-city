@@ -1,5 +1,6 @@
 import type { Kind } from '../cast'
 import { Blocks } from './blocks.ts'
+import { kotak } from './mobil-parkir.ts'
 import type { Ctx } from './house-parts.ts'
 import type { Ground } from './fields.ts'
 import { type Lot, lot } from './patokan-batu-alat.ts'
@@ -101,7 +102,7 @@ class Denah {
 
 /** Everybody who can be in the landmarks of this square. */
 export function kunjungan(c: Ctx, sq: Square, land: (x: number, z: number) => number, way: (q: Plot) => P2): Kunjungan[] {
-  const L = sq.plots.filter(q => q.what === 'landmark' && (tempat(q.name ?? '')?.n ?? 0) > 0); if (!L.length) return []; const B = new Blocks(c.solid.data, c.solid.flat), o: Kunjungan[] = []
+  const L = sq.plots.filter(q => q.what === 'landmark' && (tempat(q.name ?? '')?.n ?? 0) > 0); if (!L.length) return []; const B = new Blocks(Float32Array.from([...c.solid.a, ...kotak(c.mobil)]), c.solid.flat), o: Kunjungan[] = []
   for (const q of L) try { o.push(satu(c, q, tempat(q.name ?? '')!, B, land, way(q), sq.plots.filter(e => e !== q).map(e => e.p))) } catch (e) { c.unknown.add(`tamu ${q.name}: ${e instanceof Error ? e.message : e}`) } return o
 }
 function satu(c: Ctx, q: Plot, T: Tempat, B: Blocks, land: (x: number, z: number) => number, way: P2, others: P2[][]): Kunjungan {
