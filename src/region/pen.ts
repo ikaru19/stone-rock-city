@@ -15,7 +15,8 @@ export type Skin = (typeof SKIN)[number]
 export const LEAF = ['broad', 'fine', 'pine', 'apple', 'bamboo', 'bloom', 'net', 'blade', 'rice', 'petal', 'corn', 'mesh'] as const
 export type Leaf = (typeof LEAF)[number]
 const SN = Object.fromEntries(SKIN.map((k, i) => [k, i])) as Record<Skin, number>, LN = Object.fromEntries(LEAF.map((k, i) => [k, i])) as Record<Leaf, number>
-export const NEAR = 1, FINE = 2, MID = 4, FAR = 8
+/** WIRE: seen like NEAR, but throws no shadow. A cable is thinner than a dot of the shadow picture and would leave a row of specks on the road. */
+export const NEAR = 1, FINE = 2, MID = 4, FAR = 8, WIRE = 16
 
 export const clamp = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x)), lerp = (a: number, b: number, t: number) => a + (b - a) * t
 const lin = (v: number) => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4
@@ -61,14 +62,14 @@ class List { a = new Uint32Array(1024); n = 0; push(x: number) { if (this.n === 
 export const SF = 1, SB = 2, SL = 4, SR = 8, ST = 16, SU = 32, ALL = 63, OPEN = SF | SL | SR | ST, SIDES = SF | SB | SL | SR | ST
 export type Box = readonly [u0: number, u1: number, y0: number, y1: number, d0: number, d1: number]
 /** Where each piece of a square starts in the list of faces, and the box around it. */
-export type Piece = { box: number[]; at: number[] /* near, fine, mid: start and count each */ }
+export type Piece = { box: number[]; at: number[] /* near, fine, mid, wire: start and count each */ }
 
 export class Pen {
   pos = new Int16Array(4096); nor = new Int8Array(4096); uvs = new Int16Array(2048); col = new Uint8Array(4096); n = 0
-  lists = [new List(), new List(), new List(), new List()]; pieces: Piece[] = []
+  lists = [new List(), new List(), new List(), new List(), new List()]; pieces: Piece[] = []
   /** Seen from where: NEAR, FINE, MID, FAR, added together. */ to = NEAR
   /** 0..1: when a window goes dark in the evening and which colour its light has. */ phase = 0
-  private from = [0, 0, 0]; private first = 0; private cx: number; private cy: number; private cz: number; private names: Record<string, number>
+  private from = [0, 0, 0, 0]; private first = 0; private cx: number; private cy: number; private cz: number; private names: Record<string, number>
   /** see REACH */ reach: number
   constructor(cx: number, cy: number, cz: number, leafy = false, reach = REACH) { this.reach = reach; this.cx = cx; this.cy = cy; this.cz = cz; this.names = leafy ? LN : SN }
   /** Only for these distances. */
@@ -83,7 +84,7 @@ export class Pen {
   id(s: string) { return this.names[s] }
   /** Where corner i is in the world. */
   where(i: number): V { const K = this.reach / 32767, q = i * 4; return [this.pos[q] * K + this.cx, this.pos[q + 1] * K + this.cy, this.pos[q + 2] * K + this.cz] }
-  face3(a: number, b: number, c: number) { for (let i = 0; i < 4; i++) if (this.to & (1 << i)) { const l = this.lists[i]; l.push(a); l.push(b); l.push(c) } }
+  face3(a: number, b: number, c: number) { for (let i = 0; i < 5; i++) if (this.to & (1 << i)) { const l = this.lists[i]; l.push(a); l.push(b); l.push(c) } }
   /** Four corners in local space: bottom left, bottom right, top right, top left, seen from outside. */
   quad(f: Fr, a: V, b: V, c: V, d: V, s: Skin | Leaf, col: Col = W, uv: readonly [number, number, number, number] = [0, 0, 1, 1], n?: V) {
     if (Math.abs(uv[0]) > 48 || Math.abs(uv[2]) > 48) { const e = Math.floor(Math.min(uv[0], uv[2]) / 16) * 16; uv = [uv[0] - e, uv[1], uv[2] - e, uv[3]] } // a wall of a hundred metres: the numbers for its picture would not fit any more (UVS) and the stones smear out into ribs
@@ -137,10 +138,10 @@ export class Pen {
   }
 
   /* ---------- pieces ---------- */
-  start() { this.from = [this.lists[0].n, this.lists[1].n, this.lists[2].n]; this.first = this.n }
+  start() { this.from = [this.lists[0].n, this.lists[1].n, this.lists[2].n, this.lists[4].n]; this.first = this.n }
   /** Closes a piece (a house with its yard, a field): it is chosen and left out as a whole. */
   end() {
-    const at: number[] = []; for (let i = 0; i < 3; i++) at.push(this.from[i], this.lists[i].n - this.from[i]); if (at[1] + at[3] + at[5] === 0) return
+    const at: number[] = []; for (let i = 0; i < 4; i++) at.push(this.from[i], this.lists[i < 3 ? i : 4].n - this.from[i]); if (at[1] + at[3] + at[5] + at[7] === 0) return
     const b = [1e9, 1e9, 1e9, -1e9, -1e9, -1e9], K = this.reach / 32767, o = [this.cx, this.cy, this.cz]; for (let i = this.first; i < this.n; i++) for (let e = 0; e < 3; e++) { const v = this.pos[i * 4 + e] * K + o[e]; if (v < b[e]) b[e] = v; if (v > b[e + 3]) b[e + 3] = v } this.pieces.push({ box: b, at })
   }
   /** Box around everything drawn since corner number `v`, in the space f: u0, u1, y0, y1, d0, d1. */

@@ -1,4 +1,5 @@
 import { acak, lembut } from './patokan-alam.ts'
+import { WIRE } from './pen.ts'
 import { BOTH, C, type Col, type Ctx, EVER, FAR, FINE, FLOOR, FLY, Fr, INK, MID, NEAR, SIDES, SF, SB, SL, SR, SNAP, ST, SU, STEEL, type Skin, type V, W, WALLS, clamp, lerp, mix, mul, pale } from './patokan-batu-alat.ts'
 /* ------------------------------------------------------------------ *
  *  Tools for patokan-batu-sisa*.ts: skins stretched over rings, bars  *
@@ -31,7 +32,7 @@ export function batuGanjal(c: Ctx, f: Fr, u: number, d: number, n: number, R = .
 /** Kite caught in a wire: a diamond with a cross of bamboo and a tail. */
 export function layangan(c: Ctx, f: Fr, u: number, y: number, d: number, s: number, a: number, col: string, col2: string) { const k = c.pen, ca = Math.cos(a), sa = Math.sin(a), P = (x: number, v: number, e = 0): V => [u + (x * ca - v * sa) * s, y + (x * sa + v * ca) * s, d + e]; k.seen(BOTH, () => { for (const [q, e, x] of [[col, 1, 1], [col2, 1, -1]] as const) { const A = P(0, .62), B = P(.5 * x, .1, .06 * e), D = P(0, -.62); k.tri(f, A, x > 0 ? D : B, x > 0 ? B : D, 'flat', C(q)); k.tri(f, A, x > 0 ? B : D, x > 0 ? D : B, 'flat', mul(C(q), .8)) } }); k.seen(NEAR, () => { for (let i = 0; i < 4; i++) { const t = i * .22, A = P(Math.sin(i * 1.3) * .1, -.62 - t), B = P(Math.sin((i + 1) * 1.3) * .1, -.84 - t); k.sheet(f, [A[0] - .03, A[1], A[2]], [A[0] + .03, A[1], A[2]], [B[0] + .03, B[1], B[2]], [B[0] - .03, B[1], B[2]], 'flat', C(i % 2 ? col : '#f4f1e6')) } }) }
 /** Old wire between two points with a belly. */
-export const kabel = (c: Ctx, f: Fr, a: V, b: V, sag: number, n = 6, r = .022, col = INK) => { const P = (t: number): V => [lerp(a[0], b[0], t), lerp(a[1], b[1], t) - 4 * t * (1 - t) * sag, lerp(a[2], b[2], t)]; c.pen.seen(NEAR, () => { for (let i = 0; i < n; i++) c.pen.tube(f, P(i / n), P((i + 1) / n), r, r, 3, 'flat', col) }); c.pen.seen(MID, () => { for (let i = 0; i < 2; i++) c.pen.tube(f, P(i / 2), P((i + 1) / 2), r * 1.4, r * 1.4, 3, 'flat', col) }); return P }
+export const kabel = (c: Ctx, f: Fr, a: V, b: V, sag: number, n = 6, r = .022, col = INK) => { const P = (t: number): V => [lerp(a[0], b[0], t), lerp(a[1], b[1], t) - 4 * t * (1 - t) * sag, lerp(a[2], b[2], t)]; c.pen.seen(r < .04 ? WIRE : NEAR, () => { for (let i = 0; i < n; i++) c.pen.tube(f, P(i / n), P((i + 1) / n), r, r, 3, 'flat', col) }); c.pen.seen(MID, () => { for (let i = 0; i < 2; i++) c.pen.tube(f, P(i / 2), P((i + 1) / 2), r * 1.4, r * 1.4, 3, 'flat', col) }); return P }
 /** A cow of any size, out of one skin. H: height of the horns. Looks to d. */
 export function sapi(c: Ctx, f: Fr, H: number, seed = 3, flags = 0) {
   const k = c.pen, s = H / 1.86, white = C('#f6f2e8'), black = C('#2c2a2c'), pink = C('#e2a79a'), S = (P: number[][]) => P.map(r => r.map(v => v * s)), spots = (t: number, a: number) => lembut(t * 4.3 + 1.3, seed) + lembut(a * 1.15 + t * 2.1, seed + 4) > 1.08 ? black : white

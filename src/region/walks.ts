@@ -34,7 +34,7 @@ export class Walks {
   private gap(a: number, b: number, x: number, z: number) { return hyp(Math.max(a * SQUARE - x, 0, x - (a + 1) * SQUARE), Math.max(b * SQUARE - z, 0, z - (b + 1) * SQUARE)) }
   /** Visitors of the square come along when it is far behind, and go back there before anybody can see it again. */
   private lend(out: boolean, x: number, z: number) {
-    const far = hyp(this.plaza.x - x, this.plaza.z - z); if (out && far > 260) { for (const q of this.C.walkers) if ((q.role === 'plaza' || q.role === 'square') && !q.party && !q.lead && !q.away && !this.lent.has(q)) { this.lent.set(q, q.role); q.role = 'street'; q.way = null; q.legs = []; q.after = null; q.hold = 0 } return }
+    const far = hyp(this.plaza.x - x, this.plaza.z - z); if (out && far > 260) { for (const q of this.C.walkers) if ((q.role === 'plaza' || q.role === 'square') && !q.party && !q.lead && !q.away && !q.busy /* pembeli.ts */ && !this.lent.has(q)) { this.lent.set(q, q.role); q.role = 'street'; q.way = null; q.legs = []; q.after = null; q.hold = 0 } return }
     if (!this.lent.size || out || far < 100) return; for (const [q, role] of this.lent) { if (q.away || hyp(q.x - x, q.z - z) < 90) continue; this.lent.delete(q); q.role = role; q.way = null; q.legs = []; q.after = null; q.hold = 0; q.x = this.plaza.x; q.z = this.plaza.z }
   }
   private *way(T: Tile, line: P2[], w: number, lane: boolean, pull: (x: number, z: number) => number): Generator<void> {
