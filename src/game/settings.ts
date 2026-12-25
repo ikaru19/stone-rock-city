@@ -31,7 +31,7 @@ const LOOK = matchMediaSafe('(prefers-reduced-motion:reduce)')
 function matchMediaSafe(q: string) { return typeof matchMedia === 'function' && matchMedia(q).matches }
 const SHAPE = rec<Values>({ quality: one<Quality>('otomatis', ['otomatis', ...LEVELS]), volume: whole(8, 0, 10), mute: yes(), mouse: whole(10, 1, 20), shake: whole(LOOK ? 0 : 4, 0, 4), lens: whole(1, 0, 2), glare: yes(true), v: whole(2, 2, 2), big: yes(), latch: yes(), keys: book(list(text('', 20), 3), 80), found: one<Level | ''>('', ['', ...LEVELS]) })
 const KEY = 'cunramor:atur'
-export type Machine = { /** devicePixelRatio */ dpr: number; cores: number; /** GB, as far as the browser tells */ memory: number; /** a phone or tablet: starts light, never the heaviest picture, and more pixels because the screen is small and close */ touch?: boolean }
+export type Machine = { /** devicePixelRatio */ dpr: number; cores: number; /** GB, as far as the browser tells */ memory: number; /** a phone or tablet: stays light unless the player picks a level, and more pixels because the screen is small and close */ touch?: boolean }
 const machine = (): Machine => { const n = navigator as Navigator & { deviceMemory?: number }; return { dpr: devicePixelRatio || 1, cores: n.hardwareConcurrency || 8, memory: n.deviceMemory ?? 8, touch: layarSentuh() } }
 
 export class Settings {
@@ -58,7 +58,7 @@ export class Settings {
   private band(l: Level) { const p = PICTURE[l], k = this.pc.touch ? 1.6 : 1, hi = Math.min(this.pc.dpr, p.sharp * k); return { lo: Math.min(hi, p.soft * (this.pc.touch ? 1.25 : 1)), hi } }
   /** Starts again from the choice of the player. */
   private settle(tell: boolean) {
-    const q = this.now.quality, weak = this.pc.cores <= 4 || this.pc.memory <= 4; this.level = q !== 'otomatis' ? q : this.now.found || (this.pc.touch ? 'rendah' : weak ? 'sedang' : 'tinggi'); const b = this.band(this.level); this.ratio = q === 'otomatis' ? Math.min(b.hi, Math.max(b.lo, 1)) : b.hi
+    const q = this.now.quality, weak = this.pc.cores <= 4 || this.pc.memory <= 4; this.level = q !== 'otomatis' ? q : this.pc.touch ? 'rendah' /* and it stays there by itself: the next level takes a hundred megabytes more, and a phone closes the page for that */ : this.now.found || (weak ? 'sedang' : 'tinggi'); const b = this.band(this.level); this.ratio = q === 'otomatis' ? Math.min(b.hi, Math.max(b.lo, 1)) : b.hi
     this.sum = this.n = this.good = this.last = 0; this.wait = 1; this.top = null; this.skip = false; if (tell) this.tell('picture')
   }
   /** Call it when the window moves to another screen. */
@@ -77,7 +77,7 @@ export class Settings {
       return
     }
     this.top = null; this.last = 0; this.skip = false; if (fps < 57) { this.good = 0; return } this.good++
-    if (this.ratio < b.hi - .01) { if (this.good >= 2 && this.clock > this.soft) { this.raised = this.clock; this.go(i, this.ratio + .1) } } else if (i < (this.pc.touch ? 1 : 2) && this.good >= 8 && this.clock > this.bar[i + 1]) { this.up = this.clock; this.go(i + 1, this.ratio) }
+    if (this.ratio < b.hi - .01) { if (this.good >= 2 && this.clock > this.soft) { this.raised = this.clock; this.go(i, this.ratio + .1) } } else if (i < (this.pc.touch ? 0 : 2) && this.good >= 8 && this.clock > this.bar[i + 1]) { this.up = this.clock; this.go(i + 1, this.ratio) }
   }
 }
 

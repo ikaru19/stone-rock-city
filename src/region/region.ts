@@ -2,6 +2,7 @@ import * as THREE from 'three'
 import { height } from '../layout'
 import type { TexSet } from '../textures'
 import type { MatName } from '../buildings'
+import { HEMAT, lepas, lepasBentuk, lepasKanvas } from '../engine/hemat'
 import { casters } from '../engine/shadows'
 import type { Caster, SunSight } from '../engine/shadows'
 import { CELLS, GRID, heightIn } from './build'
@@ -27,13 +28,14 @@ export type Names = { places: Place[]; districts: { name: string; x: number; z: 
 type FarData = { an: number; radii: number[]; h: number[] }
 export type Square = { key: string; ix: number; iz: number; lite: boolean; b: Built; meshes: THREE.Mesh[]; shades: THREE.Mesh[]; ball: THREE.Sphere; soil: { fine: THREE.BufferAttribute; rough: THREE.BufferAttribute; mesh: THREE.Mesh; close: boolean } | null; layer: number; holds: Holds; grove: Grove; lamps: Float32Array }
 /** Metres from the player to the edge of a square: closer than `in` it is fetched, further than `out` it is given back. */
+const KOSONG: Mesh = { mat: '', pos: new Float32Array(0), nor: new Float32Array(0), uv: new Float32Array(0), col: new Float32Array(0), idx: new Uint32Array(0), cast: false }
 const NEAR = { in: 215, out: 330 }, WIDE = { in: 720, out: 860 }, FINE = 95
 export type RegionRoad = { id: string; name: string; w: number; walk: number; oneway: boolean; kind: 'main' | 'street' | 'lane' | 'hill'; p: [number, number][]; src: RoadLine }
 export class Region {
   group = new THREE.Group(); land: Land; held: Held; squares = new Map<string, Square>(); roads: RegionRoad[]; names: Names; soil!: Soil; far!: Far; wood!: Wood; homes: Homes | null = null; lamps: Lamps | null = null; roofs = new Roofs(); mats!: Record<string, THREE.Material>; /** for tests */ stats = { made: 0, dropped: 0, longest: 0, wait: 0 }
   /** The streets of the old town, see outside.ts. World hands them over. */ town: { h(x: number, z: number): number; road(x: number, z: number): { d: number; r: { walk: number } | null } } | null = null
   /** raised whenever a square comes or goes */ version = 0; onSquare: ((s: Square, on: boolean) => void) | null = null
-  private worker: Worker; private asked = new Map<string, boolean>(); private inbox: Built[] = []; private t = 0; private sheet: Promise<Float32Array>; private gotSheet!: (o: Float32Array) => void; private job = 0; private px = 0; private pz = 0; private vx = 0; private vz = 0; private caster: Caster; private colours!: THREE.Texture
+  private worker: Worker; private asked = new Map<string, boolean>(); private inbox: Built[] = []; private t = 0; private sheet: Promise<Float32Array> | null; private gotSheet!: (o: Float32Array) => void; private job = 0; private px = 0; private pz = 0; private vx = 0; private vz = 0; private caster: Caster; private colours!: THREE.Texture
   private constructor(data: RegionRoads, land: ArrayBuffer, use: ArrayBuffer, names: Names, list: { v: number; squares: string[] }, readonly root: string) {
     const grid = land.slice(0); this.land = new Land(data, unpack(grid), new Uint8Array(use), height); this.names = names; this.held = new Held((x, z) => this.at(x, z)?.holds ?? null, (x, z) => this.h(x, z))
     this.roads = this.land.roads.map(r => ({ id: r.id, name: r.name, w: r.w, walk: r.walk, oneway: !!r.oneway, kind: r.kind === 'farm' || r.kind === 'path' ? 'lane' : r.kind, p: r.p.map((q): [number, number] => [q[0], q[2]]), src: r }))
@@ -43,14 +45,14 @@ export class Region {
   }
   static async load(root = '/peta/') {
     const get = async (n: string) => { const r = await fetch(root + n); if (!r.ok) throw new Error(n + ' ' + r.status); return r }, zip = async (n: string) => new Response((await get(n)).body!.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
-    const [data, land, use, names, list, pic] = await Promise.all([get('jalan.json').then(r => r.json()), zip('tanah.bin'), zip('guna.bin'), get('nama.json').then(r => r.json()), get('daftar.json').then(r => r.json()).catch(() => ({ v: 0, squares: [] })) /* without it there are no villages, but there is a world */, get('warna.webp').then(r => r.blob()).then(b => createImageBitmap(b, { colorSpaceConversion: 'none' }))]), R = new Region({ ...data, roads: [...data.roads, ...oldRoads()] }, land, use, names, list, root); R.colours = new THREE.Texture(pic); void R.fetchAlleys(root); return R
+    const [data, land, use, names, list, pic] = await Promise.all([get('jalan.json').then(r => r.json()), zip('tanah.bin'), zip('guna.bin'), get('nama.json').then(r => r.json()), get('daftar.json').then(r => r.json()).catch(() => ({ v: 0, squares: [] })) /* without it there are no villages, but there is a world */, get('warna.webp').then(r => r.blob()).then(b => createImageBitmap(b, { colorSpaceConversion: 'none', ...(HEMAT && { resizeWidth: 1200, resizeHeight: 1200, resizeQuality: 'high' as const }) }))]), R = new Region({ ...data, roads: [...data.roads, ...oldRoads()] }, land, use, names, list, root); R.colours = lepasKanvas(new THREE.Texture(pic)); void R.fetchAlleys(root); return R
   }
   /** Materials of the town, its textures, and the shape of the mountains. Resolves when the distant land can be drawn. */
   async dress(mats: Record<MatName, THREE.Material>, tex: TexSet, farU: ConstructorParameters<typeof Far>[2], ring: FarData) {
     this.mats = { ...mats, ground2: mats.ground }; this.soil = new Soil(tex.ground); this.wood = new Wood(tex); this.group.add(this.wood.group); this.homes = this.held.homes = new Homes(Homes.maker(tex, mats)); this.group.add(this.homes.group); this.homes.onView = (h, on) => { this.roofs.there(h.ix, h.iz, on); if (this.lamps) this.lamps.version++ }; this.lamps = new Lamps(this, () => this.homes); this.group.add(this.lamps.group, this.roofs.group)
     void fetch(this.root + 'jauh.bin').then(async r => { if (!r.ok) throw new Error(String(r.status)); this.roofs.fill(await new Response(r.body!.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()) }).catch(e => console.error('Rumah jauh tidak terbaca', e))
     const farH = (x: number, z: number) => { const { an, radii, h } = ring, r = Math.hypot(x, z), a = ((Math.atan2(z, x) / 6.283185307 + 1) % 1) * an, i = Math.floor(a) % an, t = a - Math.floor(a); let j = 0; while (j < radii.length - 2 && radii[j + 1] < r) j++; const w = Math.min(1, Math.max(0, (r - radii[j]) / (radii[j + 1] - radii[j]))), at = (q: number) => h[q * an + i] + (h[q * an + ((i + 1) % an)] - h[q * an + i]) * t; return at(j) + (at(j + 1) - at(j)) * w }
-    this.far = new Far(await this.sheet, this.colours, farU, this.land.roads, farH, (x, z) => this.land.base(x, z)); this.group.add(this.far.group); for (const s of this.squares.values()) if (!s.lite) this.far.covered(s.ix, s.iz, true)
+    this.far = new Far(await this.sheet!, this.colours, farU, this.land.roads, farH, (x, z) => this.land.base(x, z)); this.sheet = null; this.group.add(this.far.group); for (const s of this.squares.values()) if (!s.lite) this.far.covered(s.ix, s.iz, true)
   }
   at(x: number, z: number): Square | null { const s = this.squares.get(Math.floor(x / SQUARE) + '_' + Math.floor(z / SQUARE)); return s && !s.lite ? s : null }
   /** Is this place drawn close up? */
@@ -105,14 +107,14 @@ export class Region {
     if (!lite) {
       if (b.ground) { s.layer = this.soil.add(b.splat); const g = this.geo(b.ground), rough = new THREE.BufferAttribute(b.coarse!, 1); g.setAttribute('aL', new THREE.BufferAttribute(new Float32Array(b.ground.pos.length / 3).fill(Math.max(0, s.layer)), 1)); const m = new THREE.Mesh(g, this.soil.mat); m.receiveShadow = true; s.soil = { fine: g.index!, rough, mesh: m, close: true }; s.meshes.push(m) }
       for (const q of b.meshes) { const g = this.geo(q), mat = this.mats[q.mat] ?? this.mats.flat, m = new THREE.Mesh(g, mat); m.receiveShadow = q.mat !== 'lamp'; s.meshes.push(m); if (q.cast) { const c = new THREE.Mesh(g, mat); c.castShadow = true; c.position.set(b.x, 0, b.z); c.updateMatrixWorld(); c.matrixAutoUpdate = false; c.userData.cost = q.idx.length / 3; s.shades.push(c) } }
-      for (const m of s.meshes) { m.position.set(b.x, 0, b.z); m.updateMatrix(); m.matrixAutoUpdate = false; this.group.add(m); m.updateMatrixWorld() } const q = s.soil?.mesh.geometry.boundingSphere; if (q) { s.ball.center.set(b.x + q.center.x, q.center.y, b.z + q.center.z); s.ball.radius = q.radius } this.far?.covered(ix, iz, true); this.caster.version++
+      for (const m of s.meshes) { m.position.set(b.x, 0, b.z); m.updateMatrix(); m.matrixAutoUpdate = false; this.group.add(m); m.updateMatrixWorld(); lepasBentuk(m.geometry) } if (s.soil) lepas(s.soil.rough); b.meshes = []; if (b.ground) b.ground = KOSONG; b.coarse = null /* only the graphics card needs them from here on */; const q = s.soil?.mesh.geometry.boundingSphere; if (q) { s.ball.center.set(b.x + q.center.x, q.center.y, b.z + q.center.z); s.ball.radius = q.radius } this.far?.covered(ix, iz, true); this.caster.version++
     }
     if (old) this.unmount(old, true); this.squares.set(b.key, s); this.wood.add(s.grove); this.version++; this.onSquare?.(s, true); b.splat = new Uint8Array(lite ? 0 : 1)
   }
   private unmount(s: Square, swap = false) { for (const m of s.meshes) { m.removeFromParent(); m.geometry.dispose() } if (s.layer >= 0) this.soil.drop(s.layer); this.wood.drop(s.grove); this.squares.delete(s.key); if (!s.lite && !swap) { this.far?.covered(s.ix, s.iz, false); this.caster.version++ } this.stats.dropped++; this.version++; this.onSquare?.(s, false) }
   private shade(s: SunSight) { const o: THREE.Object3D[] = []; for (const q of this.squares.values()) if (q.shades.length && s.ball(q.ball.center.x, q.ball.center.y, q.ball.center.z, q.ball.radius)) o.push(...q.shades); return o }
   /** Everything within sight of this place is there. */
-  settled(x: number, z: number) { if (this.inbox.length) return false; for (const [a, b] of [[0, 0], [120, 0], [-120, 0], [0, 120], [0, -120]]) if (Math.abs(x + a) < HALF && Math.abs(z + b) < HALF && !this.at(x + a, z + b)) return false; if (this.homes) for (const h of this.homes.all.values()) if (h.state !== 'there' && h.state !== 'bad' && this.gap(h.ix, h.iz, x, z) < 90) return false; return true }
+  settled(x: number, z: number) { if (this.inbox.length) return false; for (const [a, b] of [[0, 0], [120, 0], [-120, 0], [0, 120], [0, -120]]) if (Math.abs(x + a) < HALF && Math.abs(z + b) < HALF && !this.at(x + a, z + b)) return false; if (this.homes) for (const h of this.homes.all.values()) { const d = this.gap(h.ix, h.iz, x, z); if (d < 90 && !this.homes.lengkap(h, d)) return false } return true }
   /** Beyond the last fields: how far outside, 0 within. */
   edge(x: number, z: number) { return Math.max(0, Math.abs(x) - HALF + 45, Math.abs(z) - HALF + 45) }
   dispose() { this.worker.terminate(); casters.delete(this.caster); for (const s of [...this.squares.values()]) this.unmount(s) }

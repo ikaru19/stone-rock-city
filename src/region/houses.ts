@@ -39,6 +39,14 @@ const pack = (p: Pen): Mesh => {
   return { pos: p.pos.slice(0, p.n * 4), nor: p.nor.slice(0, p.n * 4), uv: p.uvs.slice(0, p.n * 2), col: p.col.slice(0, p.n * 4), idx: idx.slice(0, n), pieces, far: [far, d.n] }
 }
 
+/** For a phone: only the simple forms and the far block, with nothing but their own corners. A tenth of the whole; the rest is brought when somebody comes near. */
+export function jarang(m: Mesh): Mesh {
+  const n = m.pieces.length / PIECE, L = [m.far[1]]; for (let i = 0; i < n; i++) L.push(m.pieces[i * PIECE + 11]); const idx = new Uint32Array(L.reduce((a, b) => a + b, 0)), baru = new Int32Array(m.pos.length / 4).fill(-1), pieces = m.pieces.slice(), asal: number[] = []; let at = 0
+  const ambil = (from: number, count: number) => { const s = at; for (let i = from; i < from + count; i++) { const v = m.idx[i]; if (baru[v] < 0) baru[v] = asal.push(v) - 1; idx[at++] = baru[v] } return s }
+  for (let i = 0; i < n; i++) { const o = i * PIECE; pieces[o + 10] = ambil(m.pieces[o + 10], m.pieces[o + 11]); for (const e of [6, 7, 8, 9, 12]) pieces[o + e] = 0 } const far = ambil(...m.far), pilih = <T extends Int16Array | Int8Array | Uint8Array>(a: T, k: number) => { const o = new (a.constructor as new (n: number) => T)(asal.length * k); asal.forEach((v, i) => { for (let e = 0; e < k; e++) o[i * k + e] = a[v * k + e] }); return o }
+  return { pos: pilih(m.pos, 4), nor: pilih(m.nor, 4), uv: pilih(m.uv, 2), col: pilih(m.col, 4), idx, pieces, far: [far, m.far[1]] }
+}
+
 /** Distance from a wall outwards to the edge of the plot. */
 function gapOf(p: P2[], f: Fr, w: number) { let g = 1e9; for (const u of [w * .08, w * .5, w * .92]) { const [x, z] = f.xz(u, .02); if (!inPoly(p, x, z)) return 0; for (let i = 0; i < p.length; i++) { const a = p[i], b = p[(i + 1) % p.length], ex = b[0] - a[0], ez = b[1] - a[1], D = f.nx * ez - f.nz * ex; if (Math.abs(D) < 1e-6) continue; const t = ((a[0] - x) * ez - (a[1] - z) * ex) / D, s = ((a[0] - x) * f.nz - (a[1] - z) * f.nx) / D; if (t > 0 && s > -.001 && s < 1.001) g = Math.min(g, t + .02) } } return g > 1e8 ? 0 : g }
 

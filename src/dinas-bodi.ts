@@ -1,6 +1,7 @@
 import * as THREE from 'three'
 import type { Shell, Spec } from './vehicles'
 import { P2, Rng, V3, v3 } from './util'
+import { hematGambar } from './engine/hemat'
 /* ------------------------------------------------------------------ *
  *  VEHICLES WITH A JOB: what is put on top of the plain shape, and    *
  *  what is painted on its sides. All names, signs and jokes are ours, *
@@ -116,7 +117,7 @@ export class Cat {
   endBand(back: boolean, y0: number, y1: number, col: string) { this.c.fillStyle = col; this.c.fillRect(back ? 512 : 0, (1 - y1 / this.H) * 256, 512, ((y1 - y0) / this.H) * 256) }
   roof(col: string) { this.c.fillStyle = col; this.c.fillRect(0, 256, N, 256) }
   top(z: number, f: (c: Ctx) => void) { this.put((z / this.s.L + .5) * N, 384, N / this.s.L, 256 / this.s.W, f) }
-  tex() { const t = new THREE.CanvasTexture(this.e); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t }
+  tex() { const t = new THREE.CanvasTexture(this.e); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return hematGambar(t) }
 }
 /** Words, h metres high, never wider than `most`. */
 export const tulis = (c: Ctx, s: string, x: number, y: number, h: number, col: string, most = 9, bold = 900, align: CanvasTextAlign = 'center') => { c.save(); c.translate(x, y); c.font = `${bold} 100px ${FONT}`; const k = Math.min(h / 74, most / Math.max(1, c.measureText(s).width)); c.scale(k, h / 74); c.fillStyle = col; c.textAlign = align; c.textBaseline = 'middle'; c.fillText(s, 0, 4); c.restore() }

@@ -1,6 +1,7 @@
 import * as THREE from 'three'
 import type { MatName } from '../buildings'
 import type { TexSet } from '../textures'
+import { HEMAT } from '../engine/hemat'
 import { FLOOR, ROUND, STRIDE } from './blocks.ts'
 import type { Solids } from './build'
 import { Holds } from './holds'
@@ -14,9 +15,10 @@ import type { Square } from './square.ts'
  *  yards and stairs.                                                  *
  * ------------------------------------------------------------------ */
 type XZ = { x: number; z: number }
-export type Home = { key: string; ix: number; iz: number; sq: Square; net: Net | null; view: HouseView | null; /** metres that its walls and floors reach outside its square */ over: number; /** the same walls for looks, shots and the camera */ rays: Holds | null; state: 'waits' | 'made' | 'there' | 'bad' }
+export type Home = { key: string; ix: number; iz: number; sq: Square; net: Net | null; view: HouseView | null; /** metres that its walls and floors reach outside its square */ over: number; /** the same walls for looks, shots and the camera */ rays: Holds | null; state: 'waits' | 'made' | 'there' | 'bad'; /** a phone has asked for the complete form */ minta?: boolean }
 /** Metres to the edge of a square: closer it is built, further it is taken away. */
-export const HOMES = { in: 520, out: 640 }
+export const HOMES = HEMAT ? { in: 300, out: 400 } : { in: 520, out: 640 }
+/** On a phone a square is only complete this near; further off its simple form does. */ const DEKAT = { in: 85, out: 135 }
 /** Something of a village may stand this far outside its own square. Large parks reach further: every village that arrives says how far (see reachOf). */
 const OVER = 26
 export class Homes {
@@ -32,10 +34,12 @@ export class Homes {
   }
   drop(h: Home) { this.all.delete(h.key); if (h.view) { this.onView?.(h, false); h.view.dispose() } h.view = null }
   update(x: number, z: number, gap: (ix: number, iz: number) => number) {
-    let best: Home | null = null, b = 1e9; for (const h of [...this.all.values()]) { const d = gap(h.ix, h.iz); if (d > HOMES.out) { this.drop(h); continue } if (h.state === 'waits' && d < b) { b = d; best = h } } if (!best || this.busy > 1) return
-    const h = best, net = h.net!; h.state = 'made'; h.net = null /* the square keeps it */; this.busy++
-    this.maker.make(h.sq, net).then(v => { this.busy--; const t = performance.now(); if (this.all.get(h.key) !== h) { v.dispose(); return } h.view = v; h.over = reachOf(v, h.ix * SQUARE, h.iz * SQUARE); this.over = Math.max(this.over, h.over); h.rays = new Holds(raysOf(v), h.ix * SQUARE, h.iz * SQUARE); h.state = 'there'; this.group.add(v); this.onView?.(h, true); this.longest = Math.max(this.longest, performance.now() - t) }, e => { this.busy--; h.state = 'bad'; console.error('Kampung ' + h.key + ' gagal dibuat', e) })
+    let best: Home | null = null, b = 1e9; for (const h of [...this.all.values()]) { const d = gap(h.ix, h.iz); if (d > HOMES.out) { this.drop(h); continue } if (HEMAT && h.view?.dekat && d > DEKAT.out) h.view.menjauh(); if ((h.state === 'waits' || (HEMAT && d < DEKAT.in && h.state === 'there' && !h.view!.dekat && !h.minta)) && d < b) { b = d; best = h } } if (!best || this.busy > (HEMAT ? 0 : 1)) return
+    const h = best, net = h.net!; if (h.state === 'there') { h.minta = true; this.busy++; this.maker.build(h.sq, net, 'dekat').then(r => { this.busy--; h.minta = false; if (this.all.get(h.key) === h) h.view!.mendekat(r.dekat!) }, e => { this.busy--; console.error('Kampung ' + h.key + ' tidak lengkap', e) }); return }
+    h.state = 'made'; if (!HEMAT) h.net = null /* the square keeps it */; this.busy++
+    this.maker.make(h.sq, net, HEMAT ? b < DEKAT.in ? 'dua' : 'jauh' : undefined).then(v => { this.busy--; const t = performance.now(); if (this.all.get(h.key) !== h) { v.dispose(); return } h.view = v; h.over = reachOf(v, h.ix * SQUARE, h.iz * SQUARE); this.over = Math.max(this.over, h.over); h.rays = new Holds(raysOf(v), h.ix * SQUARE, h.iz * SQUARE); h.state = 'there'; this.group.add(v); this.onView?.(h, true); this.longest = Math.max(this.longest, performance.now() - t) }, e => { this.busy--; h.state = 'bad'; console.error('Kampung ' + h.key + ' gagal dibuat', e) })
   }
+  /** Drawn as well as it will be from `d` metres? */ lengkap(h: Home, d: number) { return h.state === 'bad' || (h.state === 'there' && (!HEMAT || d > DEKAT.in * .6 || !!h.view!.dekat)) }
   /** Is everything of the village at this place there? */
   ready(ix: number, iz: number) { const h = this.all.get(ix + '_' + iz); return !h || h.state === 'there' || h.state === 'bad' }
   private on: Home[] = []; /** the furthest reach of all that are there */ private over = OVER
