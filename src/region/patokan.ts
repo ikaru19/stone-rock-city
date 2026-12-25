@@ -13,12 +13,14 @@ import { BATU_SISA } from './patokan-batu-sisa.ts'
 import { TAMBAH_TENANG } from './patokan-tambah-tenang.ts'
 import { BALAI } from './patokan-balai.ts'
 import { POM } from './patokan-pom.ts'
+import { DINAS } from './patokan-bumiaji-dinas.ts'
 import { SEPANJANG } from './pinggir.ts'
+import { BANGSAL } from './bangsal.ts'
 /* ------------------------------------------------------------------ *
  *  LANDMARKS: what people name when they tell you the way. One design *
  *  per place, found by the name on the plot. Two files, so that two   *
  *  builders can work at the same time.                                *
  * ------------------------------------------------------------------ */
 export type Landmark = (c: Ctx, g: Ground) => void
-export const LANDMARKS: [RegExp, Landmark][] = [[/warung sidak/i, warungSidak], /* names that would fall to a neighbour's design */ ...TAMBAH_TENANG, ...BALAI, ...POM, ...BATU, ...IJO_REJO, ...BUMI_ADEM, ...TIMUR, ...BARAT, ...IJO_REJO_KECIL, ...BATU_KECIL, ...BUMI_ADEM_KECIL, ...BATU_SISA, /* strips along the road, last on purpose: a design of its own wins */ ...SEPANJANG]
+export const LANDMARKS: [RegExp, Landmark][] = [[/warung sidak/i, warungSidak], ...BANGSAL, ...DINAS, /* names that would fall to a neighbour's design */ ...TAMBAH_TENANG, ...BALAI, ...POM, ...BATU, ...IJO_REJO, ...BUMI_ADEM, ...TIMUR, ...BARAT, ...IJO_REJO_KECIL, ...BATU_KECIL, ...BUMI_ADEM_KECIL, ...BATU_SISA, /* strips along the road, last on purpose: a design of its own wins */ ...SEPANJANG]
 export const landmark = (name: string) => LANDMARKS.find(([re]) => re.test(name))?.[1] ?? null

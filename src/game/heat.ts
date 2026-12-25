@@ -3,6 +3,7 @@ import type { Actor, Bus, Crime, Drivers, Event, Now, People, Place, Ride, Spot,
 import { Person } from '../people'
 import { CastLook, wardrobe } from '../cast'
 import { casting } from './casting'
+import { ucap } from './ucapan'
 import type { Look } from '../people'
 import { Rng, clamp, lerp, smooth } from '../util'
 import { Nav } from './shops'
@@ -218,7 +219,7 @@ export class Heat {
     for (const o of this.people.near(a.x, a.z, R)) { if (o === a || this.minds.length > 40) continue; const k = this.of.get(o); if (k?.sure) continue; const d = hypot(o.x - a.x, o.z - a.z); if (d > R * .5 && !this.clear(a.x, a.z, o.x, o.z)) continue; this.tell(k ?? this.know(o), m) }
   }
   private say(m: Mind, how: Say, must = false) {
-    const P = this.P, a = m.a; if ((!must && (!m.own || m.quiet > this.t || this.sayT > this.t)) || hypot(a.x - P.x, a.z - P.z) > 45) return; const L = LINES[how]; let s = this.rng.pick(L); for (let i = 0; i < 5 && this.used.includes(s); i++) s = this.rng.pick(L)
+    const P = this.P, a = m.a; if ((!must && (!m.own || m.quiet > this.t || this.sayT > this.t)) || hypot(a.x - P.x, a.z - P.z) > 45) return; const L = LINES[how], own = ucap(a.p.look, how); let s: string = own ?? this.rng.pick(L); for (let i = 0; i < 5 && !own && this.used.includes(s); i++) s = this.rng.pick(L)
     if (this.used.lastIndexOf(s) > this.used.length - 5 && this.used.includes(s)) return // everybody shouting the same line is one line too many
     this.used.push(s); if (this.used.length > 14) this.used.shift(); m.quiet = this.t + 3.2 + this.rng.next() * 3; this.sayT = this.t + .7; if (this.loot?.kind === 'car') for (const [x, y] of CAR) s = s.replace(x, y); this.bus.emit({ t: 'shout', text: s, who: a })
   }

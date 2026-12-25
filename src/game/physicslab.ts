@@ -132,7 +132,7 @@ sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.sha
  * ------------------------------------------------------------------ */
 yard.g.updateMatrixWorld(true); const space = new Space(yard.g, new Set(), new Set(), new Set(), land), base = netted(envFrom(space, () => false, land)), snd = new Knocks(), bus = new Bus()
 Person.ground = (x, z, near) => { const g = space.floor(x, z, near + .4); return g > -.6 ? g : 0 }; Person.eye = cam.position
-const models = Object.fromEntries(Object.keys(SPECS).map(k => [k, carModel(k)])), rides = lending(new Rides(scene, yard, bus)), PAINT: Record<string, string> = { hatch: '#d8453a', mpv: '#e9ebea', sedan: '#2f5f95', angkot: '#2f8f7a', pickup: '#e0a92a' }, NAMES: Record<string, string> = { hatch: 'Kutilang', mpv: 'Arisan', sedan: 'Pejabat', angkot: 'Angkot', pickup: 'Juragan' }
+const models = Object.fromEntries(Object.keys(SPECS).map(k => [k, carModel(k)])), rides = lending(new Rides(scene, yard, bus)), PAINT: Record<string, string> = { hatch: '#d8453a', mpv: '#e9ebea', sedan: '#2f5f95', angkot: '#2f8f7a', juragan: '#e0a92a' }, NAMES: Record<string, string> = { hatch: 'Kutilang', mpv: 'Arisan', sedan: 'Pejabat', angkot: 'Angkot', juragan: 'Juragan' }
 const homes = new Map<Ride, Spot>(), byName = Object.fromEntries(Object.keys(NAMES).map((k, i) => { const c = new Car(models[k], PAINT[k]), at: Spot = { x: -35.5 + i * 3.7, z: 22, a: PI }; c.heading = at.a; c.pose(at.x, at.z, yard.h, 0); scene.add(c.g); const r = rides.addCar(c, { name: NAMES[k], owner: 'player' }); homes.set(r, at); return [k, r] })) as Record<string, Ride>
 { const at: Spot[] = [{ x: -15.8, z: 22, a: PI }, { x: -14.2, z: 22, a: PI }], n = rides.all.length; rides.parkScooters(at, 23); rides.all.slice(n).forEach((r, i) => { r.owner = 'player'; homes.set(r, at[i]) }) } const bikes = rides.all.filter(r => !r.car)
 
@@ -233,7 +233,7 @@ function go(r: Ride, x: number, z: number, a: number, v: number, until = 99, who
   rides.put(r, { x, z, a }); if (r.car) rides.mount(r, openCabin(r.car, { seed: 3 + r.id }).driver!, false); else { const m = who!; m.act = null; m.x = x; m.z = z; m.p.g.position.set(x - cos(a) * .5, 0, z + sin(a) * .5); m.p.g.rotation.set(0, a, 0); rides.mount(r, m.p, false); for (let i = 0; i < 20; i++) rides.drive(r, { f: 0, s: 0, brake: true }, .05) }
   rides.lend(r); rides.regain(r, { x, z, heading: a, vx: sin(a) * v, vz: cos(a) * v, om: 0, speed: v, lean: 0, still: false, lying: false, wob: 0 }); const b: Bot = { r, v, stop: v === 0, until }, i = bots.findIndex(q => q.r === r); if (i >= 0) bots.splice(i, 1); bots.push(b); return b
 }
-const { hatch, mpv, sedan, angkot, pickup } = byName, E = PI / 2, body = (m: Man) => m.p.bones
+const { hatch, mpv, sedan, angkot, juragan: pickup } = byName, E = PI / 2, body = (m: Man) => m.p.bones
 /** Walks up, pushes with both hands; `then` runs in the frame in which the hands are on the other one's chest. */
 function shove(m: Man, v: Man, wait: number, then: (dx: number, dz: number, at: V3) => void) {
   let t = -wait, done = false; m.act = (_, dt) => {

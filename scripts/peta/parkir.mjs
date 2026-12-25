@@ -8,5 +8,5 @@ const SINI = dirname(fileURLToPath(import.meta.url)), PETA = process.argv[2] ?? 
 let n = 0; const sisa = new Set(Object.keys(D.kavling)), kotak = JSON.parse(readFileSync(join(PETA, 'daftar.json'), 'utf8')), nama = Array.isArray(kotak) ? kotak : kotak.kotak ?? kotak.squares ?? Object.keys(kotak)
 for (const k of nama) { const f = join(PETA, (k.key ?? k) + '.json'); let t; try { t = readFileSync(f, 'utf8') } catch { continue } if (![...sisa].some(id => t.includes(`"${id}"`))) continue; const s = JSON.parse(t); let ganti = false
   for (const p of s.plots) if (p.id in D.kavling) { p.parkirDinas = D.kavling[p.id]; sisa.delete(p.id); n++; ganti = true } if (ganti) writeFileSync(f, JSON.stringify(s)) }
-const N = join(PETA, 'nama.json'), J = JSON.parse(readFileSync(N, 'utf8')); J.parkirDinas = D.lepas; writeFileSync(N, JSON.stringify(J))
+const N = join(PETA, 'nama.json'), J = JSON.parse(readFileSync(N, 'utf8')); const sama = q => D.lepas.some(e => e.x === q.x && e.z === q.z); J.parkirDinas = [...D.lepas, ...(J.parkirDinas ?? []).filter(q => !sama(q))] /* those of the landmarks stay, dinas.mjs writes them anew */; writeFileSync(N, JSON.stringify(J))
 console.log('plots', n, 'places without a plot', D.lepas.length, sisa.size ? 'NOT FOUND: ' + [...sisa].join(', ') : '')

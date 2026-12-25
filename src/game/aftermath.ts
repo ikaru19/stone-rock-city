@@ -1,3 +1,4 @@
+import { motor } from '../kendaraan/daftar'
 import * as THREE from 'three'
 import type { Person } from '../people'
 import type { Mover, Traffic } from '../traffic'
@@ -49,7 +50,7 @@ export class Hazards {
   constructor(scene: THREE.Object3D) { const mat = new THREE.MeshBasicMaterial({ color: new THREE.Color(3.4, 1.35, .12) }); this.mesh = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 8, 6), mat, 24); this.mesh.frustumCulled = false; this.mesh.visible = false; this.mesh.name = 'lampu-hazard'; scene.add(this.mesh) }
   /** True on the frame they light up: that is the tick you hear. `of`: what is broken there, a dead lamp stays dark. */
   update(dt: number, rides: readonly Ride[], of?: (r: Ride) => Readonly<Damage>) {
-    const was = this.t; this.t = (this.t + dt) % .74; const on = this.t < .38; let n = 0; if (on) for (const r of rides) { const c = r.car; if (n > 20) continue; if (!c) { r.g.updateMatrix(); for (const x of [.13, -.13]) this.mesh.setMatrixAt(n++, this.m.compose(this.p.set(x, .72, -.82).applyMatrix4(r.g.matrix), this.q.setFromRotationMatrix(r.g.matrix), this.s.set(.04, .028, .016))); continue } const L = c.m.lampAt, D = of?.(r).lamps; r.g.updateMatrix(); for (const [a, k] of [[L.head, .02], [L.tail, -.02]] as const) for (const x of [1, -1]) { if (D?.[(a === L.head ? 0 : 2) + (x > 0 ? 0 : 1)]) continue; this.p.set(a.x * x * 1.02, a.y, a.z + k).applyMatrix4(r.g.matrix); this.mesh.setMatrixAt(n++, this.m.compose(this.p, this.q.setFromRotationMatrix(r.g.matrix), this.s.set(.075, .05, .03))) } }
+    const was = this.t; this.t = (this.t + dt) % .74; const on = this.t < .38; let n = 0; if (on) for (const r of rides) { const c = r.car; if (n > 20) continue; if (!c) { r.g.updateMatrix(); const [, ly, lz] = motor(r.jenis ?? 'capung').lampu.belakang; for (const x of [.13, -.13]) this.mesh.setMatrixAt(n++, this.m.compose(this.p.set(x, ly + .065, lz + .105).applyMatrix4(r.g.matrix), this.q.setFromRotationMatrix(r.g.matrix), this.s.set(.04, .028, .016))); continue } const L = c.m.lampAt, D = of?.(r).lamps; r.g.updateMatrix(); for (const [a, k] of [[L.head, .02], [L.tail, -.02]] as const) for (const x of [1, -1]) { if (D?.[(a === L.head ? 0 : 2) + (x > 0 ? 0 : 1)]) continue; this.p.set(a.x * x * 1.02, a.y, a.z + k).applyMatrix4(r.g.matrix); this.mesh.setMatrixAt(n++, this.m.compose(this.p, this.q.setFromRotationMatrix(r.g.matrix), this.s.set(.075, .05, .03))) } }
     this.mesh.visible = n > 0; this.mesh.count = n; if (n) this.mesh.instanceMatrix.needsUpdate = true; return on && was > this.t && n > 0
   }
 }
@@ -145,7 +146,7 @@ export class Aftermath implements Drivers {
   }
   /** Steers for a point on the lane a little way ahead, backs up when that is behind or something is in front, and slips into the traffic as soon as it runs along it. */
   private home(c: Case, dt: number) {
-    const r = c.r, m = c.m, io = this.io, T = this.traffic, W = c.way, v = r.speed, zf = r.car ? r.car.m.spec.zf : .64, s = sin(r.heading), k = cos(r.heading); io.brake = false
+    const r = c.r, m = c.m, io = this.io, T = this.traffic, W = c.way, v = r.speed, zf = r.car ? r.car.m.spec.zf : motor(r.jenis ?? 'capung').roda.zf, s = sin(r.heading), k = cos(r.heading); io.brake = false
     if ((c.look -= dt) <= 0) { c.look = .12; if (!T.way(m, r.x + s * zf, r.z + k * zf, r.heading, clamp(3.4 + abs(v) * .7, r.car ? 5.4 : 3.6, 8), W)) { io.brake = true; if (c.t > 4) { this.go(c, 'wreck'); this.stats.gaveUp++ } return } if (c.rev <= 0 && v > .4 && T.rejoin(m, r.x, r.z, r.heading, v, W.lane)) { this.back(c); return } }
     const e = wrap(atan2(W.x - r.x, W.z - r.z) - r.heading), rush = m.rush ? 1.5 : 1, turn = c.tries % 3 === 2 && abs(v) < 2.5 ? 0 : 1 /* wedged: turning only swings the tail back into whatever is there, so now and then they pull straight away first */
     if (c.rev > 0) { c.rev -= dt; const b = this.blocked(c, -1, 1.3); io.f = b ? 1 : -.75; io.s = clamp(e * 2, -1, 1) * turn; if (b || c.rev <= 0) { c.rev = 0; c.fwd = 1.4; c.stuck = 0 } return }

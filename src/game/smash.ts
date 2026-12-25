@@ -1,3 +1,4 @@
+import { angka } from '../kendaraan/angka'
 import * as THREE from 'three'
 import { Rng, clamp, lerp, v3 } from '../util'
 import type { Car, Model } from '../vehicles'
@@ -176,11 +177,11 @@ export class Smash {
   blow = (r: Ride, _: number, x: number, z: number, f: Fighter, at: Part | null) => {
     const hit = at as Hit | null; if (!hit) return; const kick = f.move === 'kick', T = kick ? KICK : TOOLS[f.hand] ?? TOOLS.fists, more = f.heavy && !kick ? 1.5 : 1, w = this.wound(r), bare = f.hand === 'fists' || f.hand === 'sandal'; this.stats.blows++; w.n++
     this.rouse(w); this.law(r, x, z); if (r.car && f.me) { this.beatT = this.t; this.beat = r } if (!r.car) { this.scooter(w, hit, T.push * more, f); return }
-    const S = r.car.m.spec, flank = hit.side === 'left' || hit.side === 'right', over = f.move === 'overhead', long = (over || f.heavy) && LONG.has(f.hand), pane = kick ? null : this.paneAt(r.car, hit.side, hit.lz) ?? (long && hit.side === 'front' ? 'F' : null) /* from above, over the bonnet */, high = !!pane && (w.panes.get(pane)?.k ?? 0) < 1 && (!bare || !((w.n - 1) % 2)), y = kick ? (flank ? .66 : .58) : high ? S.belt - .06 : over ? S.belt - .02 : bare ? max(.82, S.belt - .2) : S.belt - .16
-    this.dent(w, hit.side, hit.lx, y, hit.lz, T.dv * (more > 1 ? 1.25 : 1) * (flank ? 1 : .85), T.wide); this.rock(r, hit.side, hit.lz, T.rock * more)
+    const S = r.car.m.spec, soft = max(.3, 1 / angka(r.car.m.id).kuat) /* thick old sheet gives less */, flank = hit.side === 'left' || hit.side === 'right', over = f.move === 'overhead', long = (over || f.heavy) && LONG.has(f.hand), pane = kick ? null : this.paneAt(r.car, hit.side, hit.lz) ?? (long && hit.side === 'front' ? 'F' : null) /* from above, over the bonnet */, high = !!pane && (w.panes.get(pane)?.k ?? 0) < 1 && (!bare || !((w.n - 1) % 2)), y = kick ? (flank ? .66 : .58) : high ? S.belt - .06 : over ? S.belt - .02 : bare ? max(.82, S.belt - .2) : S.belt - .16
+    this.dent(w, hit.side, hit.lx, y, hit.lz, T.dv * soft * (more > 1 ? 1.25 : 1) * (flank ? 1 : .85), T.wide); this.rock(r, hit.side, hit.lz, T.rock * more)
     const p = this.world(r, hit.lx, high ? S.belt + .16 : y, hit.lz), n = this.normal(r, hit.side); this.h.sound('seng', clamp((kick ? .85 : bare ? .42 : .8) * more), p); if (kick) this.h.sound('bodi', .4, p); this.bits(p, n, bare && !kick ? 2 : 5, [this.paint(r.car), '#8d9092', '#3a3d40'])
-    if (flank) { const i = doorsOf(r.car.m).findIndex(d => d.side === (hit.side === 'left' ? 1 : -1) && hit.lz < d.z0 + .03 && hit.lz > d.z1 - .03); if (i >= 0) { const was = w.doors[i].step; this.door(w, i, T.door * more, n); if (was < 3 && w.doors[i].step > 2) this.later.push({ t: .02, f: () => this.h.hop(f, n.x, n.z) }) /* mind your toes */ } const k = hit.side === 'left' ? 0 : 1, mz = S.g[1] - (S.van ? .13 : .21); if (T.mirror && abs(hit.lz - mz) < .34 && w.mirrors[k] < 1 && (w.mirrors[k] += T.mirror * more) >= 1) this.mirror(w, k, n) }
-    if (high) this.glass(w, pane!, T.glass * more, hit.lx, S.belt + .2, hit.lz, n); this.lamp(w, hit.lx, hit.lz, T.lamp * more)
+    if (flank) { const i = doorsOf(r.car.m).findIndex(d => d.side === (hit.side === 'left' ? 1 : -1) && hit.lz < d.z0 + .03 && hit.lz > d.z1 - .03); if (i >= 0) { const was = w.doors[i].step; this.door(w, i, T.door * more * soft, n); if (was < 3 && w.doors[i].step > 2) this.later.push({ t: .02, f: () => this.h.hop(f, n.x, n.z) }) /* mind your toes */ } const k = hit.side === 'left' ? 0 : 1, mz = S.g[1] - (S.van ? .13 : .21); if (T.mirror && abs(hit.lz - mz) < .34 && w.mirrors[k] < 1 && (w.mirrors[k] += T.mirror * more) >= 1) this.mirror(w, k, n) }
+    if (high) this.glass(w, pane!, T.glass * more, hit.lx, S.belt + .2, hit.lz, n); this.lamp(w, hit.lx, hit.lz, T.lamp * more * soft)
     this.alarm(w); this.gossip(w, x, z)
   }
   /** The same rules when it is not a person but a wall or another car. */
@@ -194,7 +195,7 @@ export class Smash {
   /* ---------------- one part each ---------------- */
   private world(r: Ride, x: number, y: number, z: number) { r.g.updateMatrixWorld(); return new THREE.Vector3(x, y, z).applyMatrix4(r.g.matrixWorld) }
   private normal(r: Ride, side: Side) { const s = sin(r.heading), c = cos(r.heading), q = side === 'left' || side === 'front' ? 1 : -1; return side === 'left' || side === 'right' ? { x: c * q, z: -s * q } : { x: s * q, z: c * q } }
-  private paint(c: Car) { return '#' + ((c.g.children[0] as THREE.Mesh).material as THREE.MeshStandardMaterial).color.getHexString() }
+  private paint(c: Car) { return c.cat ?? '#' + ((c.g.children[0] as THREE.Mesh).material as THREE.MeshStandardMaterial).color.getHexString() }
   private bits(p: XZ & { y: number }, n: XZ, many: number, colours: readonly string[], v = 1.4) { this.h.matter.fx.bits.burst(many, p.x + n.x * .06, p.y, p.z + n.z * .06, n.x * v, n.z * v, colours) }
   /** Every blow counts for the shape, but after a handful on the same spot the sheet is as deep as it will go. */
   private dent(w: Wound, side: Side, x: number, y: number, z: number, dv: number, wide: number) {

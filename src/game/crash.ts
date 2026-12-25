@@ -1,7 +1,9 @@
 import * as THREE from 'three'
 import type { Person } from '../people'
 import type { Player } from '../player'
-import { SCOOTER, SPECS } from '../vehicles'
+import type { Model } from '../vehicles'
+import { angka, jenisKendaraan, motor } from '../kendaraan/daftar'
+import { rebah } from '../kendaraan/badan-motor'
 import type { Car } from '../vehicles'
 import { DINAS, deret } from '../dinas-data'
 import { Rng, V3, clamp, lerp, smooth, v3 } from '../util'
@@ -49,28 +51,35 @@ export type CrashNow = {
 
 /* ---- kinds ---- */
 type Kind = {
-  car: boolean; kg: number; hw: number; hl: number; R: number; wheels: [number, number][]; /** height and place of the middle of weight */ cy: number; cz: number; I: [number, number, number]; rad: number
+  /** which motorbike */ jenis: string; car: boolean; kg: number; hw: number; hl: number; R: number; wheels: [number, number][]; /** height and place of the middle of weight */ cy: number; cz: number; I: [number, number, number]; rad: number
   /** same circles as in rides.ts, so a place that is free here is free there */ balls: [number, number, number][]
   /** what can touch the ground and other vehicles: x, y, z, radius; the first four are the lowest corners */ pts: [number, number, number, number][]
   /** y, z, half sizes */ boxes: [number, number, number, number, number][]
   /** springs: turns per second squared, how far they are pressed in at rest, and how far they still can */ w2: number; sag: number; room: number; zf: number; zr: number; hard: number
+  /** how much hitting it takes, 1 is the saloon; engine beside that of the saloon or of a scooter: pull and power */ strong: number; push: number; power: number
 }
 /** how much of the missing push a contact between two vehicles gives in each pass, see `small` */ const SHARE = [.12, .16, .22, .3, .45, .7, 1, 1]
-const G = GRAVITY, DT = 1 / 60, REACH = 60, LIE = 1.22, STAND = -.1, TOP = 25, TAU = Math.PI * 2, ROUND = .14
-const KG: Record<string, number> = { hatch: 950, mpv: 1250, sedan: 1250, angkot: 1100, pickup: 1200 }, RIDER = 70
-for (const k in DINAS) KG[k] = DINAS[k].ride[4]
+const G = GRAVITY, DT = 1 / 60, REACH = 60, STAND = -.1, TOP = 25, TAU = Math.PI * 2, ROUND = .14
+const RIDER = 70
 const kinds = new Map<unknown, Kind>()
-function carKind(s: Car['m']['spec']): Kind {
-  let k = kinds.get(s); if (k) return k; const kg = KG[Object.keys(SPECS).find(n => SPECS[n] === s) ?? 'mpv'] ?? 1150, hw = s.W / 2, hl = s.L / 2, c = .36, m = hl - hw - .1, r = .13, cy = s.H * .31, w2 = 118, [g0, g1, g2, g3] = s.g, z0 = (g0 + g2) / 2, z1 = (g1 + g3) / 2, pts: Kind['pts'] = []
+function carKind(o: Model): Kind {
+  let k = kinds.get(o.id); if (k) return k; const s = o.spec, A = angka(o.id), kg = A.berat, hw = s.W / 2, hl = s.L / 2, c = .36, m = hl - hw - .1, r = .13, cy = s.H * .31, w2 = 118, [g0, g1, g2, g3] = s.g, z0 = (g0 + g2) / 2, z1 = (g1 + g3) / 2, pts: Kind['pts'] = []
   for (const x of [1, -1]) for (const z of [1, -1]) pts.push([x * (hw - r), s.sill + r + .02, z * (hl - r - .06), r]); for (const x of [1, -1]) { for (const z of [1, -1]) pts.push([x * (hw - r), s.belt - r, z * (hl - r), r]); pts.push([x * (hw * .84 - r), s.H - r, g2 + .15, r], [x * (hw * .84 - r), s.H - r, g3 - .1, r], [x * (hw - r), .55, 0, r]) } for (const z of [1, -1]) pts.push([0, .55, z * (hl - r), r])
-  k = { car: true, kg, hw, hl, R: s.R, zf: s.zf, zr: s.zr, wheels: [s.zf, s.zr].flatMap(z => [1, -1].map(x => [x * (hw - .135), z] as [number, number])), cy, cz: (s.zf + s.zr) / 2, I: [(kg * (s.H * s.H + s.L * s.L)) / 12, (kg * (s.L * s.L + s.W * s.W) * .85) / 12, (kg * (s.W * s.W + s.H * s.H)) / 12], rad: Math.hypot(hl, hw), pts, w2, sag: G / w2, room: .1, hard: 3.8,
+  k = { jenis: o.id, car: true, kg, hw, hl, R: s.R, zf: s.zf, zr: s.zr, wheels: [s.zf, s.zr].flatMap(z => [1, -1].map(x => [x * (hw - .135), z] as [number, number])), cy, cz: (s.zf + s.zr) / 2, I: [(kg * (s.H * s.H + s.L * s.L)) / 12, (kg * (s.L * s.L + s.W * s.W) * .85) / 12, (kg * (s.W * s.W + s.H * s.H)) / 12], rad: Math.hypot(hl, hw), pts, w2, sag: G / w2, room: .1, hard: 3.8, strong: A.kuat, push: A.tarik / 5.4, power: A.tenaga / 88,
     balls: [...[1, -1].flatMap(x => [1, -1].map(z => [x * (hw - c), z * (hl - c), c] as [number, number, number])), ...deret(m, hw - .02, 1.55).map(z => [0, z, hw - .02] as [number, number, number])],
     boxes: [[(s.belt + .1) / 2, 0, hw, (s.belt - .1) / 2, hl], [(s.belt - .1 + s.H) / 2, (z0 + z1) / 2, hw * .86, (s.H - s.belt + .1) / 2, (z1 - z0) / 2]] }
   if (s.box) { const [y0, y1, a, b] = s.box; k.boxes.push([(y0 + y1) / 2, (a + b) / 2, hw * .96, (y1 - y0) / 2, (b - a) / 2]); for (const x of [1, -1]) for (const z of [a + r, b - r]) pts.push([x * (hw - r), y1 - r, z, r]) }
-  kinds.set(s, k); return k
+  kinds.set(o.id, k); return k
+}
+/** Any motorbike: today's scooter, with the axles, bars and weight of this one. */
+function bikeKind(key: string, jenis: string): Kind {
+  const id = key + '|' + jenis; let k = kinds.get(id); if (k) return k; const A = angka(key), d = motor(jenis), { R, zf, zr } = d.roda, q = A.berat / 110, f = zf - .64, r = zr + .58, [gx, gy, gz] = d.setang.tangan, x = gx - .29, y = gy - 1.035, z = gz - .225, e = d.duduk.y - .82
+  k = { ...BIKE, jenis, kg: A.berat, R, zf, zr, hl: BIKE.hl + (f - r) / 2, wheels: [[0, zf], [0, zr]], I: BIKE.I.map(v => v * q) as Kind['I'], strong: A.kuat, push: A.tarik / 7, power: A.tenaga / 50, balls: [[0, .6 + f, .3], [0, 0, .34], [0, -.62 + r, .3]],
+    pts: BIKE.pts.map(([a, b, c, w], i): [number, number, number, number] => (i < 2 ? [a, b, c + f, w] : i < 4 ? [a, b, c + r, w] : i < 6 ? [a + Math.sign(a) * x, b + y, c + z, w] : i === 12 ? [a, b + y, c + z, w] : i === 13 ? [a, b + e, c, w] : i === 14 ? [a, b, c + f, w] : [a, b, c, w])) }
+  kinds.set(id, k); return k
 }
 const BIKE: Kind = {
-  car: false, kg: 110, hw: .35, hl: .93, R: SCOOTER.R, zf: SCOOTER.zf, zr: SCOOTER.zr, wheels: [[0, SCOOTER.zf], [0, SCOOTER.zr]], cy: .5, cz: -.05, I: [36, 34, 11], rad: 1, w2: 170, sag: G / 170, room: .05, hard: 3,
+  jenis: 'capung', car: false, kg: 110, hw: .35, hl: .93, R: .27, zf: .64, zr: -.58, wheels: [[0, .64], [0, -.58]], cy: .5, cz: -.05, I: [36, 34, 11], rad: 1, w2: 170, sag: G / 170, room: .05, hard: 3, strong: 1, push: 1, power: 1,
   balls: [[0, .6, .3], [0, 0, .34], [0, -.62, .3]], boxes: [[.52, -.02, .2, .44, .9]],
   pts: [[.05, .1, .82, .04], [-.05, .1, .82, .04], [.05, .1, -.76, .04], [-.05, .1, -.76, .04], [.31, 1.0, .22, .04], [-.31, 1.0, .22, .04], [.13, .3, .1, .04], [-.13, .3, .1, .04], [.13, .6, -.62, .05], [-.13, .6, -.62, .05], [.15, .62, .43, .04], [-.15, .62, .43, .04], [0, 1.06, .32, .05], [0, .8, -.72, .05], [0, .5, .8, .06]],
 }
@@ -89,7 +98,7 @@ export class Wreck {
   /** pushes of this step: sum, strongest and where */ jx = 0; jy = 0; jz = 0; best = 0; /** part of the step that had passed by then, and the pose of that moment */ when = 0; hp = v3(); hq = new THREE.Quaternion(); px = 0; py = 0; pz = 0; what: Knock['what'] = 'wall'; other: Wreck | null = null; pre = 0; scrape = 0
   /** moving from one place to another without physics */ from = v3(); fq = new THREE.Quaternion(); to = v3(); tq = new THREE.Quaternion(); lean = 0
   /** small difference to the picture of the next owner, fading out */ ease = 0; op = v3(); oq = new THREE.Quaternion(); fresh = false; /** what we last drew */ wp = v3(); /** given back at rest how often within a few seconds: then it is left alone until `calm` */ again = 0; rested = -9; calm = 0; /** where the picture has it, when people are looked at */ shown = v3(); care = { max: 99, side: 0 }; seed: number
-  constructor(public r: Ride) { let d = harmed.get(r.g); if (!d) harmed.set(r.g, (d = { front: 0, back: 0, left: 0, right: 0, lamps: [false, false, false, false], smoke: 0 })); this.damage = d; this.k = r.car ? carKind(r.car.m.spec) : BIKE; this.kg = this.k.kg; this.comp = new Float64Array(this.k.wheels.length); this.gy = new Float64Array(this.k.wheels.length); this.tyre = new Float64Array(this.k.wheels.length * 6); this.seed = r.id }
+  constructor(public r: Ride) { let d = harmed.get(r.g); if (!d) harmed.set(r.g, (d = { front: 0, back: 0, left: 0, right: 0, lamps: [false, false, false, false], smoke: 0 })); this.damage = d; const q = jenisKendaraan(r); this.k = r.car ? carKind(r.car.m) : bikeKind(r.dinas ?? q, q); this.kg = this.k.kg + (r.muat ?? 0); this.comp = new Float64Array(this.k.wheels.length); this.gy = new Float64Array(this.k.wheels.length); this.tyre = new Float64Array(this.k.wheels.length * 6); this.seed = r.id }
   /** follows a lane by itself, see `CrashNow.traffic` */ lane = false; /** until when the traffic can run into it although nobody moves it right now */ wild = 0
   get held() { return this.mode !== 'parked' && this.mode !== 'driven' }
   /** 1 upright, 0 on its side, -1 on the roof */ get up() { return this.m[4] }
@@ -147,7 +156,7 @@ export class Crash {
   /** The scooter goes out from under the rider: side 1 falls to the left. */
   slide(r: Ride, side: 1 | -1) { const b = this.look(r); if (b.k.car) return; this.seize(b); this.unseat(b, 'low', side, b.speed) }
   /** Forget a vehicle that leaves the game or is put somewhere else by hand. If it is held it is given back first, standing. */
-  forget(r: Ride) { const b = this.of.get(r); if (!b) return; if (b.held) { b.vx = b.vy = b.vz = b.wx = b.wy = b.wz = 0; b.mode = 'parked'; this.foot(b, b.to); b.lean = b.k.car ? 0 : Math.abs(b.m[1]) < .45 ? STAND : b.m[1] < 0 ? -LIE : LIE; this.finish(b) } this.of.delete(r); for (const a of [this.list, this.free]) { const i = a.indexOf(b); if (i >= 0) a.splice(i, 1) } }
+  forget(r: Ride) { const b = this.of.get(r); if (!b) return; if (b.held) { b.vx = b.vy = b.vz = b.wx = b.wy = b.wz = 0; b.mode = 'parked'; this.foot(b, b.to); b.lean = b.k.car ? 0 : Math.abs(b.m[1]) < .45 ? STAND : b.m[1] < 0 ? -rebah(b.k.jenis, -1)[0] : rebah(b.k.jenis, 1)[0]; this.finish(b) } this.of.delete(r); for (const a of [this.list, this.free]) { const i = a.indexOf(b); if (i >= 0) a.splice(i, 1) } }
 
   /** Forgets everything, for a new start. */
   clear() { for (const r of [...this.of.keys()]) this.forget(r); this.acc = this.clock = this.steps = this.ns = this.probe = 0; this.late.length = this.boxes.length = 0; this.down.clear(); this.stats.held = this.stats.contacts = this.stats.fixes = 0 }
@@ -191,14 +200,14 @@ export class Crash {
   }
   /** From now on it is a free body. */
   private seize(b: Wreck) {
-    if (b.held) return; const mode = b.mode; if (!b.seen) { this.read(b); b.vx = b.vy = b.vz = b.wx = b.wy = b.wz = 0; b.seen = true } b.mode = 'free'; b.lx = NaN; const x = b.r.x, z = b.r.z; b.sx = x; b.sz = z; b.sa = Math.atan2(b.m[6], b.m[8]); this.hands.take?.(b.r); b.kg = b.k.kg + (b.k.car || !b.r.driver ? 0 : RIDER); b.im = 1 / b.kg; axes(b); b.t = 0; b.touch = b.crowd = 9; b.fly = false; b.flat = b.up > .7; b.still = b.pin = b.loose = 0; b.wob = 0; b.f = b.s = 0; b.brake = false; b.cap = Math.max(b.cap, b.speed); b.comp.fill(b.k.sag); b.tyre.fill(0); b.nw = b.k.wheels.length; b.nx = b.nz = 0; b.ny = 1; b.ax = b.x; b.ay = b.y; b.az = b.z; b.aq.copy(b.q); if (mode === 'parked') b.vx = b.vy = b.vz = b.wx = b.wy = b.wz = 0; this.free.push(b)
+    if (b.held) return; const mode = b.mode; if (!b.seen) { this.read(b); b.vx = b.vy = b.vz = b.wx = b.wy = b.wz = 0; b.seen = true } b.mode = 'free'; b.lx = NaN; const x = b.r.x, z = b.r.z; b.sx = x; b.sz = z; b.sa = Math.atan2(b.m[6], b.m[8]); this.hands.take?.(b.r); b.kg = b.k.kg + (b.r.muat ?? 0) + (b.k.car || !b.r.driver ? 0 : RIDER); b.im = 1 / b.kg; axes(b); b.t = 0; b.touch = b.crowd = 9; b.fly = false; b.flat = b.up > .7; b.still = b.pin = b.loose = 0; b.wob = 0; b.f = b.s = 0; b.brake = false; b.cap = Math.max(b.cap, b.speed); b.comp.fill(b.k.sag); b.tyre.fill(0); b.nw = b.k.wheels.length; b.nx = b.nz = 0; b.ny = 1; b.ax = b.x; b.ay = b.y; b.az = b.z; b.aq.copy(b.q); if (mode === 'parked') b.vx = b.vy = b.vz = b.wx = b.wy = b.wz = 0; this.free.push(b)
   }
 
   /* ---------------- one step of 1/60 s ---------------- */
   private step() {
     let fast = 0; for (const b of this.free) { b.ax = b.x; b.ay = b.y; b.az = b.z; b.aq.copy(b.q); b.t += DT; b.touch += DT; b.crowd += DT; b.wy0 = b.wy; b.cool -= DT; b.loose = Math.max(0, b.loose - DT); b.jx = b.jy = b.jz = b.best = b.scrape = 0; b.pre = b.speed; b.cap += 3 * DT; b.other = null; b.ground = false; fast = Math.max(fast, Math.hypot(b.vx, b.vy, b.vz)); if (b.mode === 'free') this.around(b) }
     const n = clamp(Math.ceil((fast * DT) / .11), 4, 8), h = DT / n; this.ns = 0; for (let i = 0; i < n; i++) { this.small(h, i / n); this.mark(i / n) } this.stats.contacts = this.ns; this.steps++
-    for (let i = this.free.length - 1; i >= 0; i--) { const b = this.free[i]; if (b.mode === 'free') { this.along(b); this.judge(b); this.state(b) } else this.carry(b) }
+    for (let i = this.free.length - 1; i >= 0; i--) { const b = this.free[i]; if (b.mode === 'free') { this.along(b); this.judge(b); this.state(b) } else if (b.mode === 'driven') { b.x += b.vx * DT; b.z += b.vz * DT } /* its driver has it back, but only after this picture: at 30 pictures a second there is one more step until then */ else this.carry(b) }
   }
   /** Pushing against the side of another vehicle with the pedal down: the nose comes round and it slides past, as it does along a wall (rides.ts, `bounce`). Straight on it stays where it is. */
   private along(b: Wreck) {
@@ -231,7 +240,7 @@ export class Crash {
         const f = Math.hypot(m[6], m[8]) || 1, sx = m[6] / f, sz = m[8] / f, wb = k.zf - k.zr; let along: number, across = 0; if (k.car) { along = (b.gy[0] + b.gy[1] - b.gy[2] - b.gy[3]) / 2 / wb; across = (b.gy[0] + b.gy[2] - b.gy[1] - b.gy[3]) / 2 / (2 * W[0][0]) } else { along = (b.gy[0] - b.gy[1]) / wb }
         along = clamp(along, -.6, .6); across = clamp(across, -.6, .6); const gx = sx * along + sz * across, gz = sz * along - sx * across, n = Math.hypot(gx, 1, gz), e = .35; b.nx += (-gx / n - b.nx) * e; b.ny += (1 / n - b.ny) * e; b.nz += (-gz / n - b.nz) * e; const L = Math.hypot(b.nx, b.ny, b.nz); b.nx /= L; b.ny /= L; b.nz /= L }
     }
-    if (b.nw > 1 && b.f && b.r.driver && up > .7) { const f = Math.hypot(m[6], m[8]) || 1, X = m[6] / f, Z = m[8] / f, vf = b.vx * X + b.vz * Z, a = (b.f > 0 ? Math.min(k.car ? 4.6 : 4, 60 / Math.max(1, vf)) * (vf < -.5 ? 1.4 : 1) : vf > .3 ? 0 : vf > -3 ? -2.8 : 0) * Math.abs(b.f) * (b.brake ? 0 : 1) * (1 - .6 * smooth(.2, .8, b.loose)) * lerp(1, .7, this.wet); b.vx += X * a * h; b.vz += Z * a * h }
+    if (b.nw > 1 && b.f && b.r.driver && up > .7) { const f = Math.hypot(m[6], m[8]) || 1, X = m[6] / f, Z = m[8] / f, vf = b.vx * X + b.vz * Z, a = (b.f > 0 ? Math.min((k.car ? 4.6 : 4) * k.push, (60 * k.power) / Math.max(1, vf)) * (b.r.muat ? k.kg / b.kg : 1) * (vf < -.5 ? 1.4 : 1) : vf > .3 ? 0 : vf > -3 ? -2.8 : 0) * Math.abs(b.f) * (b.brake ? 0 : 1) * (1 - .6 * smooth(.2, .8, b.loose)) * lerp(1, .7, this.wet); b.vx += X * a * h; b.vz += Z * a * h }
     // a driver steers against a spin, once the shock is over
     if (b.nw > 1 && b.r.driver && up > .7) { const f = Math.hypot(m[6], m[8]) || 1, vf = (b.vx * m[6] + b.vz * m[8]) / f; b.wy += ((vf * Math.tan(b.st)) / (k.zf - k.zr) - b.wy) * (1 - Math.exp(-5 * h)) * (1 - smooth(.1, .5, b.loose)) }
     // somebody holding the bars keeps it upright; in the air everything turns slowly towards where it flies
@@ -323,9 +332,9 @@ export class Crash {
     if (b.cool <= 0 || dv > 4) { b.cool = .16; this.report(b, b.what, b.other?.r ?? null, null, dv, side, b.px, b.py, b.pz) }
     if (!b.k.car && b.r.driver && flat > 2) { const v = b.pre, back = v > .5 ? -(b.jx * b.m[6] + b.jz * b.m[8]) / b.kg : 0, s = b.jx * m[0] + b.jz * m[2] > 0 ? -1 : 1; if (flat > SPILL * .9) this.unseat(b, back > flat * .7 ? 'bars' : 'low', s as 1 | -1, v); else if (flat - Math.abs(back) > 3) this.unseat(b, 'low', s as 1 | -1, v); else b.wob = Math.max(b.wob, clamp((flat - 1) / 4)) }
   }
-  /** A dent. Below a jogging speed (2 m/s of change) nothing gives. lx, ly, lz: where, in the space of the model. */
+  /** A dent. Below a jogging speed (2 m/s of change, more for something strong) nothing gives. lx, ly, lz: where, in the space of the model. */
   private harm(b: Wreck, side: Side, lx: number, ly: number, lz: number, dv: number) {
-    if (dv < 2) return; const D = b.damage, H = b.hurt, same = this.clock - H.t < .3 && H.side === side; H.t = this.clock; H.side = side; if (same) { if (dv < H.dv + .8) return; const was = H.dv; H.dv = dv; dv = 1.7 + (dv - was) } else H.dv = dv // one bang is one dent, however many frames it lasts
+    dv /= b.k.strong; if (dv < 2) return; const D = b.damage, H = b.hurt, same = this.clock - H.t < .3 && H.side === side; H.t = this.clock; H.side = side; if (same) { if (dv < H.dv + .8) return; const was = H.dv; H.dv = dv; dv = 1.7 + (dv - was) } else H.dv = dv // one bang is one dent, however many frames it lasts
     D[side] = Math.min(1, D[side] + Math.pow(clamp((dv - 1.7) / 14), 1.1)); if (dv > 3.6 && (side === 'front' || side === 'back')) { const o = side === 'front' ? 0 : 2; if (dv > 8 || lx > -.3 * b.k.hw) D.lamps[o] = true; if (dv > 8 || lx < .3 * b.k.hw) D.lamps[o + 1] = true } D.smoke = b.k.car ? smooth(.62, 1, Math.max(D.front, (D.front + D.back + D.left + D.right) / 2.6)) : 0; this.onHarm?.(b, side, lx, ly, lz, dv)
   }
   /** For the picture: a dent at a place of the model. */ onHarm: ((b: Wreck, side: Side, lx: number, ly: number, lz: number, dv: number) => void) | null = null
@@ -393,8 +402,8 @@ export class Crash {
   }
   /** Wheels or side down on the ground, exactly the way the driving model will draw it. side 0 stands, 1 lies on its left, -1 on its right. */
   private rest(b: Wreck, side: number, p: V3, q: THREE.Quaternion) {
-    const k = b.k, e = this.env, a = Math.atan2(b.m[6], b.m[8]), s = Math.sin(a), c = Math.cos(a), x = p.x, z = p.z, top = Math.min(b.y + .8, e.ground(x, z, b.y + .1) + (k.car ? .8 : .5)), /* not the top of the wall next to it */ h = (l: number, f: number) => e.ground(x + s * f + c * l, z + c * f - s * l, top), w = k.hw - .14, f = k.car ? (h(w, k.zf) + h(-w, k.zf)) / 2 : h(0, k.zf), r = k.car ? (h(w, k.zr) + h(-w, k.zr)) / 2 : h(0, k.zr), tilt = k.car ? Math.atan2((h(w, k.zf) + h(w, k.zr) - h(-w, k.zf) - h(-w, k.zr)) / 2, w * 2) : side ? side * LIE : STAND
-    p.y = lerp(r, f, -k.zr / (k.zf - k.zr)) + (k.car ? 0 : .07 * smooth(.3, LIE, Math.abs(tilt))); q.setFromEuler(EU.set(-Math.atan2(f - r, k.zf - k.zr), a, tilt, 'YXZ')); return tilt
+    const k = b.k, e = this.env, a = Math.atan2(b.m[6], b.m[8]), s = Math.sin(a), c = Math.cos(a), x = p.x, z = p.z, top = Math.min(b.y + .8, e.ground(x, z, b.y + .1) + (k.car ? .8 : .5)), /* not the top of the wall next to it */ h = (l: number, f: number) => e.ground(x + s * f + c * l, z + c * f - s * l, top), w = k.hw - .14, f = k.car ? (h(w, k.zf) + h(-w, k.zf)) / 2 : h(0, k.zf), r = k.car ? (h(w, k.zr) + h(-w, k.zr)) / 2 : h(0, k.zr), tilt = k.car ? Math.atan2((h(w, k.zf) + h(w, k.zr) - h(-w, k.zf) - h(-w, k.zr)) / 2, w * 2) : side ? side * rebah(k.jenis, side)[0] : STAND
+    p.y = lerp(r, f, -k.zr / (k.zf - k.zr)) + (k.car ? 0 : rebah(k.jenis, tilt)[1] * smooth(.3, rebah(k.jenis, tilt)[0], Math.abs(tilt))); q.setFromEuler(EU.set(-Math.atan2(f - r, k.zf - k.zr), a, tilt, 'YXZ')); return tilt
   }
   /** Origin of the model: between the wheels, on the ground. */
   private foot(b: Wreck, o: V3) { arm(b, 0, 0, 0, o); o.x += b.x; o.y += b.y; o.z += b.z; return o }

@@ -336,7 +336,7 @@ export class Folk implements People {
  * ------------------------------------------------------------------ */
 const START: Spot = { x: -7, z: 9.4, a: PI }, POST: Spot = { x: -32.4, z: 7.4, a: PI }, MINE: Spot = { x: -9.4, z: 7.6, a: PI * .9 }
 const PARK: Spot[] = [[-20.4, -4.2, 3.0], [-19.2, -4.25, 3.1], [-18, -4.15, 3.2], [-3.7, -4.2, 3.05], [-2.6, -4.25, 3.14], [-1.5, -4.2, 3.2], [-.4, -4.15, 3.0], [3.4, -4.2, 3.1], [4.6, -4.2, 3.2], [-25.6, 8.6, PI], [-24.5, 8.7, PI], [-17.4, -18.75, PI / 2], [22.2, 26, .1]].map(([x, z, a]) => ({ x, z, a }))
-const CARS: [string, string, number, number, number, string][] = [['mpv', '#e9ebea', -28.4, 4.1, -PI / 2, 'Mobil Keluarga Putih'], ['hatch', '#1f3f73', 25.2, -4.1, PI / 2, 'Hatchback Biru'], ['sedan', '#8e1f1f', 33.2, -4.1, PI / 2, 'Sedan Merah'], ['pickup', '#5d6a55', 38.4, -13.4, 0, 'Pikap Sayur'], ['mpv', '#2b2e33', 41.8, -13.2, PI, 'Mobil Keluarga Hitam'], ['hatch', '#d8b13a', 33, 4.1, -PI / 2, 'Hatchback Kunyit']]
+const CARS: [string, string, number, number, number, string][] = [['mpv', '#e9ebea', -28.4, 4.1, -PI / 2, 'Mobil Keluarga Putih'], ['hatch', '#1f3f73', 25.2, -4.1, PI / 2, 'Hatchback Biru'], ['sedan', '#8e1f1f', 33.2, -4.1, PI / 2, 'Sedan Merah'], ['juragan', '#5d6a55', 38.4, -13.4, 0, 'Pikap Sayur'], ['mpv', '#2b2e33', 41.8, -13.2, PI, 'Mobil Keluarga Hitam'], ['hatch', '#d8b13a', 33, 4.1, -PI / 2, 'Hatchback Kunyit']]
 const $ = <T extends HTMLElement>(s: string) => document.querySelector<T>(s)!
 
 async function boot() {
@@ -367,7 +367,7 @@ async function boot() {
   bus.on(e => {
     if (e.t === 'crime' && e.what === 'hit' && e.victim) folk.bump(e.victim, abs(driving?.speed ?? 0) + 2)
     if (e.t === 'crime' && e.what === 'alarm' && !e.ride?.driver) for (let i = 0; i < 3; i++) setTimeout(() => snd.horn(), i * 420)
-    if (e.t === 'caught') { const b = heat.bill; hud.caught(b, () => { heat.reset(); hud.money = max(0, hud.money - b.fine); sky.time += b.hours; const r = driving ?? b.ride; if (driving) off(true); if (r) { const h = homes.get(r) ?? { x: 41.5, z: -10, a: PI }; if (rides.all.includes(r)) rides.put(r, h) } hero.put(POST.x, POST.z, POST.a); pos.x = POST.x; pos.z = POST.z; rig.yaw = POST.a + PI; rig.snap() }) }
+    if (e.t === 'caught') { const b = heat.bill; hud.caught(b, 'Pos Polisi', () => { heat.reset(); hud.money = max(0, hud.money - b.fine); sky.time += b.hours; const r = driving ?? b.ride; if (driving) off(true); if (r) { const h = homes.get(r) ?? { x: 41.5, z: -10, a: PI }; if (rides.all.includes(r)) rides.put(r, h) } hero.put(POST.x, POST.z, POST.a); pos.x = POST.x; pos.z = POST.z; rig.yaw = POST.a + PI; rig.snap() }) }
   })
 
   /* ---- what E does here, in one place, so the line on the screen never lies ---- */

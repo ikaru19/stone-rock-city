@@ -52,7 +52,7 @@ export function extend(net0: unknown, R: Region, T: Tools) {
   for (const r of roads) {
     const c = cuts.get(r)!, len = Math.min(r.src.len, STOP[r.id] ?? 1e9) /* there they turn round, see ends.ts */, s0 = from.get(r) ?? 0; const ring = (end: number) => c.some(q => q.n.kind === 'ring' && Math.abs(q.s - end) < 16) /* it ends in the roundabout */; if (!c.some(q => q.s < s0 + 8) && !ring(s0)) { const e = Math.min(14, len / 3), i = r.src.s.findIndex(s => s >= e); c.push({ s: r.src.s[i], n: fresh(...r.p[i], 'turn') }) } if (!c.some(q => q.s > len - 8) && !ring(len)) { let i = r.p.length - 1; while (r.src.s[i] > len - Math.min(14, len / 3)) i--; c.push({ s: r.src.s[i], n: fresh(...r.p[i], 'turn') }) }
     c.sort((a, b) => a.s - b.s); for (let k = c.length - 1; k > 0; k--) { const g = c[k].s - c[k - 1].s, n = Math.floor(g / PIECE), add: { s: number; n: Node }[] = []; if (hole.some(h => h.r === r && h.a >= c[k - 1].s - 1 && h.b <= c[k].s + 1)) continue; for (let q = 1; q <= n; q++) { const s = c[k - 1].s + (g * q) / (n + 1), i = r.src.s.findIndex(v => v >= s); add.push({ s: r.src.s[i], n: fresh(...r.p[i], 'cross') }) } c.splice(k, 0, ...add) }
-    const kind = r.kind === 'lane' || r.w < 4.4 ? 'lane' : r.kind, one = !!r.src.oneway, two = one && r.w >= 7 /* one way, two lanes */, road = { ...r, kind, oneway: two, src: undefined } as Road, off = kind === 'lane' ? Math.min(.55, r.w / 4) : r.src.md ? r.src.hw / 2 : Math.min(r.w / 4 + .1, 2.6), ways: [1 | -1, number, number][] = two ? [[1, r.src.hw / 2, 0], [1, -r.src.hw / 2, 1]] : one ? [[1, .2, 0]] : [[1, off, 0], [-1, off, 0]]; N.roads.push(road)
+    const kind = r.kind === 'lane' || r.w < 4.4 ? 'lane' : r.kind, one = !!r.src.oneway, two = one && r.w >= 7 /* one way, two lanes */, road = { ...r, kind, oneway: two, district: r.src.district, farm: r.src.kind === 'farm', src: undefined } as Road, off = kind === 'lane' ? Math.min(.55, r.w / 4) : r.src.md ? r.src.hw / 2 : Math.min(r.w / 4 + .1, 2.6), ways: [1 | -1, number, number][] = two ? [[1, r.src.hw / 2, 0], [1, -r.src.hw / 2, 1]] : one ? [[1, .2, 0]] : [[1, off, 0], [-1, off, 0]]; N.roads.push(road)
     for (let k = 0; k < c.length - 1; k++) {
       if (hole.some(h => h.r === r && c[k].s >= h.a - 1 && c[k + 1].s <= h.b + 1)) continue; const trim = (n: Node) => { const w = n.kind === 'cross' ? wide(r, n) : 0; return n.kind === 'ring' ? 5 : n.kind === 'turn' ? 5 : w ? w / 2 + (w < 4 ? 1.4 : 2.6) : .8 }
       let a = c[k].s + trim(c[k].n), b = c[k + 1].s - trim(c[k + 1].n); if (b - a < 4) { const m = (c[k].s + c[k + 1].s) / 2; a = m - 2; b = m + 2 } const base = T.cutLine(r.p, a, b)
@@ -79,21 +79,4 @@ export function extend(net0: unknown, R: Region, T: Tools) {
   // which ways over a junction touch each other
   for (const n of touched) { const all = [...new Set(n.ins.flatMap(l => l.outs))].filter(c => c.node === n); for (const a of all) for (const b of all) { if (a === b) continue; let last = -1; for (let i = 0; i < a.x.length; i++) for (let j = 0; j < b.x.length; j++) { const dx = a.x[i] - b.x[j], dz = a.z[i] - b.z[j], q = dx * dx + dz * dz; if (q < 4.84) last = i * a.ds; if (a.a === b.a && q > 4.41 && Math.abs(i * a.ds - j * b.ds) < .6) a.fork = Math.min(a.fork, i * a.ds) } const beside = a.a.road === b.a.road && a.a.dir === b.a.dir && a.b.road === b.b.road && a.b !== b.b && last < 0; if (a.a !== b.a && !beside && (last >= 0 || a.b === b.b)) a.clash.set(b, a.b === b.b ? a.len : last + .8) } }
 }
-/* ---------- where vehicles may appear, and how many there should be ---------- */
-export type Bit = { l: Lane; s0: number; s1: number; x: number; z: number }
-const CELL = 125, BIT = 60
-export class About {
-  private cells = new Map<number, Bit[]>(); private list: Bit[] = []; private lx = 1e9; private lz = 1e9; /** metres of lane near the player, weighted by how much goes on there */ load = 0
-  constructor(lanes: Lane[], private busy: () => number) { for (const l of lanes) { const n = Math.max(1, Math.round(l.len / BIT)); for (let k = 0; k < n; k++) { const s0 = (l.len * k) / n, s1 = (l.len * (k + 1)) / n, i = Math.min(l.x.length - 1, Math.round((s0 + s1) / 2 / l.ds)), b = { l, s0, s1, x: l.x[i], z: l.z[i] }, c = this.key(b.x, b.z), o = this.cells.get(c); o ? o.push(b) : this.cells.set(c, [b]) } } }
-  private key(x: number, z: number) { return Math.floor(x / CELL) * 4096 + Math.floor(z / CELL) }
-  /** Pieces of lane within `r` metres. */
-  near(x: number, z: number, r = 420) {
-    if (hyp(x - this.lx, z - this.lz) < 25) return this.list; this.lx = x; this.lz = z; this.list.length = 0; this.load = 0; const n = Math.ceil(r / CELL), i0 = Math.floor(x / CELL), j0 = Math.floor(z / CELL)
-    for (let i = i0 - n; i <= i0 + n; i++) for (let j = j0 - n; j <= j0 + n; j++) for (const b of this.cells.get(i * 4096 + j) ?? []) if (hyp(b.x - x, b.z - z) < r) { this.list.push(b); this.load += (b.s1 - b.s0) * (WEIGHT[b.l.road.kind] ?? .3) * (b.l.fast && b.l.cap[Math.round((b.s0 + b.s1) / 2 / b.l.ds)] > 10 ? .62 : 1) } return this.list
-  }
-  /** Vehicles that belong here at this hour, at most what the settings allow. */
-  wanted(cars: number, scooters: number): [number, number] { const v = (this.load / 1000) * this.busy(); return [Math.min(cars, Math.round(v * 6 + 2)), Math.min(scooters, Math.round(v * 9 + 4))] }
-}
-/** Vehicles per kilometre of lane, compared with a main road. */
-const WEIGHT: Record<string, number> = { main: 2, street: 1.1, hill: .8, lane: .22 }
 export { KERB }

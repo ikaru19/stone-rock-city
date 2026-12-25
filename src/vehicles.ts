@@ -1,7 +1,8 @@
 import * as THREE from 'three'
 import { P2, V3, clamp, lerp, smooth, v3 } from './util'
-import { DINAS } from './dinas-data'
-import { BODI, KULIT } from './dinas-bodi'
+import { Tukang } from './dinas-bodi'
+import { bentuk, kunci, motor, semuaSpec } from './kendaraan/daftar'
+import type { Bagian, Rias } from './kendaraan/jenis'
 
 const C = (s: string) => new THREE.Color(s), W = C('#fff'), DARK = C('#17181a'), BLACK = C('#0d0d0f'), CHROME = C('#c4c8cb'), SEAL = C('#141517'), AMBER = C('#ee8f22'), RED = C('#c8201b'), PLASTIC = C('#2a2c2e')
 type Part = 'paint' | 'trim' | 'glass' | 'head' | 'tail'
@@ -58,6 +59,10 @@ export class Shell {
   }
   /** Round lamp or badge-like button that bulges out along n. */
   lens(c: V3, n: V3, r: number, h: number, m: Part, col: THREE.Color, k = 10) { const [x, y] = basis(n), q = n.clone().normalize(), P = (t: number) => c.clone().addScaledVector(q, h * t); this.loft([ring(P(-1.2), x, y, r, r, k), ring(P(.35), x, y, r, r, k), ring(P(1), x, y, r * .55, r * .55, k)], m, col) }
+  /** A rounded outline around c: sq = 2 is an ellipse, higher is boxier. For `loft`. */
+  ring(c: V3, x: V3, y: V3, rx: number, ry: number, n: number, sq = 2) { return ring(c, x, y, rx, ry, n, sq) }
+  /** A wheel with its middle at o, see wheelInto. */
+  roda(R: number, w: number, o = v3(), style = 0, both = false) { wheelInto(this, R, w, o, style, both) }
   /** Flip everything added since `from` to the other side of the car. */
   mirror(from: number) { for (let i = from; i < this.f.length; i++) { const f = this.f[i], q = (p: V3) => v3(p.x ? -p.x : 0, p.y, p.z), b = q(f.b); f.a = q(f.a); f.b = q(f.c); f.c = b } }
   build(L: number, Wd: number, H: number, bend: (p: V3) => V3 = p => p) {
@@ -97,15 +102,8 @@ export type Spec = {
   /** Vehicles with a job, see dinas-data.ts. like: shape and details of that model. plate: colour of the number plates, with white marks. truk: a lorry, chassis in sight, no roll bar. grille: half its width. deck: height of the load floor. */ like?: string; plate?: string; truk?: boolean; grille?: number; deck?: number
   /** What stands on the load floor: from y to y, from z to z. tall: with all of that. door: where one gets in (z). tyre: width. */ box?: [number, number, number, number]; tall?: number; door?: number; tyre?: number
 }
-// Our own designs: proportions of everyday cars here, but no real brand shapes or badges.
-export const SPECS: Record<string, Spec> = {
-  mpv: { L: 4.3, W: 1.72, H: 1.7, sill: .25, belt: .98, hood: .86, tail: 1.02, R: .32, zf: 1.33, zr: -1.3, g: [-1.85, 1.12, -1.78, .3], win: [[.98, -.04], [-.13, -1.02], [-1.11, -1.74]], gaps: [.9, -.085, -1.065], bow: .07, rc: .3, rl: .33, rcb: .27, rlb: .24, roof: .79, lamp: [.3, .82], pillar: 'black', arch: 'black' },
-  hatch: { L: 3.7, W: 1.66, H: 1.49, sill: .23, belt: .91, hood: .79, tail: .97, R: .3, zf: 1.13, zr: -1.13, g: [-1.55, .96, -1.32, .2], win: [[.82, -.12], [-.21, -1.0], [-1.1, -1.4]], gaps: [.74, -.165, -.93], bow: .09, rc: .34, rl: .25, rcb: .32, rlb: .25, roof: .75, lamp: [.22, .86], pillar: 'paint', arch: 'paint' },
-  sedan: { L: 4.45, W: 1.72, H: 1.42, sill: .22, belt: .88, hood: .76, tail: .93, R: .31, zf: 1.38, zr: -1.3, g: [-1.56, .98, -.86, .1], win: [[.82, -.12], [-.21, -1.06]], gaps: [.92, -.165, -1.06], bow: .1, rc: .32, rl: .34, rcb: .3, rlb: .3, roof: .73, lamp: [.2, .84], pillar: 'paint', arch: 'paint', boot: true },
-  angkot: { L: 3.9, W: 1.6, H: 1.86, sill: .29, belt: 1.04, hood: .95, tail: 1.06, R: .29, zf: 1.24, zr: -1.12, g: [-1.72, 1.6, -1.74, 1.08], win: [[1.46, .62], [.5, -.32], [-.44, -1.62]], gaps: [1.5, .56, -.38], bow: .06, rc: .22, rl: .2, rcb: .16, rlb: .16, roof: .86, lamp: [.1, .72], pillar: 'paint', arch: 'paint', van: true },
-  pickup: { L: 4.3, W: 1.66, H: 1.7, sill: .33, belt: 1.03, hood: .95, tail: 1.13, R: .32, zf: 1.4, zr: -1.22, g: [.06, 1.32, .1, .8], win: [[1.17, .24]], gaps: [.98, .15], bow: .05, rc: .24, rl: .27, rcb: .1, rlb: .1, roof: .8, lamp: [.2, .78], pillar: 'paint', arch: 'black', bed: true },
-}
-for (const k in DINAS) SPECS[k] = DINAS[k].spec(SPECS)
+// Our own designs: proportions of everyday cars here, but no real brand shapes or badges. They stand in kendaraan/pribadi.ts, kendaraan/niaga.ts and dinas-data.ts.
+export const SPECS: Record<string, Spec> = semuaSpec()
 /** Where one gets in, seen from the middle: beside the driver in a long vehicle. */
 export const doorOf = (c: { m: Model } | undefined) => c?.m.spec.door ?? .1
 /** Wheel: tyre with rounded shoulders, dished rim, spokes; closed on the inside too. Outer face looks to +x; `both` gives a rim on each side (scooters). */
@@ -119,19 +117,24 @@ function wheelInto(b: Shell, R: number, w: number, o: V3, style = 0, both = fals
   if (!style) for (const s of both ? [1, -1] : [1]) for (let i = 0; i < 5; i++) { const a = i * 1.2566, u = v3(0, Math.cos(a), Math.sin(a)), q = X.clone().multiplyScalar(s); b.part(20); b.block(o.clone().addScaledVector(u, R * .36).addScaledVector(q, h * .66), v3().crossVectors(u, q), u, R * .17, R * .56, h * .3, 'trim', CHROME, .8) }
 }
 function wheel(R: number, w: number, style = 0, both = false) { const b = new Shell(); wheelInto(b, R, w, v3(), style, both); return b.build(1, 1, 1).trim!.geo() }
-export type Model = { paint: THREE.BufferGeometry; trim: THREE.BufferGeometry; glass: THREE.BufferGeometry; head: THREE.BufferGeometry; tail: THREE.BufferGeometry; wheel: THREE.BufferGeometry; spec: Spec; /** painted sides, laid out as in PAINT_UV */ skin?: THREE.Texture
+export type Model = { /** its key, see kendaraan/daftar.ts */ id: string; paint: THREE.BufferGeometry; trim: THREE.BufferGeometry; glass: THREE.BufferGeometry; head: THREE.BufferGeometry; tail: THREE.BufferGeometry; wheel: THREE.BufferGeometry; spec: Spec; /** painted sides, laid out as in PAINT_UV */ skin?: THREE.Texture
   /** Wheel centre, in from the side of the body. */ track: number
   /** Lamp centres on the left side (+x); mirror x for the right side. */ lampAt: { head: V3; tail: V3 } }
 
-export function carModel(id: string): Model {
-  const s = SPECS[id], name = s.like ?? id, b = new Shell(), h = s.L / 2, hw = s.W / 2, AR = s.R + .065, track = .135, [b0, b1, r0, r1] = s.g, hatchback = !s.boot && !s.bed, X = v3(1, 0, 0), Y = v3(0, 1, 0), Z = v3(0, 0, 1)
+/** A copy of your own. What still borrows its body gets one of those with its own name, numbers and lettering. */
+export function carModel(id: string): Model { id = kunci(id); const D = bentuk(id); return dress(id, buildCar(D.badanDari)) }
+const dress = (id: string, m: Model): Model => (m.id === id ? m : { ...m, id, spec: SPECS[id], skin: bentuk(id).kulit?.(SPECS[id]) })
+function buildCar(id: string): Model {
+  const s = SPECS[id], D = bentuk(id), rias: Rias = D.rias ?? {}, b = new Shell(), polos = D.roda && (() => { const q = new Shell(); D.roda!(q, s.R, s.tyre ?? .19); return q.build(1, 1, 1).trim!.geo() })
+  if (D.bangun) { const at = D.bangun(b, s, new Tukang(b)); b.s = 1; D.bodi?.(new Tukang(b), s, b); const g = b.build(s.L, s.W, s.tall ?? s.H), none = () => new Buf().geo(); return { id, paint: g.paint!.geo(), trim: g.trim!.geo(), glass: g.glass?.geo() ?? none(), head: g.head?.geo() ?? none(), tail: g.tail?.geo() ?? none(), wheel: polos?.() ?? wheel(s.R, s.tyre ?? .19, s.van || s.bed ? 1 : 0), spec: s, skin: D.kulit?.(s), track: .135, lampAt: at } }
+  const h = s.L / 2, hw = s.W / 2, AR = s.R + .065, track = .135, [b0, b1, r0, r1] = s.g, hatchback = !s.boot && !s.bed, X = v3(1, 0, 0), Y = v3(0, 1, 0), Z = v3(0, 0, 1)
   // ---- plan outline of half the body, from the middle of the nose round the side to the middle of the tail
   type Col = { x: number; z: number; nx: number; nz: number; gap?: boolean; zone: 'F' | 'S' | 'B' }
   const cols: Col[] = [], xc = hw - s.rc, zc = h - s.bow - s.rl, xb = hw - s.rcb, bowB = s.bed ? .01 : .045, zb = -(h - bowB - s.rlb)
-  const GRILLE: Record<string, number> = { mpv: .36, hatch: .3, sedan: .26, angkot: .3, pickup: .42 }, xg = GRILLE[name] ?? s.grille ?? .3, xl = xg + .035
+  const xg = rias.lebar ?? s.grille ?? .3, xl = xg + .035
   for (const x of [0, xg * .5, xg, xl, xc]) { if (x > xc) continue; const g = (2 * s.bow * x) / (xc * xc), q = Math.hypot(g, 1); cols.push({ x, z: h - s.bow * (x / xc) ** 2, nx: g / q, nz: 1 / q, zone: 'F' }) }
   for (let i = 1; i <= 4; i++) { const a = (i / 4) * Math.PI / 2, q = Math.hypot(Math.sin(a) / s.rc, Math.cos(a) / s.rl); cols.push({ x: xc + s.rc * Math.sin(a), z: zc + s.rl * Math.cos(a), nx: Math.sin(a) / s.rc / q, nz: i === 4 ? 0 : Math.cos(a) / s.rl / q, zone: i === 4 ? 'S' : 'F' }) }
-  const must: { z: number; gap?: boolean }[] = [{ z: b1 }, ...(s.boot ? [{ z: b0 }] : []), ...(s.bed ? [{ z: b0, gap: true }, { z: b0 - .03 }] : []), ...(name === 'angkot' ? [{ z: .5 }, { z: -.32 }] : []), ...s.gaps.flatMap(z => [{ z: z + .006, gap: true }, { z: z - .006 }])]
+  const must: { z: number; gap?: boolean }[] = [{ z: b1 }, ...(s.boot ? [{ z: b0 }] : []), ...(s.bed ? [{ z: b0, gap: true }, { z: b0 - .03 }] : []), ...(rias.pintuBuka ? [{ z: .5 }, { z: -.32 }] : []), ...s.gaps.flatMap(z => [{ z: z + .006, gap: true }, { z: z - .006 }])]
   const side = [...must]; for (const c of [s.zf, s.zr]) for (let i = 0; i <= 8; i++) { const z = c + AR * Math.cos((i / 8) * Math.PI); if (i % 8 === 0 || !must.some(m => Math.abs(m.z - z) < .045)) side.push({ z }) }
   side.sort((p, q) => q.z - p.z); for (const q of side) cols.push({ x: hw, z: q.z, nx: 1, nz: 0, gap: q.gap, zone: 'S' })
   for (let i = 0; i < 4; i++) { const a = (i / 4) * Math.PI / 2, q = Math.hypot(Math.cos(a) / s.rcb, Math.sin(a) / s.rlb); cols.push({ x: xb + s.rcb * Math.cos(a), z: zb - s.rlb * Math.sin(a), nx: Math.cos(a) / s.rcb / q, nz: -Math.sin(a) / s.rlb / q, zone: 'B' }) }
@@ -150,7 +153,7 @@ export function carModel(id: string): Model {
   const skin = (k: number, j: number, sd: number): Cell => {
     const c = cols[k], e = cols[k + 1], x = (c.x + e.x) / 2, z = (c.z + e.z) / 2, front = c.zone === 'F', back = c.zone === 'B', arch = low(z) > s.sill + .01, corner = front && k >= cols.findIndex(q => q.x === xc)
     if (c.gap && (j > 0 || s.bed) && j < 8) return cell(BLACK)
-    if (name === 'angkot' && sd > 0 && z < .5 && z > -.32 && c.zone === 'S' && j > 0) return null
+    if (rias.pintuBuka && sd > 0 && z < .5 && z > -.32 && c.zone === 'S' && j > 0) return null
     if (j === 0) return arch && s.arch === 'paint' ? PAINT : cell(PLASTIC)
     if (s.truk && c.zone === 'S' && z < b0 && j < 4) return cell(C('#1c1e20'), .13)
     if (s.arch === 'black' && (j === 1 || (arch && j < 3))) return cell(PLASTIC)
@@ -162,12 +165,12 @@ export function carModel(id: string): Model {
     }
     if (back) {
       if (j === 3) return cell(SEAL); if (s.bed && j < 3) return cell(C('#3a3d40')); const lampy = s.bed ? x > .7 : x > xb - .001
-      if (lampy && (s.boot || s.bed ? j === 5 : name === 'mpv' ? j >= 4 && j < 7 : j === 5)) return name === 'mpv' && j === 4 ? cell(C('#e9e9e4'), -.01, 'trim', DARK) : cell(RED, -.01, 'tail', DARK)
-      if (lampy && !s.boot && !s.bed && name !== 'mpv' && j === 4) return cell(AMBER, -.01, 'trim', DARK)
+      if (lampy && (s.boot || s.bed ? j === 5 : rias.lampuTinggi ? j >= 4 && j < 7 : j === 5)) return rias.lampuTinggi && j === 4 ? cell(C('#e9e9e4'), -.01, 'trim', DARK) : cell(RED, -.01, 'tail', DARK)
+      if (lampy && !s.boot && !s.bed && !rias.lampuTinggi && j === 4) return cell(AMBER, -.01, 'trim', DARK)
       if (s.boot && lampy && j === 4) return cell(AMBER, -.01, 'trim', DARK)
     }
-    if (name === 'angkot' && !front && (j === 4 || j === 5) && j === 4) return cell(stripe)
-    if (name === 'pickup' && c.zone === 'S' && j === 3 && !arch) return cell(PLASTIC)
+    if (rias.garis && !front && j === 4) return cell(stripe)
+    if (rias.lis && c.zone === 'S' && j === 3 && !arch) return cell(PLASTIC)
     return PAINT
   }
   // ---- lid: closes the space between the shoulder and the cabin (bonnet or boot), with a real shut line
@@ -190,11 +193,11 @@ export function carModel(id: string): Model {
     for (const i of [1, 2, 3]) { const a = (i / 4) * Math.PI / 2, k = cols.findIndex(c => c.zone === 'B') + i, p = wall[k][8]; P(p.x, p.y, p.z, xr - rt + rt * Math.cos(a), r0 + rt - rt * Math.sin(a), Math.cos(a), -Math.sin(a), 'paint') } at(xb, 'paint', .15); at(xb * .93, 'seal', .1); at(xb * .9, 'glass', .1); at(xb * .45, 'glass', .05); at(0, 'glass', 0) }
   else { const bw = s.boot ? .1 : 0, at = (f: number, seg: Post['seg'], nx = f * .2) => P(xs * f, top(b0) + (s.boot ? .012 + cr * .6 * (1 - f * f) : 0), b0 - bw * (1 - f * f), xr * f, r0 - bowT * .5 * (1 - f * f), nx, -1, seg); sideAt(b0 + .035, 'paint', -.5); at(.975, 'paint', .6); at(.905, 'seal'); at(.885, 'glass'); at(.45, 'glass'); at(0, 'glass') }
   const V = [.055, .1, .5, .875, .915, 1], cab = posts.map(p => V.map(v => { const q = p.b.clone().lerp(p.t, v), l = Math.hypot(p.n[0], p.n[1]), o = (.022 * Math.sin(Math.PI * v) - .01 * (1 - v)) / l; if (p.b.x > 1e-9) q.x += p.n[0] * o; q.z += p.n[1] * o; return q }))
-  const glassAt = (c: number, j: number, sd: number): Cell => { const g = posts[c].seg, z = (posts[c].b.z + posts[c + 1].b.z) / 2, sideW = posts[c].n[0] === 1 && posts[c + 1].n[0] === 1; if (name === 'angkot' && sd > 0 && sideW && z < .5 && z > -.32 && j < 4) return null; if (j === 4 || g === 'paint') return PAINT; if (g === 'pillar') return s.pillar === 'black' ? cell(SEAL) : PAINT; return g === 'seal' || j === 0 || j === 3 ? cell(SEAL) : cell(GL, .013, 'glass', SEAL) }
+  const glassAt = (c: number, j: number, sd: number): Cell => { const g = posts[c].seg, z = (posts[c].b.z + posts[c + 1].b.z) / 2, sideW = posts[c].n[0] === 1 && posts[c + 1].n[0] === 1; if (rias.pintuBuka && sd > 0 && sideW && z < .5 && z > -.32 && j < 4) return null; if (j === 4 || g === 'paint') return PAINT; if (g === 'pillar') return s.pillar === 'black' ? cell(SEAL) : PAINT; return g === 'seal' || j === 0 || j === 3 ? cell(SEAL) : cell(GL, .013, 'glass', SEAL) }
   // ---- roof: edge, gutter, then a gentle dome
   const zm = (r0 + r1) / 2, hl = (r1 - r0) / 2 + .05, roof = cab.map(q => { const t = q[5], f = (d: number, y: number) => v3(t.x * (1 - d / xr), t.y + y, zm + (t.z - zm) * (1 - d / hl)), e = f(.12, .042), xe = xr - .12, ze = cab[0][5].z - zm, dome = (g: number) => { const x = e.x * g; return v3(x, e.y + .032 * (1 - clamp(x / xe) ** 2) * (1 - clamp(Math.abs(e.z - zm) / (ze * (1 - .12 / hl))) ** 4), e.z) }; return [t, f(.045, .026), dome(1), dome(.5), dome(0)] })
   const xi = hw - .37, floor = cols.map((c, k) => { const o = wall[k][0], x = Math.min(xi, o.x * .72), a = c.zone === 'S' ? low(c.z) : s.sill; return [v3(0, s.sill, o.z), v3(x, s.sill, o.z), v3(x, a, o.z), o] })
-  const door = new Set<V3>(); if (name === 'angkot') { cols.forEach((c, k) => { if (c.zone === 'S' && c.z < .5 + 1e-9 && c.z > -.32 - 1e-9) door.add(wall[k][8]) }); posts.forEach((p, i) => { if (p.n[0] === 1 && p.b.z < .5 + 1e-9 && p.b.z > -.32 - 1e-9) door.add(cab[i][0]) }) }
+  const door = new Set<V3>(); if (rias.pintuBuka) { cols.forEach((c, k) => { if (c.zone === 'S' && c.z < .5 + 1e-9 && c.z > -.32 - 1e-9) door.add(wall[k][8]) }); posts.forEach((p, i) => { if (p.n[0] === 1 && p.b.z < .5 + 1e-9 && p.b.z > -.32 - 1e-9) door.add(cab[i][0]) }) }
   const box = (sd: number) => { // half the body; run once per side so left and right may differ
     b.sheet(wall, (k, j) => skin(k, j, sd)); b.sheet(floor, (k, j) => cell(j === 0 || low((cols[k].z + cols[k + 1].z) / 2) <= s.sill ? C('#1a1b1d') : BLACK))
     b.sheet(front, (k, m) => tag(m)); let base = [...edgeF].reverse(); for (let k = kA + 1; k <= kC; k++) base.push(wall[k][8])
@@ -204,8 +207,8 @@ export function carModel(id: string): Model {
       const A = [wall[kC][8], v3(wall[kC][8].x - bw, s.belt, b0), v3(0, s.belt, b0)], B = [wall[S0][8], inn[1], inn[0]]; b.sheet([A, B], () => cell(BLACK)); base.push(A[1], A[2]); b.sheet(inn.slice(1).map((q, i) => [wall[S0 + i][8], q]), () => PAINT); const dn = inn.map(q => v3(q.x, yf, q.z)), bed = C('#474b4e')
       b.part(25); b.sheet(inn.map((q, i) => [q, dn[i]]), () => cell(bed)); b.sheet(dn.slice(1).map(q => [q, v3(0, yf, q.z)]), () => cell(bed)); b.s = 1; for (const x of [.14, .36, .58]) { b.part(20); b.block(v3(x, yf + .008, (zi - h) / 2 + .02), X, Y, .06, .022, h + zi - .12, 'trim', C('#565b5e')) } b.s = 1
     }
-    b.zip(base, cab.map(c => c[0]), (q, t) => name === 'angkot' && sd > 0 && t.every(p => door.has(p)) ? null : q.z > b1 - .02 || (s.bed && q.z < b0 + .02) ? cell(DARK) : cell(SEAL)); b.sheet(cab, (c, j) => glassAt(c, j, sd)); b.sheet(roof, () => PAINT)
-    if (name === 'angkot' && sd > 0) { // the open side door every angkot drives around with: a real space with a bench, not a black patch
+    b.zip(base, cab.map(c => c[0]), (q, t) => rias.pintuBuka && sd > 0 && t.every(p => door.has(p)) ? null : q.z > b1 - .02 || (s.bed && q.z < b0 + .02) ? cell(DARK) : cell(SEAL)); b.sheet(cab, (c, j) => glassAt(c, j, sd)); b.sheet(roof, () => PAINT)
+    if (rias.pintuBuka && sd > 0) { // the open side door every angkot drives around with: a real space with a bench, not a black patch
       const ka = cols.findIndex(c => c.zone === 'S' && Math.abs(c.z - .5) < 1e-9), kb = cols.findIndex(c => c.zone === 'S' && Math.abs(c.z + .32) < 1e-9), side = posts.map((p, i) => i).filter(i => posts[i].n[0] === 1 && posts[i].b.z < .5 + 1e-9 && posts[i].b.z > -.32 - 1e-9), ca = side[0], cb = side[side.length - 1]
       const loop: V3[] = []; for (let k = ka; k <= kb; k++) loop.push(wall[k][1]); for (let j = 2; j <= 8; j++) loop.push(wall[kb][j]); for (let j = 0; j <= 4; j++) loop.push(cab[cb][j]); for (let c = cb - 1; c >= ca; c--) loop.push(cab[c][4]); for (let j = 3; j >= 0; j--) loop.push(cab[ca][j]); for (let j = 8; j >= 2; j--) loop.push(wall[ka][j])
       const xin = -.28, inn = loop.map(q => v3(xin, q.y, q.z)), m = v3(xin, .95, .09), n = loop.length, lin = C('#6d6257'); b.part(20); for (let i = 0; i < n; i++) { const k = (i + 1) % n; b.quad(loop[i], loop[k], inn[k], inn[i], 'trim', i < kb - ka ? C('#3b3a38') : lin); b.tri(inn[i], inn[k], m, 'trim', C('#4a4540')) }
@@ -222,27 +225,29 @@ export function carModel(id: string): Model {
     if (!s.van) { const f = on(cols.findIndex(c => c.x === xc), 1, .3, .55); b.part(50); b.lens(f, v3(.3, 0, .95), .042, .014, 'trim', C('#dfe5e6'), 8) }
     if (!s.van && !s.bed) { // round inner lenses give the tail lamps some depth
       const kb = cols.findIndex(c => c.zone === 'B' && c.x === xb), j = 5, p = on(kb - 1, j, .45, .5), m = v3(cols[kb - 1].nx, 0, cols[kb - 1].nz).normalize(), q = Math.min(.055, (wall[kb][j + 1].y - wall[kb][j].y) * .4); b.part(50); b.lens(p.clone().addScaledVector(m, .006), m, q, .012, 'tail', C('#e2453a'), 8)
-      if (name === 'mpv') { const o = on(kb - 1, 6, .45, .4); b.part(50); b.lens(o.addScaledVector(m, .006), m, .03, .01, 'trim', AMBER, 8) }
+      if (rias.lampuTinggi) { const o = on(kb - 1, 6, .45, .4); b.part(50); b.lens(o.addScaledVector(m, .006), m, .03, .01, 'trim', AMBER, 8) }
     }
     // mirror: stalk, housing, glass
     const mz = b1 - (s.van ? .16 : .24), my = top(mz) + .1, f = v3(xs - .02, my - .05, mz), e = v3(hw + .1, my + .02, mz + .03); b.part(40); b.tube(f, e, .02, .016, 'trim', DARK, 5)
     const hz = v3(hw + .135, my + .06, mz + .03); b.part(60); b.loft([[-.045, .62, .72], [-.02, .95, 1], [.03, .8, .85], [.062, .4, .45]].map(([d, a, c]) => ring(hz.clone().addScaledVector(Z, d), X, Y, .082 * a, (s.van || s.bed ? .115 : .066) * c, 8, 3)), s.arch === 'black' || s.van ? 'trim' : 'paint', s.arch === 'black' || s.van ? DARK : W); b.part(20); b.loft([-.05, -.044].map(d => ring(hz.clone().addScaledVector(Z, d), X, Y, .046, (s.van || s.bed ? .115 : .066) * .66, 8, 3)), 'trim', C('#b9c6cc'))
     // handles sit just behind each door gap; the fuel flap is on the right
-    s.gaps.slice(1).forEach((z, i) => { if (s.bed && i) return; if (name === 'angkot' && i === 1) return; const zz = z + .16, y = top(zz) - .13; b.part(30); b.block(v3(hw + .012, y, zz), Z.clone().negate(), Y, .15, .026, .03, s.van || s.bed ? 'trim' : 'paint', s.van || s.bed ? DARK : W, .85) })
+    s.gaps.slice(1).forEach((z, i) => { if (s.bed && i) return; if (rias.pintuBuka && i === 1) return; const zz = z + .16, y = top(zz) - .13; b.part(30); b.block(v3(hw + .012, y, zz), Z.clone().negate(), Y, .15, .026, .03, s.van || s.bed ? 'trim' : 'paint', s.van || s.bed ? DARK : W, .85) })
     if (sd < 0 && !s.bed) { b.part(20); b.lens(v3(hw + .002, top(-1.5) - .2, s.zr - AR * .2), X, .062, .004, 'trim', C('#8f9294'), 10) }
     if (!s.bed) { const p = on(cols.findIndex(c => c.x === xb && c.zone === 'B'), 1, .2, .5), z = p.z - .002; b.part(20); b.block(v3(xb - .04, p.y, z), X.clone().negate(), Y, .13, .032, .02, 'tail', RED) }
-    if (name === 'mpv') { const y = s.H - .028; b.part(40); for (const z of [.12, -1.45]) b.tube(v3(xr * .9, y - .02, z), v3(xr * .9, y + .045, z), .018, .015, 'trim', CHROME, 5); b.part(40); b.tube(v3(xr * .9, y + .045, .2), v3(xr * .9, y + .045, -1.53), .014, .014, 'trim', CHROME, 6) }
-    if (s.bed && !s.truk) { b.part(40); b.tube(v3(xs - .03, s.tail - .02, b0 - .06), v3(xr, s.H + .04, b0 - .06), .024, .024, 'trim', DARK, 6); for (const z of [-.75, -1.45]) { b.part(40); b.tube(v3(xs + .02, s.tail - .035, z - .05), v3(xs + .02, s.tail - .035, z + .05), .014, .014, 'trim', CHROME, 5) } }
-    if (name === 'angkot') { b.part(20); b.block(v3(hw - .02, s.sill + .03, .09), Z.clone().negate(), Y, .74, .04, .14, 'trim', C('#4a4d50')) }
+    if (rias.rel) { const y = s.H - .028; b.part(40); for (const z of [.12, -1.45]) b.tube(v3(xr * .9, y - .02, z), v3(xr * .9, y + .045, z), .018, .015, 'trim', CHROME, 5); b.part(40); b.tube(v3(xr * .9, y + .045, .2), v3(xr * .9, y + .045, -1.53), .014, .014, 'trim', CHROME, 6) }
+    if (s.bed && !s.truk && !rias.tanpaRol) { b.part(40); b.tube(v3(xs - .03, s.tail - .02, b0 - .06), v3(xr, s.H + .04, b0 - .06), .024, .024, 'trim', DARK, 6); for (const z of [-.75, -1.45]) { b.part(40); b.tube(v3(xs + .02, s.tail - .035, z - .05), v3(xs + .02, s.tail - .035, z + .05), .014, .014, 'trim', CHROME, 5) } }
+    if (rias.pintuBuka) { b.part(20); b.block(v3(hw - .02, s.sill + .03, .09), Z.clone().negate(), Y, .74, .04, .14, 'trim', C('#4a4d50')) }
   }
   // ---- parts that exist once
   function whole() {
     const gy0 = wall[0][5].y, gy1 = wall[0][6].y, gz = wall[0][5].z, fz = (x: number, d = 0) => h - s.bow * (x / xc) ** 2 + d, bar = (y: number, t: number, w: number, z: number, col: THREE.Color, m: Part = 'trim') => { const N = 4, pt = (i: number, yy: number, zz: number) => { const x = lerp(-w, w, i / N); return v3(x, yy, fz(x, zz)) }; b.part(35); b.loft(Array.from({ length: N + 1 }, (_, i) => { const p = (yy: number, zz: number) => pt(i, yy, zz); return [p(y - t / 2, z - .02), p(y + t / 2, z - .02), p(y + t / 2, z), p(y - t / 2, z)] }), m, col) }, zg = gz - h
-    if (name === 'mpv') { for (let i = 0; i < 3; i++) bar(lerp(gy0, gy1, (i + .5) / 3), .02, xg - .004, zg - .004 - i * .006, i === 1 ? CHROME : PLASTIC); b.part(40); b.lens(v3(0, (gy0 + gy1) / 2, h + zg - .006), Z, .034, .012, 'trim', CHROME, 6) }
-    if (name === 'hatch') { bar(lerp(gy0, gy1, .5), .03, xg - .004, zg - .012, W, 'paint'); bar(gy0 + .012, .012, xg - .004, zg - .008, CHROME) }
-    if (name === 'sedan') { for (let i = -4; i <= 4; i++) { const x = (i / 4.6) * xg; b.part(20); b.block(v3(x, (gy0 + gy1) / 2, fz(x, zg - .026)), X, Y, .014, gy1 - gy0 - .012, .028, 'trim', CHROME) } bar(gy1 - .012, .014, xg - .003, zg - .014, CHROME) }
-    if (name === 'angkot') { bar(lerp(gy0, gy1, .3), .02, xg - .005, zg - .016, C('#6d7174')); bar(lerp(gy0, gy1, .7), .02, xg - .005, zg - .016, C('#6d7174')); const y = s.H + .055; b.part(30); b.block(v3(0, y, .82), X, Y, .92, .17, .13, 'paint', W, .94); b.part(20); b.block(v3(0, y, .89), X, Y, .8, .1, .02, 'trim', stripe); for (const x of [-.3, -.18, -.06, .1, .22, .3]) { b.part(20); b.block(v3(x, y, .902), X, Y, .055, .055, .008, 'trim', DARK) } for (const z of [.1, -.55, -1.2]) { b.part(30); b.block(v3(0, s.H - .002, z), X, Y, xr * 1.5, .03, .05, 'trim', C('#8b8f91')) } }
-    if (s.bed && !s.truk) { bar(lerp(gy0, gy1, .5), .055, xg - .004, zg - .006, C('#8b8f92')); bar(lerp(gy0, gy1, .12), .014, xg - .004, zg - .014, PLASTIC); bar(lerp(gy0, gy1, .88), .014, xg - .004, zg - .014, PLASTIC); b.part(40); b.tube(v3(-xr, s.H + .04, b0 - .06), v3(xr, s.H + .04, b0 - .06), .024, .024, 'trim', DARK, 6); b.part(40); b.tube(v3(-xs + .05, lerp(s.tail, s.H, .5), b0 - .06), v3(xs - .05, lerp(s.tail, s.H, .5), b0 - .06), .016, .016, 'trim', DARK, 5); b.part(30); b.block(v3(0, s.tail - .12, -h + .008), X.clone().negate(), Y, .2, .05, .03, 'trim', DARK) }
+    if (rias.kisi === 'palang') { for (let i = 0; i < 3; i++) bar(lerp(gy0, gy1, (i + .5) / 3), .02, xg - .004, zg - .004 - i * .006, i === 1 ? CHROME : PLASTIC); b.part(40); b.lens(v3(0, (gy0 + gy1) / 2, h + zg - .006), Z, .034, .012, 'trim', CHROME, 6) }
+    if (rias.kisi === 'lis') { bar(lerp(gy0, gy1, .5), .03, xg - .004, zg - .012, W, 'paint'); bar(gy0 + .012, .012, xg - .004, zg - .008, CHROME) }
+    if (rias.kisi === 'tegak') { for (let i = -4; i <= 4; i++) { const x = (i / 4.6) * xg; b.part(20); b.block(v3(x, (gy0 + gy1) / 2, fz(x, zg - .026)), X, Y, .014, gy1 - gy0 - .012, .028, 'trim', CHROME) } bar(gy1 - .012, .014, xg - .003, zg - .014, CHROME) }
+    if (rias.kisi === 'bilah') { bar(lerp(gy0, gy1, .3), .02, xg - .005, zg - .016, C('#6d7174')); bar(lerp(gy0, gy1, .7), .02, xg - .005, zg - .016, C('#6d7174')) }
+    if (rias.papan) { const y = s.H + .055; b.part(30); b.block(v3(0, y, .82), X, Y, .92, .17, .13, 'paint', W, .94); b.part(20); b.block(v3(0, y, .89), X, Y, .8, .1, .02, 'trim', stripe); for (const x of [-.3, -.18, -.06, .1, .22, .3]) { b.part(20); b.block(v3(x, y, .902), X, Y, .055, .055, .008, 'trim', DARK) } for (const z of [.1, -.55, -1.2]) { b.part(30); b.block(v3(0, s.H - .002, z), X, Y, xr * 1.5, .03, .05, 'trim', C('#8b8f91')) } }
+    if (s.bed && !s.truk) { bar(lerp(gy0, gy1, .5), .055, xg - .004, zg - .006, C('#8b8f92')); bar(lerp(gy0, gy1, .12), .014, xg - .004, zg - .014, PLASTIC); bar(lerp(gy0, gy1, .88), .014, xg - .004, zg - .014, PLASTIC) }
+    if (s.bed && !s.truk && !rias.tanpaRol) { b.part(40); b.tube(v3(-xr, s.H + .04, b0 - .06), v3(xr, s.H + .04, b0 - .06), .024, .024, 'trim', DARK, 6); b.part(40); b.tube(v3(-xs + .05, lerp(s.tail, s.H, .5), b0 - .06), v3(xs - .05, lerp(s.tail, s.H, .5), b0 - .06), .016, .016, 'trim', DARK, 5); b.part(30); b.block(v3(0, s.tail - .12, -h + .008), X.clone().negate(), Y, .2, .05, .03, 'trim', DARK) }
     // number plates: our own made-up marks, not real numbers
     for (const e of [1, -1]) { const y = e > 0 ? lerp(s.sill, Yb, .72) : s.bed ? lerp(s.sill, Yb, .6) : lerp(wall[K][4].y, wall[K][5].y, .5) + (s.boot ? .02 : 0), z = e > 0 ? h + .004 : -(h + (s.bed ? 0 : -.028)), r = X.clone().multiplyScalar(e); b.part(20); b.block(v3(0, y, z), r, Y, .4, .13, .03, 'trim', C(s.plate ?? '#f0f0ec')); for (const [u, w, t] of [[-.16, .03, .06], [-.1, .026, .06], [-.055, .026, .06], [-.01, .026, .06], [.035, .026, .06], [.1, .03, .06], [.145, .03, .06]]) { b.part(20); b.block(v3(u * e, y + .012, z + e * .015), r, Y, w, t, .008, 'trim', s.plate ? W : DARK) } b.part(20); b.block(v3(0, y - .043, z + e * .015), r, Y, .09, .012, .006, 'trim', C('#6b6e70')) }
     // wipers lie on the windscreen
@@ -253,19 +258,32 @@ export function carModel(id: string): Model {
     if (s.boot) { b.part(20); b.block(v3(0, wall[K][6].y - .03, wall[K][6].z - .004), X.clone().negate(), Y, .5, .018, .02, 'trim', CHROME) }
     b.part(40); b.tube(v3(-hw * .55, s.sill + .035, -h + .5), v3(-hw * .55, s.sill + .015, -h - .012), .03, .034, 'trim', C('#8a8d8f'), 8); b.part(40); if (!s.van) b.tube(v3(xr * .5, s.H - .03, r1 - .12), v3(xr * .5, s.H + .22, r1 - .32), .006, .004, 'trim', DARK, 4)
     b.part(20); b.block(v3(0, s.sill + .01, 0), X, Y, .16, .05, s.L * .55, 'trim', C('#2c2d2f')) // exhaust tunnel under the floor
-    b.s = 1; BODI[id]?.(b, s); b.s = 1
+    b.s = 1; D.bodi?.(new Tukang(b), s, b); b.s = 1
   }
   // the whole body narrows a little towards both ends
   const g = b.build(s.L, s.W, s.tall ?? s.H, p => { p.x *= 1 - (s.van || s.bed ? .025 : .055) * Math.pow(clamp((Math.abs(p.z) - h * .3) / (h * .7)), 2); return p }), kl = cols.findIndex(c => c.x === xl), kt = cols.findIndex(c => c.x === xb && c.zone === 'B')
-  return { paint: g.paint!.geo(), trim: g.trim!.geo(), glass: g.glass!.geo(), head: g.head!.geo(), tail: g.tail!.geo(), wheel: wheel(s.R, s.tyre ?? .19, s.van || s.bed ? 1 : 0), spec: s, skin: KULIT[id]?.(s), track, lampAt: { head: wall[kl + (cols[kl + 1].x > xc ? 0 : 1)][5].clone().lerp(wall[kl][6], .5), tail: wall[kt - 1][5].clone().lerp(wall[kt][6], .5) } }
+  return { id, paint: g.paint!.geo(), trim: g.trim!.geo(), glass: g.glass!.geo(), head: g.head!.geo(), tail: g.tail!.geo(), wheel: polos?.() ?? wheel(s.R, s.tyre ?? .19, s.van || s.bed ? 1 : 0), spec: s, skin: D.kulit?.(s), track, lampAt: { head: wall[kl + (cols[kl + 1].x > xc ? 0 : 1)][5].clone().lerp(wall[kl][6], .5), tail: wall[kt - 1][5].clone().lerp(wall[kt][6], .5) } }
 }
 
 const known = new Map<string, Model>()
 /** The same model for everybody who only looks at it: worked out once. Take `carModel` for a copy of your own. */
-export const sharedModel = (name: string) => { let m = known.get(name); if (!m) known.set(name, (m = carModel(name))); return m }
+export const sharedModel = (name: string): Model => { const k = kunci(name); let m = known.get(k); if (!m) { const from = bentuk(k).badanDari; known.set(k, (m = from === k ? buildCar(k) : dress(k, sharedModel(from)))) } return m }
 /** Wheel radius, axle positions, seat height and where the hands go (left grip, mirror x for the right). */
 export const SCOOTER = { R: .27, zf: .64, zr: -.58, seat: .82, grip: [.29, 1.035, .225] as const }
 export const scooterWheel = () => wheel(SCOOTER.R, .1, 0, true)
+/** The front wheel of any motorbike, both sides seen. The back one is the same, made smaller or larger by `rodaBelakang`. */
+export function motorWheel(id: string) { const d = motor(id), b = new Shell(); if (!d.velg) return wheel(d.roda.R, d.roda.lebar, d.roda.gaya ?? 0, true); d.velg(b, d.roda.R, d.roda.lebar); return b.build(1, 1, 1).trim!.geo() }
+export const rodaBelakang = (id: string) => { const r = motor(id).roda; return (r.Rb ?? r.R) / r.R }
+/** One of the three moving pieces of a motorbike with a body of its own, or all of them, see `Bagian`. */
+export function motorBagian(id: string, cat: string, which: Bagian[], wheels = false) {
+  const d = motor(id), b = new Shell(), c = C(cat); for (const q of which) { d.badan!(b, c, q); b.s = 1 }
+  if (wheels) { const r = d.roda; for (const z of [r.zf, r.zr]) { const R = z > 0 ? r.R : r.Rb ?? r.R, g = new Shell(); d.velg ? d.velg(g, R, r.lebar) : wheelInto(g, R, r.lebar, v3(), r.gaya ?? 0, true); const from = b.crease.length; b.crease.push(...g.crease); for (const f of g.f) b.f.push({ ...f, a: f.a.clone().add(v3(0, R, z)), b: f.b.clone().add(v3(0, R, z)), c: f.c.clone().add(v3(0, R, z)), s: f.s + from }) } const [x, y, z] = d.standar; b.part(40); b.tube(v3(x, y, z), v3(x + .07, .03, z + .12), .013, .012, 'trim', C('#26282a'), 5) }
+  return b.build(1.9, .7, 1.25).trim?.geo() ?? null
+}
+/** A whole motorbike in this paint. Without `wheels` it is the ridden one: stand up, wheels added separately. The geometry remembers what it is. */
+export function motorGeo(id: string, cat: string, wheels = true) {
+  const d = motor(id), g = d.lama !== undefined ? scooterGeo(cat, d.lama, wheels) : motorBagian(d.badanDari, cat, ['rangka', 'setang', 'garpu'], wheels)!; g.userData = { jenis: d.id, cat }; return g
+}
 /** Automatic scooter, own design: step-through body, leg shield, headlight cowl, long seat. Every piece is a closed solid. Without `wheels` it is the ridden version: the side stand is folded and the wheels are added separately so they can spin. */
 export function scooterGeo(body: string, sport: boolean, wheels = true) {
   const b = new Shell(), c = C(body), k = C('#26282a'), steel = C('#8d9194'), { R, zf, zr } = SCOOTER, X = v3(1, 0, 0), Y = v3(0, 1, 0), Z = v3(0, 0, 1), dark = c.clone().multiplyScalar(.55)
@@ -297,7 +315,7 @@ export function scooterGeo(body: string, sport: boolean, wheels = true) {
   b.part(20); b.block(v3(-.195, .37, -.62), Z, Y, .24, .05, .012, 'trim', steel); b.part(40); b.tube(v3(.13, .24, -.2), wheels ? v3(.2, .03, -.08) : v3(.14, .21, -.42), .012, .012, 'trim', k, 5)
   b.part(20); b.block(v3(0, .56, -.9), X, Y, .06, .2, .02, 'trim', k); b.part(20); b.block(v3(0, .5, -.925), X.clone().negate(), Y, .2, .11, .012, 'trim', C('#f1f1ec')); for (const x of [-.06, -.02, .02, .06]) { b.part(20); b.block(v3(x, .508, -.932), X.clone().negate(), Y, .024, .05, .006, 'trim', DARK) }
   if (sport) for (const x of [1, -1]) { b.part(20); b.block(v3(x * .137, .6, -.5), v3(0, .12, -x).normalize(), Y, .34, .03, .02, 'trim', C('#e8e4d8')) } else for (const x of [1, -1]) { b.part(20); b.block(v3(x * .13, .5, -.55), v3(0, 0, -x), Y, .3, .05, .03, 'trim', dark) }
-  return b.build(1.9, .7, 1.25).trim!.geo()
+  const g = b.build(1.9, .7, 1.25).trim!.geo(); g.userData = { jenis: sport ? 'belalang' : 'capung', cat: body }; return g
 }
 export const vmat = {
   paint: (c: string) => new THREE.MeshPhysicalMaterial({ color: c, roughness: .34, metalness: .25, clearcoat: .35, clearcoatRoughness: .3 }),
@@ -308,7 +326,7 @@ export const vmat = {
   bike: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .35, metalness: .25 }),
 }
 export class Car {
-  g = new THREE.Group(); wheels: THREE.Mesh[] = []; steer: THREE.Object3D[] = []; speed = 0; heading = 0; st = 0
+  g = new THREE.Group(); wheels: THREE.Mesh[] = []; steer: THREE.Object3D[] = []; speed = 0; heading = 0; st = 0; /** the colour people would name, when it is in the painting and the paint itself is white */ cat: string | null = null; /** what lies on the load floor, and its weight */ muatan: { jenis: string; kg: number; mesh: THREE.Mesh } | null = null
   constructor(public m: Model, color: string) {
     const add = (g: THREE.BufferGeometry, mat: THREE.Material, shadow = true) => { const x = new THREE.Mesh(g, mat); x.castShadow = shadow; x.receiveShadow = true; this.g.add(x) }
     add(m.paint, vmat.paint(color)); add(m.trim, vmat.trim); add(m.glass, vmat.glass); add(m.head, vmat.head, false); add(m.tail, vmat.tail, false)

@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import { Car, Shell, carModel, helmetGeo, scooterGeo, vmat } from '../vehicles'
+import { Car, Shell, carModel, helmetGeo, motorGeo, vmat } from '../vehicles'
 import type { Model } from '../vehicles'
 import { KULIT } from '../dinas-bodi'
 import { Person } from '../people'
@@ -102,7 +102,7 @@ const kit = () => {
   const plain = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .6, metalness: .1 }), glow = (c: string) => [new THREE.MeshStandardMaterial({ color: c, roughness: .25, emissive: c, emissiveIntensity: .12 }), new THREE.MeshStandardMaterial({ color: c, roughness: .25, emissive: c, emissiveIntensity: 3.4 })]
   const box = new THREE.BoxGeometry(.36, .27, .34), sign = canvas(128, 96, c => { c.fillStyle = BASE; c.fillRect(0, 0, 128, 96); c.fillStyle = SLATE; c.fillRect(0, 62, 128, 16); emblem(c, 64, 44, 34) })
   return {
-    livery: paintOf(), plain, amber: glow(AMBER), white: glow('#f4f7ff'), box, sign: new THREE.MeshStandardMaterial({ map: sign, roughness: .55 }), helmet: helmetGeo(BASE), bike: scooterGeo(BASE, false, false),
+    livery: paintOf(), plain, amber: glow(AMBER), white: glow('#f4f7ff'), box, sign: new THREE.MeshStandardMaterial({ map: sign, roughness: .55 }), helmet: helmetGeo(BASE), bike: motorGeo('capung', BASE, false),
     /** lamps, two per vehicle, baked in vehicle space */ bar: (H: number) => ({ foot: solid((_, b) => { b(0, H + .035, .05, .98, .05, .2, '#25282b'); b(0, H + .095, .05, .16, .09, .16, '#25282b') }), left: new THREE.BoxGeometry(.38, .09, .16).translate(.28, H + .1, .05), right: new THREE.BoxGeometry(.38, .09, .16).translate(-.28, H + .1, .05) }),
     pole: { foot: solid((_, b) => { b(0, .84, -.74, .1, .05, .3, '#25282b'); b(.21, 1.14, -.84, .025, .62, .025, '#25282b'); b(-.21, 1.14, -.84, .025, .62, .025, '#25282b') }), left: new THREE.BoxGeometry(.08, .1, .08).translate(.21, 1.49, -.84), right: new THREE.BoxGeometry(.08, .1, .08).translate(-.21, 1.49, -.84) },
     trestle: solid((b, box) => { for (let i = 0; i < 6; i++) box(-.75 + i * .3, .86, 0, .3, .2, .04, i % 2 ? SLATE : CREAM); for (let i = 0; i < 6; i++) box(-.75 + i * .3, .5, 0, .3, .12, .035, i % 2 ? CREAM : SLATE); for (const x of [-.66, .66]) for (const z of [-1, 1]) { b.part(30); b.tube(v3(x, .95, 0), v3(x, .01, z * .3), .022, .022, 'trim', C('#6b5a45'), 5) } for (const x of [-.6, .6]) box(x, 1.02, 0, .09, .11, .07, AMBER) }),
@@ -164,7 +164,7 @@ export class Police {
   private build(car: boolean, id: number): Unit {
     const u = new Unit(car, id, new Wheel(this.place)), k = K!, h = u.home; let r: Ride; const mesh = (g: THREE.BufferGeometry, m: THREE.Material) => { const o = new THREE.Mesh(g, m); o.castShadow = true; return o }
     if (car) {
-      const c = new Car(this.help.models?.mpv ?? (MODEL ??= carModel('mpv')), '#ffffff'), paint = (c.g.children[0] as THREE.Mesh).material as THREE.MeshStandardMaterial, b = (BAR ??= k.bar(c.m.spec.H)); paint.map = k.livery; u.lamps = [mesh(b.left, k.amber[0]), mesh(b.right, k.white[0])]; c.g.add(mesh(b.foot, k.plain), ...u.lamps); c.heading = 0; c.g.position.set(h.x, 0, h.z); this.scene.add(c.g); r = this.rides.addCar(c, { name: 'Mobil Reksa', owner: 'player', hard: 1 }); u.seats = 2; u.rider = new Cast(CREW[id % 6])
+      const c = new Car(MODEL ??= { ...(this.help.models?.reborn ?? carModel('reborn')), id: 'reksa-mobil', skin: undefined /* its own paint, below */ }, '#ffffff'), paint = (c.g.children[0] as THREE.Mesh).material as THREE.MeshStandardMaterial, b = (BAR ??= k.bar(c.m.spec.H)); paint.map = k.livery; u.lamps = [mesh(b.left, k.amber[0]), mesh(b.right, k.white[0])]; c.g.add(mesh(b.foot, k.plain), ...u.lamps); c.heading = 0; c.g.position.set(h.x, 0, h.z); this.scene.add(c.g); r = this.rides.addCar(c, { name: 'Mobil Reksa', owner: 'player', hard: 1 }); u.seats = 2; u.rider = new Cast(CREW[id % 6])
     } else {
       const g = new THREE.Group(); g.add(new THREE.Mesh(k.bike, vmat.bike)); r = this.rides.adopt({ id: 70000 + id, kind: 'scooter', name: 'Motor Reksa', g, x: h.x, z: h.z, heading: 0, speed: 0, lean: 0, owner: 'player', hard: 1, on: true, driver: null }); u.lamps = [mesh(k.pole.left, k.amber[0]), mesh(k.pole.right, k.white[0])]
       const d = (u.dress = new THREE.Group()), box = mesh(k.box, k.sign); box.position.set(0, .99, -.8); d.add(mesh(k.pole.foot, k.plain), box, ...u.lamps); this.scene.add(d); const p = (u.rider = new Cast(underHelmet(CREW[id % 6] as CastLook))), hat = new THREE.Mesh(k.helmet, vmat.trim); hat.position.set(0, .088, .006); hat.scale.setScalar(p.look.head === 'hijab' ? 1.15 : 1.1); p.bones[4]?.add(hat); this.scene.add(p.g)

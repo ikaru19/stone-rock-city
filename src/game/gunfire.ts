@@ -3,7 +3,7 @@ import type { Actor, Drivers, Ride, XZ } from './types'
 import type { Rides } from './rides'
 import { isChild } from './combat'
 import { cabinOf, limp, seatOf } from './cabin'
-import { SCOOTER } from '../vehicles'
+import { motor } from '../kendaraan/daftar'
 import { Rng } from '../util'
 
 /* ------------------------------------------------------------------ *
@@ -61,7 +61,7 @@ export class Gunfire {
     const b = min(metal, glass, load); if (b > from && b < h.t) this.put(r, b, 'body', 'chest')
   }
   private bike(r: Ride, from: number) {
-    const h = this.hit, p = r.driver; if (p && !isChild(p.look)) { const k = this.sitter(0, SCOOTER.seat, -.3, p.look.height, -.4); if (k > from && k < h.t) { this.put(r, k, 'driver', this.up < .04 ? 'leg' : this.off > .2 ? 'arm' : 'chest'); return } }
+    const h = this.hit, p = r.driver; if (p && !isChild(p.look)) { const D = motor(r.jenis ?? 'capung').duduk, k = this.sitter(0, D.y, D.z, p.look.height, -.4); if (k > from && k < h.t) { this.put(r, k, 'driver', this.up < .04 ? 'leg' : this.off > .2 ? 'arm' : 'chest'); return } }
     const b = box(-.22, .22, .12, .74, -.85, .95); if (b > from && b < h.t) this.put(r, b, 'body', 'chest')
   }
 

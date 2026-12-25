@@ -147,3 +147,11 @@ Kata user: "masih terasa kosong si terutama di jalan jalan bawah jarang pedestri
 - **Kendaraan dinas** dibaca dari `parkirDinas` per landmark; `node scripts/peta/dinas.mjs` membantu memindahkannya. Gerbang kantor polisi harus bisa dilewati mobil (sekarang ada undakan 60 cm). Ambulans menghadap keluar.
 - Titik pos polisi untuk petugas yang keluar pintu ada di `main.ts` (`post: { x: 98.6, z: -84.8 }`). Kalau posnya pindah, titik ini ikut pindah.
 - Berkas baru di game yang tidak boleh hilang waktu peta dipasang: `src/game/{smash,law,petasan,blows,fightsound,impact,sirene,penadah,penadah-halaman}.ts`, `src/dinas-*.ts`, `src/region/dinas.ts`. Untuk menggabung `main.ts` pakai `scripts/gabung_kata.py`.
+
+## Tempat yang ditambah belakangan: RS Nuwun Sewu dan Polsek Bumi Adem
+
+- Data: `scripts/peta/asli/tambah_tempat.mjs` menulis keduanya ke `peta.json` (langkah `tempat` di `padat.py`, sesudah `tambah`), juga `parkirDinas` untuk rumah sakit, puskesmas, dan polsek lain dari `parkir_tetap.json`. Tanahnya tetap (`PAS` di `tapak.mjs`), `pintu` = jalan masuk dalam meter dari tengah depan.
+- Ke kotak yang sudah jadi: `scripts/peta/sisip.mjs`. Hanya kavling di bawah tapaknya yang hilang, sisanya jadi kebun, dan pagar pinggir jalan di depan pintu dibuka. Boleh dijalankan ulang.
+- Tempat bangun sesudah pingsan atau ditangkap: `scripts/peta/bangun.mjs` menulis `bangun` ke `nama.json`. Tanpa kerb, bahu selebar `walk` dicat seperti aspal, jadi tempatnya di belakang bahu itu.
+- Urutan: tapak, wilayah, tulis, gabung, penadah, sisip, jauh, parkir, dinas, bangun (sudah di `semua.sh`).
+- Letak RS menurut OpenStreetMap; letak asli polsek tidak ditemukan di peta umum, jadi dipilih yang paling mungkin di jalan raya.

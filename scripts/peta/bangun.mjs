@@ -1,0 +1,23 @@
+/* WHERE YOU WAKE UP: node scripts/peta/bangun.mjs [public/peta]. Every hospital, clinic and police place among the landmarks gets one spot on the pavement or verge in front of its way in, back to the entrance, written
+ * into nama.json as `bangun`: { nama, jenis: 'sakit' | 'polisi', x, z, a, tx, tz } (tx, tz = middle of the ground, for the sign on the map). src/game/state.ts sends the player to the nearest one.
+ * Run it after gabung.mjs, when nama.json is there. The two places of the old town (hospital, post at the roundabout) are in state.ts, because layout.ts draws that part. Running it twice changes nothing. */
+import { readFileSync, readdirSync, writeFileSync } from 'node:fs'
+import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import * as G from './geo.mjs'
+import { muat } from './muat.mjs'
+const SINI = dirname(fileURLToPath(import.meta.url)), PETA = process.argv[2] ?? join(SINI, '../../public/peta'), L = muat(), P = JSON.parse(readFileSync(join(SINI, '../../docs/peta-besar/peta.json'), 'utf8')), N = join(PETA, 'nama.json'), J = JSON.parse(readFileSync(N, 'utf8'))
+const JENIS = [[/^(rs|rumah sakit|puskesmas|klinik)\b/i, 'sakit'], [/^(polsek|pos polisi|kantor polres)\b/i, 'polisi']], mau = new Map(); for (const l of P.landmarks) { if (l.status === 'kota lama') continue; const j = JENIS.find(q => q[0].test(l.ourName)); if (j) mau.set('s-' + l.id, [l.ourName, j[1]]) }
+const r2 = G.r2, out = [], halang = []; const kotak = readdirSync(PETA).filter(f => /^-?\d+_-?\d+\.json$/.test(f)).map(f => JSON.parse(readFileSync(join(PETA, f), 'utf8')))
+/** Poles, trees and signs of the roadside kit and of the alleys: a circle to keep clear of. */
+const TIANG = new Set(['kabel', 'pohon', 'lampu', 'umbul', 'baliho', 'papan-arah', 'tiang']); for (const s of kotak) { for (const t of s.things) halang.push([t.x, t.z, .8]); for (const q of s.pinggir ?? []) if (TIANG.has(q.k)) for (const v of q.p) halang.push([v[0], v[2], 1]) }
+for (const s of kotak) for (const p of s.plots) {
+  const m = mau.get(p.id); if (!m) continue; const r = L.roads.find(q => q.id === p.road), n = p.p.length, D = p.door; let e = 0, eb = 1e9; for (let i = 0; i < n; i++) { const d = G.segDist(D[0], D[1], p.p[i], p.p[(i + 1) % n]).d; if (d < eb) { eb = d; e = i } }
+  const A = p.p[e], B = p.p[(e + 1) % n], t = G.norm(B[0] - A[0], B[1] - A[1]); let o = [t[1], -t[0]]; if (G.inPoly(p.p, (A[0] + B[0]) / 2 + o[0] * .5, (A[1] + B[1]) / 2 + o[1] * .5)) o = [-o[0], -o[1]] // out of the ground, to the road
+  // from the way in a little to the side, so that nobody stands in front of a vehicle that comes out; then along the front until it is free. A pavement with a kerb: its inner half. Without one the strip `walk` is painted like the road
+  // (build.ts), so the spot lies behind it, on the verge; where the fence follows at once it is the open gateway itself, at most .7 m in, never beside it.
+  let best = null; for (const u of [0, .8, -.8, 1.6, -1.6, 2.4, -2.4, 3.4, -3.4, 4.4, -4.4, 5.6, -5.6]) for (let v = -1.2; v < 6; v += .15) { const x = D[0] + t[0] * u + o[0] * v, z = D[1] + t[1] * u + o[1] * v, q = L.road(x, z), w = q.r?.walk ?? 0, tinggi = L.kerb(x, z) > 0, tepi = q.d /* metres from the asphalt */, sela = G.segDist(x, z, A, B).d, dalam = G.inPoly(p.p, x, z); if (tepi < (tinggi ? .4 : w + .2)) { if (v > 0) break; continue } if (dalam ? sela > .7 || Math.abs(u) > .8 : sela < .4 && Math.abs(u) > .8) continue; const h = halang.reduce((b, k) => Math.min(b, Math.hypot(k[0] - x, k[1] - z) - k[2]), 9); if (h < 0) continue; const c = Math.abs(u) * .3 + Math.abs(tepi - (tinggi ? Math.max(.5, w - .45) : w + .45)) + (dalam ? .1 : 0); if (!best || c < best.c) best = { c, x, z } }
+  if (!best) { const q = L.road(...D); best = { x: D[0], z: D[1], c: 99 }; console.log('NOTHING FREE, the way in itself:', m[0], 'asphalt', q.d.toFixed(2)) }
+  const c = G.centroid(p.p); out.push({ nama: m[0], jenis: m[1], x: r2(best.x), z: r2(best.z), a: r2(Math.atan2(o[0], o[1])), tx: r2(c[0]), tz: r2(c[1]) }); mau.delete(p.id); console.log(m[1], m[0], best.x.toFixed(1), best.z.toFixed(1), 'a', Math.atan2(o[0], o[1]).toFixed(2), 'from the asphalt', L.road(best.x, best.z).d.toFixed(2), 'behind the painted strip', L.kerb(best.x, best.z) > 0 ? 'on the kerb' : (L.road(best.x, best.z).d - (r?.walk ?? 0)).toFixed(2), G.inPoly(p.p, best.x, best.z) ? 'IN THE GATEWAY' : '', r?.id)
+}
+for (const [id, m] of mau) console.log('NOT FOUND in the squares:', id, m[0]); out.sort((a, b) => a.jenis.localeCompare(b.jenis) || a.nama.localeCompare(b.nama)); J.bangun = out; writeFileSync(N, JSON.stringify(J)); console.log(out.length, 'places')

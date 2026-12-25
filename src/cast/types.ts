@@ -34,8 +34,12 @@ export type Stance = Partial<{ stride: number; arms: number; sway: number; stoop
 /** Something carried, on its own helper bone (number in `extra`). It goes away when that hand is needed. */
 export type Gear = { name: string; bones: number[]; hand: 'L' | 'R' | 'both' | ''; /** only some of them have it */ if?(q: Paints): boolean }
 
+/** Lines of its own for one occasion. The names are those of the lists in combat.ts and heat.ts, plus hai (somebody stops in front of it), tabrak (somebody walks into it), todong (begs with a weapon in front of it), grateful (lifted up again) and jual (calls customers). A few modules ask for more, see seragam.ts. */
+export type Says = Partial<Record<string, readonly string[]>>
+
 export type Recipe = {
   label: string; note: string; female: boolean; age: number; height: [number, number]; /** half the width between the shoulder joints */ ax: number; head: Look['head']; outfit: NonNullable<Look['outfit']>
+  /** what it says instead of what everybody says: greeted, bumped into, hit, threatened, helped, ... (game/ucapan.ts) */ says?: Says; /** in a fight: how strong besides its build, how much breath it starts with (0..1) */ grit?: { might?: number; breath?: number }
   group: Group; /** when it is out and about, [from, to] in hours, may pass midnight */ hours: [number, number][]; places: Place[]; /** 0 runs from trouble, 1 walks towards it */ brave: number
   /** kinds of shop it can stand behind; empty = none */ keeps: Trade[]; /** how common it is in an ordinary street */ share: number; kid?: boolean
   /** hand-picked people first; passers-by are drawn from `more` */ paints?: Colours[]; more?: { skin: string[]; hair: string[]; a: string[]; b: string[]; c: string[]; d: string[]; shoe: string[]; prints: number; cuts: number }

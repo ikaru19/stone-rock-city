@@ -1,3 +1,4 @@
+import { pilihMotor } from '../kendaraan/campur'
 import * as THREE from 'three'
 import { castAs, wardrobe } from '../cast'
 import type { CastLook, Kind } from '../cast'
@@ -5,7 +6,11 @@ import { Fleet } from '../engine/fleet'
 import type { Region } from '../region/region'
 import type { Mover, Traffic } from '../traffic'
 import { Rng, clamp, lerp, smooth, v3 } from '../util'
-import { SPECS, scooterGeo, vmat } from '../vehicles'
+import { vmat } from '../vehicles'
+import { lukisUlang } from '../kendaraan/buat'
+import { KUNCI_MOBIL, KUNCI_MOTOR, bentuk, jenisKendaraan, kunci, motor as jenisMotor, nama } from '../kendaraan/daftar'
+import { bodyOf } from '../kendaraan/badan-motor'
+import { sifatTadah } from '../kendaraan/tadah'
 import { DINAS } from '../dinas-data'
 import type { Sound } from '../audio'
 import type { Bang, Damage } from './crash'
@@ -44,22 +49,12 @@ export function bekasPukulan(L: { what: 'lepas' | 'gantung' | 'kaca' | 'spion'; 
   return o
 }
 
-/** What he buys. Money is per kilo: papers would cost extra, and nobody has any. */
-type Jenis = { sebut: string; harga: number; papan: [string, string][] }
-const JENIS: Record<string, Jenis> = {
-  hatch: { sebut: 'Kutilang', harga: 28e3, papan: [['KUTILANG', 'warna bebas, asal masih bisa belok'], ['MOBIL KUTILANG', 'buat anak kos yang punya cita-cita'], ['KUTILANG', 'kecil nggak papa, parkirnya gampang']] },
-  mpv: { sebut: 'Arisan', harga: 34e3, papan: [['ARISAN', 'joknya jangan ada remah rengginang'], ['MOBIL ARISAN', 'harus muat delapan, sembilan kalau rukun'], ['ARISAN', 'yang belum lunas juga boleh']] },
-  sedan: { sebut: 'Pejabat', harga: 36e3, papan: [['PEJABAT', 'mobilnya saja, orangnya jangan ikut'], ['SEDAN PEJABAT', 'kaca gelap boleh, masa lalu gelap wajib'], ['PEJABAT', 'map di dasbor tolong dibuang dulu']] },
-  angkot: { sebut: 'angkot', harga: 31e3, papan: [['ANGKOT', 'jangan yang bau'], ['ANGKOT', 'penumpangnya diturunkan dulu'], ['ANGKOT', 'pintunya nggak bisa nutup? justru itu']] },
-  pickup: { sebut: 'Juragan', harga: 32e3, papan: [['PIKAP', 'bekas sayur nggak papa'], ['PIKAP JURAGAN', 'baknya jangan ada kambingnya'], ['PIKAP', 'muat kulkas dua, yang punya jangan ikut']] },
-  capung: { sebut: 'Capung', harga: 19e3, papan: [['CAPUNG 110', 'spion kalau bisa dua'], ['MOTOR CAPUNG', 'yang remnya masih niat'], ['CAPUNG 110', 'jas hujannya boleh ditinggal']] },
-  belalang: { sebut: 'Belalang', harga: 23e3, papan: [['BELALANG 125', 'knalpotnya yang sopan'], ['MOTOR BELALANG', 'buat anak muda yang buru-buru'], ['BELALANG 125', 'stikernya jangan lebih dari tiga']] },
-}
+/** What he buys, what he pays and what he writes on the board stands with each vehicle in src/kendaraan. Money is per kilo: papers would cost extra, and nobody has any. */
+const dua = (k: string) => KUNCI_MOTOR.includes(k)
 /** Vehicles with a job that belong to a private person: those he does take. */
 const BIASA = new Set(['pikap-sayur', 'minibus'])
 const KHUSUS = ['khusus langganan, bayarnya bikin senyum', 'pesanan orang, jangan tanya siapa', 'warnanya harus ini, orangnya rewel']
-const WARNA: Record<string, string[]> = { angkot: ['#2f8f7a', '#e0762a', '#2d6fb0'], motor: ['#8f2620', '#232528', '#34557f', '#e4e2da', '#6f7a78', '#a5641f'], mobil: ['#e9ebea', '#2b2e33', '#a8adb0', '#8e1f1f', '#1f3f73', '#5d6a55', '#c96a26', '#3f5c4c'] }
-const cat = (k: string) => WARNA[k === 'angkot' ? k : k === 'capung' || k === 'belalang' ? 'motor' : 'mobil'], EMAS = '#e2a72c'
+const cat = (k: string) => (dua(k) ? jenisMotor(k).cat : bentuk(k).cat), EMAS = '#e2a72c'
 /** What people would call this colour. */
 export function sebutWarna(hex: string) { const c = new THREE.Color(hex), h = { h: 0, s: 0, l: 0 }; c.getHSL(h, THREE.SRGBColorSpace); const d = h.h * 360, kuat = h.s * (1 - abs(2 * h.l - 1)); if (h.l < .22) return 'hitam'; if (kuat < .1) return h.l > .78 ? 'putih' : 'abu-abu'; return d < 16 || d > 340 ? 'merah' : d < 45 ? (h.l < .42 ? 'cokelat' : 'oranye') : d < 68 ? 'kuning' : d < 172 ? 'hijau' : d < 262 ? 'biru' : 'ungu' }
 /** 52000 as he says it: lima puluh dua ribu. */
@@ -75,6 +70,8 @@ type Rupa = { kind: string; variant: number; seed: number; tinggi: number }
 type Baris = { k: string; i: number; w: string }
 export type Simpanan = { v: number; percaya: number; jual: number; hari: number; isi: number; jenuh: Record<string, number>; dapat: number[]; /** the board of `hari` */ papan: Baris[]; koleksi: string[]; terjual: Terjual[]; hadiah: { x: number; z: number; a: number } | null; /** the last day on which he is angry */ marah: number; kenal: number; /** money that he still owes you */ utang: number; /** why he is angry: 0 you hit him, 1 you robbed him */ dendam: number; /** the last day on which his pocket was emptied */ rampok: number; /** how often he has given away what his closed notebook and his scratching mean */ tahuTutup: number; tahuGaruk: number; /** how often Alarm has barked */ gong: number }
 const kosong = (): Simpanan => ({ v: 1, percaya: 0, jual: 0, hari: 1, isi: 0, jenuh: {}, dapat: [], papan: [], koleksi: [], terjual: [], hadiah: null, marah: 0, kenal: 0, utang: 0, dendam: 0, rampok: 0, tahuTutup: 0, tahuGaruk: 0, gong: 0 })
+/** Games from before a vehicle got its own shape call it by its old key. */
+const sekarang = (d: Simpanan) => { const k = (q: string) => kunci(q), j: Record<string, number> = {}; for (const [q, n] of Object.entries(d.jenuh)) j[k(q)] = (j[k(q)] ?? 0) + n; d.jenuh = j; for (const p of d.papan) p.k = k(p.k); for (const t of d.terjual) t.k = k(t.k); d.koleksi = d.koleksi.map(q => { const [a, ...w] = q.split(':'); return [k(a), ...w].join(':') }); return d }
 const rapi = rec<Simpanan>({
   v: whole(1), percaya: num(0, 0, 5), jual: whole(0), hari: whole(1, 1), isi: whole(0), jenuh: book(num(0, 0, 9), 60), dapat: list(whole(0, 0, 2), 3), papan: list(rec<Baris>({ k: text('', 24), i: whole(0, 0, 9), w: text('', 9) }), 3), koleksi: list(text('', 40), 200), marah: whole(0), kenal: whole(0), utang: whole(0, 0, 1e7), dendam: whole(0, 0, 1), rampok: whole(0), tahuTutup: whole(0), tahuGaruk: whole(0), gong: whole(0),
   terjual: list(rec<Terjual>({ k: text('', 24), lama: text('#888888', 9), baru: text('#888888', 9), hari: whole(1), muncul: whole(0, 0, 2), rupa: (v, bad) => (v === null || v === undefined ? null : rec<Rupa>({ kind: text('bapak', 20), variant: whole(1, 0, 60), seed: whole(1), tinggi: num(1, .8, 1.3) })(v, bad)) }), 40),
@@ -190,16 +187,16 @@ export class Penadah {
 
   /* ---------------- the market ---------------- */
   /** Which kind of vehicle this is: the model of a car, or the sort of scooter. */
-  jenis(r: Ride) { if (r.car) { const k = Object.keys(SPECS).find(k => SPECS[k] === r.car!.m.spec) ?? 'mobil'; return k in DINAS && SPECS[k].like || k } return this.h.rides['of'].get(r)?.sport ?? /belalang/i.test(r.name) ? 'belalang' : 'capung' }
-  private data(k: string): Jenis { const j = JENIS[k]; if (j) return j; const s = SPECS[k]; return { sebut: k, harga: s ? round((s.L * s.W * s.H * 2600) / 1000) * 1000 : 27e3, papan: [[k.toUpperCase(), 'yang masih utuh rodanya']] } }
-  warna(r: Ride) { return r.car ? '#' + ((r.car.g.children[0] as THREE.Mesh).material as THREE.MeshStandardMaterial).color.getHexString() : this.h.rides['of'].get(r)?.paint ?? '#888888' }
+  jenis(r: Ride) { const k = jenisKendaraan(r); return k in DINAS && bentuk(k).spec.like || k }
+  private data(k: string) { return sifatTadah(k) }
+  warna(r: Ride) { return r.car ? r.car.cat ?? '#' + ((r.car.g.children[0] as THREE.Mesh).material as THREE.MeshStandardMaterial).color.getHexString() : this.h.rides['of'].get(r)?.paint ?? '#888888' }
   /** Kinds a day can ask for. */
-  private laku() { return Object.keys(SPECS).filter(k => !(k in DINAS) && !/polisi|reksa|ambulan|damkar|patroli/i.test(k)).concat('capung', 'belalang') }
+  private laku() { return [...KUNCI_MOBIL, ...KUNCI_MOTOR].filter(k => this.data(k).papan.length) }
   /** A new day: he forgets a little of what he has too much of, clears the shed and writes the board. At most one kind stays from the last board, and never with the same small line. */
   private hariBaru() {
     const d = this.d, now = this.h.state.d.day, past = max(0, now - d.hari), all = this.laku(); if (past) { for (const k of Object.keys(d.jenuh)) { d.jenuh[k] = max(0, d.jenuh[k] - DAGANG.lupa * past); if (d.jenuh[k] < .05) delete d.jenuh[k] } d.isi = 0; d.dapat = [] }
     if (past || !d.papan.length || d.papan.some(q => !all.includes(q.k))) {
-      const lama = d.papan, r = new Rng(now * 977 + 13), motor = (k: string) => k === 'capung' || k === 'belalang'; r.next(); let pick: string[] = []
+      const lama = d.papan, r = new Rng(now * 977 + 13), motor = dua; r.next(); let pick: string[] = []
       for (let n = 0; n < 60; n++) { pick = []; while (pick.length < min(3, all.length)) { const k = r.pick(all); if (!pick.includes(k) && !(pick.length === 2 && pick.every(motor) && motor(k))) pick.push(k) } if (pick.filter(k => lama.some(q => q.k === k)).length < 2) break }
       d.papan = pick.map((k, i) => { const n = this.data(k).papan.length, was = lama.find(q => q.k === k)?.i; let v = r.int(0, n - 1); if (v === was) v = (v + 1) % n; return { k, i: v, w: i === 2 && d.percaya >= 2 ? r.pick(cat(k)) : '' } })
     }
@@ -221,7 +218,7 @@ export class Penadah {
     if (L) for (const i of [0, 2]) { // two dead lamps are one joke, not the same one twice
       const q = i ? L.tail : L.head, m = [D.lamps[i], D.lamps[i + 1]], n = i ? 'blk' : 'dpn'; if (m[0] && m[1]) o.push({ di: [0, q.z, q.y], teks: i ? 'Lampu belakangnya pecah dua-duanya. Ngerem pakai firasat.' : 'Lampu depannya mati dua-duanya. Ini mobil apa kelelawar?', catat: `lampu ${n} dua-duanya`, potong: .09, cara: 'lampu' })
       else if (m[0] || m[1]) { const e = m[0] ? 1 : -1, s = m[0] ? 'kiri' : 'kanan'; o.push({ di: [q.x * e, q.z, q.y], teks: i ? `Lampu belakang ${s} pecah. Direm, nggak ada yang percaya.` : `Lampu depan ${s} mati. Kedip satu, dikira genit.`, catat: `lampu ${n} ${s}`, potong: .045, cara: 'lampu' }) }
-    } else { if (D.lamps[0] || D.lamps[1]) o.push({ di: [0, .45, .98], teks: 'Lampu depannya mati. Malam-malam pakai doa?', catat: 'lampu depan', potong: .07, cara: 'lampu' }); if (D.lamps[2] || D.lamps[3]) o.push({ di: [0, -.92, .65], teks: 'Lampu belakangnya pecah.', catat: 'lampu belakang', potong: .05, cara: 'lampu' }) }
+    } else { const { lampu } = jenisMotor(jenisKendaraan(r)); if (D.lamps[0] || D.lamps[1]) o.push({ di: [0, lampu.depan[2], lampu.depan[1]], teks: 'Lampu depannya mati. Malam-malam pakai doa?', catat: 'lampu depan', potong: .07, cara: 'lampu' }); if (D.lamps[2] || D.lamps[3]) o.push({ di: [0, lampu.belakang[2], lampu.belakang[1]], teks: 'Lampu belakangnya pecah.', catat: 'lampu belakang', potong: .05, cara: 'lampu' }) }
     if (this.rebah.has(r) && !(D.left > .08 || D.right > .08)) o.push({ di: [...PANEL], teks: 'Bekas rebahan. Tanahnya ikut dijual?', catat: 'habis rebahan', potong: .06, cara: 'lihat' })
     if (D.smoke > .15) o.push({ di: [-hw * .3, hl, H * .55], teks: D.smoke > .6 ? 'Mesinnya ngebul. Ini mobil apa warung sate?' : 'Ada asap tipis. Mesinnya lagi mikir.', catat: 'mesin berasap', potong: .08 + .14 * D.smoke, cara: 'lihat' })
     o.push(...lain); return o.sort((a, b) => b.potong - a.potong)
@@ -382,7 +379,7 @@ export class Penadah {
 
   /* ---------------- business ---------------- */
   private kenapa(r: Ride): Sebab | null {
-    const H = this.h, n = r.name; if (this.gawat()) return 'polisi'; if (this.d.marah >= H.state.d.day) return this.d.dendam ? 'dendam' : 'marah'; if (r.dinas === 'ambulans' || /ambulan/i.test(n)) return 'ambulan'; if (r.dinas === 'damkar' || /damkar|pemadam/i.test(n)) return 'damkar'; if ((r.dinas && !BIASA.has(r.dinas)) || H.jaga(r) || /reksa|polisi|patroli/i.test(n) || (r.car && ((r.car.g.children[0] as THREE.Mesh).material as THREE.MeshStandardMaterial).map)) return 'dinas'; if (r === this.hadiah) return 'hadiah'; if (r === H.mine) return 'sendiri'; if (H.titipan(r) || r.owner === 'player') return 'titipan'; if (this.kenal(r)?.harga === 0) return 'usir'; return this.d.isi >= DAGANG.muat ? 'penuh' : null
+    const H = this.h, n = r.name; if (this.gawat()) return 'polisi'; if (this.d.marah >= H.state.d.day) return this.d.dendam ? 'dendam' : 'marah'; if (r.dinas === 'ambulans' || /ambulan/i.test(n)) return 'ambulan'; if (r.dinas === 'damkar' || /damkar|pemadam/i.test(n)) return 'damkar'; if ((r.dinas && !BIASA.has(r.dinas)) || H.jaga(r) || /reksa|polisi|patroli/i.test(n) || (r.car && !r.dinas && !this.data(this.jenis(r)).papan.length /* it says on the door whose it is */)) return 'dinas'; if (r === this.hadiah) return 'hadiah'; if (r === H.mine) return 'sendiri'; if (H.titipan(r) || r.owner === 'player') return 'titipan'; if (this.kenal(r)?.harga === 0) return 'usir'; return this.d.isi >= DAGANG.muat ? 'penuh' : null
   }
   private kenal(r: Ride) { const q = this.ingatan.get(r); return q?.hari === this.h.state.d.day ? q : undefined }
   /** Can he stand there, and get there: `arah` walks round a frame that is a bit bigger than the vehicle, so a place inside of it is never reached. */
@@ -616,16 +613,16 @@ export class Penadah {
   private frac = 0
   /** Shut away, or you are far off: only now it leaves the game. One with a parking place of its own comes back there some day, repainted, as another one. */
   private lepas(r: Ride) {
-    const H = this.h, R = H.rides; if (!R.all.includes(r) || H.driving() === r) return; this.taruh(r); const at = H.homes.get(r), k = this.jenis(r); H.mend(r.g); if (at && !this.halaman.dalam(at.x, at.z, -9)) { R.put(r, this.halaman.belakang(r.x, r.z) ? { x: r.x, z: r.z, a: r.heading } : { ...this.halaman.dunia(this.halaman.gx, -this.halaman.G - 3.2), a: this.halaman.di.a }); this.antre.push({ r, at, warna: this.r.pick(cat(k).filter(c => c !== this.warna(r))) }) } else { H.homes.delete(r); H.buang(r) }
+    const H = this.h, R = H.rides; if (!R.all.includes(r) || H.driving() === r) return; this.taruh(r); const at = H.homes.get(r), k = this.jenis(r); H.mend(r.g); if (at && !this.halaman.dalam(at.x, at.z, -9)) { R.put(r, this.halaman.belakang(r.x, r.z) ? { x: r.x, z: r.z, a: r.heading } : { ...this.halaman.dunia(this.halaman.gx, -this.halaman.G - 3.2), a: this.halaman.di.a }); this.antre.push({ r, at, warna: this.r.pick(cat(k).filter(c => c !== this.warna(r))) ?? cat(k)[0] }) } else { H.homes.delete(r); H.buang(r) }
   }
   /** Back to where it once stood, when nobody is looking there. */
-  private selesaikan(cepat = false) { const H = this.h, P = this.P; for (let i = this.antre.length - 1; i >= 0; i--) { const q = this.antre[i], d = hypot(q.at.x - P.x, q.at.z - P.z); if (!(d > (cepat ? 25 : 130) || (d > 40 && H.hid(q.at.x, q.at.z)))) continue; this.antre.splice(i, 1); if (!H.rides.all.includes(q.r)) continue; if (q.r.car) { this.catMobil(q.r.car.g, q.r.car, q.warna); H.rides.put(q.r, q.at); const m = H.rides['of'].get(q.r); if (m) { m.open = false; m.body = q.r.car.g.children.filter(o => (o as THREE.Mesh).isMesh) } } else { H.rides.forget(q.r); H.homes.delete(q.r); this.motor(q.at, q.warna, this.r.chance(.42)) } } }
+  private selesaikan(cepat = false) { const H = this.h, P = this.P; for (let i = this.antre.length - 1; i >= 0; i--) { const q = this.antre[i], d = hypot(q.at.x - P.x, q.at.z - P.z); if (!(d > (cepat ? 25 : 130) || (d > 40 && H.hid(q.at.x, q.at.z)))) continue; this.antre.splice(i, 1); if (!H.rides.all.includes(q.r)) continue; if (q.r.car) { this.catMobil(q.r.car.g, q.r.car, q.warna); H.rides.put(q.r, q.at); const m = H.rides['of'].get(q.r); if (m) { m.open = false; m.body = q.r.car.g.children.filter(o => (o as THREE.Mesh).isMesh) } } else { H.rides.forget(q.r); H.homes.delete(q.r); this.motor(q.at, q.warna, pilihMotor({ jalan: 'street', parkir: true }, this.r.next())) } } }
   /** A scooter that stands parked, in this colour. */
-  private motor(at: Spot, warna: string, sport: boolean) { const R = this.h.rides; R.parkScooters([at], 1 + floor(abs(at.x * 7 + at.z * 3))); const r = R.all[R.all.length - 1], m = R['of'].get(r)!; if (m.slot) { this.fleet.unpark(m.slot); m.slot = null } m.paint = warna; m.sport = sport; r.name = sport ? 'Belalang 125' : 'Capung 110'; R['stow'](m); this.h.homes.set(r, at); return r }
+  private motor(at: Spot, warna: string, jenis: string) { const r = this.h.rides.addScooter(at, { name: nama(jenis), paint: warna, jenis }); this.h.homes.set(r, at); return r }
 
   /* ---------------- tomorrow, in another colour ---------------- */
   /** New paint, and on the back a sticker that everybody in town learns to know. */
-  private catMobil(g: THREE.Object3D, car: NonNullable<Mover['car']>, warna: string, lama = '#' + ((g.children[0] as THREE.Mesh).material as THREE.MeshStandardMaterial).color.getHexString()) { const p = g.children[0] as THREE.Mesh; if ((p.material as THREE.MeshStandardMaterial).map) return false; cabinOf(car)?.close(); this.fleet.drop(g); p.material = vmat.paint(warna); this.pintu1(g, car, lama); this.stiker(g, car); this.fleet.addCar(car); return true }
+  private catMobil(g: THREE.Object3D, car: NonNullable<Mover['car']>, warna: string, lama = '#' + ((g.children[0] as THREE.Mesh).material as THREE.MeshStandardMaterial).color.getHexString()) { const p = g.children[0] as THREE.Mesh; if (bentuk(car.m.id).lukis) { cabinOf(car)?.close(); this.fleet.drop(g); lukisUlang(car, warna); this.stiker(g, car); this.fleet.addCar(car); return true } const K = (p.material as THREE.MeshStandardMaterial).map; if (K && K !== car.m.skin) return false; cabinOf(car)?.close(); this.fleet.drop(g); p.material = vmat.paint(warna); (p.material as THREE.MeshStandardMaterial).map = K; this.pintu1(g, car, lama); this.stiker(g, car); this.fleet.addCar(car); return true }
   /** The front door on the left stays in the old colour: he was out of paint, or of time. The same faces as on the body, a hair further out. */
   private pintu1(g: THREE.Object3D, car: NonNullable<Mover['car']>, warna: string) {
     g.getObjectByName('pintu-lama')?.removeFromParent(); const s = car.m.spec, src = car.m.paint, p = g.children[0] as THREE.Mesh, [z1, z0] = s.gaps, P = src.attributes.position, I = src.index!, ix: number[] = []; for (let i = 0; i < I.count; i += 3) { let ok = true; for (let j = 0; j < 3 && ok; j++) { const v = I.getX(i + j); ok = P.getX(v) > s.W / 2 - .17 && P.getY(v) < s.belt + .03 && P.getZ(v) < z1 + .004 && P.getZ(v) > z0 - .004 } if (ok) ix.push(I.getX(i), I.getX(i + 1), I.getX(i + 2)) } if (!ix.length) return
@@ -642,9 +639,9 @@ export class Penadah {
   /** One of the same kind that nobody is looking at gets the new colour, and from then on it is that one. */
   private keluarkan() {
     const H = this.h, day = H.state.d.day, P = this.P; for (const [m, s] of this.jalan) if (!H.traffic.movers.includes(m) || s.muncul > 1 && hypot(m.fx - P.x, m.fz - P.z) > 260) this.jalan.delete(m); if (this.jalan.size > 5) return
-    const s = this.d.terjual.find(q => q.muncul < 2 && q.hari < day && ![...this.jalan.values()].includes(q)); if (!s) return; const motor = s.k === 'capung' || s.k === 'belalang', sport = s.k === 'belalang'; let best: Mover | null = null, top = 1e9
-    for (const m of H.traffic.movers) { if (this.jalan.has(m) || m.kept || m.self || (motor ? !!m.car || m.tint % 2 > 0 !== sport : m.name !== s.k)) continue; const d = hypot(m.fx - P.x, m.fz - P.z); if (d < 45 || (d < 130 && !H.hid(m.fx, m.fz)) || d > top) continue; top = d; best = m } if (!best) return
-    if (best.car) { if (!this.catMobil(best.g, best.car, s.baru, s.lama)) return } else { const b = best.g.children.find(o => { const g = (o as THREE.Mesh).geometry; if (!g) return false; g.computeBoundingBox(); return g.boundingBox!.max.z - g.boundingBox!.min.z > 1.2 }) as THREE.Mesh | undefined; if (!b) return; this.fleet.drop(best.g); b.geometry = scooterGeo(s.baru, sport, false); this.stiker(best.g); this.fleet.addBike(best.g, b, best.wheels, s.baru, sport) }
+    const s = this.d.terjual.find(q => q.muncul < 2 && q.hari < day && ![...this.jalan.values()].includes(q)); if (!s) return; let best: Mover | null = null, top = 1e9
+    for (const m of H.traffic.movers) { if (this.jalan.has(m) || m.kept || m.self || m.jenis !== s.k) continue; const d = hypot(m.fx - P.x, m.fz - P.z); if (d < 45 || (d < 130 && !H.hid(m.fx, m.fz)) || d > top) continue; top = d; best = m } if (!best) return
+    if (best.car) { if (!this.catMobil(best.g, best.car, s.baru, s.lama)) return } else { const b = best.g.children.find(o => (o as THREE.Mesh).geometry?.userData.jenis) as THREE.Mesh | undefined; if (!b) return; this.fleet.drop(best.g); b.geometry = bodyOf(s.k, s.baru); best.cat = s.baru; this.stiker(best.g); this.fleet.addBike(best.g, b, best.wheels, s.baru, s.k) }
     s.muncul = 1; best.g.userData.penadah = s; for (const n of ['stiker', 'pintu-lama']) { const lem = best.g.getObjectByName(n); if (lem && !best.detail.includes(lem)) best.detail.push(lem) } this.jalan.set(best, s)
   }
   /** Somebody recognises it. Once for each, and not every time. */
@@ -673,7 +670,7 @@ export class Penadah {
   private *antarHadiah(): Kerja {
     this.step = 'hadiah'; const Y = this.halaman, H = this.h, r = this.hadiah!; yield* this.pintu(1); yield* this.dorong(r, { ...Y.dunia(Y.gx + (Y.lokal(this.P.x, this.P.z).x > Y.gx ? -2.9 : 2.9), -Y.G + 6), a: Y.di.a }); H.homes.set(r, { x: r.x, z: r.z, a: r.heading }); this.d.hadiah = { x: r.x, z: r.z, a: r.heading }; yield* this.pintu(0); yield* this.temui(); this.ucap('Capung Emas. Suratnya asli. Aku sendiri kaget.'); this.act('point', { target: v3(r.x, H.h(r.x, r.z) + .7, r.z) }); H.note('Capung Emas sekarang punyamu.'); H.simpan(); yield* this.tunggu(2.6); this.act('')
   }
-  private emas(at: Spot) { const r = this.motor(at, EMAS, false); r.name = 'Capung Emas'; r.owner = 'player'; r.hard = 0; this.h.rides['of'].get(r)!.open = true; this.hadiah = r; return r }
+  private emas(at: Spot) { const r = this.motor(at, EMAS, 'capung'); r.name = 'Capung Emas'; r.owner = 'player'; r.hard = 0; this.h.rides['of'].get(r)!.open = true; this.hadiah = r; return r }
   /** Somebody uses the horn here: the dog lifts its head. While he looks at yours he hurries, and charges for it; if he had turned it down he has another look. */
   klakson() { if (!this.halaman.dalam(this.P.x, this.P.z, -4)) return; this.hornT = 2.5; const me = this.h.driving(); if (!me || this.a?.by !== AKU) return; if (this.nota?.r === me && this.step === 'taksir') this.buru = true; else if (this.step === 'santai' && this.abai.has(me)) this.tegur() }
 
@@ -681,7 +678,7 @@ export class Penadah {
   /** Money that he is still counting is money he owes you: a game saved in that moment loses nothing. */
   save(): Simpanan { const r = this.hadiah; if (r && this.d.hadiah && this.h.rides.all.includes(r)) this.d.hadiah = { x: r.x, z: r.z, a: r.heading }; return JSON.parse(JSON.stringify({ ...this.d, utang: this.d.utang + (this.nota?.sisa ?? 0) })) as Simpanan }
   load(v: unknown) {
-    if (this.nota) this.nota.sisa = 0 /* belongs to the game that ends here */; this.henti(); this.bereskan(); if (this.a?.by === AKU) { this.h.people.remove(this.a); this.a = null; this.sembunyi = false } this.jalan.clear(); this.abai.clear(); this.buka = null; this.ingatan = new WeakMap(); this.rebah = new WeakSet(); this.marahan = this.dekatku = this.isiDompet = this.ditahan = false; this.temuan = new WeakMap(); this.gonggong = null; this.ditegur = null; this.pamit = true; this.kabar = this.lirik = this.lambaiT = 0; this.sapaT = this.utangT = this.tutupT = 0; this.d = v ? rapi(v, () => {}) : kosong(); for (const t of this.d.terjual) if (t.muncul === 1) t.muncul = 0
+    if (this.nota) this.nota.sisa = 0 /* belongs to the game that ends here */; this.henti(); this.bereskan(); if (this.a?.by === AKU) { this.h.people.remove(this.a); this.a = null; this.sembunyi = false } this.jalan.clear(); this.abai.clear(); this.buka = null; this.ingatan = new WeakMap(); this.rebah = new WeakSet(); this.marahan = this.dekatku = this.isiDompet = this.ditahan = false; this.temuan = new WeakMap(); this.gonggong = null; this.ditegur = null; this.pamit = true; this.kabar = this.lirik = this.lambaiT = 0; this.sapaT = this.utangT = this.tutupT = 0; this.d = v ? sekarang(rapi(v, () => {})) : kosong(); for (const t of this.d.terjual) if (t.muncul === 1) t.muncul = 0
     const g = this.d.hadiah; if (g) { if (this.hadiah && this.h.rides.all.includes(this.hadiah)) this.h.rides.put(this.hadiah, g); else this.h.homes.set(this.emas(g), g) } else if (this.hadiah) { this.h.homes.delete(this.hadiah); if (this.h.rides.all.includes(this.hadiah)) this.h.buang(this.hadiah); this.hadiah = null } this.semai = NaN; this.hariBaru()
   }
 }

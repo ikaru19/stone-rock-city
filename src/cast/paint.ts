@@ -96,9 +96,9 @@ export function paintArm(b: Brush, c: string, cl: Cloth, o: { k?: number; hem?: 
   })
 }
 /** One trouser leg, front in the middle: the folds do the work, wear and dust tell the story. */
-export function paintTrousers(b: Brush, c: string, cl: Cloth, o: { denim?: boolean; wear?: number; dust?: number; crease?: boolean; stripe?: string; patch?: boolean; k?: number; over?: () => void } = {}) {
+export function paintTrousers(b: Brush, c: string, cl: Cloth, o: { denim?: boolean; wear?: number; dust?: number; crease?: boolean; stripe?: string; patch?: boolean; k?: number; /** a pattern in the cloth, below the folds */ under?: () => void; over?: () => void } = {}) {
   const T = (t: number) => tone(c, t), wear = o.wear ?? .5, thread = o.denim ? '#c98f4c' : T(.28); b.on(F.leg, c, () => {
-    b.wash(10, -27, 2, 27, 94, [T(.2), T(-.2), blend(c, '#5a6aa8', .22), blend(c, '#ffb070', .14)], 15, .32); if (o.denim) b.dabs(60, -27, 2, 27, 94, [T(.4), T(-.3)], 10, .7, .16, 1.57); else b.dabs(26, -27, 2, 27, 94, [T(.18), T(-.2)], 13, 2.4, .13, 1.55)
+    b.wash(10, -27, 2, 27, 94, [T(.2), T(-.2), blend(c, '#5a6aa8', .22), blend(c, '#ffb070', .14)], 15, .32); if (o.denim) b.dabs(60, -27, 2, 27, 94, [T(.4), T(-.3)], 10, .7, .16, 1.57); else b.dabs(26, -27, 2, 27, 94, [T(.18), T(-.2)], 13, 2.4, .13, 1.55); o.under?.()
     // sun-bleached and rubbed where a leg rubs
     b.soft(-1, 67, 9.5, 17, T(.62), .62 * wear); b.soft(0, 51, 7, 6, T(.8), .7 * wear); b.soft(0, 30, 6, 12, T(.45), .3 * wear); b.soft(27, 78, 9, 9, T(.5), .35 * wear); b.soft(-27, 78, 9, 9, T(.5), .35 * wear); b.fade(-27, 40, 27, 2, T(-.5), 0, .28); b.drape(cl, o.k ?? 1, c, 1 + wear * .3)
     b.fade(-27, 94, 27, 80, T(-.6), .6, 0); b.fade(27, 0, 27 - 9, 0, T(-.6), .3, 0, true); b.fade(-27, 0, -18, 0, T(-.6), .3, 0, true); b.soft(14, 60, 5.5, 34, T(-.65), .5); b.soft(14, 26, 4, 22, T(-.6), .3)
@@ -118,9 +118,9 @@ export function paintShoe(b: Brush, c: string, sole: string, o: { hs: number; la
 }
 /** Folds of the seat, so it is the same cloth as the legs that come out of it. */
 export function seatFolds(c: Cloth, f = pelvis) { c.on(f, () => c.both(s => { c.bump(s * 46, 87, 11, 8, .9); fan(c, s * 57, 78, [[s * 46, 82.6], [s * 44, 77], [s * 49, 88]], 2.8, .8, .4); fan(c, s * 1.5, 79, [[s * 13, 84.5], [s * 15, 78]], 2.8, .75, .4); c.ridge([s * 26, 95, s * 28, 87, s * 25, 77], 3.4, .6, .8, .2, .2) }), { slack: .45 }) }
-export function paintSeat(b: Brush, c: string, cl: Cloth, o: { wear?: number; denim?: boolean; over?: () => void } = {}, f = pelvis) {
+export function paintSeat(b: Brush, c: string, cl: Cloth, o: { wear?: number; denim?: boolean; under?: () => void; over?: () => void } = {}, f = pelvis) {
   const T = (t: number) => tone(c, t), w = o.wear ?? .4; b.on(f, c, () => {
-    b.wash(9, -58, 72, 58, 98, [T(.2), T(-.2), blend(c, '#5a6aa8', .22), blend(c, '#ffb070', .14)], 13, .32); if (o.denim) b.dabs(70, -58, 72, 58, 98, [T(.4), T(-.3)], 8, 1, .16, 1.57); else b.dabs(24, -58, 72, 58, 98, [T(.18), T(-.2)], 9, 2.6, .13, 1.55)
+    b.wash(9, -58, 72, 58, 98, [T(.2), T(-.2), blend(c, '#5a6aa8', .22), blend(c, '#ffb070', .14)], 13, .32); if (o.denim) b.dabs(70, -58, 72, 58, 98, [T(.4), T(-.3)], 8, 1, .16, 1.57); else b.dabs(24, -58, 72, 58, 98, [T(.18), T(-.2)], 9, 2.6, .13, 1.55); o.under?.()
     for (const s of [1, -1]) b.soft(s * 47, 86, 11, 8, T(.5), .5 * w); b.drape(cl, 1, c, 1 + w * .3); b.fade(-58, 100, 58, 88, T(-.6), .6, 0); b.fade(-58, 72, 58, 78, T(-.5), .4, 0); for (const s of [1, -1]) b.stitch([s * 57.6, 95, s * 57.8, 84, s * 57.8, 73], .55); b.stitch([0, 92, .4, 84, 0, 76], .55); o.over?.()
   })
 }

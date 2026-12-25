@@ -54,7 +54,7 @@ export const SITES: Site[] = [
   { id: 'square', label: 'Alun-Alun Steenberg', p: [[-52, -40], [26, -38], [40, -30], [49, -17], [61, 15], [64, 23], [62, 27], [57, 29], [-52, 30], [-57, 29], [-60, 25], [-61, -23], [-55, -39]], front: [0, 1], note: 'FULL SIZE, never condensed. TWO MAIN ENTRANCES, north from the plaza and south facing the wheel, see SQUARE. Fountain, playground, lawns, snack kiosks; small side entrances east and west' },
   { id: 'klenteng', label: 'Klenteng', p: box(-224.1, -99.6, -208.3, -60.2), front: [0, 1], note: 'SMALL and right on the corner of the bank junction, the shops stand to its right (the user, from memory): a gate, a court and one hall' },
   { id: 'bank', label: 'Bank Arga', p: box(-304, -42, -257, 2), front: [0.7, -0.7], note: 'corner building at the west junction' },
-  { id: 'hospital', label: 'Rumah Sakit Steenberg', p: box(-226, 30, -142, 114), front: [-1, 0], note: 'several low wings, covered walkways, emergency entrance on Ahad Pagi' },
+  { id: 'hospital', label: 'RS Sabar Waras', p: box(-226, 30, -142, 114), front: [-1, 0], note: 'several low wings, covered walkways, emergency entrance on Ahad Pagi' },
   { id: 'mosque', label: 'Masjid Agung', p: box(-58, -118, 2, -62), front: [0, 1], note: 'across the road from the square, dome and minaret visible from everywhere' },
   { id: 'plaza', label: 'Plaza Steenberg', p: box(9, -118, 57, -66), front: [0, 1], note: 'small ageing shopping centre; its front doors line up with the north entrance of the square, steady stream of people crossing' },
   { id: 'police', label: 'Pos Polisi', p: box(90, -104, 132, -68), front: [-0.6, 0.8], note: 'neutral blue post by the roundabout' },

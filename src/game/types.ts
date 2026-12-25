@@ -30,6 +30,7 @@ export type Ride = {
   owner: 'player' | 'someone'; /** 0 easy to start, 1 hard */ hard: number
   /** engine on */ on: boolean; /** visible person inside or on it */ driver: Person | null
   /** a vehicle with a job: its kind, as in dinas-data.ts and dinas-motor.ts */ dinas?: string
+  /** which motorbike, a key of kendaraan/motor.ts; a car knows its own by car.m.id */ jenis?: string; /** kg on the load floor */ muat?: number
 }
 /** Vehicles driven by townspeople. The host lets go of one when the player takes it. */
 export type Drivers = { near(x: number, z: number, r: number): Ride[]; detach(r: Ride): void }
@@ -37,7 +38,7 @@ export type Drivers = { near(x: number, z: number, r: number): Ride[]; detach(r:
 export type Crime = 'steal' | 'carjack' | 'alarm' | 'hit'
 export type Event =
   | { t: 'crime'; what: Crime; x: number; z: number; ride?: Ride; victim?: Actor }
-  | { t: 'shout'; text: string; who: Actor; /** small talk: nobody leaves his counter for it */ santai?: boolean }
+  | { t: 'shout'; text: string; who: Actor; /** small talk: nobody leaves his counter for it */ santai?: boolean; /** only said: nobody turns round */ soft?: boolean }
   | { t: 'heat'; level: number }
   | { t: 'caught'; by: 'warga' | 'polisi' }
   | { t: 'escaped' }

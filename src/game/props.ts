@@ -1,6 +1,7 @@
+import { angka, jenisKendaraan } from '../kendaraan/daftar'
 import * as THREE from 'three'
 import { Rng, clamp, v3 } from '../util'
-import { Shell, helmetGeo, scooterGeo } from '../vehicles'
+import { Shell, helmetGeo, motorGeo } from '../vehicles'
 import type { Space } from '../player'
 import type { Ride, XZ } from './types'
 import { Cast, Body, Env, Form, Mover, Part, Physics } from './physics'
@@ -88,7 +89,7 @@ const GEOS: Record<string, () => THREE.BufferGeometry> = {
   },
   // seen from down the street a scooter needs no spokes
   motorJauh: () => { const m = new Make(), W = '#ffffff', K = '#26282a', S = '#8d9194'; for (const z of [.64, -.58]) m.bar([-.05, .27, z], [.05, .27, z], .27, .27, '#1a1a1b', 10).bar([-.055, .27, z], [.055, .27, z], .16, .16, S, 6); return m.box(0, .6, -.55, .25, .2, .76, W).box(0, .42, -.3, .24, .28, .42, '#3b3e40').box(0, .29, .1, .28, .07, .62, K).box(0, .76, -.42, .25, .09, .8, K).tilt(0, .6, .42, .36, .62, .1, -.24, W).box(0, .99, .33, .27, .18, .17, W).box(0, .53, .7, .13, .06, .42, W).bar([-.345, 1.03, .22], [.345, 1.03, .22], .024, .024, K, 4).bar([0, .27, .64], [0, .66, .46], .05, .04, S, 4).box(0, .655, -.94, .11, .06, .04, '#d02a20').geo() },
-  motor0: () => scooterGeo('#8f2620', false), motor1: () => scooterGeo('#232528', true), motor2: () => scooterGeo('#34557f', false), motor3: () => scooterGeo('#e4e2da', true),
+  motor0: () => motorGeo('mia', '#232528'), motor1: () => motorGeo('belalang', '#8f2620'), motor2: () => motorGeo('capung', '#34557f'), motor3: () => motorGeo('tawon-metik', '#a9cfc0'),
 }
 const FARTINT = ['#a8382e', '#34373b', '#456a99', '#efede4']
 
@@ -129,7 +130,7 @@ export type Knock = { thing: Thing; noise: Noise; /** loudness, 0 to 1 */ k: num
 /** Someone on foot. `tag` is any object that stays the same (the Person, for example). */
 export type Walker = XZ & { tag: object; y?: number; a: number; kid?: boolean; /** falling or lying: only the trunk pushes, and y is the height of the hips */ low?: boolean }
 /** A vehicle, parked or moving. y = where the wheels stand, pitch = nose up. */
-export type Wheels = XZ & { tag: object; y: number; a: number; pitch?: number; car: boolean; L: number; W: number; H: number; rider?: boolean }
+export type Wheels = XZ & { tag: object; y: number; a: number; pitch?: number; car: boolean; L: number; W: number; H: number; /** with its load */ kg?: number; rider?: boolean }
 export type Place3 = XZ & { a?: number; /** height of the foot; left out: on the ground */ y?: number }
 
 export class Thing {
@@ -217,8 +218,8 @@ export class Props {
     q.m.limp = man === this.trunk; if (man) this.phys.reshape(q.m, man); else if (q.rider !== rider) { q.rider = rider; this.phys.reshape(q.m, this.vehicle(w as Wheels)) } q.seen = this.now; this.phys.lead(q.m, dt, w.x, y ?? this.phys.env.ground(w.x, w.z, this.phys.env.ground(w.x, w.z, -1e4) + .42), w.z, w.a, pitch); if (person) { const v = Math.hypot(q.m.vx, q.m.vz); q.m.force = 25 + 60 * v + Math.max(0, v - 3) * 90 }
   }
   private vehicle(w: Wheels): Form {
-    const k = `${w.car}${w.rider}${w.L}|${w.W}|${w.H}`; let f = this.forms.get(k); if (f) return f; const l = w.L / 2, b = w.W / 2, van = w.H > 1.8
-    f = new Form(w.car ? { kg: 1150, parts: [box(.54, b - .03, .32, l - .02), van ? box((.86 + w.H) / 2, b - .1, (w.H - .86) / 2, l - .25) : box((.86 + w.H) / 2, b - .14, (w.H - .86) / 2, l * .5, -.12 * w.L)] } : { kg: w.rider ? 185 : 110, parts: [box(.5, .17, .32, l - .06), box(1, .33, .08, .09, .24), ...(w.rider ? [box(1.2, .2, .42, .2, -.15)] : [])] }); this.forms.set(k, f); return f
+    const k = `${w.car}${w.rider}${w.L}|${w.W}|${w.H}|${w.kg}`; let f = this.forms.get(k); if (f) return f; const l = w.L / 2, b = w.W / 2, van = w.H > 1.8
+    f = new Form(w.car ? { kg: w.kg ?? 1150, parts: [box(.54, b - .03, .32, l - .02), van ? box((.86 + w.H) / 2, b - .1, (w.H - .86) / 2, l - .25) : box((.86 + w.H) / 2, b - .14, (w.H - .86) / 2, l * .5, -.12 * w.L)] } : { kg: (w.kg ?? 110) + (w.rider ? 75 : 0), parts: [box(.5, .17, .32, l - .06), box(1, .33, .08, .09, .24), ...(w.rider ? [box(1.2, .2, .42, .2, -.15)] : [])] }); this.forms.set(k, f); return f
   }
   /** The pot is gone; its pieces are not. */
   private smash(t: Thing) {
@@ -260,5 +261,5 @@ type Pusher = { tag: object; m: Mover; seen: number; calm: number; rider: boolea
 const known = new WeakMap<Ride, Wheels>()
 /** A vehicle from rides.ts as this file wants it. The object is kept, so nothing is made anew each frame. */
 export function wheelsOf(r: Ride): Wheels {
-  let w = known.get(r); if (!w) { const s = r.car?.m.spec; known.set(r, (w = { tag: r, x: 0, y: 0, z: 0, a: 0, car: !!s, L: s?.L ?? 1.86, W: s?.W ?? .7, H: s?.H ?? 1.1 })) } w.x = r.x; w.z = r.z; w.y = r.g.position.y; w.a = r.heading; w.pitch = -r.g.rotation.x; w.rider = !w.car && !!r.driver; return w
+  let w = known.get(r); if (!w) { const s = r.car?.m.spec; known.set(r, (w = { tag: r, x: 0, y: 0, z: 0, a: 0, car: !!s, L: s?.L ?? 1.86, W: s?.W ?? .7, H: s?.H ?? 1.1, kg: (angka(r.dinas ?? jenisKendaraan(r)).berat + (r.muat ?? 0)) * (s ? .92 : 1) /* the seats and the springs do not push along */ })) } w.x = r.x; w.z = r.z; w.y = r.g.position.y; w.a = r.heading; w.pitch = -r.g.rotation.x; w.rider = !w.car && !!r.driver; return w
 }

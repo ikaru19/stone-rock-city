@@ -1,7 +1,7 @@
 import { Euler } from 'three'
 import { V3, lerp, smooth, v3 } from '../util'
 import { Frame, J, Mould, W4, pair } from './mould'
-import { Brush, blend, tone } from './brush'
+import { Brush, blend, flesh, tone } from './brush'
 import { CHIN_Y, F, HEADW, Marks, P3, brick, cap, drapeAt, head, hoop, hp3, neck, octo, shapeHead, swatch, trunk } from './body'
 import { FaceLook, paintFace, paintHair, paintSkin } from './paint'
 import { Body, FACES, YEARS, bodyOf, girth } from './mix'
@@ -133,6 +133,15 @@ export const MANES = {
   pet: { ear: 1, burn: 2.2, hat: true, put: c => { under(c); hat(c, [hoop(15.8, 9.6, 11, 11.8, .2, 1.6), hoop(19, 11, 13.8, 12.4, .4, 0), hoop(21.2, 10.8, 13.4, 12, .2, -.4), hoop(23.8, 6.6, 8, 7.6, -.4)], { crease: 38, round: .55 }); peak(c, 1, 4.6, 1.8, 17.2) } },
   /** a towel under the cap keeps the sun off the neck */
 handuk: { ear: 0, hood: true, hat: true, put: c => { under(c); const T: Rows = [[[0, -2.6, -14.4], [5.4, -2.8, -13.4], [9.2, -2.4, -10], [11, -1, -4.6], [10.6, .4, -1.6]], [[0, 6.4, -12.6], [6.6, 6.4, -11], [9.8, 7, -6.8], [10.4, 8, -2.6], [9.9, 8.4, -.9]], [[0, 16.8, -11.8], [6.4, 16.8, -10.2], [9.6, 16.8, -5.6], [9.8, 17, -1.6], [9.6, 17, -.4]]]; cap(c.m, c.on(T.map(r => [...r, r[4], r[4]])), { f: TOWEL, open: true, crease: 40, round: .6, w: strand, ao: i => [.9, 1, .8][i] }); hat(c, DOME); peak(c, 1, 7, 1.7, 17) } },
+  /** nothing left but a shadow: newcomers stay at the end */
+  gundul: { ear: 1, burn: 0, put: c => cap(c.m, c.on(SHORT.map(r => r.map(([x, y, z]): P3 => [x * .97, y - .35, z * .965]))), { pole: true, crease: 60, round: .9 }) },
+  /** shaved at the sides, the middle stands up in points like a cock's comb */
+  mohawk: { ear: 1, burn: 0, hat: true, put: c => {
+    cap(c.m, c.on([SHORT[0].map(([x, y, z]): P3 => [x * .985, y, z * .99]), SHORT[2].map(([x, y, z]): P3 => [x * .95, y - .5, z * .95]), SHORT[3].map(([x, y, z]): P3 => [x * .95, y - .6, z * .95])]), { f: UNDER, pole: true, crease: 60, round: .85 })
+    const arc = [[20, 9.6, 3.4], [22.2, 8.2, 8.6], [24, 5.8, 8.4], [25, 3, 12.2], [25.3, 0, 10.4], [25, -3, 13], [23.8, -6, 10], [21.4, -8.6, 11], [18, -10.4, 7.8], [14, -11, 7.6], [9.6, -10.6, 4], [6.6, -9.4, 1.6]], K = c.on([arc.map(([y, z]): P3 => [0, y, z])])[0]
+    c.m.loft(K.map(([, y, z], i) => { const h = arc[i][2], a = Math.atan2(y - 14.6, z + 1.2), s = Math.cos(a) * .9 - .12, u = Math.sin(a) + .1, l = Math.hypot(s, u), t = 1.9 - Math.abs(i - 5.5) * .1; return ([[t, -.6], [t * .9, h * .5], [0, h], [-t * .9, h * .5], [-t, -.6]] as const).map(([x, r]) => hp3([x, y + (u / l) * r, z + (s / l) * r])) }), { uv: (i, j) => HAT.at(.3 + i, [0, 2.4, 5, 2.4, 0][j]), w: () => HEADW, open: true, crease: 26, round: .3 }) } },
+  /** jungle hat: a wide soft brim turned up at the sides, and a cord that is never tied */
+  rimba: { ear: 1, burn: 1.8, hat: true, put: c => { under(c); hat(c, [hoop(16.8, 9.6, 11, 11.6, .2, 1), hoop(15.6, 17.4, 18.4, 18, .2, 0), hoop(16.3, 17.6, 18.6, 18.2, .2, 0), hoop(17.8, 10, 11.4, 12, .2, 1), hoop(24, 9.5, 10.8, 11.2), hoop(25.6, 7.6, 8.6, 9)], { crease: 44, round: .55, ao: i => [.45, .6, 1, .9, 1, 1][i], mod: (p, i, j) => { if (i === 1 || i === 2) { const s = Math.min(1, Math.abs(p.x) / .15); p.y += .036 * s * s - .02 + .006 * Math.sin(j * 2.3); p.x *= 1 - .1 * s * s } } }); for (const s of [1, -1]) c.m.loft([[9.6, 15.8, 1.4], [9, 6, 3.6], [5, -3, 6.4], [0, -6.4, 7.4]].map(([x, y, z]) => [hp3([s * x, y, z - .35]), hp3([s * x, y, z + .35])]), { uv: swatch(6), w: p => (p.y > CHIN_Y ? HEADW : pair(J.Head, J.Neck, .5)), open: true, round: .4 }) } },
 } satisfies Record<string, Mane>
 export type ManeName = keyof typeof MANES
 const DOME: Rows = [hoop(15.2, 9.9, 12, 11.7, .1, 1.7), hoop(20, 9.8, 11.6, 11.5, 0, .9), hoop(24.8, 7.6, 8.8, 9.2, -.4), hoop(27.4, 3.4, 4, 4.2, -.8)]
@@ -175,6 +184,7 @@ export function paintHeadOf(b: Brush, q: Paints, o: HeadPaint = {}) {
   else if (q.mane === 'ikat') { b.on(F.hair, hatC, () => { stuff(b, hatC, o); b.fade(0, 0, 12, .9, tone(hatC, -.6), .7, 0); b.seam([0, .9, 12, .9], tone(hatC, .4), .1, .6) }) }
   else if (M.hat) { if (M.veil) scarf(b, o.veil ?? tone(hatC, -.2), { ...o, weave: 'polos' }, UNDER); else paintHair(b, q.hair, .3, 26, UNDER); if (q.mane === 'handuk') { const c = o.towel ?? tone(hatC, .4); b.on(TOWEL, c, () => { b.dabs(40, 0, 0, 12, 5, [tone(c, .3), tone(c, -.25)], .8, .16, .4); for (let x = .4; x < 12; x += 1.5) b.box(x, 0, x + .5, 5, tone(c, .45), .5); b.box(0, .4, 12, .8, tone(c, -.45), .9); b.fade(0, 3, 12, 5, tone(c, -.6), 0, .6) }) }
     b.on(HAT, hatC, () => { stuff(b, hatC, o); b.fade(0, 0, 12, .8, tone(hatC, -.7), .7, 0); o.mark?.(b, 6, 2.5) }) }
+  else if (q.mane === 'gundul') { const S = (t: number) => flesh(q.skin, t); b.on(F.hair, q.skin, () => { b.wash(7, 0, 0, 12, 5, [S(.14), S(-.14)], 2, .35); b.fade(0, .5, 12, 2.6, tone(blend(q.skin, q.hair, .5), -.1), .34, .16); b.fade(0, 0, 12, .8, q.skin, .9, 0); b.fade(0, 2.6, 12, 4.6, S(.55), 0, .4); b.soft(4.4, 3.7, 1.1, .6, S(.9), .5) }) } // skin, and a shadow where hair would like to be
   else paintHair(b, q.hair, grey ? .2 : .32, 50)
 }
 /** What a hat or a kerchief is made of: x 0..12 round the head (6 = front), y 0..5 from the edge to the crown. */

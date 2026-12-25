@@ -1,3 +1,5 @@
+import { MOBIL, bentuk } from '../kendaraan/daftar'
+import { pilihMobil } from '../kendaraan/campur'
 import type { Ride, Spot } from '../game/types'
 import { DINAS } from '../dinas-data'
 import { MOTOR } from '../dinas-motor'
@@ -22,18 +24,18 @@ const ATURAN: [RegExp, [string, number][]][] = [
   [/^SD |^SMP |^SMA |^SMK |^TK |sekolah|langgar|masjid|musala|makam/i, []],
   [/polres/i, [['reksa-mobil', 3], ['reksa-motor', 4]]], [/polsek|pos polisi|pos reksa/i, [['reksa-mobil', 1], ['reksa-motor', 2]]],
   [/rumah sakit|\brs\b/i, [['ambulans', 3]]], [/puskesmas|klinik/i, [['ambulans', 1]]], [/damkar|pemadam/i, [['damkar', 2]]],
-  [/barak/i, [['truk-hijau', 3]]], [/gunung resik|tempat pembuangan|truk sampah/i, [['truk-sampah', 2]]],
+  [/koperasi|kopdes/i, [['kopdes', 1]]], [/barak/i, [['truk-hijau', 3]]], [/gunung resik|tempat pembuangan|truk sampah/i, [['truk-sampah', 2]]],
   [/gedung setuju|graha paripurna|balai kota/i, [['dinas-mobil', 4], ['dinas-motor', 6]]], [/^balai|\bbalai desa|kelurahan|kecamatan|kantor dinas/i, [['dinas-mobil', 1], ['dinas-motor', 2]]],
-  [/terminal/i, [['angkot', 6], ['minibus', 3], ['ojek', 3]]], [/pangkalan truk/i, []], [/pangkalan|pos jambu|limo dalan/i, [['ojek', 3]]],
-  [/cendera|pasar malam/i, [['minibus', 1], ['tamu', 2]]], [/pasar (loak|kaget)/i, [['motor-bakul', 2]]], [/pasar cilik/i, [['pikap-sayur', 1], ['motor-bakul', 2]]], [/pasar/i, [['pikap-sayur', 3], ['motor-bakul', 3]]],
-  [/hotel|resor|negeri turu|jagad antri|taman patungan|pemandian/i, [['minibus', 1], ['tamu', 2]]],
+  [/terminal/i, [['angkot', 6], ['minibus', 3], ['ojek', 3]]], [/pangkalan truk/i, [['truk', 3]]], [/pangkalan|pos jambu|limo dalan/i, [['ojek', 3]]],
+  [/cendera|pasar malam/i, [['bis', 1], ['tamu', 2]]], [/pasar (loak|kaget)/i, [['motor-bakul', 2]]], [/pasar cilik/i, [['pikap-sayur', 1], ['motor-bakul', 2]]], [/pasar/i, [['pikap-sayur', 3], ['motor-bakul', 3]]],
+  [/hotel|resor|negeri turu|jagad antri|taman patungan|pemandian/i, [['bis', 1], ['tamu', 2]]],
 ]
 const KOTA = ATURAN.find(([, l]) => l.some(q => q[1] === 6 && q[0] === 'dinas-motor'))
 /** Width and length to keep free, metres. */
-const UKUR: Record<string, [number, number]> = { damkar: [2.05, 5.9], 'truk-sampah': [2.05, 5.9], 'truk-hijau': [2.05, 5.9], minibus: [1.95, 5.7], ambulans: [1.9, 5], motor: [.8, 1.95], mobil: [1.85, 4.8] }
+const UKUR: Record<string, [number, number]> = { damkar: [2.05, 5.9], 'truk-sampah': [2.05, 5.9], 'truk-hijau': [2.05, 5.9], minibus: [1.95, 5.7], bis: [2.15, 6.95], truk: [2.1, 6.2], ambulans: [1.9, 5], motor: [.8, 1.95], mobil: [1.85, 4.8] }
 const motor = (j: string) => !!MOTOR[j], ukur = (j: string) => UKUR[j] ?? (motor(j) ? UKUR.motor : UKUR.mobil)
-const CAT: Record<string, string[]> = { 'dinas-mobil': ['#17181b', '#e9ebea'], 'truk-hijau': ['#4b5538'], 'pikap-sayur': ['#e9ebea', '#1f3f73', '#8e1f1f'], angkot: ['#2f8f7a', '#e0762a', '#2d6fb0'], tamu: ['#a8adb0', '#d9d4c6', '#1f3f73', '#e9ebea', '#8e1f1f'] }
-const TAMU = ['mpv', 'mpv', 'hatch', 'sedan'], { sin, cos, hypot, abs, min, max, atan2, floor, ceil } = Math
+const CAT: Record<string, string[]> = { 'dinas-mobil': ['#17181b', '#e9ebea'], 'truk-hijau': ['#4b5538'], 'pikap-sayur': ['#e9ebea', '#1f3f73', '#8e1f1f'] }
+const { sin, cos, hypot, abs, min, max, atan2, floor, ceil } = Math
 /** Metres: closer than IN they are set out, further than OUT they are taken back; nobody makes out a vehicle that is further than FAR; the curtain waits for all within NEAR. */
 const IN = 340, OUT = 400, FAR = 300, NEAR = 210, STORE = 7200
 const A3 = v3(), B3 = v3(), UP = v3(0, 1, 0)
@@ -115,7 +117,7 @@ export class Parkiran {
   constructor(private R: Region, private T: Tuan, tetap: Titik[]) {
     for (const k in MOTOR) MOTOR[k].kit() /* built once, while loading */; for (const s of tetap) this.add(s); const N = R.names as unknown as { places: ({ parkirDinas?: Parkir[] } & XZ)[]; parkirDinas?: Parkir[] }; const all = [...(N.parkirDinas ?? []), ...N.places.flatMap(p => p.parkirDinas ?? [])]; all.forEach((s, i) => this.add({ ...s, key: 'peta:' + i })); this.titip = !all.some(s => s.jenis === 'damkar') && !N.places.some(p => /damkar|pemadam/i.test((p as { name?: string }).name ?? ''))
   }
-  private add(s: Titik) { if (!DINAS[s.jenis] && !MOTOR[s.jenis] && s.jenis !== 'angkot' && s.jenis !== 'tamu') { console.warn('parkirDinas: jenis tidak dikenal: ' + s.jenis); return } if (this.titik.some(q => hypot(q.x - s.x, q.z - s.z) < .5)) return; this.titik.push({ x: s.x, z: s.z, a: s.a, jenis: s.jenis, key: s.key, r: null, hilang: -1e9, seen: false }) }
+  private add(s: Titik) { if (!DINAS[s.jenis] && !MOTOR[s.jenis] && !MOBIL[s.jenis] && s.jenis !== 'tamu') { console.warn('parkirDinas: jenis tidak dikenal: ' + s.jenis); return } if (this.titik.some(q => hypot(q.x - s.x, q.z - s.z) < .5)) return; this.titik.push({ x: s.x, z: s.z, a: s.a, jenis: s.jenis, key: s.key, r: null, hilang: -1e9, seen: false }) }
   /** Still looking for places close by? The curtain waits for it. */
   get sibuk() { const g = (i: number, p: number) => max(i * SQUARE - p, 0, p - (i + 1) * SQUARE); return this.jobs.some(j => hypot(j.x - this.px, j.z - this.pz) < IN) || [...this.R.homes?.all.values() ?? []].some(h => h.state === 'there' && !this.done.has(h.key) && hypot(g(h.ix, this.px), g(h.iz, this.pz)) < 90) || (this.px < 1e8 && this.titik.some(q => !q.r && !q.seen && hypot(q.x - this.px, q.z - this.pz) < NEAR && this.clock - q.hilang > 240)) }
   /** Squares whose houses have arrived: which places in them need vehicles? */
@@ -132,7 +134,7 @@ export class Parkiran {
   /** No fire station anywhere on this map: the town hall looks after the truck. */ private titip = false
   private rule(name = '', what = ''): [string, number][] | undefined { const own = ATURAN.find(([r]) => r.test(name)); if (own) return own === KOTA && this.titip ? [['damkar', 1], ...own[1]] : own[1]; return /^(polsek|puskesmas)$/.test(what) || (what === 'balai' && !name) ? ATURAN.find(([r]) => r.test(what))![1] : undefined }
   private make(q: Isi, at: Spot): Ride {
-    const k = q.jenis, M = MOTOR[k]; if (M) return this.T.rides.addScooter(at, { ...M, dress: M.kit(), dinas: k }); const c = CAT[k], i = this.n++; return this.T.mobil(k === 'tamu' ? TAMU[i % TAMU.length] : k, c ? c[i % c.length] : '#ffffff', at)
+    const k = q.jenis, M = MOTOR[k]; if (M) return this.T.rides.addScooter(at, { ...M, dress: M.kit(), dinas: k }); const i = this.n++, m = k === 'tamu' ? pilihMobil({ jalan: 'street', parkir: true, tamu: true }, (.31 + i * .618034) % 1) : k, c = CAT[m] ?? (MOBIL[m] ? bentuk(m).cat : ['#ffffff']); return this.T.mobil(m, c[i % c.length], at)
   }
   private store(q: Isi) { const r = q.r!; this.of.delete(r); q.r = null; q.seen = false; this.T.pulih(r); this.n++; this.T.rides.put(r, { x: STORE + (this.n % 40) * 9, z: STORE + floor((this.n % 400) / 40) * 9, a: 0 }); const l = this.pool.get(q.jenis) ?? []; l.push(r); this.pool.set(q.jenis, l) }
   /** Still free, now that everything around it is there? A little to the side is fine too. */
