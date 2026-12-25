@@ -118,7 +118,7 @@ export class Menu {
   }
   private arrive() { const m = this.mark; if (!m) return; const y = this.h.you(); if (Math.hypot(y.x - m.x, y.z - m.z) < 9) { this.mark = null; this.say('Sampai di tanda.', 2.4) } }
   /** Writes the automatic save now, quietly, when there is something new in it. */
-  private keep() { const s = this.h.saves; if (this.open || this.moving || Date.now() - s.last < 8000 || !this.safe()) return; this.quiet = true; s.write('auto'); this.quiet = false }
+  /** Saves in passing, if that is allowed right now. */ keep() { const s = this.h.saves; if (this.open || this.moving || Date.now() - s.last < 8000 || !this.safe()) return; this.quiet = true; s.write('auto'); this.quiet = false }
   private safe = () => !this.h.hold?.() && !this.h.busy?.()
 
   /** After loading: the title over the town. `straight`: right into the last game or a new one, for tests. */

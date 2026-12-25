@@ -1,5 +1,6 @@
 import * as THREE from 'three'
 import { DOTS } from './build'
+import { HEMAT } from '../engine/hemat'
 import { HALF, N, STEP, TOWN_BOX, MODE } from './land'
 /* ------------------------------------------------------------------ *
  *  SOIL: the ground close by, with one painted dot per metre and the  *
@@ -11,16 +12,17 @@ import { HALF, N, STEP, TOWN_BOX, MODE } from './land'
 const BARE = (a: number, b: number) => (MODE.templat ? `smoothstep(${a}.,${b}.,vP.y)` : 'smoothstep(880.,1100.,vP.y+270.*smoothstep(200.,-900.,vP.z))')
 /** So many squares can be close by at the same time. */
 export const LAYERS = 24
+/** On a phone every second dot is enough. */ const HALUS = HEMAT ? 2 : 1, D = DOTS / HALUS
 export class Soil {
   tex: THREE.DataArrayTexture; mat: THREE.MeshStandardMaterial; private free = Array.from({ length: LAYERS }, (_, i) => LAYERS - 1 - i)
   constructor(map: THREE.Texture | null) {
-    const t = (this.tex = new THREE.DataArrayTexture(new Uint8Array(DOTS * DOTS * 4 * LAYERS), DOTS, DOTS, LAYERS)); t.format = THREE.RGBAFormat; t.colorSpace = THREE.SRGBColorSpace; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = 4; t.needsUpdate = true
+    const t = (this.tex = new THREE.DataArrayTexture(new Uint8Array(D * D * 4 * LAYERS), D, D, LAYERS)); t.format = THREE.RGBAFormat; t.colorSpace = THREE.SRGBColorSpace; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = 4; t.needsUpdate = true
     const m = (this.mat = new THREE.MeshStandardMaterial({ map, roughness: 1, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 4 })); m.customProgramCacheKey = () => 'soil'
     m.onBeforeCompile = s => {
       s.uniforms.uSoil = { value: t }; s.vertexShader = 'attribute float aL; varying vec3 vSoil; varying vec2 vXZ;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvSoil = vec3(uv, aL); vXZ = (modelMatrix * vec4(position, 1.)).xz;')
       s.fragmentShader = 'uniform mediump sampler2DArray uSoil; varying vec3 vSoil; varying vec2 vXZ; float soilWet;\n' + s.fragmentShader.replace('#include <map_fragment>', /* glsl */`
         vec3 fine = texture2D(map, vXZ / 7.).rgb, wide = texture2D(map, vXZ / 41. + .37).rgb; vec2 stray = (vec2(fine.r - wide.g, texture2D(map, vXZ.yx / 3.1).r - .3) * 9.) * (1. / 250.); // edges between two uses wander, so that nobody sees the dots
-        vec3 soilAt = vec3(vSoil.xy + clamp(stray, -.0045, .0045), vSoil.z); vec4 sp = texture(uSoil, soilAt); float a8 = floor(texelFetch(uSoil, ivec3(clamp(ivec2(soilAt.xy * ${DOTS}.), 0, ${DOTS - 1}), int(vSoil.z + .5)), 0).a * 255. + .5), kind = floor(a8 / 32.), ang = (a8 - kind * 32. + .5) / 32. * 3.14159;
+        vec3 soilAt = vec3(vSoil.xy + clamp(stray, -.0045, .0045), vSoil.z); vec4 sp = texture(uSoil, soilAt); float a8 = floor(texelFetch(uSoil, ivec3(clamp(ivec2(soilAt.xy * ${D}.), 0, ${D - 1}), int(vSoil.z + .5)), 0).a * 255. + .5), kind = floor(a8 / 32.), ang = (a8 - kind * 32. + .5) / 32. * 3.14159;
         vec2 ac = vec2(cos(ang), -sin(ang)), al = vec2(sin(ang), cos(ang)); float w = dot(vXZ, ac), v = dot(vXZ, al), px = length(fwidth(vXZ)); float g = dot(fine, vec3(.333)) / .27, q = dot(wide, vec3(.333)) / .27, k = 1.; soilWet = 0.;
         if (kind == 1.) { float s = .5 + .5 * cos(w * 6.2832 / .95), on = 1. - smoothstep(.22, .55, px); k = mix(.9, mix(.55, 1.2, smoothstep(.15, .85, s)), on); }
         else if (kind == 2.) { float s = .5 + .5 * cos(w * 6.2832 / .32), u = .5 + .5 * cos(v * 6.2832 / .32), on = 1. - smoothstep(.07, .2, px); k = mix(.93, .62 + .62 * s * u + .12 * s, on); }
@@ -32,7 +34,7 @@ export class Soil {
     }
   }
   /** Puts the colours of a square on the pile and tells which sheet it got; -1 when all are taken. */
-  add(dots: Uint8Array) { const i = this.free.pop(); if (i === undefined) return -1; (this.tex.image.data as Uint8Array).set(dots, i * DOTS * DOTS * 4); this.tex.addLayerUpdate(i); this.tex.needsUpdate = true; return i }
+  add(dots: Uint8Array) { const i = this.free.pop(); if (i === undefined) return -1; const data = this.tex.image.data as Uint8Array, at = i * D * D * 4; if (HALUS === 1) data.set(dots, at); else { const a = new Uint32Array(dots.buffer, dots.byteOffset, DOTS * DOTS), b = new Uint32Array(data.buffer, at, D * D); for (let z = 0; z < D; z++) for (let x = 0; x < D; x++) b[z * D + x] = a[z * HALUS * DOTS + x * HALUS] } this.tex.addLayerUpdate(i); this.tex.needsUpdate = true; return i }
   drop(i: number) { this.free.push(i) }
 }
 
@@ -44,7 +46,7 @@ export class Far {
   group = new THREE.Group(); private near = new Uint8Array(AREA * AREA); private mask: THREE.DataTexture; private u: Record<string, { value: unknown }>; private at = new THREE.Vector4(0, 0, 0, 0)
   /** `farH`: heights beyond the ten kilometres. */
   constructor(sheet: Float32Array, colours: THREE.Texture, farU: FarU, roads: { p: [number, number, number][]; w: number; kind: string }[], farH: (x: number, z: number) => number, sea: (x: number, z: number) => number) {
-    const hT = new THREE.DataTexture(sheet, N, N, THREE.RGFormat, THREE.FloatType); hT.needsUpdate = true; this.mask = new THREE.DataTexture(this.near, AREA, AREA, THREE.RedFormat); this.mask.unpackAlignment = 1; this.mask.needsUpdate = true; colours.colorSpace = THREE.SRGBColorSpace; colours.flipY = false; colours.generateMipmaps = true; colours.minFilter = THREE.LinearMipmapLinearFilter; colours.anisotropy = 8; colours.needsUpdate = true
+    const hT = new THREE.DataTexture(sheet, N, N, THREE.RGFormat, THREE.FloatType); hT.needsUpdate = true; hT.onUpdate = () => { hT.image.data = null as unknown as Float32Array<ArrayBuffer>; hT.onUpdate = null } /* only the graphics card reads it */; this.mask = new THREE.DataTexture(this.near, AREA, AREA, THREE.RedFormat); this.mask.unpackAlignment = 1; this.mask.needsUpdate = true; colours.colorSpace = THREE.SRGBColorSpace; colours.flipY = false; colours.generateMipmaps = true; colours.minFilter = THREE.LinearMipmapLinearFilter; colours.anisotropy = 8; colours.needsUpdate = true
     this.u = { ...farU, uH: { value: hT }, uC: { value: colours }, uM: { value: this.mask }, uAt: { value: this.at } }
     // a square within a square within a square: the same number of cells each time, twice as large
     const p: number[] = [], id: number[] = []; for (let l = 0; l < LV; l++) { const b = p.length / 4; for (let j = 0; j <= CELLS; j++) for (let i = 0; i <= CELLS; i++) p.push(i - CELLS / 2, j - CELLS / 2, l, (i === 0 || i === CELLS) && j % 2 ? 2 : (j === 0 || j === CELLS) && i % 2 ? 1 : 0); for (let j = 0; j < CELLS; j++) for (let i = 0; i < CELLS; i++) { const a = b + j * (CELLS + 1) + i, c = a + CELLS + 1; id.push(a, c, a + 1, a + 1, c, c + 1) } }

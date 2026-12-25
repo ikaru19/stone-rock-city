@@ -1,4 +1,5 @@
 import { ALLWAYS, BOTH, C, CEMENT, CREAM, type Col, type Ctx, FAR, FINE, FLOOR, FLY, Fr, type Isi, type Jalur, MID, NEAR, SB, SF, SIDES, SL, SNAP, SR, ST, STEEL, SU, type Skin, W, bola, bubut, clamp, hash, lamp, lerp, mul, perdu, plang, potong, solid, tiang } from './pinggir-alat.ts'
+import { kendaraan } from './mobil-parkir.ts'
 import { type Hole, ac, bench, deck, door, open, pot, railing, roof, stool, table, tank, wall, win } from './house-parts.ts'
 import { crate, sack } from './house-life.ts'
 
@@ -8,13 +9,6 @@ const lahan = (j: Jalur): Fr => { const m = j.dinding(0, j.L), y = j.rata ?? Mat
 const paving = (c: Ctx, f: Fr, u0: number, u1: number, d0: number, d1: number, col = '#d5cfc2', s: Skin = 'paving') => c.pen.seen(BOTH, () => c.pen.level(f, u0, u1, d0, d1, .025, s, C(col), .3))
 /** The four sides of a box as spaces: front, right, back, left, with their lengths. */
 const sisi = (f: Fr, w: number, D: number): [Fr, number][] => [[f, w], [f.sub(w, 0, 0, Math.PI / 2), D], [f.sub(w, 0, -D, Math.PI), w], [f.sub(0, 0, -D, -Math.PI / 2), D]]
-const COACH: [string, string, string, string][] = [['#f2f0e8', '#c4261c', 'WISATA SEPUH', 'PELAN ASAL TIDUR'], ['#2f6fae', '#f7c600', 'BUS ROMBONGAN', 'SOPIR TIDAK IKUT FOTO'], ['#e8782c', '#ffffff', 'PARIWISATA', 'TOILET DI DALAM, KATANYA']]
-/** Parked coach of a school trip; it stands along f, nose to +u. */
-export function bis(c: Ctx, f: Fr, i = 0) {
-  const k = c.pen, [body, band, name, joke] = COACH[i % COACH.length], L = 11.2, B = 2.45, H = 3.35, col = C(body), h = B / 2; k.seen(ALLWAYS, () => k.box(f, [0, L, .42, H, -h, h], 'flat', col, SIDES | SU)); c.solid.box(f, [0, L, .2, H, -h, h])
-  k.seen(BOTH, () => { for (const s of [f.sub(0, 0, h), f.sub(L, 0, -h, Math.PI)]) { const back = s !== f && s.rx * f.rx + s.rz * f.rz < 0; k.plate(s, .25, L - .25, 1.62, 2.72, .012, 'glass', C('#8fa4ae'), [0, 0, 6, 1]); k.quad(s, [0, .8, .013], [L, .8, .013], [L, 1.35, .013], [L * .25, 1.35, .013], 'flat', C(band)); for (const u of back ? [2, 3.2, L - 2.3] : [2.3, L - 3.2, L - 2]) k.tube(s, [u, .5, -.2], [u, .5, .03], .5, .5, 9, 'flat', C('#232426'), true) } const nose = f.sub(L, 0, h, Math.PI / 2), tail = f.sub(0, 0, -h, -Math.PI / 2); k.plate(nose, .12, B - .12, 1.35, 3, .014, 'glass', C('#8fa4ae')); k.plate(tail, .3, B - .3, 1.9, 2.8, .014, 'glass', C('#8fa4ae')); for (const u of [.3, B - .55]) { k.plate(nose, u, u + .25, .72, .95, .015, 'flat', C('#fff6da')); k.plate(tail, u, u + .25, .72, 1, .015, 'flat', C('#c4261c')) } })
-  c.signs.add(f.sub(0, 0, h), L * .3, L * .72, 1.02, 1.56, .02, name, body, band, '', 'cetak'); c.signs.add(f.sub(L, 0, -h, Math.PI), L * .28, L * .7, 1.02, 1.56, .02, name, body, band, '', 'cetak'); c.signs.add(f.sub(0, 0, -h, -Math.PI / 2), .15, B - .15, 1.12, 1.62, .02, joke, body, band, '', 'cetak')
-}
 const HALL: [string, string][] = [['OLEH-OLEH KELUARGA', 'KELUARGA SIAPA, BELUM JELAS'], ['PUSAT KRIPIK', 'APEL  NANGKA  SALAK  DAN UDARA'], ['TOKO PALING ASLI', 'YANG SEBELAH JUGA'], ['SARI APEL SEGAR', 'BUAHNYA PERNAH LEWAT'], ['OLEH-OLEH TERAKHIR', 'SETELAH INI ADA LAGI']]
 /**
  * Hall for souvenirs: open front under a long loud board, islands of crisps, a cashier, a back door for the boxes; coaches and cars stand in front. A corner where drivers eat free of charge.
@@ -39,7 +33,7 @@ export const olehOleh: Isi = (c, j) => {
   })
   if (yard < 5) return
   potong(c, () => { // yard with coaches, bays, the drivers' corner
-    paving(c, G, u0, u0 + w, -yard + 1.2, -.1); const line = (a: number, b: number, d0: number, d1: number) => k.level(G, a, b, d0, d1, .035, 'flat', C('#f2f4e6')); if (yard > 9 && w > 20) { const lanes = yard > 12.5 && w > 28 ? 2 : 1; for (let e = 0; e < lanes; e++) { const d = -yard + 4.2 + e * 3.3, u = u0 + 1.2; bis(c, G.sub(u, 0, d), i0 + e); line(u - .3, u + 11.8, d - 1.6, d - 1.5) } }
+    paving(c, G, u0, u0 + w, -yard + 1.2, -.1); const line = (a: number, b: number, d0: number, d1: number) => k.level(G, a, b, d0, d1, .035, 'flat', C('#f2f4e6')); if (yard > 9 && w > 20) { const lanes = yard > 12.5 && w > 28 ? 2 : 1; for (let e = 0; e < lanes; e++) { const d = -yard + 4.2 + e * 3.3, u = u0 + 1.2; kendaraan(c, G.sub(u + 5.6, 0, d, Math.PI / 2), 'bis', '#f2f0e8', 'wisata'); line(u - .3, u + 11.8, d - 1.6, d - 1.5) } }
     const p0 = yard > 9 && w > 20 ? u0 + 15.5 : u0 + 2, n = Math.floor((u0 + w - 5 - p0) / 2.7); for (let e = 0; e <= n; e++) line(p0 + e * 2.7 - .04, p0 + e * 2.7 + .04, -yard + 2.4, -yard + 7); for (let e = 0; e < n; e++) if (e % 3 !== 1) c.parks.push(G.x(p0 + (e + .5) * 2.7, -yard + 4.7), G.z(p0 + (e + .5) * 2.7, -yard + 4.7), G.a); for (let e = 0; e < 4; e++) c.parks.push(G.x(u0 + w - 3.6 + e * .8, -yard + 2.6), G.z(u0 + w - 3.6 + e * .8, -yard + 2.6), G.a)
     if (yard > 9) { const S = G.sub(u0 + w - 4.4, 0, -yard + 7.4); for (const u of [0, 3.6]) for (const d of [0, -2.4]) tiang(c, S, u, d + (d ? 0 : 0), 0, 2.3, .05, C('#8a6a48')); roof(c, S.sub(-.05, 0, .05), 3.7, 2.5, 2.3, { kind: 'pelana', over: [.4, .4, .3, .3], slope: .45, col: W, gutter: false }); table(c, S, 1.8, -1.2, 1.8, .7, '#c9402f', 'tarp'); bench(c, S, .8, 2.8, -.5); bench(c, S, .8, 2.8, -1.9); c.signs.add(S, .3, 3.3, 1.95, 2.4, .12, 'SOPIR MAKAN GRATIS', '#fff6da', '#1f6b4a', 'PENUMPANG YANG BAYAR', 'papan'); lamp(c, S, 1.8, 2.2, -1.2) }
     const e = G.sub(u0 + .9, 0, -.7); for (let q = 0; q < Math.floor(w / 4); q++) if (Math.abs(q * 4 - w / 2) > 4.6) { solid(c, e, FLY, () => k.post(e, q * 4, 0, .4, 0, .2, .3, 6, 'flat', C('#a8573a'), true)); bola(c, e, q * 4, .72, 0, .36) } plang(c, G.sub(u0 + w / 2 - 5.6, 0, -.6), 1.9, .9, 1.75, 'BUS MASUK SINI', '#f7c600', '#26272a', 'KELUAR NANTI DIPIKIR', 'cetak')

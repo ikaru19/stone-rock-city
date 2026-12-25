@@ -1,5 +1,6 @@
 import * as THREE from 'three'
 import type { Batch } from '../util'
+import { HEMAT, lepas } from './hemat'
 import { Sight } from './sight'
 import { Caster, SunSight, casters } from './shadows'
 
@@ -20,30 +21,34 @@ const LOAD = 40000
 /** All faces of one material in one buffer. Only the map squares in view are drawn, together in one go. */
 class Sheet {
   mesh: THREE.Mesh; n = 0; private shades: { m: THREE.Mesh; run: Run }[] = []; private casts = false
-  private box: Float32Array; private at: Uint32Array; private sum: Uint32Array; private cap: Float32Array; private cast: Uint8Array; private far: Float32Array; private want: Uint32Array; private pick: number[] = []
-  private run: Run
+  private box!: Float32Array; private at!: Uint32Array; private sum!: Uint32Array; private cap!: Float32Array; private cast!: Uint8Array; private far!: Float32Array; private want!: Uint32Array; private pick: number[] = []
+  private run!: Run
   constructor(mat: THREE.Material, layers: Layer[]) {
+    const g = this.isi(mat, layers), m = (this.mesh = new THREE.Mesh(g, mat)); m.frustumCulled = false; m.receiveShadow = layers[0].receive !== false; m.renderOrder = layers[0].order ?? 0; m.raycast = (ray, out) => this.ray(ray, out); this.hook(m, this.run, 'onBeforeRender', 'onAfterRender')
+  }
+  /** Works out all numbers. Apart from the constructor: a small function that lives on there would hold every list made here. */
+  private isi(mat: THREE.Material, layers: Layer[]) {
     let V = 0, T = 0; for (const l of layers) { V += l.batch.pos.length / 3; T += l.batch.idx.length / 3 }
-    const pos = new Float32Array(V * 3), nor = new Float32Array(V * 3), uv = new Float32Array(V * 2), col = new Float32Array(V * 3), idx = new Uint32Array(T * 3), key = new Uint32Array(T), ids = new Map<number, number>(), cap: number[] = [], cast: number[] = [], lost = new Set<number>()
+    /* on a phone direction and colour are whole numbers of one byte, and a picture coordinate is only kept where there is a picture */ const R = HEMAT ? 4 : 3, gambar = !HEMAT || Object.values(mat).some(v => (v as THREE.Texture | null)?.isTexture), pos = new Float32Array(V * 3), nor = HEMAT ? new Int8Array(V * 4) : new Float32Array(V * 3), uv = new Float32Array(gambar ? V * 2 : 0), col = HEMAT ? new Uint8Array(V * 4) : new Float32Array(V * 3), idx = new Uint32Array(T * 3), key = new Uint32Array(T), ids = new Map<number, number>(), cap: number[] = [], cast: number[] = [], lost = new Set<number>(), lists: Uint32Array[] = [], sizes: number[] = []
     let v0 = 0, t0 = 0; layers.forEach((l, q) => {
-      const b = l.batch, I = b.idx, P = b.pos, w = b.wide; pos.set(P, v0 * 3); nor.set(b.nor, v0 * 3); uv.set(b.uv, v0 * 2); col.set(b.col, v0 * 3); let last = -1, id = 0, m = 0, c = 0
+      const b = l.batch, I = b.idx.salin(new Uint32Array(b.idx.length)) as Uint32Array, P = pos.subarray(v0 * 3), w = b.wide; lists.push(I); b.pos.salin(pos, v0 * 3); if (gambar) b.uv.salin(uv, v0 * 2); if (HEMAT) { b.nor.renggang(nor as Int8Array, v0 * 4); b.col.renggang(col as Uint8Array, v0 * 4) } else { b.nor.salin(nor, v0 * 3); b.col.salin(col, v0 * 3) } const n = b.pos.length / 3; sizes.push(n); b.kosong(); let last = -1, id = 0, m = 0, c = 0
       for (let i = 0, t = t0; i < I.length; i += 3, t++) {
         while (m < w.length && w[m] <= i) { const x = w[m + 1]; c = 0; while (c < K - 1 && x < TOP[c + 1]) c++; m += 2 }
         const a = I[i] * 3, k = ((Math.floor(P[a] / l.size) + 8192) * 16384 + Math.floor(P[a + 2] / l.size) + 8192) * 8 + q; if (k !== last) { last = k; const o = ids.get(k); if (o === undefined) { ids.set(k, (id = ids.size)); cap.push(l.reach ?? Infinity); cast.push(l.cast ? 1 : 0) } else id = o } key[t] = id * K + c
       }
-      v0 += P.length / 3; t0 += I.length / 3
+      v0 += n; t0 += I.length / 3
     })
     const n = (this.n = ids.size), sum = (this.sum = new Uint32Array(n * K)), at = (this.at = new Uint32Array(n)), next = new Uint32Array(n * K); for (let t = 0; t < T; t++) sum[key[t]] += 3
     let s = 0; for (let i = 0; i < n; i++) { at[i] = s; let e = 0; for (let k = 0; k < K; k++) { next[i * K + k] = s; s += sum[i * K + k]; sum[i * K + k] = e += sum[i * K + k] } }
     // a corner without a direction (the tip of a leaf that ends in one point) gives a broken, blinding white pixel: take the direction of its face
-    for (let i = 0, v = 0; v < V; v++, i += 3) if (!(nor[i] * nor[i] + nor[i + 1] * nor[i + 1] + nor[i + 2] * nor[i + 2] > 1e-6)) lost.add(v)
-    if (lost.size) { v0 = 0; for (const l of layers) { const I = l.batch.idx; for (let i = 0; i < I.length; i += 3) { const t = [I[i] + v0, I[i + 1] + v0, I[i + 2] + v0]; if (!t.some(v => lost.has(v))) continue; A.fromArray(pos, t[0] * 3); B.fromArray(pos, t[1] * 3).sub(A); C.fromArray(pos, t[2] * 3).sub(A); B.cross(C).normalize(); for (const v of t) if (lost.has(v) && B.lengthSq() > .5) B.toArray(nor, v * 3) } v0 += l.batch.pos.length / 3 } }
+    for (let i = 0, v = 0; v < V; v++, i += R) if (!(nor[i] * nor[i] + nor[i + 1] * nor[i + 1] + nor[i + 2] * nor[i + 2] > 1e-6)) lost.add(v)
+    if (lost.size) { v0 = 0; for (const [q, I] of lists.entries()) { for (let i = 0; i < I.length; i += 3) { const t = [I[i] + v0, I[i + 1] + v0, I[i + 2] + v0]; if (!t.some(v => lost.has(v))) continue; A.fromArray(pos, t[0] * 3); B.fromArray(pos, t[1] * 3).sub(A); C.fromArray(pos, t[2] * 3).sub(A); B.cross(C).normalize(); for (const v of t) if (lost.has(v) && B.lengthSq() > .5) (HEMAT ? B.multiplyScalar(127).round() : B).toArray(nor as Float32Array, v * R) } v0 += sizes[q] } }
     const box = (this.box = new Float32Array(n * 6)); for (let i = 0; i < n; i++) box.set([1e9, 1e9, 1e9, -1e9, -1e9, -1e9], i * 6)
-    v0 = t0 = 0; for (const l of layers) { const I = l.batch.idx; for (let i = 0, t = t0; i < I.length; i += 3, t++) { const k = key[t], o = next[k], B = Math.floor(k / K) * 6; next[k] = o + 3; for (let e = 0; e < 3; e++) { const v = I[i + e] + v0, p = v * 3, x = pos[p], y = pos[p + 1], z = pos[p + 2]; idx[o + e] = v; if (x < box[B]) box[B] = x; if (y < box[B + 1]) box[B + 1] = y; if (z < box[B + 2]) box[B + 2] = z; if (x > box[B + 3]) box[B + 3] = x; if (y > box[B + 4]) box[B + 4] = y; if (z > box[B + 5]) box[B + 5] = z } } v0 += l.batch.pos.length / 3; t0 += I.length / 3 }
+    v0 = t0 = 0; for (const [q, I] of lists.entries()) { for (let i = 0, t = t0; i < I.length; i += 3, t++) { const k = key[t], o = next[k], B = Math.floor(k / K) * 6; next[k] = o + 3; for (let e = 0; e < 3; e++) { const v = I[i + e] + v0, p = v * 3, x = pos[p], y = pos[p + 1], z = pos[p + 2]; idx[o + e] = v; if (x < box[B]) box[B] = x; if (y < box[B + 1]) box[B + 1] = y; if (z < box[B + 2]) box[B + 2] = z; if (x > box[B + 3]) box[B + 3] = x; if (y > box[B + 4]) box[B + 4] = y; if (z > box[B + 5]) box[B + 5] = z } } v0 += sizes[q]; t0 += I.length / 3 }
     this.cap = Float32Array.from(cap); this.cast = Uint8Array.from(cast); this.far = new Float32Array(n); this.want = new Uint32Array(n); this.run = this.list(); this.casts = cast.some(Boolean)
-    const g = new THREE.BufferGeometry(), put = (name: string, a: Float32Array, k: number) => g.setAttribute(name, new THREE.BufferAttribute(a, k)); put('position', pos, 3); put('normal', nor, 3); put('uv', uv, 2); put('color', col, 3); g.setIndex(new THREE.BufferAttribute(idx, 1)); const x = layers[0].extra; if (x) put(x.name, Float32Array.from(x.data), x.n)
+    /* rays and feet read the places and the list; nobody reads the rest again */ const g = new THREE.BufferGeometry(), put = (name: string, a: Float32Array, k: number) => g.setAttribute(name, lepas(new THREE.BufferAttribute(a, k))), kecil = (name: string, a: Int8Array | Uint8Array) => { const q = new THREE.InterleavedBuffer(a, 4); lepas(q as unknown as THREE.BufferAttribute); g.setAttribute(name, new THREE.InterleavedBufferAttribute(q, 3, 0, true)) }; g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); if (HEMAT) { kecil('normal', nor as Int8Array); kecil('color', col as Uint8Array) } else { put('normal', nor as Float32Array, 3); put('color', col as Float32Array, 3) } if (gambar) put('uv', uv, 2); g.setIndex(new THREE.BufferAttribute(idx, 1)); const x = layers[0].extra; if (x) put(x.name, Float32Array.from(x.data), x.n)
     g.boundingSphere = new THREE.Sphere(); const all = new THREE.Box3(); for (let i = 0; i < n; i++) { all.expandByPoint(A.fromArray(box, i * 6)); all.expandByPoint(A.fromArray(box, i * 6 + 3)) } g.boundingBox = all; all.getBoundingSphere(g.boundingSphere)
-    const m = (this.mesh = new THREE.Mesh(g, mat)); m.frustumCulled = false; m.receiveShadow = layers[0].receive !== false; m.renderOrder = layers[0].order ?? 0; m.raycast = (ray, out) => this.ray(ray, out); this.hook(m, this.run, 'onBeforeRender', 'onAfterRender')
+    return g
   }
   private list(): Run { return { start: new Int32Array(this.n), count: new Int32Array(this.n), n: 0 } }
   private shade(i: number) { if (!this.shades[i]) { const mat = this.mesh.material as THREE.MeshStandardMaterial, m = new THREE.Mesh(this.mesh.geometry, mat.alphaTest ? mat : SOLID), run = this.list(); m.castShadow = true; m.frustumCulled = m.matrixAutoUpdate = false; this.hook(m, run, 'onBeforeShadow', 'onAfterShadow'); this.shades[i] = { m, run } } return this.shades[i] }

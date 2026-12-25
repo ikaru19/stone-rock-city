@@ -6,6 +6,7 @@ import { MOTOR } from '../dinas-motor'
 import { SITES } from '../layout'
 import { P2, V3, inPoly, segDist, v3 } from '../util'
 import { SQUARE } from './land'
+import { JENIS, LANGKAH, TUGAS, separuh } from './mobil-parkir.ts'
 import type { Region } from './region'
 /* ------------------------------------------------------------------ *
  *  WHERE THE VEHICLES WITH A JOB STAND: an ambulance at the hospital, *
@@ -46,7 +47,7 @@ export type Tuan = {
   /** behind the camera */ belakang(x: number, z: number): boolean; /** nobody can see anything at all: a curtain, or still loading */ gelap(): boolean
   /** somebody took it or moved it: it is yours now */ lepas(r: Ride): void; /** like new again */ pulih(r: Ride): void
 }
-type Lahan = { key: string; p: P2[]; door: P2; doors: ArrayLike<number>; parks: ArrayLike<number>; mau: [string, number][] }
+type Lahan = { key: string; p: P2[]; door: P2; doors: ArrayLike<number>; parks: ArrayLike<number>; /** cars that a landmark has there, see mobil-parkir.ts */ mobil: ArrayLike<number>; mau: [string, number][] }
 
 /* ================= looking for a place ================= */
 const CELL = .8, DEEP = 38, WIDE = 34
@@ -64,6 +65,7 @@ function* cari(L: Lahan, T: Tuan): Generator<void, Parkir[]> {
   const doors: { q: P2; a: number }[] = []; for (let i = 0; i + 3 < L.doors.length; i += 4) { const x = L.doors[i], z = L.doors[i + 2]; if (inPoly(P, x, z)) doors.push({ q: local(x, z), a: L.doors[i + 3] }) }
   lane([0, -1], [0, 5], 2.1); for (const d of doors) { const o = [sin(d.a), cos(d.a)], w: P2 = [d.q[0] + (o[0] * ux + o[1] * uz) * 2.6, d.q[1] + (o[0] * vx + o[1] * vz) * 2.6]; lane(d.q, w, 1.2) } if (doors.length) { const d = [...doors].sort((a, b) => hypot(...a.q) - hypot(...b.q))[0]; lane([0, 3], d.q, 1.3) } else lane([0, 3], [0, 60], 2.4) /* nobody told us where the doors are: the middle stays open */; yield
   for (let i = 0; i + 2 < L.parks.length; i += 3) { const s = local(L.parks[i], L.parks[i + 1]), k = at(...s); if (k >= 0) lane(s, s, 1.2) }
+  for (let i = 0; i < L.mobil.length; i += LANGKAH) { const x = L.mobil[i], z = L.mobil[i + 1], a = L.mobil[i + 2], [l, w] = separuh(JENIS[L.mobil[i + 3]]), s = (l - w) * sin(a), c = (l - w) * cos(a), p = local(x - s, z - c), q = local(x + s, z + c); for (let k = 0; k < N; k++) { const u = u0 + ((k % nu) + .5) * CELL, v = v0 + (floor(k / nu) + .5) * CELL, d = segDist(u, v, p, q).d; if (d < w + .3) bit[k] &= ~FREE; else if (d < w + 1.1) bit[k] |= KEEP } }
   // where wheels can get to from the road
   const flood = (r: number, o: Uint8Array) => {
     o.fill(0); const pass = (k: number) => { const i = k % nu, j = floor(k / nu); for (let b = -r; b <= r; b++) for (let a = -r; a <= r; a++) { const I = i + a, J = j + b; if (I < 0 || J < 0 || I >= nu || J >= nv) return false; const m = J * nu + I; if (!(bit[m] & FREE) || abs(y[m] - y[k]) > .26 * hypot(a, b) + .2) return false } return true }, list: number[] = []
@@ -72,6 +74,7 @@ function* cari(L: Lahan, T: Tuan): Generator<void, Parkir[]> {
   }
   const big = new Uint8Array(N), small = new Uint8Array(N), tmp = new Uint8Array(N); flood(1, big); yield; flood(0, small); yield
   type Cand = { u: number; v: number; f: P2; /** half sizes along u and v */ hu: number; hv: number; l: number; s: number }; const placed: (Cand & { j: string })[] = [], reach = (c: Cand, m: Uint8Array) => { for (const e2 of [1, -1]) for (const d of [1, 1.7, 2.3]) { const k = at(c.u + c.f[0] * e2 * (c.l / 2 + d), c.v + c.f[1] * e2 * (c.l / 2 + d)); if (k < 0 || !(bit[k] & FREE)) break; if (m[k]) return true } return false }
+  /* the cars of the landmark count as placed: they too must still get out afterwards */ for (let i = 0; i < L.mobil.length; i += LANGKAH) { const j: string = JENIS[L.mobil[i + 3]]; if (j === 'motor') continue; const [l, w] = separuh(j), a = L.mobil[i + 2], [u, v] = local(L.mobil[i], L.mobil[i + 1]), f: P2 = [sin(a) * ux + cos(a) * uz, sin(a) * vx + cos(a) * vz], c = { u, v, f, hu: abs(f[0]) * l + abs(f[1]) * w, hv: abs(f[1]) * l + abs(f[0]) * w, l: l * 2, s: 0, j }; if (reach(c, big)) placed.push(c) }
   const fits = (c: Cand, m: Uint8Array, bike: boolean) => {
     let lo = 1e9, hi = -1e9; const g = bike ? 0 : .12; for (let b = -c.hv - g; ; b = min(b + CELL * .7, c.hv + g)) { for (let a = -c.hu - g; ; a = min(a + CELL * .7, c.hu + g)) { const k = at(c.u + a, c.v + b); if (k < 0 || (bit[k] & (FREE | INSIDE | ASPHALT | KEEP)) !== (FREE | INSIDE)) return false; lo = min(lo, y[k]); hi = max(hi, y[k]); if (a >= c.hu + g) break } if (b >= c.hv + g) break }
     if (hi - lo > (bike ? .16 : .42)) return false; for (const o of placed) if (abs(o.u - c.u) < o.hu + c.hu + (bike && motor(o.j) ? .06 : .55) && abs(o.v - c.v) < o.hv + c.hv + (bike && motor(o.j) ? .06 : .55)) return false; return reach(c, m)
@@ -125,9 +128,10 @@ export class Parkiran {
     const H = this.R.homes; if (!H) return; for (const h of H.all.values()) {
       if (h.state !== 'there' || !h.view || this.done.has(h.key)) continue; const list = h.sq.plots.filter(p => (p.name || p.what) && (p as { parkirDinas?: Parkir[] }).parkirDinas !== null), wait = list.some(p => this.rule(p.name, p.what)?.length && !this.R.ready(...p.door)); if (wait) continue; this.done.add(h.key)
       for (const p of list) {
-        const own = (p as { parkirDinas?: Parkir[] }).parkirDinas; if (own?.length) { own.forEach((s, i) => this.add({ ...s, key: `${p.id}:${i}` })); continue } const mau = this.rule(p.name, p.what); if (!mau?.length) continue
+        const own = (p as { parkirDinas?: Parkir[] }).parkirDinas; if (own?.length) { own.forEach((s, i) => this.add({ ...s, key: `${p.id}:${i}` })); continue } const G = h.view.data.mobil, here = new Map<string, number>(); let job = false; for (let i = 0; i < G.length; i += LANGKAH) if (inPoly(p.p, G[i], G[i + 1])) { const j: string = JENIS[G[i + 3]]; here.set(j, (here.get(j) ?? 0) + 1); if (TUGAS.has(j)) { job = true; this.add({ x: G[i], z: G[i + 1], a: G[i + 2], jenis: j, key: `${p.id}:g${i}` }) } } if (job) continue // the landmark says where they stand
+        const mau = this.rule(p.name, p.what)?.map(([j, n]): [string, number] => [j, n - (here.get(j === 'pikap-sayur' ? 'juragan' : j) ?? 0)]).filter(q => q[1] > 0); if (!mau?.length) continue // what the landmark has already does not come twice
         let cx = 0, cz = 0; for (const q of p.p) { cx += q[0] / p.p.length; cz += q[1] / p.p.length } if (this.titik.some(q => inPoly(p.p, q.x, q.z))) continue // the map has spoken
-        const d = h.view.data; this.jobs.push({ key: p.id, x: cx, z: cz, g: cari({ key: p.id, p: p.p, door: p.door, doors: d.doors, parks: d.parks, mau }, this.T) })
+        const d = h.view.data; this.jobs.push({ key: p.id, x: cx, z: cz, g: cari({ key: p.id, p: p.p, door: p.door, doors: d.doors, parks: d.parks, mobil: d.mobil, mau }, this.T) })
       }
     }
   }

@@ -101,7 +101,7 @@ class Shop {
     for (const s of [-1, 1]) this.face([P(-1, s, -1), P(1, s, -1), P(1, s, 1), P(-1, s, 1)], q, s > 0 ? [hi, hi, hi, hi] : [lo, lo, lo, lo], o)
   }
   /** Where hands and years have been: darker around the grip, a little uneven everywhere. */
-  done(grime = .22) { const { pos, col } = this.b; for (let i = 0; i < pos.length; i += 3) { const y = pos[i + 1], k = (1 - grime * Math.exp(-((y / .075) ** 2))) * (.95 + .1 * (.5 + .5 * Math.sin(pos[i] * 210 + y * 47 + pos[i + 2] * 160))); col[i] *= k; col[i + 1] *= k * .985; col[i + 2] *= k * .96 } const g = this.b.build(); g.computeBoundingBox(); g.computeBoundingSphere(); return g }
+  done(grime = .22) { const { pos, col } = this.b; for (let i = 0; i < pos.length; i += 3) { const y = pos.at(i + 1), k = (1 - grime * Math.exp(-((y / .075) ** 2))) * (.95 + .1 * (.5 + .5 * Math.sin(pos.at(i) * 210 + y * 47 + pos.at(i + 2) * 160))); [k, k * .985, k * .96].forEach((q, e) => col.ganti(i + e, col.at(i + e) * q)) } const g = this.b.build(); g.computeBoundingBox(); g.computeBoundingSphere(); return g }
 }
 
 /* ------------------------------------------------------------------ *
@@ -169,7 +169,7 @@ const MAKE: Record<Exclude<WeaponId, 'fists'>, Build> = {
   // held by the heel: the sole is the business end
   sandal: s => {
     const o = new THREE.Shape(); o.moveTo(-.024, -.066); o.quadraticCurveTo(-.036, -.03, -.031, .02); o.quadraticCurveTo(-.03, .07, -.043, .12); o.quadraticCurveTo(-.05, .175, -.02, .198); o.quadraticCurveTo(.012, .206, .036, .178); o.quadraticCurveTo(.053, .14, .044, .085); o.quadraticCurveTo(.034, .03, .034, -.02); o.quadraticCurveTo(.034, -.062, .006, -.072); o.quadraticCurveTo(-.012, -.075, -.024, -.066); s.plate(o, .0072, T.Rubber, '#f2efe4', 0, 4)
-    const e = new THREE.Shape(); e.setFromPoints(o.getPoints(4).map(p => new THREE.Vector2(p.x * 1.012, p.y * 1.004))); const low = new Shop(); low.plate(e, .0035, T.Rubber, '#2c6fb0', 0, 1); for (let i = 0; i < low.b.pos.length; i += 3) low.b.pos[i] -= .0062; s.b.geom(low.b.build(), new THREE.Matrix4())
+    const e = new THREE.Shape(); e.setFromPoints(o.getPoints(4).map(p => new THREE.Vector2(p.x * 1.012, p.y * 1.004))); const low = new Shop(); low.plate(e, .0035, T.Rubber, '#2c6fb0', 0, 1); for (let i = 0; i < low.b.pos.length; i += 3) low.b.pos.ganti(i, low.b.pos.at(i) - .0062); s.b.geom(low.b.build(), new THREE.Matrix4())
     const strap = (a: V3, m: V3, b: V3) => { let p = a; for (let k = 1; k <= 4; k++) { const t = k / 4, q = a.clone().multiplyScalar((1 - t) ** 2).addScaledVector(m, 2 * t * (1 - t)).addScaledVector(b, t * t), L = p.distanceTo(q), Q = new THREE.Quaternion().setFromUnitVectors(v3(0, 1, 0), v3().subVectors(q, p).normalize()); s.box(0, L / 2, 0, .005, L * 1.08, .0115, T.Rubber, '#2f7cc4', twist(p.x, p.y, p.z, new THREE.Matrix4().makeRotationFromQuaternion(Q))); p = q } }; const top = v3(.02, .142, -.002); strap(v3(.007, .16, -.003), v3(.018, .156, -.003), top); strap(top, v3(.046, .1, -.03), v3(.007, .045, -.03)); strap(top, v3(.046, .1, .03), v3(.007, .045, .032)) },
   // our own stubby thing: rounded roof, hump at the back, wooden cheeks
   pistol: s => {

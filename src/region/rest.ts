@@ -11,6 +11,8 @@ import { hash } from './pen.ts'
 import type { Region } from './region'
 import type { Home } from './homes'
 import type { Plot, Square } from './square.ts'
+import type { Kunjungan } from './tamu.ts'
+import type { Laku } from './tamu-tempat.ts'
 /* ------------------------------------------------------------------ *
  *  REST: people who are somewhere because they want to be there. On   *
  *  the bench in front of their house, at the warung, sweeping, in the *
@@ -18,19 +20,25 @@ import type { Plot, Square } from './square.ts'
  *  field. All places come from the data of the homes, stalls, fields  *
  *  and paths, so a new map brings its own. They are walkers of        *
  *  traffic.ts with the role 'rest': ramai.ts says who goes where.     *
+ *  Who visits the landmarks, and where they are there, comes with the *
+ *  houses from tamu.ts.                                               *
  * ------------------------------------------------------------------ */
-type Act = 'duduk' | 'ngopi' | 'makan' | 'ngobrol' | 'telepon' | 'nunggu' | 'sapu' | 'tani' | 'panen' | 'sayur' | 'beli' | 'ojek' | 'ronda' | 'jaga' | 'main'
+type Act = 'duduk' | 'ngopi' | 'makan' | 'ngobrol' | 'telepon' | 'nunggu' | 'sapu' | 'tani' | 'panen' | 'sayur' | 'beli' | 'ojek' | 'ronda' | 'jaga' | 'main' | 'foto' | 'gaya' | 'lihat' | 'antre' | 'parkir' | 'jalan'
 type Hours = readonly (readonly [number, number])[]
-export type Spot = { id: number; /** those of one group come and go together */ gang: number; x: number; z: number; y: number; a: number; act: Act; who: readonly Kind[]; /** height of what they sit on, 0 = on their feet */ seat: number; /** they bring their own plastic stool */ stool: boolean; hours: Hours; share: number; q: Walker | null; look: number; /** the road beside it */ r?: unknown; /** in the way there, found out the first time */ bad?: boolean; /** the floor was looked up from close by */ sure?: boolean; /** on or beside the asphalt, or in an alley */ near?: boolean; /** in sight: not to be asked again before then */ no?: number; /** enough other people sit round here */ out?: boolean; /** in an alley */ lane?: boolean; face?: CastLook }
+export type Spot = { id: number; /** those of one group come and go together */ gang: number; x: number; z: number; y: number; a: number; act: Act; who: readonly Kind[]; /** height of what they sit on, 0 = on their feet */ seat: number; /** they bring their own plastic stool */ stool: boolean; hours: Hours; share: number; q: Walker | null; look: number; /** the road beside it */ r?: unknown; /** in the way there, found out the first time */ bad?: boolean; /** the floor was looked up from close by */ sure?: boolean; /** on or beside the asphalt, or in an alley */ near?: boolean; /** in sight: not to be asked again before then */ no?: number; /** enough other people sit round here */ shy?: boolean; /** in an alley */ lane?: boolean; face?: CastLook; /** a guest of this landmark */ tp?: Visit; /** 0..1: who comes first and stays longest */ rank?: number; roof?: boolean; /** x, z of the way back to the road */ out?: number[]; /** walks there, with the others of their group */ go?: Stroll; /** metres beside the line of the walk */ side?: number }
+/** One landmark with its guests. `level`: how many of them this hour brings, 0..1. */
+type Visit = Kunjungan & { level: number; /** how much the player has of it now */ look: number; all: Spot[]; /** of those, how many the building or the road left no room for here, and why */ lost: string[] }
+/** There and back along a line, with a stop at both ends. */
+type Stroll = { p: number[]; at: number; L: number; dir: 1 | -1; hold: number; v: number; t: number }
 type Way = NonNullable<Walker['way']>
-type Tile = { spots: Spot[]; job: Generator<void> | null; /** the half hour it was last sifted for */ at?: number }
+type Tile = { spots: Spot[]; job: Generator<void> | null; /** the half hour it was last sifted for */ at?: number; /** metres from the player: the nearest is worked out first */ far?: number }
 type XZ = { x: number; z: number }
 /** The houses of the old town, built by hand: `homes` has the middle of each front wall. */
 type Old = { homes?: { x: number; z: number; k: string }[]; bldAt(x: number, z: number): { p: P2[] }[] }
 /** What the front of a house tells about who lives there. */
 type Front = { trade?: boolean; bikes?: boolean; old?: boolean; bench?: boolean; kids?: boolean }
 /** What is needed of the town. */
-type Ask = { free(x: number, z: number, r: number): boolean; /** something is parked here, or drives past closer than r */ busy?(x: number, z: number, r: number): boolean; /** outside the picture */ behind?(x: number, z: number): boolean; road(x: number, z: number): { d: number; r: { kind?: string; w: number } | null } }
+type Ask = { free(x: number, z: number, r: number): boolean; /** the same for somebody whose feet are at height y: on a deck or a terrace too */ stand(x: number, z: number, r: number, y: number): boolean; /** something is parked here, or drives past closer than r */ busy?(x: number, z: number, r: number): boolean; /** outside the picture */ behind?(x: number, z: number): boolean; road(x: number, z: number): { d: number; r: { kind?: string; w: number } | null } }
 const { hypot, abs, sin, cos, atan2, max, min, PI } = Math, SLOTS = 72
 const DAY: Hours = [[5.5, 21]], PORCH: Hours = [[5.5, 11], [15, 21.5]], NOON: Hours = [[6, 21.5]], SWEEP: Hours = [[5.3, 9], [15, 17.8]], CHAT: Hours = [[6, 11.5], [15, 21.5]], FIELD: Hours = [[5.5, 12.2], [13, 17.6]], GREENS: Hours = [[5, 10]], LATE: Hours = [[6, 24]], PLAY: Hours = [[7, 11], [15, 17.6]], NIGHT: Hours = [[18.5, 24], [0, 4.5]]
 const HOMEY: readonly Kind[] = ['bapak', 'sarung', 'ibu', 'nenek', 'kakek', 'warung'], MEN: readonly Kind[] = ['bapak', 'sarung', 'kakek', 'tukang', 'montir'], WOMEN: readonly Kind[] = ['ibu', 'nenek', 'warung'], EATERS: readonly Kind[] = ['bapak', 'tukang', 'ojol', 'sarung', 'mahasiswa', 'montir', 'kurir', 'angkot', 'tongkrong', 'pns', 'ibu'], TOWN: readonly Kind[] = ['ibu', 'mahasiswa', 'pasar', 'bapak', 'pns', 'nenek'], YOUNG: readonly Kind[] = ['tongkrong', 'mahasiswa', 'montir', 'kurir']
@@ -43,40 +51,65 @@ const within = (H: Hours, h: number) => H.some(([a, b]) => h >= a && h < b), par
 /** One group of the same sort for so many metres: on the land they stand as they like, who sells or eats sits closer together than neighbours do. */
 const APART = (a: Act) => (a === 'tani' || a === 'panen' ? 0 : a === 'ngopi' || a === 'makan' || a === 'jaga' || a === 'beli' || a === 'ojek' ? 12 : 17), FIRST = new Set<Act>(['ronda', 'sayur', 'main'])
 /** Standing people do this one after the other. */
-const DOES: Record<Act, readonly (PoseName | '')[]> = { duduk: ['', 'sitTalk', 'look', '', 'phone'], ngopi: ['sitTalk', 'drink', '', 'sitTalk'], makan: ['eat', 'eat', '', 'sitTalk'], ngobrol: [''], telepon: ['phone'], nunggu: ['', 'look', 'phone'], sapu: ['stir'], tani: [''], panen: ['look', 'point'], sayur: ['', 'count', 'sitTalk'], beli: ['look', '', 'count'], ojek: ['', 'phone', 'sitTalk', 'phone'], ronda: ['sitTalk', '', 'drink'], jaga: ['', 'look', 'wipe', 'phone'], main: [''] }
+const DOES: Record<Act, readonly (PoseName | '')[]> = { duduk: ['', 'sitTalk', 'look', '', 'phone'], ngopi: ['sitTalk', 'drink', '', 'sitTalk'], makan: ['eat', 'eat', '', 'sitTalk'], ngobrol: [''], telepon: ['phone'], nunggu: ['', 'look', 'phone'], sapu: ['stir'], tani: [''], panen: ['look', 'point'], sayur: ['', 'count', 'sitTalk'], beli: ['look', '', 'count'], ojek: ['', 'phone', 'sitTalk', 'phone'], ronda: ['sitTalk', '', 'drink'], jaga: ['', 'look', 'wipe', 'phone'], main: [''], foto: ['phone'], gaya: [''], lihat: ['', '', 'point', '', 'phone'], antre: ['', '', 'phone', ''], parkir: ['', 'point', 'look', ''], jalan: [''] }
+/** What tamu-tempat.ts calls it. */
+const ACT: Record<Laku, Act> = { foto: 'foto', gaya: 'gaya', lihat: 'lihat', antre: 'antre', duduk: 'duduk', makan: 'makan', ngobrol: 'ngobrol', telepon: 'telepon', jaga: 'jaga', parkir: 'parkir', kebun: 'tani', jalan: 'jalan' }
+/** How full it is, 0..1: it fills up in the first hour, thins out at noon and towards closing time. */
+function level(H: Hours, h: number) { let v = 0; for (const [a, b] of H) { if (h < a || h >= b) continue; const open = a === 0 && H.some(q => q[1] === 24) ? 1 : min(1, .4 + (h - a) * .7), shut = b === 24 && H.some(q => q[0] === 0) ? 1 : min(1, .3 + (b - h) * .7), noon = b - a > 6 && h > 11.4 && h < 13.6 ? .8 : 1; v = max(v, min(open, shut, noon)) } return v }
+/** Metres from the way in at which a landmark begins to call people. */
+const CALL = 330, WET = .25
 
 export class Rest {
   /** The player comes towards them fast: `side` metres beside them, in `t` seconds. True when they jump up and leave. */ alarm: ((q: Walker, side: number, t: number) => boolean) | null = null
-  /** Everybody at rest now. */ people = new Set<Walker>(); /** for tests */ stats = { spots: 0, open: 0, longest: 0 }
+  /** Everybody at rest now. */ people = new Set<Walker>(); /** for tests */ stats = { spots: 0, open: 0, longest: 0 }; /** the landmarks round here, by the id of their plot */ visits = new Map<string, Visit>(); /** 0..1: rain sends those without a roof home */ rain = 0
   private tiles = new Map<string, Tile>(); private near: Spot[] = []; private x = 0; private z = 0; private things: Things; private t = 0; private px = 0; private pz = 0; private vx = 0; private vz = 0
   constructor(scene: THREE.Object3D, private R: Region | null, private ask: Ask, private old: Old | null = null) { this.things = new Things(scene); if (old?.homes) this.open('kota', T => this.town(T)) }
-  /** Still finding places. */ get busy() { for (const T of this.tiles.values()) if (T.job) return true; return false }
+  /** Still finding places. */ get busy() { for (const T of this.tiles.values()) if (T.job) return true; return this.wait > 0 && this.short }
+  /** A landmark right here still misses many of its guests. */
+  private get short() { for (const v of this.visits.values()) { if (v.look < .8) continue; let n = 0, m = 0; for (const s of v.all) if (s.rank! < v.level && (this.rain < WET || s.roof)) { m++; if (s.q || s.bad) n++ } if (n < m * .85) return true } return false }
+  /** after a jump: seconds in which the picture waits for them */ private wait = 0
   get count() { return this.people.size }
   /** Works out the places round here, a little every frame. `ways`: the footpaths that are laid, by square, and those of the old town. */
   update(dt: number, x: number, z: number, vx: number, vz: number, ways: Iterable<[string, readonly Way[]]>, hurry = false) {
-    const t0 = performance.now(); this.px = x; this.pz = z; this.vx = vx; this.vz = vz; if ((this.t -= dt) <= 0) {
-      this.t = .5; const X = x + vx * 8, Z = z + vz * 8; if (this.R?.homes) for (const h of this.R.homes.all.values()) { const g = min(gap(h.ix, h.iz, x, z), gap(h.ix, h.iz, X, Z)), k = 'r' + h.key; if (h.view && g < 330 && !this.tiles.has(k)) this.open(k, T => this.square(h, T)); else if ((g > 460 || !h.view) && this.tiles.has(k)) this.shut(k) }
+    const t0 = performance.now(); if (!(hypot(x - this.px, z - this.pz) < 40)) { this.t = 0; this.wait = 2.5 } this.px = x; this.pz = z; this.vx = vx; this.vz = vz; if ((this.t -= dt) <= 0) {
+      this.t = hurry ? .12 : .5; const X = x + vx * 8, Z = z + vz * 8; if (this.R?.homes) for (const h of this.R.homes.all.values()) { const g = min(gap(h.ix, h.iz, x, z), gap(h.ix, h.iz, X, Z)), k = 'r' + h.key; if (h.view && g < 330 && !this.tiles.has(k)) this.open(k, T => this.square(h, T)); const T = this.tiles.get(k); if (T) T.far = g; else if ((g > 460 || !h.view) && this.tiles.has(k)) this.shut(k) }
       const on = new Set<string>(); for (const [k, L] of ways) { on.add('w' + k); if (!this.tiles.has('w' + k) && L.length) this.open('w' + k, T => this.paths(L, T)) } for (const k of [...this.tiles.keys()]) if (k[0] === 'w' && !on.has(k)) this.shut(k)
     }
-    for (const T of this.tiles.values()) if (T.job) { while (performance.now() - t0 < (hurry ? 6 : .8)) if (T.job.next().done) { T.job = null; break } break } this.stats.longest = max(this.stats.longest, performance.now() - t0); this.tidy()
+    let T: Tile | null = null; for (const q of this.tiles.values()) if (q.job && (!T || (q.far ?? 99) < (T.far ?? 99))) T = q; if (T) { while (performance.now() - t0 < (hurry ? 6 : .8)) if (T.job!.next().done) { T.job = null; break } } else this.wait -= dt; this.stats.longest = max(this.stats.longest, performance.now() - t0); this.tidy(); this.stroll(dt)
   }
   /** Before and after the crowd draws everybody. */
   frame(start: boolean) { if (start) this.things.begin(); else this.things.end() }
   private open(k: string, f: (T: Tile) => Generator<void>) { const T: Tile = { spots: [], job: null }; T.job = f(T); this.tiles.set(k, T) }
   /** The place is far away now. Whoever was there stays until somebody needs them elsewhere. */
-  private shut(k: string) { this.tiles.delete(k) }
+  private shut(k: string) { for (const s of this.tiles.get(k)?.spots ?? []) if (s.tp) this.visits.delete(s.tp.id); this.tiles.delete(k) }
   /** Which places near the player are taken at this hour. The same ones for two hours, so whoever comes back finds the same people. */
   weigh(x: number, z: number, h: number, look: (s: Spot, road: unknown) => number) {
-    this.x = x; this.z = z; const N = this.near, day = Math.floor(h / 2); N.length = 0; let all = 0; for (const T of this.tiles.values()) { const now = Math.floor(h * 2); if (!T.job && T.at !== now) { T.at = now; this.sift(T, h, day) } for (const s of T.spots) { all++; if (s.out || abs(s.x - x) > 330 || abs(s.z - z) > 330 || !this.on(s, h, day)) continue; s.look = look(s, (s.r ??= this.ask.road(s.x, s.z).r)); if (s.look > .1) N.push(s) } } N.sort((a, b) => b.look - a.look); this.stats.spots = all; this.stats.open = N.length
+    this.x = x; this.z = z; const N = this.near, day = Math.floor(h / 2); N.length = 0; let all = 0; for (const v of this.visits.values()) { v.level = level(v.hours, h); const d = hypot(v.x - x, v.z - z); v.look = d > CALL ? 0 : min(1, 1.2 - max(0, d - v.r * .5) / 290) } for (const T of this.tiles.values()) { const now = Math.floor(h * 2); if (!T.job && T.at !== now) { T.at = now; this.sift(T, h, day) } for (const s of T.spots) { all++; if (s.shy || abs(s.x - x) > 330 || abs(s.z - z) > 330 || !this.on(s, h, day)) continue; if (s.go) this.on1(s); s.look = look(s, (s.r ??= this.ask.road(s.x, s.z).r)); if (s.tp) s.look = max(s.look, s.tp.look * (1 - .25 * s.rank!)); if (s.look > .1) N.push(s) } } N.sort((a, b) => b.look - a.look); this.stats.spots = all; this.stats.open = N.length
   }
   /** Not the whole street sits outside at once: whoever comes too close to others of their sort stays in. */
   private sift(T: Tile, h: number, day: number) {
-    const G = new Map<number, Spot[]>(), kept: Spot[] = []; for (const s of T.spots) { s.out = false; if (!this.on(s, h, day)) continue; const g = G.get(s.gang); g ? g.push(s) : G.set(s.gang, [s]) } const rank = (L: Spot[]) => (L.some(s => FIRST.has(s.act)) ? 0 : 1) + part(L[0].gang ^ (day * 31))
-    for (const L of [...G.values()].sort((a, b) => rank(a) - rank(b))) { const a = L[0], d = APART(a.act); if (d && kept.some(b => APART(b.act) === d && hypot(a.x - b.x, a.z - b.z) < d)) for (const s of L) s.out = true; else kept.push(a) }
+    const G = new Map<number, Spot[]>(), kept: Spot[] = []; for (const s of T.spots) { s.shy = false; if (s.tp || !this.on(s, h, day)) continue; const g = G.get(s.gang); g ? g.push(s) : G.set(s.gang, [s]) } const rank = (L: Spot[]) => (L.some(s => FIRST.has(s.act)) ? 0 : 1) + part(L[0].gang ^ (day * 31))
+    for (const L of [...G.values()].sort((a, b) => rank(a) - rank(b))) { const a = L[0], d = APART(a.act); if (d && kept.some(b => APART(b.act) === d && hypot(a.x - b.x, a.z - b.z) < d)) for (const s of L) s.shy = true; else kept.push(a) }
   }
-  private on(s: Spot, h: number, day: number) { return within(s.hours, h) && part(s.gang ^ (day * 7919)) < s.share }
+  private on(s: Spot, h: number, day: number) { return within(s.hours, h) && (s.tp ? this.here(s, 0) : part(s.gang ^ (day * 7919)) < s.share) }
+  /** Is it still their time in the landmark? A little later than for those who are not there yet. */
+  private here(s: Spot, more: number) { const v = s.tp!; return v.level > 0 && s.rank! < v.level + more && (this.rain < WET + more || !!s.roof || s.act === 'jaga') }
   /** Has the hour of what they do passed? */
-  over(q: Walker) { return !q.at || !within(q.at.hours, casting.hour) }
+  over(q: Walker) { const s = q.at; return !s || !within(s.hours, casting.hour) || (!!s.tp && !this.here(s, .12)) }
+  /** For guests of a landmark: how much the player has of them there, whatever the road is like. */
+  worth(q: Walker) { const s = q.at; return s?.tp && s.tp.look > 0 ? s.look : 0 }
+  /** How many places in landmarks close by wait for somebody or have them. */
+  get guests() { let n = 0; for (const v of this.visits.values()) if (v.look > .25) n += v.n * v.level * v.look; return n }
+  /** Out of a landmark they go the way they came, not through its walls. */
+  wayOut(q: Walker) { const o = q.at?.out, L: { x: number; z: number }[] = []; if (o) for (let i = 0; i < o.length; i += 2) L.push({ x: o[i], z: o[i + 1] }); return L }
+  private set = new WeakSet<Person>()
+  private on1(s: Spot) { const g = s.go!, P = g.p; let e = g.at, i = 0; while (i < P.length - 6) { const l = hypot(P[i + 3] - P[i], P[i + 5] - P[i + 2]); if (e <= l) break; e -= l; i += 3 } const dx = P[i + 3] - P[i], dz = P[i + 5] - P[i + 2], l = hypot(dx, dz) || 1, t = min(1, e / l); s.x = P[i] + dx * t - (dz / l) * s.side!; s.z = P[i + 2] + dz * t + (dx / l) * s.side!; s.y = P[i + 1] + (P[i + 4] - P[i + 1]) * t; return atan2(dx * g.dir, dz * g.dir) }
+  /** Those who walk about in a landmark: side by side, and they stop for the player. */
+  private stroll(dt: number) {
+    this.t1 += dt; for (const q of this.people) { const s = q.at, g = s?.go; if (!s || !g) continue; if (g.t !== this.t1) { g.t = this.t1; const dx = this.px - q.x, dz = this.pz - q.z, near = hypot(dx, dz) < 1.5 && dx * sin(q.p.heading) + dz * cos(q.p.heading) > -.2; if (g.hold > 0) { g.hold -= dt; if (g.hold <= 0) g.dir = g.at > g.L / 2 ? -1 : 1 } g.v += ((g.hold > 0 || near ? 0 : .82) - g.v) * min(1, dt * 4); g.at += g.v * g.dir * dt; if (g.hold <= 0 && (g.dir > 0 ? g.at > g.L - .3 : g.at < .3)) g.hold = 4 + part(s.gang ^ Math.floor(this.t1)) * 7; g.at = max(0, min(g.L, g.at)) }
+      const a = this.on1(s); q.x = s.x; q.z = s.z; q.y = s.y; q.v = g.v; const w = g.hold > 0 ? a + (s.side! > 0 ? .5 : -.5) * (g.hold > 1 ? 1 : 0) : a; q.p.heading += Math.atan2(sin(w - q.p.heading), cos(w - q.p.heading)) * min(1, dt * 4) }
+  }
+  private t1 = 0
   /** The empty place that the player will have most of, among those where somebody can come unseen. */
   best(legal: (x: number, y: number, z: number) => boolean): Spot | null { let n = 0; const now = performance.now(); for (const s of this.near) { if (s.q || (s.no ?? 0) > now) continue; if (legal(s.x, s.y, s.z)) { if ((s.bad ??= this.inTheWay(s)) || this.ask.busy?.(s.x, s.z, s.act === 'main' ? 2.2 : .8) || (s.act === 'main' && !this.near.some(o => o !== s && o.gang === s.gang && o.q)) /* a child only beside a grown-up who is there */) continue; return s } s.no = now + 350; if (++n > 9) return null } return null }
   /** On the asphalt of a street, or where somebody has to get through a door. */
@@ -99,10 +132,10 @@ export class Rest {
   /** Draws one of them. Further away they move less often, and between two moves their body costs nothing. */
   pose(q: Walker, dt: number, d: number, frame: number) {
     if (d < 11 && this.alarm) { const v = hypot(this.vx, this.vz), dx = q.x - this.px, dz = q.z - this.pz; const on = (dx * this.vx + dz * this.vz) / (v || 1), side = abs(dx * this.vz - dz * this.vx) / (v || 1); if (v > 4.5 && on > 0 && side < 1.5 && this.alarm(q, side, on / v)) return }
-    const s = q.at!, p = q.p, g = p.g; if (!s.sure && d < 48) { s.sure = true; if (inTown(s.x, s.z)) q.y = s.y = this.y(s.x, s.z, s.y + .25) } const top = s.y + s.seat; g.position.set(q.x, s.seat ? seatLift(p.look.height, top) : q.y, q.z); g.rotation.y = p.heading; p.speed = 0; p.sit = s.seat ? 1 : 0
+    const s = q.at!, p = q.p, g = p.g; if (s.tp && d < 50 && !this.set.has(p) && (frame + s.id) % 6 === 0 && abs(this.y(q.x, q.z, s.y + .1) - s.y) < .3) { this.set.add(p); p.reset() } /* from further away, and right after a jump, the ground of a raised plot is not known to their feet yet: they would stand with folded legs */ if (!s.sure && d < 48) { s.sure = true; if (inTown(s.x, s.z)) q.y = s.y = this.y(s.x, s.z, s.y + .25) } const top = s.y + s.seat; g.position.set(q.x, s.seat ? seatLift(p.look.height, top) : q.y, q.z); g.rotation.y = p.heading; p.speed = s.go ? s.go.v : 0; p.sit = s.seat ? 1 : 0
     if (s.stool && d < 130) this.things.put('kursi', q.x, s.y, q.z, s.id); if (s.act === 'sayur' && d < 160) this.things.put('bakul', q.x + sin(s.a) * .8, s.y, q.z + cos(s.a) * .8, s.a)
-    q.t += dt; const every = d > 12 && this.ask.behind?.(q.x, q.z) ? 10 : d < 16 ? 1 : d < 30 ? 2 : d < 50 ? 5 : 10, mine = (frame + s.id) % every === 0; (p as Actor).frozen = !mine; if (mine) {
-      const T = every * dt, L = DOES[s.act], n = Math.floor(q.t / 7 + part(s.id) * 9), a = s.act; p.lookYaw = a === 'nunggu' ? s.a + sin(q.t * .4) * 1.1 : null; p.update(T, a === 'ngobrol' && (n + s.id) % 2 === 0); strike(p, L[n % L.length], T, { bare: d > 30 }); if (a === 'tani') bend(p, q.t, s.id); if (a === 'main') { if ((s.id + Math.floor(q.t / 9)) % 3) squat(p, q.t); else hop(p, q.t) }
+    q.t += dt; const every = d > 12 && this.ask.behind?.(q.x, q.z) ? 10 : d < 16 || (s.go && s.go.v > .1 && d < 40) ? 1 : d < 30 ? 2 : d < 50 ? 5 : 10, mine = (frame + s.id) % every === 0; (p as Actor).frozen = !mine; if (mine) {
+      const T = every * dt, L = DOES[s.act], n = Math.floor(q.t / 7 + part(s.id) * 9), a = s.act; p.lookYaw = a === 'nunggu' ? s.a + sin(q.t * .4) * 1.1 : a === 'lihat' || a === 'antre' || a === 'parkir' ? s.a + sin(q.t * .3 + s.id) * .6 : null; p.update(T, a === 'ngobrol' && (n + s.id) % 2 === 0); strike(p, L[n % L.length], T, { bare: d > 30 }); if (a === 'tani') bend(p, q.t, s.id); if (a === 'foto') snap(p, q.t, s.id); if (a === 'gaya') show(p, s.id + Math.floor(q.t / 6)); if (a === 'main') { if ((s.id + Math.floor(q.t / 9)) % 3) squat(p, q.t); else hop(p, q.t) }
     } if (s.act === 'sapu' && d < 60) this.things.broom(p, s.y, q.t)
   }
   /* ================= places ================= */
@@ -112,10 +145,10 @@ export class Rest {
   private ok(x: number, z: number, y: number, r = .27, off = .45) { return this.ask.road(x, z).d > off && abs(this.y(x, z, y) - y) < .45 && this.ask.free(x, z, r) }
   /** From here, can somebody on the nearest road or alley see it? People behind a wall fill no street. */
   private *square(h: Home, T: Tile): Generator<void> {
-    const D = h.view?.data, sq = h.sq; if (!D) { this.tiles.delete('r' + h.key); return } /* let go of again before its turn came: next time */ const plots = sq.plots, S = D.sits, of = (x: number, z: number): Plot | null => { for (const p of plots) if (abs(p.p[0][0] - x) < 90 && abs(p.p[0][1] - z) < 90 && inPoly(p.p, x, z)) return p; return null }, name = (p: Plot | null) => (p ? `${p.what ?? ''} ${p.name ?? ''} ${p.use}` : ''), benches = new Set<string>()
+    const D = h.view?.data, sq = h.sq; if (!D) { this.tiles.delete('r' + h.key); return } /* let go of again before its turn came: next time */ const plots = sq.plots, S = D.sits, of = (x: number, z: number): Plot | null => { for (const p of plots) if (abs(p.p[0][0] - x) < 90 && abs(p.p[0][1] - z) < 90 && inPoly(p.p, x, z)) return p; return null }, name = (p: Plot | null) => (p ? `${p.what ?? ''} ${p.name ?? ''} ${p.use}` : ''), benches = new Set<string>(), served = new Set<string>(); for (const v of D.tamu) { served.add(v.id); yield* this.landmark(v, T) }
     // what the builders drew to sit on
     for (let i = 0; i < S.length; i += 5) {
-      if (i % 40 === 0) yield; if (S[i + 4] === 2) continue; const x = S[i], y = S[i + 1], z = S[i + 2], p = of(x, z), N = name(p); if (QUIET.test(N) || this.ask.road(x, z).d > 60) continue; const bench = S[i + 4] === 1, floor = y - (bench ? .46 : .42); let a = S[i + 3], table = -1, b = 1.25; for (let k = 0; k < S.length; k += 5) if (S[k + 4] === 2 && abs(S[k + 1] - y) < .7) { const d = hypot(S[k] - x, S[k + 2] - z); if (d < b) { b = d; table = k } } if (table >= 0) a = atan2(S[table] - x, S[table + 2] - z)
+      if (i % 40 === 0) yield; if (S[i + 4] === 2) continue; const x = S[i], y = S[i + 1], z = S[i + 2], p = of(x, z), N = name(p); if (QUIET.test(N) || this.ask.road(x, z).d > 60 || (p && served.has(p.id))) continue; const bench = S[i + 4] === 1, floor = y - (bench ? .46 : .42); let a = S[i + 3], table = -1, b = 1.25; for (let k = 0; k < S.length; k += 5) if (S[k + 4] === 2 && abs(S[k + 1] - y) < .7) { const d = hypot(S[k] - x, S[k + 2] - z); if (d < b) { b = d; table = k } } if (table >= 0) a = atan2(S[table] - x, S[table + 2] - z)
       const id = `${h.key}|${i}`, g = table >= 0 ? `${h.key}|m${table}` : `${h.key}|b${Math.round(x / 2)}_${Math.round(z / 2)}`, sit = { seat: bench ? .46 : .42, gang: g }, half = part(hash(id)) < .62; if (GUARD.test(N)) { this.add(T, id, x, z, floor, a, 'ronda', ['ronda', 'sarung', 'bapak'], NIGHT, .9, sit); this.add(T, id + 'd', x, z, floor, a, 'duduk', MEN, NOON, .45, { ...sit, gang: g + 'd' }); continue }
       if (!half && table >= 0) continue; if (p && LIVED.has(p.use) && !TRADE.has(p.use)) { benches.add(p.id); this.add(T, id, x, z, floor, a, 'duduk', p.use === 'kos' ? YOUNG : HOMEY, NOON, .3, sit) } else this.add(T, id, x, z, floor, a, table >= 0 && part(hash(id + 'm')) < .5 ? 'makan' : 'ngopi', EATERS, LATE, table >= 0 ? .42 : .34, sit)
     }
@@ -125,6 +158,15 @@ export class Rest {
       const signs = p.home.signs; if (TRADE.has(p.use) || LIVED.has(p.use)) this.front(T, p.id, x, y, z, a, { trade: TRADE.has(p.use), bikes: p.use === 'bengkel', old: !!p.card && p.card.age > 58, bench: benches.has(p.id), kids: signs.some(q => /mainan|bola/.test(q)) || (p.use !== 'kos' && !!p.card && p.card.age > 25 && p.card.age < 46) })
     }
     yield; yield* this.fields(sq, T, h.key)
+  }
+  /** The guests of one landmark: the worker has found out where they can be, here the rest of the world has its say (the road, what the game itself has put there). */
+  private *landmark(v: Kunjungan, T: Tile): Generator<void> {
+    const V: Visit = { ...v, level: level(v.hours, casting.hour), look: 0, all: [], lost: [] }, strolls = new Map<number, Stroll>(); this.visits.set(v.id, V); let n = 0; const why = new Map<unknown, string>(), torn = new Set<number>(); for (const s of v.spots) { if (++n % 3 === 0) yield; const no = this.ask.road(s.x, s.z).d < .35 ? 'jalan' : !s.seat && !this.ask.stand(s.x, s.z, .2, s.y) ? 'terhalang' : ''; if (no) { why.set(s, no); if (s.laku === 'foto' || s.laku === 'gaya' || s.laku === 'ngobrol') torn.add(s.gang) } }
+    n = 0; for (const s of v.spots) { /* nobody talks to nobody, or poses for a camera that is not there */
+      if (++n % 3 === 0) yield; const y = s.y, spare = s.rank > 1, no = why.get(s) ?? (torn.has(s.gang) ? 'sendirian' : ''); if (spare && !V.lost.length) break; if (no) { if (!spare) V.lost.push(`${s.laku} ${no}`); continue }
+      let go: Stroll | undefined; if (s.walk) { go = strolls.get(s.gang); if (!go) { let L = 0; const P = s.walk; for (let i = 3; i < P.length; i += 3) L += hypot(P[i] - P[i - 3], P[i + 2] - P[i - 1]); strolls.set(s.gang, (go = { p: P, L, at: L * part(hash(v.id + s.gang)), dir: 1, hold: 0, v: 0, t: 0 })) } }
+      const id = `${v.id}|${n}`, q: Spot = { id: hash(id), gang: hash(v.id + 'g' + s.gang), x: s.x, z: s.z, y, a: s.a, act: ACT[s.laku], who: s.who, hours: v.hours, share: 1, seat: s.seat, stool: false, q: null, look: 0, tp: V, rank: spare ? .4 : s.rank, roof: s.roof, out: s.out, go, side: s.side }; T.spots.push(q); V.all.push(q); if (spare) V.lost.pop()
+    }
   }
   /** The old town: the wall with the door in it is the one whose middle `homes` gives. */
   private *town(T: Tile): Generator<void> {
@@ -183,6 +225,11 @@ const gap = (a: number, b: number, x: number, z: number) => hypot(max(a * SQUARE
 function bend(p: Person, t: number, n: number) { const B = p.bones, s = sin(t * 1.7 + n), up = max(0, sin(t * .21 + n) - .8) * 4.5, k = 1 - min(1, up) * .85; B[0].rotation.x += .42 * k; B[1].rotation.x += .5 * k; B[2].rotation.x += .34 * k; for (const i of [11, 14]) B[i].rotation.x -= .42 * k; for (const [i, e] of [[5, 1], [8, -1]]) { B[i].rotation.set(-1.02 * k - .16 * s * e * k, 0, e * .1); B[i + 1].rotation.set(-.24 * k, 0, 0) } }
 /** A child on its heels, busy with something small. */
 function squat(p: Person, t: number) { const B = p.bones, k = p.g.scale.y; p.g.position.y -= .44 * k; for (const [h, s] of [[11, 1], [14, -1]]) { B[h].rotation.set(-1.75, s * .25, 0); B[h + 1].rotation.set(2.2, 0, 0); B[h + 2].rotation.set(-.45, 0, 0) } B[1].rotation.x = .4; for (const [a, s] of [[5, 1], [8, -1]]) { B[a].rotation.set(-1 + .12 * sin(t * 2.3 * s), 0, s * .1); B[a + 1].rotation.set(-.5, 0, 0) } }
+
+/** A telephone held up before the face with both hands, and now and then a look past it. */
+function snap(p: Person, t: number, n: number) { const B = p.bones, k = sin(t * .5 + n) > .75 ? .75 : 1, w = sin(t * 1.3 + n) * .03; for (const [i, e] of [[5, 1], [8, -1]]) { B[i].rotation.set(-1.18 * k + w, -.32 * e, 0); B[i + 1].rotation.set(-1.02 * k, 0, 0) } B[4].rotation.set(.02, (1 - k) * 1.2, 0) }
+/** For the picture: a wave, two fingers beside the face, both arms wide, hands on the hips, or just nicely upright. */
+function show(p: Person, n: number) { const B = p.bones, k = n % 5, L = B[5], R = B[8]; if (k === 0) { R.rotation.set(-.35, 0, -2.45); B[9].rotation.set(-.35, 0, 0) } else if (k === 1) { R.rotation.set(-1.05, .25, -.35); B[9].rotation.set(-2.05, 0, 0) } else if (k === 2) { L.rotation.set(-.12, 0, 1.45); R.rotation.set(-.12, 0, -1.45); B[6].rotation.set(-.12, 0, 0); B[9].rotation.set(-.12, 0, 0) } else if (k === 3) { L.rotation.set(.35, 0, .75); R.rotation.set(.35, 0, -.75); B[6].rotation.set(-1.75, 0, -.5); B[9].rotation.set(-1.75, 0, .5) } }
 
 /** From one chalk square to the next. */
 function hop(p: Person, t: number) { const B = p.bones, k = t % 5 < 3.2 ? abs(sin(t * 5.2)) : 0; p.g.position.y += k * .17; B[11].rotation.x = -.55 * k; B[12].rotation.x = 1.15 * k; for (const [i, s] of [[5, 1], [8, -1]]) B[i].rotation.set(0, 0, s * (.12 + .75 * k)) }

@@ -16,6 +16,7 @@
 #plate.new{animation:turn .55s cubic-bezier(.2,.9,.3,1)}@keyframes turn{from{transform:perspective(500px) rotateY(-82deg);opacity:.2}}
 #clock{margin:7px 0 0 3px;font-size:16px;text-shadow:0 1px 3px #000a}#fps{position:fixed;right:18px;top:16px;display:none;opacity:.8;text-shadow:0 1px 3px #000}.cm-dev #fps{display:block}
 
+#hp{position:fixed;z-index:6;left:50%;bottom:max(24px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(420px,calc(100vw - 32px));padding:16px 20px 14px;background:#14604a;border-radius:8px;box-shadow:inset 0 0 0 2px #14604a,inset 0 0 0 3.5px #f4f1e6,0 6px 24px #0007;text-align:center}#hp[hidden]{display:none}#hp b{font-size:21px}#hp p{margin:6px 0 12px;font-weight:400;font-size:16px}#hp button{min-height:46px;width:100%;border:0;border-radius:6px;background:#ffd25e;color:#22312b;font:inherit;font-size:17px}#hp small{display:block;margin-top:9px;font-size:14px;opacity:.9}.hp #road,.hp #step,.hp #credit{display:none}@media (max-height:460px){.hp #load h1{font-size:46px}#hp{left:auto;right:16px;transform:none;bottom:16px}}
 #credit{position:fixed;right:18px;bottom:2px;z-index:6;opacity:.75;text-shadow:0 1px 2px #000}.clean .hud,.clean #fps{display:none}
 @media (prefers-reduced-motion:reduce){#plate.new{animation:none}}
 </style></head><body>
@@ -33,4 +34,14 @@
 <div class="sign"><h1>CunRaMor</h1><h2>Kota Steenberg</h2></div>
 <div id="road"><i></i><div id="fill"><svg viewBox="0 0 66 50"><g fill="none" stroke="#1b1c1f" stroke-width="5"><circle cx="14" cy="39" r="8"/><circle cx="52" cy="39" r="8"/></g><path fill="#e2493f" d="M6 30q3-10 16-9h9l5 9h5l5-19 5 1 4 17q-10 0-13 8H24Q18 28 6 32z"/><path fill="#1b1c1f" d="M10 20q10-4 22-1l-2 4H12zM43 11h9v3h-9z"/><path fill="#2f6f5e" d="M20 19l5-14q5-3 9 1l9 7-2 3-9-4-2 8z"/><circle cx="31" cy="1" r="6" fill="#f2b134" transform="translate(0 3)"/><path fill="#2b3446" d="M20 18h11l7 6-2 9h-4l1-7-11-2z"/></svg></div><p id="step">Menyiapkan Kota Steenberg</p></div></div>
 <div id="credit">Data peta © OpenStreetMap contributors. Ketinggian: Mapzen/AWS Terrain Tiles</div>
-<script type="module" src="/src/main.ts"></script></body></html>
+<div id="hp" hidden><b>Buka di laptop dulu, ya.</b><p>Kota ini masih kegedean buat browser HP. Versi HP-nya lagi dibengkel.</p><button type="button">Kirim alamatnya ke laptop</button><small></small></div>
+<script type="module">
+// Phones and tablets: their browser closes the page while the town loads (docs/todo.md). Nothing heavy is fetched for them. ?sentuh goes in all the same, for tests.
+const q = m => matchMedia(m).matches, hp = !/[?&]sentuh\b/.test(location.search) && (q('(hover: none) and (pointer: coarse)') || (navigator.maxTouchPoints > 0 && !q('(any-pointer: fine)')))
+// A page from before an update asks for files that are gone: load it again, once a minute at most.
+const ulang = () => { let t = 0; try { t = +sessionStorage.muat || 0; sessionStorage.muat = Date.now() } catch { return false } if (Date.now() - t < 60000) return false; location.reload(); return true }
+if (!hp) import('/src/main.ts').catch(e => { console.error(e); if (!ulang()) document.getElementById('step').textContent = 'Gagal memuat. Coba muat ulang halamannya.' }); else {
+  document.documentElement.classList.add('hp'); const box = document.getElementById('hp'), say = box.querySelector('small'), url = location.origin; box.hidden = false; say.textContent = location.host
+  box.querySelector('button').onclick = async () => { try { if (navigator.share) await navigator.share({ title: 'CunRaMor', url }); else { await navigator.clipboard.writeText(url); say.textContent = 'Alamatnya sudah disalin: ' + location.host } } catch (e) { if (e.name !== 'AbortError') say.textContent = 'Ketik di laptop: ' + location.host } }
+}
+</script></body></html>

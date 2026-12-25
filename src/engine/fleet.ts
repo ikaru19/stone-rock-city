@@ -4,6 +4,7 @@ import { PAINT_UV, motorGeo, motorWheel, vmat } from '../vehicles'
 import { TERANG, jenisLampu } from '../kendaraan/lampu-motor'
 import { motor } from '../kendaraan/daftar'
 import { Caster, SunSight, casters } from './shadows'
+import { HEMAT, lepasBentuk } from './hemat'
 import { Sight } from './sight'
 import { Shape, simplify } from './simplify'
 
@@ -11,9 +12,9 @@ import { Shape, simplify } from './simplify'
  * One material for all vehicles. Every corner says what it is made of: aMat = roughness, metalness, share of the vehicle's own paint (0 = keeps its own colour) and
  * what is special about it (1 = lacquer, 2 = headlight, 3 = tail light). So a whole car is one draw, and all cars of a model together too, and still look the same as in parts.
  */
-const lampOn = { value: .1 }, make = <T extends THREE.MeshStandardMaterial>(m: T, coat: boolean) => {
+const SKALA = HEMAT ? 4 : 1, lampOn = { value: .1 }, make = <T extends THREE.MeshStandardMaterial>(m: T, coat: boolean) => {
   m.onBeforeCompile = s => {
-    s.uniforms.uTail = lampOn; s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 aMat; attribute float iLamp; varying vec4 vMat; varying float vLamp;').replace('#include <color_vertex>', '#include <color_vertex>\nvMat = aMat; vLamp = iLamp; vColor.rgb = aMat.z > 0. ? instanceColor.rgb * aMat.z : color.rgb;')
+    s.uniforms.uTail = lampOn; s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 aMat; attribute float iLamp; varying vec4 vMat; varying float vLamp;').replace('#include <color_vertex>', '#include <color_vertex>\nvMat = aMat' + (HEMAT ? ' * 4.' : '') + '; vLamp = iLamp; vColor.rgb = vMat.z > 0. ? instanceColor.rgb * vMat.z : color.rgb;')
     s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec4 vMat; varying float vLamp; uniform float uTail;').replace('#include <roughnessmap_fragment>', 'float roughnessFactor = vMat.x;').replace('#include <metalnessmap_fragment>', 'float metalnessFactor = vMat.y;')
       .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance = vMat.w > 2.5 ? vec3(1., .0116, .0052) * uTail : vMat.w > 1.5 ? vec3(1., .8879, .6584) * vLamp : vec3(0.);').replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>' + (coat ? '\nmaterial.clearcoat *= step(.5, vMat.w) * step(vMat.w, 1.5);' : ''))
   }; m.customProgramCacheKey = () => 'fleet' + coat; return m
@@ -51,6 +52,12 @@ function join(parts: Part[]) {
 type Jobs = [Shape, number[]][]
 const list = (g: THREE.BufferGeometry): Shape => ({ pos: g.attributes.position.array as Float32Array, idx: Uint32Array.from(g.index!.array), rest: ['color', 'aMat'].map(k => ({ a: g.attributes[k].array as Float32Array, n: g.attributes[k].itemSize })) })
 const solid = (s: Shape) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(s.pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(s.nor!, 3)); ['color', 'aMat'].forEach((k, i) => g.setAttribute(k, new THREE.BufferAttribute(s.rest[i].a, s.rest[i].n))); g.setIndex(new THREE.BufferAttribute(s.idx, 1)); return g }
+/** On a phone a shape takes a good third less, and only the graphics card keeps it: direction in bytes, colour and material (a quarter of it, see SKALA) in 16 bits. Several herds may share one shape, so it is made only once. */
+const padat = (g: THREE.BufferGeometry) => {
+  if (!HEMAT) return g; const o = new THREE.BufferGeometry(), A = g.attributes, n = A.position.count, N = new Int8Array(n * 4), C = new Uint16Array(n * 4).fill(65535), M = new Uint16Array(n * 4), u = (v: number) => Math.round(Math.min(1, Math.max(0, v)) * 65535)
+  for (let i = 0; i < n; i++) for (let e = 0; e < 4; e++) { M[i * 4 + e] = u(A.aMat.getComponent(i, e) / SKALA); if (e < 3) { N[i * 4 + e] = Math.round(A.normal.getComponent(i, e) * 127); C[i * 4 + e] = u(A.color.getComponent(i, e)) } }
+  o.setAttribute('position', new THREE.BufferAttribute(A.position.array, 3)); o.setAttribute('normal', new THREE.BufferAttribute(N, 4, true)); o.setAttribute('color', new THREE.BufferAttribute(C, 4, true)); o.setAttribute('aMat', new THREE.BufferAttribute(M, 4, true)); o.setIndex(new THREE.BufferAttribute(n < 65536 ? Uint16Array.from(g.index!.array) : g.index!.array, 1)); g.computeBoundingSphere(); o.boundingSphere = g.boundingSphere; lepasBentuk(o); return o
+}
 /** Hands the work to a worker, which is closed again when nothing is left to do. If there is none, it is done right here. */
 const helper = { w: null as Worker | null, n: 0, open: new Map<number, { jobs: Jobs; done(o: Shape[][]): void }>(),
   here() { const all = [...this.open.values()]; this.open.clear(); this.w?.terminate(); this.w = null; for (const o of all) o.done(o.jobs.map(([g, e]) => simplify(g, e))) },
@@ -61,10 +68,10 @@ const helper = { w: null as Worker | null, n: 0, open: new Map<number, { jobs: J
 /** Many copies of one shape. The list is written new for every picture. */
 class Herd {
   /** Another shape for the same vehicles. */
-  swap(g: THREE.BufferGeometry) { const old = this.mesh.geometry, q = new THREE.BufferGeometry(); for (const k of Object.keys(g.attributes)) q.setAttribute(k, g.attributes[k]); q.setIndex(g.index); if (this.lamp) q.setAttribute('iLamp', this.lamp); this.mesh.geometry = q; for (const k of Object.keys(old.attributes)) old.deleteAttribute(k); old.setIndex(null); old.dispose() } // others may still use the same lists, so only this one's own state is freed
+  swap(g: THREE.BufferGeometry) { const old = this.mesh.geometry, q = new THREE.BufferGeometry(); for (const k of Object.keys(g.attributes)) q.setAttribute(k, g.attributes[k]); q.setIndex(g.index); q.boundingSphere = g.boundingSphere; if (this.lamp) q.setAttribute('iLamp', this.lamp); this.mesh.geometry = q; for (const k of Object.keys(old.attributes)) old.deleteAttribute(k); old.setIndex(null); old.dispose() } // others may still use the same lists, so only this one's own state is freed
   mesh: THREE.InstancedMesh; n = 0; private room = 0; private lamp!: THREE.InstancedBufferAttribute
   constructor(g: THREE.BufferGeometry, m: THREE.Material, private plain = false) {
-    const q = new THREE.BufferGeometry(); for (const k of Object.keys(g.attributes)) q.setAttribute(k, g.attributes[k]); q.setIndex(g.index); this.mesh = new THREE.InstancedMesh(q, m, 1); this.mesh.frustumCulled = false; this.mesh.receiveShadow = !plain; this.mesh.castShadow = plain; this.mesh.matrixAutoUpdate = false; this.mesh.userData.ghost = this.mesh.userData.dynamic = true; this.grow(16); this.mesh.count = 0
+    const q = new THREE.BufferGeometry(); for (const k of Object.keys(g.attributes)) q.setAttribute(k, g.attributes[k]); q.setIndex(g.index); q.boundingSphere = g.boundingSphere; this.mesh = new THREE.InstancedMesh(q, m, 1); this.mesh.frustumCulled = false; this.mesh.receiveShadow = !plain; this.mesh.castShadow = plain; this.mesh.matrixAutoUpdate = false; this.mesh.userData.ghost = this.mesh.userData.dynamic = true; this.grow(16); this.mesh.count = 0
   }
   private grow(n: number) {
     const m = this.mesh, was = m.instanceMatrix.array, col = m.instanceColor?.array, lamp = this.lamp?.array; if (this.room) m.dispose(); this.room = n; const mk = (k: number, old?: ArrayLike<number>) => { const a = new Float32Array(n * k); if (old && old.length < a.length) a.set(old); const b = new THREE.InstancedBufferAttribute(a, k); b.setUsage(THREE.DynamicDrawUsage); return b }
@@ -82,8 +89,8 @@ class Kind {
   constructor(body: Part[], wheel: Part, at: THREE.Matrix4[], fine: boolean, ready: () => void, skin?: Model) {
     const FINE_ = skin ? skinned(skin, true) : FINE, PLAIN_ = skin ? skinned(skin, false) : PLAIN
     // until the simpler shapes have come back from the worker, the full ones stand in for them
-    const b = join(body), w = join([wheel]), whole = join([...body, ...at.map(m => ({ ...wheel, m }))]); this.body = OFF.map((_, i) => new Herd(i < 2 ? b : whole, fine && i < 2 ? FINE_ : PLAIN_)); this.wheel = [0, 1].map(() => new Herd(w, PLAIN)); const dark = () => DARK.map(() => new Herd(whole, SOLID, true)); this.still = dark(); this.live = dark(); this.all = [...this.body, ...this.wheel]; this.dark = [...this.still, ...this.live]
-    helper.ask([[list(whole), OFF.slice(1)], [list(b), [OFF[1]]], [list(w), [OFF[1]]]], ([far, [one], [rim]]) => { const f = far.map(solid); f.slice(1).forEach((g, i) => this.body[i + 2].swap(g)); this.body[1].swap(solid(one)); this.wheel[1].swap(solid(rim)); for (const h of [this.still, this.live]) h.forEach((q, i) => q.swap(f[i])); ready() })
+    const b_ = join(body), w_ = join([wheel]), whole_ = join([...body, ...at.map(m => ({ ...wheel, m }))]), jobs: Jobs = [[list(whole_), OFF.slice(1)], [list(b_), [OFF[1]]], [list(w_), [OFF[1]]]], b = padat(b_), w = padat(w_), whole = padat(whole_); this.body = OFF.map((_, i) => new Herd(i < 2 ? b : whole, fine && i < 2 ? FINE_ : PLAIN_)); this.wheel = [0, 1].map(() => new Herd(w, PLAIN)); const dark = () => DARK.map(() => new Herd(whole, SOLID, true)); this.still = dark(); this.live = dark(); this.all = [...this.body, ...this.wheel]; this.dark = [...this.still, ...this.live]
+    helper.ask(jobs, ([far, [one], [rim]]) => { const f = far.map(s => padat(solid(s))); f.slice(1).forEach((g, i) => this.body[i + 2].swap(g)); this.body[1].swap(padat(solid(one))); this.wheel[1].swap(padat(solid(rim))); for (const h of [this.still, this.live]) h.forEach((q, i) => q.swap(f[i])); ready() })
   }
 }
 /** Something that stands parked: a scooter, or a car that nobody can touch yet. Set `on` to false when somebody rides off with it, then call `fleet.changed()`. */

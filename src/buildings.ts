@@ -2,6 +2,7 @@ import * as THREE from 'three'
 import { Batch, Frame, P2, Rng, V3, box, centroid, clamp, inPoly, lerp, v3 } from './util'
 import { BoardStyle, Boards, Room, TexSet, UV, roomUV } from './textures'
 import { evenLeaves } from './trees'
+import { HEMAT } from './engine/hemat'
 
 export type MatName = 'mural' | 'plaster' | 'plasterOld' | 'shutter' | 'glass' | 'glassLit' | 'pane' | 'goods' | 'room' | 'sign' | 'signLit' | 'tile' | 'zinc' | 'concrete' | 'wood' | 'louver' | 'roster' | 'tarp' | 'flat' | 'metal' | 'far' | 'paving' | 'pavingSlab' | 'ceramic' | 'stone' | 'brick' | 'weave' | 'asphalt' | 'ground' | 'grass' | 'rows' | 'paddy' | 'water' | 'leaf' | 'lamp' | 'wire' | 'paint'
 export const C = (s: string) => new THREE.Color(s)
@@ -34,15 +35,30 @@ const plateBack = (k: Kit, m: MatName, f: Frame, u0: number, u1: number, y0: num
 const two = (b: Batch, A: V3, B: V3, D: V3, E: V3, c: THREE.Color, uv: UV = [0, 0, 1, 1], under = .72) => { b.quad(A, B, D, E, uv, c); b.quad(B, A, E, D, [uv[2], uv[1], uv[0], uv[3]], under === 1 ? c : c.clone().multiplyScalar(under)) }
 /** Cheap rounded lump: fruit, pots, tank tops. */
 export function blob(b: Batch, c: V3, R: number, col: THREE.Color) {
+  if (HEMAT) return selongsong(b, [v3(c.x, c.y, c.z), v3(c.x, c.y + R, c.z)], [R, 0], UP, col, 5, R * 2)
   const t = v3(c.x, c.y + R, c.z), q = [0, 1, 2, 3, 4].map(i => v3(c.x + Math.cos(i * 1.2566) * R, c.y, c.z - Math.sin(i * 1.2566) * R)), dark = col.clone().multiplyScalar(.86)
   b.open(R * 2); for (let i = 0; i < 5; i++) b.tri(q[i], q[(i + 1) % 5], t, [0, 0], [1, 0], [.5, 1], i < 2 ? col : dark); b.close()
 }
 /** Rounder ball for balloons, domes and lamp globes. */
 export function ball(b: Batch, c: V3, R: number, col: THREE.Color, n = 8, sy = 1, half = false) {
+  if (HEMAT && R < 1.2) { const m = half ? 3 : 4, J = Array.from({ length: m + 1 }, (_, j) => 1 - (j / m) * (half ? 1 : 2)).map(q => q * Math.PI / 2).reverse(); return selongsong(b, J.map(a => v3(c.x, c.y + Math.sin(a) * R * sy, c.z)), J.map(a => Math.cos(a) * R), UP, col, Math.min(n, 7), R * 2) }
   const m = half ? 4 : 6, P = (i: number, j: number) => { const t = (j / m) * (half ? Math.PI / 2 : Math.PI), a = (i / n) * 6.28318; return v3(c.x + Math.sin(t) * Math.cos(a) * R, c.y + Math.cos(t) * R * sy, c.z - Math.sin(t) * Math.sin(a) * R) }
   b.open(R * 2); for (let i = 0; i < n; i++) for (let j = 0; j < m; j++) if (j) b.quad(P(i, j + 1), P(i + 1, j + 1), P(i + 1, j), P(i, j), [i / n, 0, (i + 1) / n, 1], col); else b.tri(P(i, 1), P(i + 1, 1), P(i, 0), [0, 0], [1, 0], [.5, 1], col); b.close()
 }
+const UP = v3(0, 1, 0)
+/** The light version for phones of everything round: one skin along a line, its corners shared and shaded smoothly, a sixth of the corners. `r`: how thick at every point, 0 closes it to a tip. `axis`: it leans with its profile like a ball. */
+function selongsong(b: Batch, p: V3[], r: number[], axis: V3 | null, col: THREE.Color, n: number, wide: number, loop = false) {
+  const N = p.length, d = v3(), x = v3(), y = v3(), q = v3(), m = v3(), e = v3(), base = b.pos.length / 3, w = wide < .12 ? n : n + 1 /* thick ones may carry a picture: its edge needs corners of its own */; b.open(wide)
+  for (let j = 0; j < N; j++) {
+    e.subVectors(p[loop ? (j + 1) % N : Math.min(N - 1, j + 1)], p[loop ? (j + N - 1) % N : Math.max(0, j - 1)]); if (e.lengthSq() > 1e-12) d.copy(e).normalize(); if (j) x.addScaledVector(d, -x.dot(d)).normalize(); else x.crossVectors(Math.abs(d.y) > .9 ? X1 : UP, d).normalize(); y.crossVectors(d, x)
+    const a = Math.max(0, j - 1), c = Math.min(N - 1, j + 1), lean = axis ? Math.atan2(p[c].distanceTo(p[a]), r[a] - r[c]) : j > 1 && !loop && p[j].equals(p[j - 1]) ? 0 : Math.PI / 2, s = Math.sin(lean), k = Math.cos(lean)
+    for (let i = 0; i < w; i++) { const t = (i / n) * 6.28318; m.copy(x).multiplyScalar(Math.cos(t)).addScaledVector(y, Math.sin(t)); q.copy(p[j]).addScaledVector(m, r[j]); m.multiplyScalar(s).addScaledVector(d, k).normalize(); b.vert(q, m, i / n * 2, j / Math.max(1, N - 1), col) }
+  }
+  for (let j = 0; j < (loop ? N : N - 1); j++) { const J = (j + 1) % N, A = base + j * w, B = base + J * w; if (p[j].equals(p[J]) && r[j] === r[J]) continue; for (let i = 0; i < n; i++) { const e = (i + 1) % w; if (r[j] > 1e-6) b.idx.put3(A + i, A + e, B + e); if (r[J] > 1e-6) b.idx.put3(A + i, B + e, B + i) } } b.close()
+}
+const X1 = v3(1, 0, 0)
 export function tube(b: Batch, a: V3, c: V3, r0: number, r1: number, col: THREE.Color, n = 6, cap = false) {
+  if (HEMAT) { const R = Math.max(r0, r1), k = Math.min(n, R < .035 ? 3 : R < .09 ? 4 : R < .25 ? 6 : 10); return cap ? R < .06 ? selongsong(b, [a, c, c], [r0, r1, 0], null, col, k, R * 2) : selongsong(b, [a, c, c, c], [r0, r1, r1, 0], null, col, k, R * 2) : selongsong(b, [a, c], [r0, r1], null, col, k, R * 2) }
   const d = v3().subVectors(c, a).normalize(), s = Math.abs(d.y) > .9 ? v3(1, 0, 0) : v3(0, 1, 0), x = v3().crossVectors(s, d).normalize(), y = v3().crossVectors(d, x)
   const P = (o: V3, R: number, i: number) => { const t = (i / n) * 6.28318; return o.clone().addScaledVector(x, Math.cos(t) * R).addScaledVector(y, Math.sin(t) * R) }
   b.open(Math.max(r0, r1) * 2); for (let i = 0; i < n; i++) {
@@ -51,9 +67,9 @@ export function tube(b: Batch, a: V3, c: V3, r0: number, r1: number, col: THREE.
   } b.close()
 }
 const post = (k: Kit, m: MatName, f: Frame, u: number, y0: number, y1: number, d: number, R: number, c: THREE.Color, n = 6, cap = false, R1 = R) => tube(k.get(m), f.p(u, y0, d), f.p(u, y1, d), R, R1, c, n, cap)
-const ring = (b: Batch, f: Frame, u: number, y: number, d: number, R: number, t: number, c: THREE.Color, n = 12) => { for (let q = 0; q < n; q++) { const A = (q / n) * 6.2832, B = ((q + 1) / n) * 6.2832; tube(b, f.p(u + Math.cos(A) * R, y + Math.sin(A) * R, d), f.p(u + Math.cos(B) * R, y + Math.sin(B) * R, d), t, t, c, 4) } }
+const ring = (b: Batch, f: Frame, u: number, y: number, d: number, R: number, t: number, c: THREE.Color, n = 12) => { if (HEMAT) { const m = Math.min(n, 10); return selongsong(b, Array.from({ length: m }, (_, q) => f.p(u + Math.cos((q / m) * 6.2832) * R, y + Math.sin((q / m) * 6.2832) * R, d)), Array(m).fill(t), null, c, 3, t * 2, true) } for (let q = 0; q < n; q++) { const A = (q / n) * 6.2832, B = ((q + 1) / n) * 6.2832; tube(b, f.p(u + Math.cos(A) * R, y + Math.sin(A) * R, d), f.p(u + Math.cos(B) * R, y + Math.sin(B) * R, d), t, t, c, 4) } }
 /** Hanging line between two points. */
-export function sagLine(b: Batch, a: V3, c: V3, sag: number, r = .017, col = C('#1d1d1f'), n = 8) { let p = a; for (let i = 1; i <= n; i++) { const t = i / n, q = a.clone().lerp(c, t); q.y -= Math.sin(t * Math.PI) * sag; tube(b, p, q, r, r, col, 3); p = q } }
+export function sagLine(b: Batch, a: V3, c: V3, sag: number, r = .017, col = C('#1d1d1f'), n = 8) { if (HEMAT) { const m = Math.min(n, 6); return selongsong(b, Array.from({ length: m + 1 }, (_, i) => { const q = a.clone().lerp(c, i / m); q.y -= Math.sin((i / m) * Math.PI) * sag; return q }), Array(m + 1).fill(r), null, col, 3, r * 2) } let p = a; for (let i = 1; i <= n; i++) { const t = i / n, q = a.clone().lerp(c, t); q.y -= Math.sin(t * Math.PI) * sag; tube(b, p, q, r, r, col, 3); p = q } }
 /** One leafy card. Normals lean up so the leaves catch the sky like a soft clump. */
 export function leafCard(b: Batch, c: V3, s: number, a: number, tilt: number, tint: THREE.Color, sy = s) {
   const x = v3(Math.cos(a) * s, 0, -Math.sin(a) * s), y = v3(Math.sin(a) * Math.sin(tilt) * sy, Math.cos(tilt) * sy, Math.cos(a) * Math.sin(tilt) * sy), n = v3(Math.sin(a) * .4, 1, Math.cos(a) * .4).normalize(), i = b.pos.length / 3

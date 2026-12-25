@@ -10,6 +10,7 @@ import { COST, FIELDS, type Ground, areaOf, edgeGap, middle, spread } from './fi
 import { drawThing } from './things.ts'
 import { gantungLampu, mulaiLampu } from './gantung.ts'
 import { pinggir } from './pinggir.ts'
+import { type Kunjungan, kunjungan } from './tamu.ts'
 import { SIZE } from './square.ts'
 import type { Alley, Plot, Square } from './square.ts'
 
@@ -23,8 +24,8 @@ export type Mesh = { pos: Int16Array; nor: Int8Array; uv: Int16Array; col: Uint8
 export type HouseData = {
   key: string; /** middle of the square; packed corners are measured from here */ x: number; y: number; z: number; /** how far they can be from there (REACH in pen.ts, or more) */ reach: number
   solid: Mesh; leaf: Mesh; signs: Mesh; boards: Board[]; sheet: number
-  /** see blocks.ts */ blocks: Float32Array; flat: { p: P2[]; y: number }[]
-  lamps: Float32Array; /** light without a bulb that can be seen */ glow: Float32Array; /** x, y, z, heading of every door */ doors: Float32Array; parks: Float32Array; smokes: Float32Array; /** x, y, z, heading, kind of every stool, bench and table */ sits: Float32Array
+  /** see blocks.ts */ blocks: Float32Array; flat: { p: P2[]; y: number }[]; /** who can be where in the landmarks: tamu.ts */ tamu: Kunjungan[]
+  lamps: Float32Array; /** light without a bulb that can be seen */ glow: Float32Array; /** x, y, z, heading of every door */ doors: Float32Array; parks: Float32Array; /** cars, see mobil-parkir.ts */ mobil: Float32Array; smokes: Float32Array; /** x, y, z, heading, kind of every stool, bench and table */ sits: Float32Array
   /** triangles near, fine, middle, far */ tris: [number, number, number, number]; homes: number
   /** names in the data that have no drawing of their own */ unknown: string[]; /** signs of life left out because the terrace was full */ crowded: number; /** landmarks that have no design in public.ts yet and only got grass, trees and their name */ kept: string[]
 }
@@ -37,6 +38,14 @@ const pack = (p: Pen): Mesh => {
   const put = (l: { a: Uint32Array }, from: number, count: number) => { idx.set(l.a.subarray(from, from + count), n); const s = n; n += count; return s }
   P.forEach((q: Piece, i) => { pieces.set(q.box, i * PIECE); pieces[i * PIECE + 6] = put(a, q.at[0], q.at[1]); put(w, q.at[6], q.at[7]); pieces[i * PIECE + 7] = q.at[1] + q.at[7]; pieces[i * PIECE + 12] = q.at[1]; pieces[i * PIECE + 8] = put(b, q.at[2], q.at[3]); pieces[i * PIECE + 9] = q.at[3] }); P.forEach((q, i) => { pieces[i * PIECE + 10] = put(c, q.at[4], q.at[5]); pieces[i * PIECE + 11] = q.at[5] }); const far = put(d, 0, d.n)
   return { pos: p.pos.slice(0, p.n * 4), nor: p.nor.slice(0, p.n * 4), uv: p.uvs.slice(0, p.n * 2), col: p.col.slice(0, p.n * 4), idx: idx.slice(0, n), pieces, far: [far, d.n] }
+}
+
+/** For a phone: only the simple forms and the far block, with nothing but their own corners. A tenth of the whole; the rest is brought when somebody comes near. */
+export function jarang(m: Mesh): Mesh {
+  const n = m.pieces.length / PIECE, L = [m.far[1]]; for (let i = 0; i < n; i++) L.push(m.pieces[i * PIECE + 11]); const idx = new Uint32Array(L.reduce((a, b) => a + b, 0)), baru = new Int32Array(m.pos.length / 4).fill(-1), pieces = m.pieces.slice(), asal: number[] = []; let at = 0
+  const ambil = (from: number, count: number) => { const s = at; for (let i = from; i < from + count; i++) { const v = m.idx[i]; if (baru[v] < 0) baru[v] = asal.push(v) - 1; idx[at++] = baru[v] } return s }
+  for (let i = 0; i < n; i++) { const o = i * PIECE; pieces[o + 10] = ambil(m.pieces[o + 10], m.pieces[o + 11]); for (const e of [6, 7, 8, 9, 12]) pieces[o + e] = 0 } const far = ambil(...m.far), pilih = <T extends Int16Array | Int8Array | Uint8Array>(a: T, k: number) => { const o = new (a.constructor as new (n: number) => T)(asal.length * k); asal.forEach((v, i) => { for (let e = 0; e < k; e++) o[i * k + e] = a[v * k + e] }); return o }
+  return { pos: pilih(m.pos, 4), nor: pilih(m.nor, 4), uv: pilih(m.uv, 2), col: pilih(m.col, 4), idx, pieces, far: [far, m.far[1]] }
 }
 
 /** Distance from a wall outwards to the edge of the plot. */
@@ -140,15 +149,15 @@ function alley(c: Ctx, a: Alley, lamps: boolean) {
 export function* buildSteps(sq: Square, ground: (x: number, z: number) => number): Generator<void, HouseData> {
   const [ix, iz] = sq.key.split('_').map(Number), cx = (ix + .5) * SIZE, cz = (iz + .5) * SIZE, ys = [...sq.plots.map(p => p.y), ...sq.land.map(l => ground(...middle(l.p))), ...sq.alleys.flatMap(a => a.p.map(q => q[1]))], cy = ys.length ? (Math.min(...ys) + Math.max(...ys)) / 2 : ground(cx, cz)
   const far = Math.max(0, ...sq.plots.flatMap(p => p.p.flatMap(q => [Math.abs(q[0] - cx), Math.abs(q[1] - cz)])), ...(sq.pinggir ?? []).flatMap(r => r.p.flatMap(q => [Math.abs(q[0] - cx) + r.d, Math.abs(q[2] - cz) + r.d]))) + 12, reach = Math.max(REACH, Math.ceil(far / 10) * 10)
-  const pen = new Pen(cx, cy, cz, false, reach), leaf = new Pen(cx, cy, cz, true, reach), words = new Pen(cx, cy, cz, false, reach), signs = new Signs(words, pen), c: Ctx = { pen, leaf, signs, solid: new Solids(), lamps: [], glow: [], doors: [], parks: [], smokes: [], sits: [], g: ground, r: new Rng(hash(sq.key)), unknown: new Set(), crowded: 0 }, kept: string[] = []; let homes = 0; words.start()
+  const pen = new Pen(cx, cy, cz, false, reach), leaf = new Pen(cx, cy, cz, true, reach), words = new Pen(cx, cy, cz, false, reach), signs = new Signs(words, pen), c: Ctx = { pen, leaf, signs, solid: new Solids(), lamps: [], glow: [], doors: [], parks: [], mobil: [], smokes: [], sits: [], g: ground, r: new Rng(hash(sq.key)), unknown: new Set(), crowded: 0 }, kept: string[] = []; let homes = 0; words.start()
   const own = !sq.things.some(t => /lampu/.test(t.k)); for (const a of sq.alleys) { alley(c, a, own); yield }
   for (const p of sq.plots) { homes += plot(c, p, sq.district, kept, sq.alleys); yield }
   // a square full of fields may not cost more than one full of houses
   const want = sq.land.reduce((s, l) => s + areaOf(l.p) * (COST[l.use] ?? .1), 0), room = Math.max(9000, 62000 - homes * 420), thick = want > room ? Math.sqrt(room / want) : 1
   for (const [i, l] of sq.land.entries()) { const m = middle(l.p); c.r = new Rng(hash(sq.key + i)); if (!FIELDS[l.use]) { c.unknown.add('lahan: ' + l.use); continue } FIELDS[l.use](c, { p: l.p, H: (x, z) => ground(x, z) + .1, level: false, row: l.row ?? longSide(l.p), thick, seed: hash(sq.key + '|' + i), district: sq.district, way: undefined, free: (x, z) => !sq.plots.some(p => Math.abs(p.p[0][0] - x) < 60 && Math.abs(p.p[0][1] - z) < 60 && inPoly(p.p, x, z)), name: '' }); void m; yield }
   pen.start(); leaf.start(); let n = 0; for (const t of sq.things) { c.r = new Rng(hash(`${t.k}|${t.x.toFixed(1)}|${t.z.toFixed(1)}`)); drawThing(c, t, floorAt(sq, t.x, t.z, ground)); if (++n % 12 === 0) { pen.end(); leaf.end(); yield; pen.start(); leaf.start() } } pen.end(); leaf.end(); for (const r of sq.pinggir ?? []) { const m = mulaiLampu(c); pinggir(c, r); gantungLampu(c, m, ground); yield } words.end()
-  const solidM = pack(pen); yield; const leafM = pack(leaf), wordM = pack(words), tr = (i: number) => Math.round((pen.lists[i].n + leaf.lists[i].n + words.lists[i].n) / 3)
-  return { key: sq.key, x: cx, y: cy, z: cz, reach, solid: solidM, leaf: leafM, signs: wordM, boards: signs.list, sheet: signs.height, blocks: c.solid.data, flat: c.solid.flat, lamps: Float32Array.from(c.lamps), glow: Float32Array.from(c.glow), doors: Float32Array.from(c.doors), parks: Float32Array.from(c.parks), smokes: Float32Array.from(c.smokes), sits: Float32Array.from(c.sits), tris: [tr(0), tr(1), tr(2), tr(3)], homes, unknown: [...c.unknown], crowded: c.crowded, kept }
+  const tamu = kunjungan(c, sq, ground, nearestWay); yield; const solidM = pack(pen); yield; const leafM = pack(leaf), wordM = pack(words), tr = (i: number) => Math.round((pen.lists[i].n + leaf.lists[i].n + words.lists[i].n) / 3)
+  return { key: sq.key, x: cx, y: cy, z: cz, reach, solid: solidM, leaf: leafM, signs: wordM, boards: signs.list, sheet: signs.height, blocks: c.solid.data, flat: c.solid.flat, lamps: Float32Array.from(c.lamps), glow: Float32Array.from(c.glow), doors: Float32Array.from(c.doors), parks: Float32Array.from(c.parks), mobil: Float32Array.from(c.mobil), smokes: Float32Array.from(c.smokes), sits: Float32Array.from(c.sits), tamu, tris: [tr(0), tr(1), tr(2), tr(3)], homes, unknown: [...c.unknown], crowded: c.crowded, kept }
 }
 const floorAt = (sq: Square, x: number, z: number, g: (x: number, z: number) => number) => { for (const p of sq.plots) if (Math.abs(p.p[0][0] - x) < 60 && Math.abs(p.p[0][1] - z) < 60 && inPoly(p.p, x, z)) return p.y; return g(x, z) }
 export function buildSquare(sq: Square, ground: (x: number, z: number) => number): HouseData { const g = buildSteps(sq, ground); for (;;) { const s = g.next(); if (s.done) return s.value } }

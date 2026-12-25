@@ -1,3 +1,4 @@
+import { HEMAT } from '../engine/hemat'
 import { HALF, UN } from './land'
 import type { Region } from './region'
 /* ------------------------------------------------------------------ *
@@ -10,7 +11,7 @@ const ORDER = { path: 0, farm: 1, lane: 2, hill: 3, street: 4, main: 5 } as cons
 export class Chart {
   paper: HTMLCanvasElement; private lines: { p: Path2D; w: number; k: number; box: [number, number, number, number] }[] = []; private river = new Path2D(); private rounds: { x: number; z: number; r: number; w: number }[]; districts: Region['names']['districts']
   constructor(private R: Region) {
-    const n = 1250, c = (this.paper = document.createElement('canvas')); c.width = c.height = n; const g = c.getContext('2d')!, im = g.createImageData(n, n), L = R.land, rgb = Object.fromEntries(Object.entries(PAPER).map(([k, h]) => [k, [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16))])), s = (2 * HALF) / n
+    const n = HEMAT ? 800 : 1250, c = (this.paper = document.createElement('canvas')); c.width = c.height = n; const g = c.getContext('2d')!, im = g.createImageData(n, n), L = R.land, rgb = Object.fromEntries(Object.entries(PAPER).map(([k, h]) => [k, [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16))])), s = (2 * HALF) / n
     for (let j = 0, k = 0; j < n; j++) for (let i = 0; i < n; i++, k += 4) { const x = (i + .5) * s - HALF, z = (j + .5) * s - HALF, q = rgb[L.zone(x, z, 0)] ?? rgb.hutan, gi = Math.min(799, Math.floor((x + HALF) / 12.5)), gj = Math.min(799, Math.floor((z + HALF) / 12.5)), G = L.grid, o = gj * 801 + gi, f = 1 + Math.max(-.16, Math.min(.12, (G[o + 1] - G[o] + G[o + 801] - G[o]) * .004)); im.data[k] = q[0] * f; im.data[k + 1] = q[1] * f; im.data[k + 2] = q[2] * f; im.data[k + 3] = 255 }
     g.putImageData(im, 0, 0); for (const v of L.river) v.p.forEach((q, i) => (i ? this.river.lineTo(q[0], q[2]) : this.river.moveTo(q[0], q[2])))
     for (const r of L.roads) { const p = new Path2D(); let b: [number, number, number, number] = [1e9, 1e9, -1e9, -1e9]; r.p.forEach((q, i) => { i ? p.lineTo(q[0], q[2]) : p.moveTo(q[0], q[2]); b = [Math.min(b[0], q[0]), Math.min(b[1], q[2]), Math.max(b[2], q[0]), Math.max(b[3], q[2])] }); this.lines.push({ p, w: r.w, k: ORDER[r.kind], box: b }) } this.lines.sort((a, b) => a.k - b.k)

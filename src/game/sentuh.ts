@@ -1,3 +1,4 @@
+import { layarSentuh } from '../engine/hemat'
 import { ALL, ACTIONS, type Action, type Keys } from './keys'
 /* ------------------------------------------------------------------ *
  *  TOUCH. On a phone or tablet the game draws its own buttons: a      *
@@ -8,9 +9,7 @@ import { ALL, ACTIONS, type Action, type Keys } from './keys'
  *  the start. A laptop with a touch screen changes over with the      *
  *  first finger and back with the first key. `?sentuh` forces it.     *
  * ------------------------------------------------------------------ */
-const mq = (q: string) => typeof matchMedia === 'function' && matchMedia(q).matches
-/** Is this a machine without mouse and keyboard? */
-export const layarSentuh = () => /[?&]sentuh\b/.test(location.search) || mq('(hover: none) and (pointer: coarse)') || (navigator.maxTouchPoints > 0 && !mq('(any-pointer: fine)'))
+export { layarSentuh }
 type Tuan = { keys: Keys; canvas: HTMLElement; turn(dx: number, dy: number): void; zoom(d: number): void; /** first finger: sound may start now */ mulai(): void; driving(): boolean; /** at a stall with something to choose */ pilih(): boolean; aim(): boolean }
 /** [action, what it says, where: j on foot, k driving, both; size; from the right, from the bottom, in button sizes] */
 type Tombol = { a: Action; teks: string; di: 'jalan' | 'kendaraan' | 'semua'; r: number; b: number; besar?: true; kecil?: true; atas?: true }
