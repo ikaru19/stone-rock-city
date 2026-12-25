@@ -88,7 +88,7 @@ export class ParkPlan {
   /** Cars that stand near by, so that no two of them look the same. */ private twins = new Map<number, { x: number; z: number; k: string }[]>()
   private add(out: Stand[], r: Rng, x: number, z: number, a: number, car: string, who: Whose, u = r.next()) {
     const last = out[out.length - 1]; const jenis = car ? '' : pilihMotor(this.spot(who), r.next()), cat = car ? bentuk(car).cat : motor(jenis).cat; let paint = r.pick(cat); const same = () => { if (!car) return !!last && last.jenis === jenis && last.paint === paint; for (const o of this.cells(this.twins, x, z, 30)) if (o.k === car + paint && hyp(o.x - x, o.z - z) < 30) return true; return false }
-    for (let i = 0; i < 9 && same(); i++) paint = r.pick(cat); if (car) this.push(this.twins, x, z, 30, { x, z, k: car + paint }); out.push({ x, z, a, car, paint, jenis, who, u }); this.take(x, z, a, !!car)
+    for (let i = 0; i < 9 && same(); i++) paint = r.pick(cat); if (car) this.push(this.twins, x, z, 30, { x, z, k: car + paint }); out.push({ x, z, a, car, paint, jenis, who, u }); this.take(x, z, a, !!car); /* a bus is longer than the circles of a car: nobody stands in its ends */ const half = car ? bentuk(car).spec.L / 2 - .9 : 0; for (let f = half; f > 1.5; f -= 1) for (const e of [f, -f]) this.push(this.taken, x + sin(a) * e, z + cos(a) * e, CELL, { x: x + sin(a) * e, z: z + cos(a) * e, r: .95 })
   }
 /** What belongs there comes from the mix of kendaraan/campur.ts. */
   private spot(who: Whose) { return { jalan: who === 'sawah' ? 'farm' : who === 'rumah' || who === 'kos' ? 'lane' : 'street', parkir: true, kafe: who === 'warung' } }
