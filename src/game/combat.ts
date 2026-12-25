@@ -125,7 +125,7 @@ export class Fighter {
 /* ---- what people say ---- */
 const LINES = {
   fight: ['Wani ta?', 'Sampeyan sing mulai lho!', 'Ayo, sini! Sini!', 'Tak kira kenal, ternyata ngajak ribut.', 'Pegangin sandalku.'], friend: ['Heh, koncoku iku!', 'Lho, lapo iki!', 'Sik, sik! Satu lawan satu apa rame-rame?', 'Tetanggaku itu, Mas!'],
-  vendor: ['Daganganku, Mas! Jangan di sini!', 'Gelasnya beli, Mas, gelasnya!', 'Keluar! Ribut di luar!'], run: ['Aku cuma lewat!', 'Tulung! Tulung!', 'Mlayu, rek!'], plead: ['Ampun, Mas! Ampun!', 'Wis, wis! Aku salah!', 'Ambil aja, Mas. Ambil.', 'Aku punya cicilan, Mas!'],
+  vendor: ['Daganganku, Mas! Jangan di sini!', 'Gelasnya beli, Mas, gelasnya!', 'Keluar! Ribut di luar!'], run: ['Aku cuma lewat!', 'Tulung! Tulung!', 'Mlayu, rek!'], /* a vehicle comes straight at them */ awas: ['Awas, rek!', 'Rem, Mas! Rem!', 'Eh, sikilku!', 'Jalannya di sana, Mas!'], plead: ['Ampun, Mas! Ampun!', 'Wis, wis! Aku salah!', 'Ambil aja, Mas. Ambil.', 'Aku punya cicilan, Mas!'],
   freeze: ['Lho, lho, lho.', 'Ini beneran?'], gawk: ['Pisahkan, rek!', 'Jangan dipisah dulu. Eh, pisahkan!', 'Panggil RT!', 'Siapa yang mulai?'], cool: ['Wis, wis. Capek.', 'Awas ya. Tak tandai jaketmu.', 'Untung aku sabar.', 'Sudah. Malu dilihat orang.'],
   /* lifted up again by somebody */ grateful: ['Suwun. Tak kira sudah pagi.', 'Suwun, ya. Kakiku masih ada, kan?', 'Suwun. Jangan difoto, ya.'],
   thanks: ['Suwun, Mas. Aku pulang.', 'Nggak lapor, Mas. Sumpah.'], shame: ['Sandal, rek! Isin aku!', 'Lho, tak kira apa. Sandal!', 'Bekasnya ada merknya, Mas!'], gun: ['Pistol! Bawa pistol!', 'Tiarap, rek! Tiarap!', 'Itu asli ta?'], shot: ['Itu bukan petasan!', 'Masuk! Masuk semua!', 'Tutup pintunya!'],
@@ -526,8 +526,8 @@ export class Combat {
       f.next = 'duck'; this.to(f, 'wait', this.rng.range(.04, .26) + d * .004); if (d < 40 && said++ < 2) this.say(f, 'shot', true)
     }
   }
-  /** Away from (x, z), now. */
-  flee(a: Actor, x: number, z: number) { if (isChild(a.p.look)) { this.kid(a); return } const f = this.enlist(a); if (!f) { this.people.give(a); return } if (f.safe || !f.own) return; f.fx = x; f.fz = z; f.foe = null; this.to(f, 'run', this.rng.range(8, 13)); this.say(f, 'shot') }
+  /** Away from (x, z), now. They only talk about shots when there was one. */
+  flee(a: Actor, x: number, z: number, how: 'run' | 'awas' | 'shot' = this.t - this.last.shot < 12 ? 'shot' : 'run', long = this.rng.range(8, 13)) { if (isChild(a.p.look)) { this.kid(a); return } const f = this.enlist(a); if (!f) { this.people.give(a); return } if (f.safe || !f.own) return; f.fx = x; f.fz = z; f.foe = null; this.to(f, 'run', long); this.say(f, how) }
   /** The sights rest on them. */
   threaten(a: Actor) { if (isChild(a.p.look)) return; const f = this.enlist(a); if (!f || f.safe || !f.own) return; f.foe = this.me; f.fx = this.me.x; f.fz = this.me.z; if (f.role === 'fight' && f.brave > .86 && a.p.look.seed % 5 < 2 && f.nerve > .5) return /* there is always one */; if (f.act !== 'free' || f.role === 'run' || (f.role === 'freeze' && f.then !== 'none')) return; if (f.role === 'plead') { this.yield(f); return } this.to(f, 'freeze', this.rng.range(.22, .7)); f.then = this.rng.chance(.72) ? 'plead' : 'run' } // it takes a moment before the hands go up
   /** A round reached somebody. Chest: down and out. Leg: down, and only crawling away. Arm: drops what they hold and gives up. */

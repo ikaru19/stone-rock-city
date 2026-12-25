@@ -46,7 +46,7 @@ const APART = (a: Act) => (a === 'tani' || a === 'panen' ? 0 : a === 'ngopi' || 
 const DOES: Record<Act, readonly (PoseName | '')[]> = { duduk: ['', 'sitTalk', 'look', '', 'phone'], ngopi: ['sitTalk', 'drink', '', 'sitTalk'], makan: ['eat', 'eat', '', 'sitTalk'], ngobrol: [''], telepon: ['phone'], nunggu: ['', 'look', 'phone'], sapu: ['stir'], tani: [''], panen: ['look', 'point'], sayur: ['', 'count', 'sitTalk'], beli: ['look', '', 'count'], ojek: ['', 'phone', 'sitTalk', 'phone'], ronda: ['sitTalk', '', 'drink'], jaga: ['', 'look', 'wipe', 'phone'], main: [''] }
 
 export class Rest {
-  /** Something comes at them fast: up and away. */ alarm: ((q: Walker) => void) | null = null
+  /** The player comes towards them fast: `side` metres beside them, in `t` seconds. True when they jump up and leave. */ alarm: ((q: Walker, side: number, t: number) => boolean) | null = null
   /** Everybody at rest now. */ people = new Set<Walker>(); /** for tests */ stats = { spots: 0, open: 0, longest: 0 }
   private tiles = new Map<string, Tile>(); private near: Spot[] = []; private x = 0; private z = 0; private things: Things; private t = 0; private px = 0; private pz = 0; private vx = 0; private vz = 0
   constructor(scene: THREE.Object3D, private R: Region | null, private ask: Ask, private old: Old | null = null) { this.things = new Things(scene); if (old?.homes) this.open('kota', T => this.town(T)) }
@@ -98,7 +98,7 @@ export class Rest {
   private tidy() { for (const q of this.people) if (q.role !== 'rest' || q.away) { const s = q.at; if (s?.q === q) s.q = null; q.at = null; this.people.delete(q); (q.p as Actor).frozen = false } }
   /** Draws one of them. Further away they move less often, and between two moves their body costs nothing. */
   pose(q: Walker, dt: number, d: number, frame: number) {
-    if (d < 11 && this.alarm) { const v = hypot(this.vx, this.vz), dx = q.x - this.px, dz = q.z - this.pz; if (v > 4.5 && dx * this.vx + dz * this.vz > 0 && abs(dx * this.vz - dz * this.vx) < v * 1.5) return this.alarm(q) }
+    if (d < 11 && this.alarm) { const v = hypot(this.vx, this.vz), dx = q.x - this.px, dz = q.z - this.pz; const on = (dx * this.vx + dz * this.vz) / (v || 1), side = abs(dx * this.vz - dz * this.vx) / (v || 1); if (v > 4.5 && on > 0 && side < 1.5 && this.alarm(q, side, on / v)) return }
     const s = q.at!, p = q.p, g = p.g; if (!s.sure && d < 48) { s.sure = true; if (inTown(s.x, s.z)) q.y = s.y = this.y(s.x, s.z, s.y + .25) } const top = s.y + s.seat; g.position.set(q.x, s.seat ? seatLift(p.look.height, top) : q.y, q.z); g.rotation.y = p.heading; p.speed = 0; p.sit = s.seat ? 1 : 0
     if (s.stool && d < 130) this.things.put('kursi', q.x, s.y, q.z, s.id); if (s.act === 'sayur' && d < 160) this.things.put('bakul', q.x + sin(s.a) * .8, s.y, q.z + cos(s.a) * .8, s.a)
     q.t += dt; const every = d > 12 && this.ask.behind?.(q.x, q.z) ? 10 : d < 16 ? 1 : d < 30 ? 2 : d < 50 ? 5 : 10, mine = (frame + s.id) % every === 0; (p as Actor).frozen = !mine; if (mine) {
