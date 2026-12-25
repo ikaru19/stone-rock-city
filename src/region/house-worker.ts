@@ -5,7 +5,7 @@ import type { Square } from './square.ts'
 // builds whole squares on another processor core; the game only receives finished lists
 export type Order = { id: number; sq: Square; net: Net }
 export type Reply = { id: number; data?: HouseData; sheet?: ImageBitmap; error?: string }
-const lists = (d: HouseData): Transferable[] => [d.solid, d.leaf, d.signs].flatMap(m => [m.pos.buffer, m.nor.buffer, m.uv.buffer, m.col.buffer, m.idx.buffer, m.pieces.buffer]).concat([d.blocks.buffer, d.lamps.buffer, d.glow.buffer, d.doors.buffer, d.parks.buffer, d.smokes.buffer]) as Transferable[]
+const lists = (d: HouseData): Transferable[] => [d.solid, d.leaf, d.signs].flatMap(m => [m.pos.buffer, m.nor.buffer, m.uv.buffer, m.col.buffer, m.idx.buffer, m.pieces.buffer]).concat([d.blocks.buffer, d.lamps.buffer, d.glow.buffer, d.doors.buffer, d.parks.buffer, d.smokes.buffer, d.sits.buffer]) as Transferable[]
 self.onmessage = (e: MessageEvent<Order>) => {
   const post = (r: Reply, t: Transferable[] = []) => (self as unknown as { postMessage(m: Reply, t: Transferable[]): void }).postMessage(r, t)
   try {

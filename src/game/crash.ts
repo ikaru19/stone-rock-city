@@ -198,7 +198,7 @@ export class Crash {
   private step() {
     let fast = 0; for (const b of this.free) { b.ax = b.x; b.ay = b.y; b.az = b.z; b.aq.copy(b.q); b.t += DT; b.touch += DT; b.crowd += DT; b.wy0 = b.wy; b.cool -= DT; b.loose = Math.max(0, b.loose - DT); b.jx = b.jy = b.jz = b.best = b.scrape = 0; b.pre = b.speed; b.cap += 3 * DT; b.other = null; b.ground = false; fast = Math.max(fast, Math.hypot(b.vx, b.vy, b.vz)); if (b.mode === 'free') this.around(b) }
     const n = clamp(Math.ceil((fast * DT) / .11), 4, 8), h = DT / n; this.ns = 0; for (let i = 0; i < n; i++) { this.small(h, i / n); this.mark(i / n) } this.stats.contacts = this.ns; this.steps++
-    for (let i = this.free.length - 1; i >= 0; i--) { const b = this.free[i]; if (b.mode === 'free') { this.along(b); this.judge(b); this.state(b) } else this.carry(b) }
+    for (let i = this.free.length - 1; i >= 0; i--) { const b = this.free[i]; if (b.mode === 'free') { this.along(b); this.judge(b); this.state(b) } else if (b.mode === 'driven') { b.x += b.vx * DT; b.z += b.vz * DT } /* its driver has it back, but only after this picture: at 30 pictures a second there is one more step until then */ else this.carry(b) }
   }
   /** Pushing against the side of another vehicle with the pedal down: the nose comes round and it slides past, as it does along a wall (rides.ts, `bounce`). Straight on it stays where it is. */
   private along(b: Wreck) {

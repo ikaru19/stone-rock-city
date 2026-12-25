@@ -17,12 +17,12 @@ export type Picture = {
   /** Shadow map side in pixels, half the width of the lit square in metres, and drawn every n-th frame. */ shadow: { size: number; reach: number; every: number }
   /** The glow pass. The colour grade always stays: it carries the look of the town. */ bloom: boolean; /** what is out of focus melts away (engine/lens.ts) */ lens: boolean
   /** Factor on every distance at which small things and full trees give way to the simple version (standard: 98 m, 200 m, 92 m). */ detail: number
-  /** Townspeople about (the first 46 sit, chat or stay on the square, the rest walks through the streets), cars and scooters in traffic. */ people: number; cars: number; scooters: number
+  /** Townspeople about (the first 46 belong to the square, but go elsewhere while nobody can see it; ramai.ts sends everybody where the player looks), cars and scooters in traffic. */ people: number; cars: number; scooters: number
 }
 export const PICTURE: Record<Level, Picture> = {
-  rendah: { sharp: .85, soft: .65, samples: 0, shadow: { size: 1024, reach: 44, every: 3 }, bloom: false, lens: false, detail: .62, people: 68, cars: 18, scooters: 26 },
-  sedang: { sharp: 1, soft: .75, samples: 2, shadow: { size: 2048, reach: 62, every: 2 }, bloom: true, lens: true, detail: .82, people: 90, cars: 30, scooters: 44 },
-  tinggi: { sharp: 1.5, soft: .85, samples: 4, shadow: { size: 2048, reach: 62, every: 2 }, bloom: true, lens: true, detail: 1, people: 110, cars: 36, scooters: 54 },
+  rendah: { sharp: .85, soft: .65, samples: 0, shadow: { size: 1024, reach: 44, every: 3 }, bloom: false, lens: false, detail: .62, people: 76, cars: 21, scooters: 33 },
+  sedang: { sharp: 1, soft: .75, samples: 2, shadow: { size: 2048, reach: 62, every: 2 }, bloom: true, lens: true, detail: .82, people: 98, cars: 32, scooters: 50 },
+  tinggi: { sharp: 1.5, soft: .85, samples: 4, shadow: { size: 2048, reach: 62, every: 2 }, bloom: true, lens: true, detail: 1, people: 120, cars: 38, scooters: 62 },
 }
 
 export type Values = { quality: Quality; /** 0 to 10 */ volume: number; mute: boolean; /** 1 to 20, 10 is normal */ mouse: number; /** 0 to 4, 4 is full */ shake: number; /** blur of the lens: 0 off, 1 soft (standard), 2 full */ lens: number; /** the sun dazzles the camera */ glare: boolean; /** 2: saved since the soft lens is the standard. Older records were written with 2 for everybody, so their lens does not count */ v: number; /** large text */ big: boolean; /** press once instead of holding for guard and aim */ latch: boolean; /** keys that differ from the standard table */ keys: Record<string, string[]>; /** where the automatic quality ended up last time */ found: Level | '' }
