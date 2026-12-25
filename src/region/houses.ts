@@ -19,7 +19,7 @@ import type { Alley, Plot, Square } from './square.ts'
  *  worker, in small portions or in node. house-view.ts shows it.      *
  * ------------------------------------------------------------------ */
 /** Faces of one kind, ready for the graphics card. idx: first everything near and middle, then the block for far away. */
-export type Mesh = { pos: Int16Array; nor: Int8Array; uv: Int16Array; col: Uint8Array; idx: Uint32Array; /** per piece: box (6), then start and count of near, fine and middle */ pieces: Float32Array; /** start and count of the far block */ far: [number, number] }
+export type Mesh = { pos: Int16Array; nor: Int8Array; uv: Int16Array; col: Uint8Array; idx: Uint32Array; /** per piece: box (6), then start and count of near (with its wires), fine and middle, and how much of near throws a shadow (no wires) */ pieces: Float32Array; /** start and count of the far block */ far: [number, number] }
 export type HouseData = {
   key: string; /** middle of the square; packed corners are measured from here */ x: number; y: number; z: number; /** how far they can be from there (REACH in pen.ts, or more) */ reach: number
   solid: Mesh; leaf: Mesh; signs: Mesh; boards: Board[]; sheet: number
@@ -28,14 +28,14 @@ export type HouseData = {
   /** triangles near, fine, middle, far */ tris: [number, number, number, number]; homes: number
   /** names in the data that have no drawing of their own */ unknown: string[]; /** signs of life left out because the terrace was full */ crowded: number; /** landmarks that have no design in public.ts yet and only got grass, trees and their name */ kept: string[]
 }
-const PIECE = 12
+const PIECE = 13
 export const pieceSize = PIECE
 
 const pack = (p: Pen): Mesh => {
-  const [a, b, c, d] = p.lists, idx = new Uint32Array(a.n + b.n + c.n + d.n), P = p.pieces.filter(q => q.at[1] + q.at[3] + q.at[5]), pieces = new Float32Array(P.length * PIECE); let n = 0
-  // near and fine of a piece follow each other, so that up close both go out in one stretch
+  const [a, b, c, d, w] = p.lists, idx = new Uint32Array(a.n + b.n + c.n + d.n + w.n), P = p.pieces.filter(q => q.at[1] + q.at[3] + q.at[5] + q.at[7]), pieces = new Float32Array(P.length * PIECE); let n = 0
+  // near, wires and fine of a piece follow each other, so that up close they go out in one stretch
   const put = (l: { a: Uint32Array }, from: number, count: number) => { idx.set(l.a.subarray(from, from + count), n); const s = n; n += count; return s }
-  P.forEach((q: Piece, i) => { pieces.set(q.box, i * PIECE); pieces[i * PIECE + 6] = put(a, q.at[0], q.at[1]); pieces[i * PIECE + 7] = q.at[1]; pieces[i * PIECE + 8] = put(b, q.at[2], q.at[3]); pieces[i * PIECE + 9] = q.at[3] }); P.forEach((q, i) => { pieces[i * PIECE + 10] = put(c, q.at[4], q.at[5]); pieces[i * PIECE + 11] = q.at[5] }); const far = put(d, 0, d.n)
+  P.forEach((q: Piece, i) => { pieces.set(q.box, i * PIECE); pieces[i * PIECE + 6] = put(a, q.at[0], q.at[1]); put(w, q.at[6], q.at[7]); pieces[i * PIECE + 7] = q.at[1] + q.at[7]; pieces[i * PIECE + 12] = q.at[1]; pieces[i * PIECE + 8] = put(b, q.at[2], q.at[3]); pieces[i * PIECE + 9] = q.at[3] }); P.forEach((q, i) => { pieces[i * PIECE + 10] = put(c, q.at[4], q.at[5]); pieces[i * PIECE + 11] = q.at[5] }); const far = put(d, 0, d.n)
   return { pos: p.pos.slice(0, p.n * 4), nor: p.nor.slice(0, p.n * 4), uv: p.uvs.slice(0, p.n * 2), col: p.col.slice(0, p.n * 4), idx: idx.slice(0, n), pieces, far: [far, d.n] }
 }
 
