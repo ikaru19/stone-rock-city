@@ -109,11 +109,11 @@ export class Hud {
   }
 
   get busy() { return this.open }
-  /** The bill from the post. `done` runs when the player signs (click, Enter or E). */
-  caught(o: Bill, done: () => void) {
+  /** The bill from the post `di`. `done` runs when the player signs (click, Enter or E). */
+  caught(o: Bill, di: string, done: () => void) {
     if (this.open) return; this.open = true; for (const b of this.say) { b.who = null; b.e.classList.remove('on') } this.hint(); const kind: Record<Ride['kind'], string> = { car: 'mobil', scooter: 'sepeda motor' }, w = o.by === 'warga', less = !Number.isNaN(this.purse) && this.purse < o.fine
     const rows = [['Perihal', o.ride ? 'Kendaraan yang ternyata bukan miliknya' : 'Keributan yang tidak perlu'], ['Diantar oleh', w ? 'Warga sekitar, ramai-ramai' : 'Petugas, sambil jalan kaki'], ...(o.ride ? [['Barang', `1 (satu) ${kind[o.ride.kind]}, sudah pulang lebih dulu`]] : []), ['Biaya', `${rp(o.fine)} untuk administrasi, fotokopi, dan lain-lain${less ? '. Kurangnya dicatat.' : ''}`], ['Lama', `${o.hours} jam, termasuk menunggu petugasnya makan`]]
-    const p = el('gh-paper', `<section role="dialog" aria-modal="true" aria-labelledby="gh-t"><header><b>Kota Steenberg</b>Pos Ketertiban Kawasan Pusat</header><h2 id="gh-t">Tertangkap</h2><p>Surat Keterangan Pernah Diamankan<br>Nomor ${String(++this.count).padStart(3, '0')}/POS/2026</p><span class="gh-stamp">SUDAH<br>DIINGATKAN</span><dl>${rows.map(r => `<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl><p>${CLOSING[this.count % CLOSING.length]}</p><button type="button">Tanda tangan, lalu pulang</button></section>`)
+    const p = el('gh-paper', `<section role="dialog" aria-modal="true" aria-labelledby="gh-t"><header><b>${di}</b>Kota Steenberg, Bagian Tamu Tak Diundang</header><h2 id="gh-t">Tertangkap</h2><p>Surat Keterangan Pernah Diamankan di ${di}<br>Nomor ${String(++this.count).padStart(3, '0')}/POS/2026</p><span class="gh-stamp">SUDAH<br>DIINGATKAN</span><dl>${rows.map(r => `<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl><p>${CLOSING[this.count % CLOSING.length]}</p><button type="button">Tanda tangan, lalu pulang</button></section>`)
     const key = (e: KeyboardEvent) => { e.stopImmediatePropagation(); if (!e.repeat && t + 600 < performance.now() && ['Enter', 'KeyE', 'Space'].includes(e.code)) { e.preventDefault(); end() } }, t = performance.now(), end = () => { removeEventListener('keydown', key, true); p.remove(); this.open = false; done() }
     addEventListener('keydown', key, true); this.root.append(p); document.exitPointerLock?.(); const b = p.querySelector('button')!; b.addEventListener('click', e => { e.stopPropagation(); if (t + 600 < performance.now()) end() }); b.focus({ preventScroll: true })
   }

@@ -33,13 +33,13 @@ export const TUNE = {
   /** always left in the pocket, for one plate of rice */ leave: 13000,
   /** a landing (k = 1 is a jump from a low wall) and a crash (k = 0..1): nothing below `from`, then this much per 1 */ fall: { from: 1, per: 75 }, crash: { from: .42, car: 38, scooter: 14 },
 }
-/** Where you wake up. */
-export const WAKE: Record<Fate['kind'], Spot> = { hospital: { x: -230, z: 65, a: -Math.PI / 2 }, police: { x: 97.5, z: -67.5, a: -1.04 } }
-/** Fainted: the nearest of these. The hospital in town, Puskesmas Dele, Puskesmas Ngisor and Rumah Sakit Lereng, each at the side of the road in front of it. */
-export const CLINICS: readonly Spot[] = TEMPLAT ? [WAKE.hospital, { x: 21.9, z: -2000, a: -1.86 }, { x: 1650.1, z: 1085.3, a: -2.19 }] : [WAKE.hospital, { x: 1443, z: 1249.1, a: 2.48 }, { x: 3974.2, z: 3253.5, a: -1.89 }, { x: 910.6, z: 2616, a: -.96 }]
-/** Arrested for something serious (three things or more, by the police): the office down at the bypass, far from home and without a vehicle. */
-export const NGISOR: Spot = TEMPLAT ? { x: 2824.6, z: 2505.1, a: 2.47 } : { x: 2199.8, z: 2613.8, a: -1.86 }
-const nearest = (p: Spot) => CLINICS.reduce((b, c) => (Math.hypot(c.x - p.x, c.z - p.z) < Math.hypot(b.x - p.x, b.z - p.z) ? c : b))
+/** Where you wake up: on the pavement in front of the way in, back to it. */
+export type Bangun = Spot & { /** what it says on the front */ nama: string }
+/** The two places of the old town; all others stand in nama.json (`bangun`, made by scripts/peta/bangun.mjs) and come in through `State.places`. The practice map has no such list. */
+export const WAKE: Record<Fate['kind'], readonly Bangun[]> = {
+  hospital: [{ nama: 'RS Sabar Waras', x: -237, z: 64, a: -Math.PI / 2 }, ...(TEMPLAT ? [{ nama: 'Puskesmas Dele', x: 21.9, z: -2000, a: -1.86 }, { nama: 'Puskesmas Ngisor', x: 1650.1, z: 1085.3, a: -2.19 }] : [])],
+  police: [{ nama: 'Pos Polisi', x: 97.5, z: -67.5, a: -1.04 }, ...(TEMPLAT ? [{ nama: 'Kantor Polres Steenberg', x: 2824.6, z: 2505.1, a: 2.47 }] : [])],
+}
 /** What wearing it takes off the cold, 0..1. Whatever you own you wear, like everybody here in July. */
 export const CLOTHES = { jaket: { name: 'Jaket', warm: .34 }, kupluk: { name: 'Kupluk', warm: .12 }, 'kaos kaki': { name: 'Kaos kaki', warm: .08 }, payung: { name: 'Payung', warm: 0 }, kaos: { name: 'Kaos tulisan Steenberg', warm: 0 } }
 export type Cloth = keyof typeof CLOTHES
@@ -71,7 +71,7 @@ export type Data = {
   /** free for missions and shops */ flags: Record<string, number | string | boolean>
 }
 /** How a bad day ended: `at` is where you wake up. */
-export type Fate = { kind: 'hospital' | 'police'; at: Spot; hours: number; cost: number; lost: WeaponId | null; why: Harm }
+export type Fate = { kind: 'hospital' | 'police'; at: Bangun; hours: number; cost: number; lost: WeaponId | null; why: Harm }
 export type Harm = 'pukul' | 'tembak' | 'tabrak' | 'jatuh' | 'petasan'
 export type Change =
   | { t: 'hurt'; n: number; by: Harm; from: XZ | null }
@@ -115,6 +115,12 @@ export class State {
   /** 0..1, how cold it is for this player right now */ cold = 0
   private f = new Set<(c: Change) => void>(); private quiet = 99; private safe = 0; private ground = 0; private why: Harm = 'pukul'; private y = NaN; private jump = 0; private tired = false; private froze = false; private crashed = 0
   /** what the fight last heard from us */ private body = 100; private push = true; private want: WeaponId | null = null
+
+  private wakes = { hospital: [...WAKE.hospital], police: [...WAKE.police] }; /** metres along the roads; without it as the crow flies */ jauh: ((from: XZ, to: readonly XZ[]) => number[]) | null = null
+  /** The places of the map, see scripts/peta/bangun.mjs. */
+  places(l: readonly { nama: string; jenis: string; x: number; z: number; a: number }[]) { for (const { nama, jenis, x, z, a } of l) if (jenis === 'sakit' || jenis === 'polisi') this.wakes[jenis === 'sakit' ? 'hospital' : 'police'].push({ nama, x, z, a }) }
+  /** Where they would bring you now: the nearest one of its kind. */
+  nearest(kind: Fate['kind']): Bangun { const l = this.wakes[kind], p = this.d.at, d = this.jauh?.(p, l) ?? l.map(q => hypot(q.x - p.x, q.z - p.z)); return l[d.indexOf(min(...d))] ?? l[0] }
 
   on(f: (c: Change) => void) { this.f.add(f); return () => { this.f.delete(f) } }
   private emit(c: Change) { for (const f of this.f) f(c) }
@@ -180,11 +186,11 @@ export class State {
   heal(n: number) { const d = this.d; if (!(n > 0) || this.out) return; n = min(n, 100 - d.health); if (n <= 0) return; d.health += n; this.emit({ t: 'heal', n }) }
   /** Wakes up in hospital: some hours later and a little poorer. Comes by itself after a while on the ground; the fight sends its own bill (Combat.onBeaten). */
   knockOut(b: { hours: number; fee: number; share: number } = TUNE.hospital) {
-    const d = this.d, T = TUNE.hospital; if (!this.out && this.safe > 0) return; this.out = true; d.stats.knocked++; const cost = this.take(b.fee + max(0, d.money - b.fee) * b.share, 'rumah sakit'); this.wake({ kind: 'hospital', at: nearest(d.at), hours: b.hours, cost, lost: null, why: this.why }, T.health, max(T.energy, d.energy))
+    const d = this.d, T = TUNE.hospital; if (!this.out && this.safe > 0) return; this.out = true; d.stats.knocked++; const cost = this.take(b.fee + max(0, d.money - b.fee) * b.share, 'rumah sakit'); this.wake({ kind: 'hospital', at: this.nearest('hospital'), hours: b.hours, cost, lost: null, why: this.why }, T.health, max(T.energy, d.energy))
   }
-  /** Held at the police post: they keep what was in your hand, and a fine. heat.bill fits as it is. */
-  arrest(b: { hours: number; fine: number; by?: string; crimes?: number } = TUNE.police) {
-    const d = this.d, lost = d.hand === 'fists' ? null : d.hand; if (lost === 'pistol') d.rounds.spare = 0; if (lost) this.lose(lost); d.stats.arrested++; const cost = this.take(b.fine, 'denda'); this.wake({ kind: 'police', at: b.by === 'polisi' && (b.crimes ?? 0) > 2 ? NGISOR : WAKE.police, hours: b.hours, cost, lost, why: this.why }, max(TUNE.police.health, d.health), max(25, d.energy))
+  /** Held at the nearest police post: they keep what was in your hand, and a fine. heat.bill fits as it is. at: when the paper has already named the place. */
+  arrest(b: { hours: number; fine: number } = TUNE.police, at = this.nearest('police')) {
+    const d = this.d, lost = d.hand === 'fists' ? null : d.hand; if (lost === 'pistol') d.rounds.spare = 0; if (lost) this.lose(lost); d.stats.arrested++; const cost = this.take(b.fine, 'denda'); this.wake({ kind: 'police', at, hours: b.hours, cost, lost, why: this.why }, max(TUNE.police.health, d.health), max(25, d.energy))
   }
   private take(n: number, why: string) { const d = this.d, c = floor(clamp(n, 0, max(0, d.money - TUNE.leave)) / 500) * 500; if (c) this.cash(-c, why); return c }
   private wake(fate: Fate, health: number, energy: number) {

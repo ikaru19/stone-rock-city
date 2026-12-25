@@ -23,7 +23,7 @@ import type { Grove } from './wood'
  *  walls are answered everywhere, loaded or not.                      *
  * ------------------------------------------------------------------ */
 export type Place = { name: string; spoken?: string; x: number; z: number; r: number }
-export type Names = { places: Place[]; districts: { name: string; x: number; z: number; r: number }[]; /** the quarters inside the districts */ kampung?: { name: string; x: number; z: number; r: number }[]; signs?: unknown }
+export type Names = { places: Place[]; districts: { name: string; x: number; z: number; r: number }[]; /** the quarters inside the districts */ kampung?: { name: string; x: number; z: number; r: number }[]; signs?: unknown; /** where you wake up, see scripts/peta/bangun.mjs; tx, tz: the middle of the ground */ bangun?: { nama: string; jenis: string; x: number; z: number; a: number; tx: number; tz: number }[] }
 type FarData = { an: number; radii: number[]; h: number[] }
 export type Square = { key: string; ix: number; iz: number; lite: boolean; b: Built; meshes: THREE.Mesh[]; shades: THREE.Mesh[]; ball: THREE.Sphere; soil: { fine: THREE.BufferAttribute; rough: THREE.BufferAttribute; mesh: THREE.Mesh; close: boolean } | null; layer: number; holds: Holds; grove: Grove; lamps: Float32Array }
 /** Metres from the player to the edge of a square: closer than `in` it is fetched, further than `out` it is given back. */

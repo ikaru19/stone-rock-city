@@ -1,0 +1,52 @@
+{
+ "rs-lereng": [
+  {
+   "x": 927.27,
+   "z": 2612.13,
+   "a": -0.968,
+   "jenis": "ambulans"
+  },
+  {
+   "x": 925.65,
+   "z": 2609.78,
+   "a": -0.968,
+   "jenis": "ambulans"
+  },
+  {
+   "x": 924.04,
+   "z": 2607.44,
+   "a": -0.968,
+   "jenis": "ambulans"
+  }
+ ],
+ "puskesmas-dele": [
+  {
+   "x": 1435.99,
+   "z": 1251.68,
+   "a": 2.482,
+   "jenis": "ambulans"
+  }
+ ],
+ "puskesmas-ngisor": [
+  {
+   "x": 3977.95,
+   "z": 3246.99,
+   "a": -0.318,
+   "jenis": "ambulans"
+  }
+ ],
+ "polsek-junrejo": [
+  {
+   "x": 1910.97,
+   "z": 3079.23,
+   "a": 0.212,
+   "jenis": "reksa-motor"
+  },
+  {
+   "x": 1909.98,
+   "z": 3079.45,
+   "a": 0.212,
+   "jenis": "reksa-motor"
+  }
+ ]
+}
