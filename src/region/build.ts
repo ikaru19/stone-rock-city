@@ -62,6 +62,7 @@ export function build(L: Land, ix: number, iz: number, lite = false, squares: Sq
   const holds = (p: P2[], y0: number, y1: number, r = 0) => { for (const q of p) sp.push(q[0], q[1]); at.push(sp.length / 2); sy.push(y0, y1); sr.push(r) }, bar = (a: P2, b: P2, w: number, y0: number, y1: number) => { const d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, x = -(b[1] - a[1]) / d * w / 2, z = (b[0] - a[0]) / d * w / 2; holds([[a[0] + x, a[1] + z], [b[0] + x, b[1] + z], [b[0] - x, b[1] - z], [a[0] - x, a[1] - z]], y0, y1) }
 
   const cover = new Cover(X0, Z0, squares), sq = squares.find(s => s.key === ix + '_' + iz) ?? null
+  /** Where wheels turn into a landmark: no guard rail and no marker post stands in the way there. */ const masuk = squares.flatMap(s => s.plots.filter(p => p.what === 'landmark').map(p => p.door)), pintu = (q: V) => masuk.some(d => Math.hypot(d[0] - q[0], d[1] - q[2]) < 5)
   /** A settlement on the sheet where nobody has a plot: somebody's garden behind the houses. */
   const use = (x: number, z: number): LandUse => { const u = L.zone(x, z); if (u !== 'permukiman') return u; const n = noise(x / 90, z / 90, 71) + .5 * noise(x / 31, z / 31, 72); return n < -.35 ? 'jagung' : n < .3 ? 'kebun-sayur' : n < .62 ? 'bambu' : L.base(x, z) > 90 ? 'kebun-apel' : 'sawah' }
   /* ---- the ground: heights, steps of the terraces, what lies under a road ---- */
@@ -142,6 +143,7 @@ export function build(L: Land, ix: number, iz: number, lite = false, squares: Sq
         if (!d && drop < -.5 && !other(side, sidz, 1) && !inTown(side, sidz)) { const g = r.all + .35; S('flat').flat(pt(i, e * g, .045), pt(i + 1, e * g, .045), pt(i + 1, e * (g + .42), .045), pt(i, e * (g + .42), .045), C.drain, 1); for (const q of [g - .06, g + .48]) S('concrete').beam(pt(i, e * q, -.1), pt(i + 1, e * q, -.1), .13, .17, C.concrete, .5, false) }
         if (drop > 2.6 && !other(side, sidz, 3) && ![i, i + 1].some(j => { const q = pt(j, e * (r.all + .72)); return inTown(q[0], q[2]) })) {
           const o = e * (r.all + .72), a = pt(i, o), b = pt(i + 1, o)
+          if (pintu(a) || pintu(b) || pintu([(a[0] + b[0]) / 2, a[1], (a[2] + b[2]) / 2])) continue
           if (r.kind === 'main') { S('metal').beam([a[0], a[1] + .42, a[2]], [b[0], b[1] + .42, b[2]], .07, .33, C.rail, 1, false); for (const q of i % 2 ? [a] : [a]) S('flat').post(q[0], q[1] - .4, q[2], 1.1, .06, C.post, 4); bar([a[0], a[2]], [b[0], b[2]], .14, Math.min(a[1], b[1]) - .3, Math.max(a[1], b[1]) + .75) }
           else for (const q of [a]) { S('concrete').post(q[0], q[1] - .4, q[2], 1.15, .13, C.concrete, 6, .11); S('flat').post(q[0], q[1] + .5, q[2], .16, .135, C.red, 6, .13); holds([[q[0], q[2]]], q[1] - .4, q[1] + .75, .13) }
         }
@@ -177,7 +179,7 @@ export function build(L: Land, ix: number, iz: number, lite = false, squares: Sq
     const P = r.p, n = P.length - 1, q = P[e ? n : 0], w = P[e ? n - 1 : 1]; if (!inside(q[0], q[2]) || inTown(q[0], q[2]) || [[3, 0], [-3, 0], [0, 3], [0, -3]].some(o => inTown(q[0] + o[0], q[2] + o[1])) /* it goes on as a street of the old town */ || Math.max(Math.abs(q[0]), Math.abs(q[2])) > 4985 || other2(q[0], q[2], r, 2) || L.rounds.some(m => Math.hypot(q[0] - m.x, q[2] - m.z) < m.r + m.road + 4)) continue
     const a0 = Math.atan2(q[2] - w[2], q[0] - w[0]), R = r.all + 1, M = 28, p = (a: number, k: number, dy = .02): V => { const x = q[0] + Math.cos(a) * k, z = q[2] + Math.sin(a) * k; return [x, H(x, z) + dy, z] }
     for (let i = 0; i < M; i++) { const a = (i / M) * 6.28319, b = ((i + 1) / M) * 6.28319; S('asphalt').flat(p(a, 0), p(b, 0), p(b, R * .6), p(a, R * .6), C.hill, .14); S('asphalt').flat(p(a, R * .6), p(b, R * .6), p(b, R), p(a, R), C.hill, .14) }
-    for (let i = -3; i <= 3; i++) { const c = p(a0 + i * .36, R + .35, 0); S('concrete').post(c[0], c[1] - .4, c[2], 1.15, .13, C.concrete, 6, .11); S('flat').post(c[0], c[1] + .5, c[2], .16, .135, C.red, 6, .13); holds([[c[0], c[2]]], c[1] - .4, c[1] + .75, .13) }
+    for (let i = -3; i <= 3; i++) { const c = p(a0 + i * .36, R + .35, 0); if (pintu(c)) continue; S('concrete').post(c[0], c[1] - .4, c[2], 1.15, .13, C.concrete, 6, .11); S('flat').post(c[0], c[1] + .5, c[2], .16, .135, C.red, 6, .13); holds([[c[0], c[2]]], c[1] - .4, c[1] + .75, .13) }
   }
   if (!lite) for (const m of L.rounds) if (inside(m.x, m.z)) {
     const M = 48, P = (a: number, r: number, dy: number): V => [m.x + Math.cos((a / M) * 6.28319) * r, m.y + dy, m.z + Math.sin((a / M) * 6.28319) * r], pts: P2[] = []
