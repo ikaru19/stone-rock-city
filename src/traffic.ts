@@ -28,7 +28,7 @@ import { type Line, trayek } from './region/trayek'
 /** What traffic and people need from the town. Lists that are not built yet are worked out from the plan. */
 type RoadLine = { id: string; name: string; w: number; walk: number; oneway: boolean; kind: RoadKind; p: P2[] }
 type Spot = { x: number; z: number; a: number }
-type Ground = { h(x: number, z: number): number; /** where to start looking for the floor */ base?: (x: number, z: number) => number; road(x: number, z: number): { d: number }; inside(x: number, z: number): boolean; collide(p: { x: number; z: number }, r: number): boolean; solids: { x: number; z: number; r: number }[]; carts: Spot[]; parked?: Spot[]; scooters?: Spot[]; roads?: unknown; sidewalks?: { pts: P2[]; w: number }[]; crossings?: { a: P2; b: P2; w: number }[]; outer?: { p: P2[] }[]; lift?: (x: number, z: number, k: number) => number; floor?: (x: number, z: number) => number; seats?: (Spot & { y?: number })[]; mats?: Record<string, THREE.Material>; /** the land around the old town */ region?: Region | null }
+type Ground = { h(x: number, z: number): number; /** where to start looking for the floor */ base?: (x: number, z: number) => number; road(x: number, z: number): { d: number }; inside(x: number, z: number): boolean; collide(p: { x: number; z: number }, r: number, over?: number): boolean; solids: { x: number; z: number; r: number }[]; carts: Spot[]; parked?: Spot[]; scooters?: Spot[]; roads?: unknown; sidewalks?: { pts: P2[]; w: number }[]; crossings?: { a: P2; b: P2; w: number }[]; outer?: { p: P2[] }[]; lift?: (x: number, z: number, k: number) => number; floor?: (x: number, z: number) => number; seats?: (Spot & { y?: number })[]; mats?: Record<string, THREE.Material>; /** the land around the old town */ region?: Region | null }
 export type At = { x: number; z: number; r?: number; /** somebody walking across: wait, do not steer round */ soft?: boolean; /** where they will be in a moment */ soon?: boolean; /** a broken down car with its lights blinking: no use waiting for that one */ wreck?: boolean; /** somebody walking along the edge of the asphalt: past them with a little room, as soon as there is any */ edge?: boolean; /** a parked scooter: how high it is */ top?: number }
 const TAU = Math.PI * 2, wrap = (a: number) => { a %= TAU; return a > Math.PI ? a - TAU : a < -Math.PI ? a + TAU : a }, hyp = Math.hypot
 /** Streets of the town. Where scenery roads carry on past the edge of town, traffic follows them a while, so nobody sees cars appear. */
@@ -467,7 +467,7 @@ class Folk {
 type Way = { p: P2[]; len: number; ds: number; w: number; loop: boolean; lane: boolean; offs: number[]; open: Uint8Array; ports: Port[]; /** what draws people here, and the part of it that comes from shops */ pull: number[]; shop?: number[]; /** metres to the edge of the road for every point, negative on the asphalt: beside a road without a pavement, and where a path runs over the mouth of a side street */ tar?: number[] }
 type Port = { s: number; to: Way; ts: number; a: P2; b: P2; road: boolean }
 type Leg = { x: number; z: number; cross?: { a: P2; b: P2 }; speed?: number }
-export type Walker = { p: Person; x: number; z: number; vx: number; vz: number; pace: number; v: number; role: 'street' | 'plaza' | 'square' | 'sit' | 'rest'; /** the place where they rest, see region/rest.ts */ at?: Place | null; way: Way | null; s: number; dir: 1 | -1; lat: number; side: number; legs: Leg[]; after: (() => void) | null; t: number; hold: number; face: number | null; far: boolean; back: number; hurry: number; y: number; stuck: number; /** put away by `limit` */ gone?: boolean; /** HOOK region/pembeli.ts: has something to do at a stall, so `limit` and region/walks.ts leave them alone */ busy?: boolean; /** walks with this one, and where beside them: metres to the left, metres behind */ lead?: Walker; off?: P2; /** the others, when they walk in front */ party?: Party; /** in somebody else's hands for a while, see town.ts */ away?: boolean; trail?: number[]; /** time spent bumping into things */ lost?: number; /** time their body still has to catch up with */ late?: number; /** on the outermost edge of the asphalt or right beside it, see `At` */ edge?: boolean; /** between an alley and the next path */ slip?: boolean }
+export type Walker = { p: Person; x: number; z: number; vx: number; vz: number; pace: number; v: number; role: 'street' | 'plaza' | 'square' | 'sit' | 'rest'; /** the place where they rest, see region/rest.ts */ at?: Place | null; way: Way | null; s: number; dir: 1 | -1; lat: number; side: number; legs: Leg[]; after: (() => void) | null; t: number; hold: number; face: number | null; far: boolean; back: number; hurry: number; y: number; stuck: number; /** put away by `limit` */ gone?: boolean; /** HOOK region/pembeli.ts: has something to do at a stall, so `limit` and region/walks.ts leave them alone */ busy?: boolean; /** walks with this one, and where beside them: metres to the left, metres behind */ lead?: Walker; off?: P2; /** the others, when they walk in front */ party?: Party; /** in somebody else's hands for a while, see town.ts */ away?: boolean; trail?: number[]; /** time spent bumping into things */ lost?: number; /** time their body still has to catch up with */ late?: number; /** on the outermost edge of the asphalt or right beside it, see `At` */ edge?: boolean; /** between an alley and the next path */ slip?: boolean; /** comes from a deck or a terrace of a landmark: its floor holds nobody back */ up?: boolean }
 /** The pieces of a line that lie inside the old town: the rest is laid by region/walks.ts. */
 const townOnly = (p: P2[]) => { const o: P2[][] = []; let run: P2[] = []; for (const q of p) if (inTown(q[0], q[1])) run.push(q); else { if (run.length > 1) o.push(run); run = [] } if (run.length > 1) o.push(run); return o }
 /** Homes, shops and stalls near a place of the old town, the same measure as in region/walks.ts: how much there is to go out for. */
@@ -582,15 +582,18 @@ export class Crowd {
   }
   /** From wherever they stand to the closest path, and on along it. */
   private join(q: Walker) {
+    q.up = false
     let best: Way | null = null, at = 0, d = 60; for (const y of [...this.ways, ...(this.here ?? [])]) for (let i = 1; i < y.p.length - 1; i += 2) { const e = Math.abs(y.p[i][0] - q.x) + Math.abs(y.p[i][1] - q.z); if (e < d) { d = e; best = y; at = i } } if (!best) { q.hold = 4; return }
     const y = best; q.legs = [{ x: y.p[at][0], z: y.p[at][1] }]; q.after = () => { q.way = y; q.s = at * y.ds; q.lat = 0; q.dir = at < 3 ? 1 : at > y.p.length - 4 ? -1 : this.rng.chance(.5) ? 1 : -1 }
   }
+  /** Somebody who was put away by `limit`: there is something to do for one more. */
+  call(): Walker | null { const q = this.rest.find(q => !q.party && !q.lead); if (q) this.wake(q); return q ?? null }
   /** Put away by `limit`, but wanted after all. */
   wake(q: Walker) { const i = this.rest.indexOf(q); if (i < 0) return; this.rest.splice(i, 1); q.gone = false; this.walkers.push(q) }
   /** People who belong to stalls and shops: nobody on the street looks exactly like them. */ others: () => Iterable<{ x: number; z: number; p: Person }> = () => []
   /** On this path from now on, at that many metres, on strip j. */
   put(q: Walker, y: Way, s: number, j: number) {
-    q.way = y; q.s = s; q.lat = y.offs[j]; q.dir = this.rng.chance(.5) ? 1 : -1; q.legs = []; q.after = null; q.hold = q.back = q.stuck = 0; const c = this.pt(y, s, q.lat); q.x = c.x; q.z = c.z; q.v = q.pace; q.y = (this.w.base ?? this.w.h)(c.x, c.z); q.p.heading = Math.atan2(c.tx * q.dir, c.tz * q.dir); onRoad.delete(q)
+    q.way = y; q.s = s; q.lat = y.offs[j]; q.dir = this.rng.chance(.5) ? 1 : -1; q.legs = []; q.after = null; q.hold = q.back = q.stuck = 0; q.up = false; const c = this.pt(y, s, q.lat); q.x = c.x; q.z = c.z; q.v = q.pace; q.y = (this.w.base ?? this.w.h)(c.x, c.z); q.p.heading = Math.atan2(c.tx * q.dir, c.tz * q.dir); onRoad.delete(q)
   }
   /** The steady stream between the plaza doors and the square, over the big zebra crossing, and out to the food street in the south. */
   private trip(q: Walker, start = -1) {
@@ -644,7 +647,7 @@ export class Crowd {
     const way = this.yard.route([q.x, q.z], [t.x, t.z]); if (way.length) { q.legs.splice(0, n, ...way); q.stuck = 0 }
   }
   /** Never inside a wall, whatever happened before. */
-  private safe(q: Walker) { const p = { x: q.x, z: q.z }; if (this.w.collide(p, .24)) { q.x = p.x; q.z = p.z } }
+  private safe(q: Walker) { const p = { x: q.x, z: q.z }; if (this.w.collide(p, .24, q.up ? q.y + .42 : undefined)) { q.x = p.x; q.z = p.z } }
   private along(q: Walker, dt: number, want: number, push: number, d: number) {
     const y = q.way!, r = this.rng, m = y.offs.length, i = Math.round(q.s / y.ds), pref = (y.lane ? .9 : q.side) * (y.w / 2) * -q.dir - push * .9 * q.dir * -1 * -1
     // look a few metres ahead for a free strip; turn back when the pavement is really blocked

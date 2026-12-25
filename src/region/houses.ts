@@ -10,6 +10,7 @@ import { COST, FIELDS, type Ground, areaOf, edgeGap, middle, spread } from './fi
 import { drawThing } from './things.ts'
 import { gantungLampu, mulaiLampu } from './gantung.ts'
 import { pinggir } from './pinggir.ts'
+import { type Kunjungan, kunjungan } from './tamu.ts'
 import { SIZE } from './square.ts'
 import type { Alley, Plot, Square } from './square.ts'
 
@@ -23,7 +24,7 @@ export type Mesh = { pos: Int16Array; nor: Int8Array; uv: Int16Array; col: Uint8
 export type HouseData = {
   key: string; /** middle of the square; packed corners are measured from here */ x: number; y: number; z: number; /** how far they can be from there (REACH in pen.ts, or more) */ reach: number
   solid: Mesh; leaf: Mesh; signs: Mesh; boards: Board[]; sheet: number
-  /** see blocks.ts */ blocks: Float32Array; flat: { p: P2[]; y: number }[]
+  /** see blocks.ts */ blocks: Float32Array; flat: { p: P2[]; y: number }[]; /** who can be where in the landmarks: tamu.ts */ tamu: Kunjungan[]
   lamps: Float32Array; /** light without a bulb that can be seen */ glow: Float32Array; /** x, y, z, heading of every door */ doors: Float32Array; parks: Float32Array; smokes: Float32Array; /** x, y, z, heading, kind of every stool, bench and table */ sits: Float32Array
   /** triangles near, fine, middle, far */ tris: [number, number, number, number]; homes: number
   /** names in the data that have no drawing of their own */ unknown: string[]; /** signs of life left out because the terrace was full */ crowded: number; /** landmarks that have no design in public.ts yet and only got grass, trees and their name */ kept: string[]
@@ -147,8 +148,8 @@ export function* buildSteps(sq: Square, ground: (x: number, z: number) => number
   const want = sq.land.reduce((s, l) => s + areaOf(l.p) * (COST[l.use] ?? .1), 0), room = Math.max(9000, 62000 - homes * 420), thick = want > room ? Math.sqrt(room / want) : 1
   for (const [i, l] of sq.land.entries()) { const m = middle(l.p); c.r = new Rng(hash(sq.key + i)); if (!FIELDS[l.use]) { c.unknown.add('lahan: ' + l.use); continue } FIELDS[l.use](c, { p: l.p, H: (x, z) => ground(x, z) + .1, level: false, row: l.row ?? longSide(l.p), thick, seed: hash(sq.key + '|' + i), district: sq.district, way: undefined, free: (x, z) => !sq.plots.some(p => Math.abs(p.p[0][0] - x) < 60 && Math.abs(p.p[0][1] - z) < 60 && inPoly(p.p, x, z)), name: '' }); void m; yield }
   pen.start(); leaf.start(); let n = 0; for (const t of sq.things) { c.r = new Rng(hash(`${t.k}|${t.x.toFixed(1)}|${t.z.toFixed(1)}`)); drawThing(c, t, floorAt(sq, t.x, t.z, ground)); if (++n % 12 === 0) { pen.end(); leaf.end(); yield; pen.start(); leaf.start() } } pen.end(); leaf.end(); for (const r of sq.pinggir ?? []) { const m = mulaiLampu(c); pinggir(c, r); gantungLampu(c, m, ground); yield } words.end()
-  const solidM = pack(pen); yield; const leafM = pack(leaf), wordM = pack(words), tr = (i: number) => Math.round((pen.lists[i].n + leaf.lists[i].n + words.lists[i].n) / 3)
-  return { key: sq.key, x: cx, y: cy, z: cz, reach, solid: solidM, leaf: leafM, signs: wordM, boards: signs.list, sheet: signs.height, blocks: c.solid.data, flat: c.solid.flat, lamps: Float32Array.from(c.lamps), glow: Float32Array.from(c.glow), doors: Float32Array.from(c.doors), parks: Float32Array.from(c.parks), smokes: Float32Array.from(c.smokes), sits: Float32Array.from(c.sits), tris: [tr(0), tr(1), tr(2), tr(3)], homes, unknown: [...c.unknown], crowded: c.crowded, kept }
+  const tamu = kunjungan(c, sq, ground, nearestWay); yield; const solidM = pack(pen); yield; const leafM = pack(leaf), wordM = pack(words), tr = (i: number) => Math.round((pen.lists[i].n + leaf.lists[i].n + words.lists[i].n) / 3)
+  return { key: sq.key, x: cx, y: cy, z: cz, reach, solid: solidM, leaf: leafM, signs: wordM, boards: signs.list, sheet: signs.height, blocks: c.solid.data, flat: c.solid.flat, lamps: Float32Array.from(c.lamps), glow: Float32Array.from(c.glow), doors: Float32Array.from(c.doors), parks: Float32Array.from(c.parks), smokes: Float32Array.from(c.smokes), sits: Float32Array.from(c.sits), tamu, tris: [tr(0), tr(1), tr(2), tr(3)], homes, unknown: [...c.unknown], crowded: c.crowded, kept }
 }
 const floorAt = (sq: Square, x: number, z: number, g: (x: number, z: number) => number) => { for (const p of sq.plots) if (Math.abs(p.p[0][0] - x) < 60 && Math.abs(p.p[0][1] - z) < 60 && inPoly(p.p, x, z)) return p.y; return g(x, z) }
 export function buildSquare(sq: Square, ground: (x: number, z: number) => number): HouseData { const g = buildSteps(sq, ground); for (;;) { const s = g.next(); if (s.done) return s.value } }
