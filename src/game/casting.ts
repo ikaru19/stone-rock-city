@@ -21,9 +21,15 @@ const PARTS: Record<string, Mixed> = {
 /** Never a passer-by: they stand behind a counter with their hands full, are the real police (police.ts), or come with somebody. */
 const BUSY = new Set<Kind>(['sate', 'bakso', 'jagung', 'mart', 'polisi', 'bocah', 'keluarga', 'pasangan', 'rombongan', 'biksu' /* always in a row, see party() */, PLAYER])
 /** In uniform and at work: only where their work is. */
-const DUTY: Partial<Record<Kind, readonly string[]>> = { medis: ['hospital'], perawat: ['hospital', 'ay', 'br', 'kt'], damkar: ['kampung', 'hospital', 'ay'], pns: ['ay', 'bank', 'hospital', 'mn', 'gm', 'kt', 'kuliner'], satpam: ['plaza', 'bank', 'hospital', 'gm', 'klenteng'], tertib: ['square', 'sd', 'gm', 'mn'], ronda: ['kampung', 'g1', 'g2', 'g3', 'pd'], tukang: ['kampung', 'g1', 'g2', 'pd', 'sp', 'kt', 'rumah'], montir: ['sp', 'pd', 'as', 'dp'], petani: ['kebun', 'sawah', 'kb', 'sp', 'kampung'], angkot: ['gm', 'as', 'sp', 'ay', 'sd', 'dp', 'sw'], calon: ['square', 'gm', 'kampung', 'kuliner'], pengawal: ['square', 'gm', 'kuliner', 'plaza'],
+const DUTY: Partial<Record<Kind, readonly string[]>> = { parkir: ['gm', 'plaza', 'ruko', 'kuliner', 'sd', 'mn', 'ay', 'as', 'bank', 'klenteng'], medis: ['hospital'], perawat: ['hospital', 'ay', 'br', 'kt'], damkar: ['hospital', 'ay'] /* at their post, not strolling through the kampung */, pns: ['ay', 'bank', 'hospital', 'mn', 'gm', 'kt', 'kuliner'], satpam: ['plaza', 'bank', 'hospital', 'gm', 'klenteng'], tertib: ['square', 'sd', 'gm', 'mn'], ronda: ['kampung', 'g1', 'g2', 'g3', 'pd'], tukang: ['kampung', 'g1', 'g2', 'pd', 'sp', 'kt', 'rumah'], montir: ['sp', 'pd', 'as', 'dp'], petani: ['kebun', 'sawah', 'kb', 'sp', 'kampung'], angkot: ['gm', 'as', 'sp', 'ay', 'sd', 'dp', 'sw'], calon: ['square', 'gm', 'kampung', 'kuliner'], pengawal: ['square', 'gm', 'kuliner', 'plaza'],
   kopdes: ['kampung', 'ruko', 'pd', 'ay', 'bank'], offroad: ['kebun', 'sawah', 'kb', 'sp', 'rumah', 'pd'],
   tentara: ['square', 'gm', 'as', 'sd', 'ay', 'kuliner', 'police', 'kampung', 'ruko', 'sp'], dokter: ['hospital', 'ay', 'kuliner', 'ruko'], pnshijau: ['ay', 'bank', 'hospital', 'gm', 'kt', 'kuliner', 'as', 'ruko', 'kampung'], mbg: ['kt', 'kampung', 'square', 'as', 'pd', 'ruko'], pastur: ['as', 'rumah', 'kampung', 'mn', 'square'] }
+/** On roads through fields and orchards you meet those who work or live there, or who came to climb. */
+const FIELDS = new Set(['sawah', 'kebun', 'kb']), RURAL = new Set<Kind>(['petani', 'ibu', 'bapak', 'sarung', 'kakek', 'nenek', 'tukang', 'pendaki', 'mahasiswa', 'pasar', 'kurir', 'wisata'])
+/** Where people live they are the ones you meet: mothers, fathers and the old. Climbers, traders in a hurry and candidates only pass now and then. */
+const AT_HOME: Partial<Record<Kind, number>> = { ibu: 2.4, bapak: 2.4, sarung: 1.7, nenek: 2, kakek: 2, warung: 1.7, sma: 1.2, tukang: .8, kurir: .7, pasar: .8, ojol: .6, petani: .7, pendaki: .1, wisata: .35, bandar: .1, calon: .1, becak: .3, anakbuah: .3, jawara: .3, pengamen: .4, bunga: .6, angkot: .4 }, LIVING: Mixed = [['kampung', 8], ['jalan', 1.5], ['musholla', .5]]
+/** One of them is enough in one street. */
+const LONE = new Set<Kind>(['pendaki', 'bandar', 'calon', 'becak', 'pengamen', 'damkar', 'anakbuah', 'jawara', 'pengawal', 'medis', 'tertib'])
 /** Who is more common close to what: the church, the clinic, the village office, the school. The names are those of `Tempat` in seragam.ts. */
 const LURE: Record<string, readonly [Kind, number]> = { gereja: ['pastur', .16], medis: ['dokter', .09], balai: ['pnshijau', .2], sekolah: ['mbg', .14], barak: ['tentara', .3] }
 /** How many of a type may walk about at once, 5 for everybody else. Neighbours are everywhere; whoever makes you look twice is one or two people, or an ordinary street turns into a parade. */
@@ -44,6 +50,7 @@ export class Casting {
   private r = new Rng(4021); private crowd = new Crowd(new Rng(4022)); private n = 0
   /** Outside the old town: which part of it is most like the place here. See region/walks.ts. */ beyond: ((x: number, z: number) => string | null) | null = null
   /** What stands close by, by its kind, and whether monks live round here: seragam.ts. */ close: ((x: number, z: number) => string | null) | null = null; monks = true
+  /** Shops and homes near by, see region/around.ts. */ around: ((x: number, z: number) => { shops: number; homes: number }) | null = null
   /** Which part of town this is: a landmark, a street or a block. */
   where(x: number, z: number): string {
     const b = this.beyond?.(x, z); if (b) return b
@@ -52,20 +59,24 @@ export class Casting {
     if (id === 'gm' && Math.hypot(x - SQUARE.north.x, z - SQUARE.north.z) < 26) return 'plaza'; return id[0] === 'g' && id !== 'gm' && id !== 'gr' ? 'kampung' : id || QUARTERS.find(q => inPoly(q.p, x, z))?.use || id
   }
   /** A passer-by for this spot, at this hour. `near` = who stands close by. */
-  walker(x: number, z: number, near: { look: import('../people').Look }[] = [], play = false): CastLook {
+  walker(x: number, z: number, near: { look: import('../people').Look; far?: boolean }[] = [], play = false): CastLook {
     if (play && isOut('bocah', this.hour) && this.r.chance(.22)) return this.count(this.one('bocah'), 1) // in the playground, inside the fence
     const L = LURE[this.close?.(x, z) ?? '']; if (L && isOut(L[0], this.hour) && (this.out.get(L[0]) ?? 0) < (MANY[L[0]] ?? 3) + 1 /* one more close to where they belong */ && this.r.chance(L[1])) return this.count(this.one(L[0]), 1)
-    const id = this.where(x, z), m = at(id); let q = this.r.next() * m.reduce((s, p) => s + p[1], 0), place: Place = m[0][0]; for (const [p, w] of m) if ((q -= w) < 0) { place = p; break }
+    const id = this.where(x, z), n = SITES.some(s => s.id === id) || FIELDS.has(id) ? null : this.around?.(x, z), home = n && n.homes > 1 ? n.homes / (n.homes + n.shops * 1.5 + 1) : 0, m = this.r.chance(home) ? LIVING : at(id), one = new Set(near.map(p => (p.look as CastLook).kind).filter(k => LONE.has(k))); let q = this.r.next() * m.reduce((s, p) => s + p[1], 0), place: Place = m[0][0]; for (const [p, w] of m) if ((q -= w) < 0) { place = p; break }
     let all = 0, odd = 0; for (const [k, n] of this.out) { all += n; if (ODD.has(k)) odd += n } const full = odd >= Math.max(3, all / 8)
-    const late = this.hour > 20 || this.hour < 5, few = (k: Kind) => !(full && ODD.has(k)) && (this.out.get(k) ?? 0) < (MANY[k] ?? 5) * (late && plain(k) ? 1.6 : 1), only = (_: unknown, k: Kind) => !BUSY.has(k) && few(k) && (!DUTY[k] || DUTY[k]!.includes(id)), there = { hour: this.hour, place, only }, hour = { hour: this.hour, only }
-    return this.count(this.crowd.next(whoFits(there).length > 3 ? there : whoFits(hour).length > 1 ? hour : { hour: this.hour, only: (_, k) => plain(k) }, near), 1)
+    const late = this.hour > 20 || this.hour < 5, few = (k: Kind) => !(full && ODD.has(k)) && (this.out.get(k) ?? 0) < (MANY[k] ?? 5) * (late && plain(k) ? 1.6 : 1), much = (k: Kind) => 1 + ((AT_HOME[k] ?? 1) - 1) * home, only = (_: unknown, k: Kind) => !BUSY.has(k) && !one.has(k) && few(k) && (!DUTY[k] || DUTY[k]!.includes(id)) && (!FIELDS.has(id) || RURAL.has(k)), there = { hour: this.hour, place, only, much }, hour = { hour: this.hour, only, much }
+    return this.count(this.crowd.next(whoFits(there).length > 3 ? there : whoFits(hour).length > 1 ? hour : { hour: this.hour, only: (_, k) => plain(k), much }, near), 1)
   }
   /** A couple, a family or a tour: who fits together. */
   party(kind: 'keluarga' | 'pasangan' | 'rombongan' | 'biksu') { const k = together(kind, this.n++, 6100 + this.n * 31); for (const q of k) this.count(q, 1); return k }
   /** Are they out at this hour? */
   about(kind: Kind) { return isOut(kind, this.hour) && (kind !== 'biksu' || this.monks) }
-  /** How full the streets are, 0..1: a quiet morning, stalls that open in the afternoon, a full square in the evening, and hardly anybody after midnight. */
-  busy() { const T = [[0, .5], [1, .34], [4, .34], [5.5, .55], [7, .68], [9, .74], [12, .8], [15, .88], [17, 1], [22, 1], [23, .8], [24, .5]], h = this.hour; let i = 1; while (T[i][0] < h && i < T.length - 1) i++; const [a, p] = T[i - 1], [b, q] = T[i]; return p + (q - p) * Math.min(1, Math.max(0, (h - a) / (b - a))) }
+  /** How full the streets are, 0..1: a market morning, stalls that open in the afternoon, a full square in the evening, and hardly anybody after midnight. */
+  busy() { const T = [[0, .5], [1, .34], [4, .34], [5.5, .6], [7, .86], [9, .86], [12, .88], [15, .92], [17, 1], [22, 1], [23, .8], [24, .5]], h = this.hour; let i = 1; while (T[i][0] < h && i < T.length - 1) i++; const [a, p] = T[i - 1], [b, q] = T[i]; return p + (q - p) * Math.min(1, Math.max(0, (h - a) / (b - a))) }
+  /** Somebody of one of these types, for a place that asks for them: those who are out at this hour if there are any, never one who stands close by. */
+  somebody(kinds: readonly Kind[], near: { look: import('../people').Look; far?: boolean }[] = []): CastLook { const out = kinds.filter(k => isOut(k, this.hour)), L = out.length ? out : kinds; return this.count(this.crowd.next({ only: (_, k) => L.includes(k) }, near), 1) }
+  /** The same person as before, back in the same place. */
+  again(k: CastLook): CastLook { this.crowd.came(k); return this.count(k, 1) }
   gone(k: CastLook) { this.crowd.gone(k); this.count(k, -1) }
   /** How many of each type are walking about, so that no street is full of the same trade. */
   private out = new Map<Kind, number>()
@@ -87,9 +98,12 @@ export class Casting {
     const n = Math.abs(Math.floor(seed)) % 24, list = seats(car, back); return this.keep(`${car}${+back}${n}`, () => { const k = list[n % list.length]; return castAs(k, 1 + (n * 5 + (back ? 3 : 0)) % (VARIANTS - 1), 700 + n * 13 + (back ? 7 : 0), (n * 7 % 10) / 10) })
   }
   /** Behind the counter: somebody who knows the trade, a man or a woman, old or not, as the sign says. */
-  keeper(trade: Trade, boss: { female?: boolean; old?: boolean } | undefined, id: number, /** nobody but this type will do */ must?: Kind): CastLook {
-    return this.keep(`shop${must ?? trade}${boss?.female}${boss?.old}${id % 5}`, () => {
-      let best: CastLook | null = null, top = -1; for (const [kind] of whoFits({ only: (c, k) => (must ? k === must : c.keeps.includes(trade)) })) for (let v = 1; v < VARIANTS; v++) { const q = paintsOf(kind, v), s = (boss?.female === undefined || q.female === boss.female ? 4 : 0) + ((q.years === 'tua') === !!boss?.old ? 1.5 : 0) + (this.used.has(`${kind}${v}`) ? 0 : 1) + ((id * 7 + v * 3 + KINDS.indexOf(kind)) % 11) / 11; if (s > top) { top = s; best = castAs(kind, v, 5000 + id * 97, ((id * 3) % 10) / 10) } }
+  keeper(trade: Trade, boss: { female?: boolean; old?: boolean } | undefined, id: number, /** who sells close by: never the same person twice in one row of stalls */ near: readonly CastLook[] = [], /** nobody but this type will do */ must?: Kind): CastLook {
+    const twin = (k: Kind, v: number) => near.some(o => o.kind === k && o.variant === v); for (let i = 0; i < 9; i++) { const k = this.behind(trade, boss, id + i * 5, i, near, must); if (i === 8 || !twin(k.kind, k.variant)) return k } return this.behind(trade, boss, id, 0, near, must)
+  }
+  private behind(trade: Trade, boss: { female?: boolean; old?: boolean } | undefined, id: number, turn: number, near: readonly CastLook[], must?: Kind): CastLook {
+    return this.keep(`shop${must ?? trade}${boss?.female}${boss?.old}${id % 5}${turn || ''}`, () => {
+      let best: CastLook | null = null, top = -1; for (const [kind] of whoFits({ only: (c, k) => (must ? k === must : c.keeps.includes(trade)) })) for (let v = 1; v < VARIANTS; v++) { const q = paintsOf(kind, v), s = (boss?.female === undefined || q.female === boss.female ? 4 : 0) + ((q.years === 'tua') === !!boss?.old ? 1.5 : 0) + (this.used.has(`${kind}${v}`) ? 0 : 1) - (near.some(o => o.kind === kind && o.variant === v) ? 20 : 0) + ((id * 7 + v * 3 + KINDS.indexOf(kind)) % 11) / 11; if (s > top) { top = s; best = castAs(kind, v, 5000 + id * 97, ((id * 3) % 10) / 10) } }
       const k = best ?? castLook('warung', 5000 + id); this.used.add(`${k.kind}${k.variant}`); return k
     })
   }

@@ -54,10 +54,10 @@ export function castLook(kind: Kind, seed = 0): CastLook { const r = new Rng(see
 /** Is this type out and about at this hour? */
 export const isOut = (kind: Kind, hour: number) => inHours(CAST[kind], hour)
 const inHours = (c: Recipe, h: number) => c.hours.some(([a, b]) => { const len = (b - a + 24) % 24 || 24; return (h - a + 24) % 24 <= len })
-export type Where = { /** hour of the day */ hour?: number; place?: Place; groups?: Group[]; /** false = no children */ kids?: boolean; /** anything else, for example "can keep a shop" */ only?: (c: Recipe, kind: Kind) => boolean }
+export type Where = { /** hour of the day */ hour?: number; place?: Place; groups?: Group[]; /** false = no children */ kids?: boolean; /** anything else, for example "can keep a shop" */ only?: (c: Recipe, kind: Kind) => boolean; /** how much more or less often than usual */ much?: (kind: Kind) => number }
 /** Which types fit here and now, and how often each should turn up (adds up to 1). */
 export function whoFits(w: Where = {}): [Kind, number][] {
-  const list = KINDS.filter(k => { const c = CAST[k]; return (w.hour === undefined || inHours(c, w.hour)) && (w.place === undefined || c.places.includes(w.place)) && (!w.groups || w.groups.includes(c.group)) && (w.kids !== false || !c.kid) && (!w.only || w.only(c, k)) }).map((k): [Kind, number] => [k, CAST[k].share]), sum = list.reduce((s, q) => s + q[1], 0) || 1
+  const list = KINDS.filter(k => { const c = CAST[k]; return (w.hour === undefined || inHours(c, w.hour)) && (w.place === undefined || c.places.includes(w.place)) && (!w.groups || w.groups.includes(c.group)) && (w.kids !== false || !c.kid) && (!w.only || w.only(c, k)) }).map((k): [Kind, number] => [k, CAST[k].share * (w.much?.(k) ?? 1)]), sum = list.reduce((s, q) => s + q[1], 0) || 1
   return list.map(([k, s]) => [k, s / sum])
 }
 /** Somebody from the cast; the same seed is always the same person. */
@@ -71,12 +71,14 @@ export function together(kind: Kind, n = 0, seed = 1): CastLook[] {
 export class Crowd {
   private out = new Map<string, number>()
   constructor(private r: Rng) {}
-  /** Somebody who fits. `near` = people standing close by: nobody of the same type if it can be helped, never the same person. */
-  next(w: Where = {}, near: { look: Look }[] = []): CastLook {
-    const fit = whoFits(w), close = new Set(near.map(p => ('kind' in p.look ? (p.look as CastLook).kind : ''))); let kind: Kind = fit[0]?.[0] ?? 'bapak'; for (let i = 0; i < 6; i++) { let p = this.r.next(); for (const [k, s] of fit) if ((p -= s) < 0) { kind = k; break } if (!close.has(kind)) break }
-    let v = 1, best = 1e9; const o = this.r.int(0, VARIANTS - 2); for (let i = 0; i < VARIANTS - 1; i++) { const n = 1 + ((i + o) % (VARIANTS - 1)), c = (this.out.get(`${kind}|${n}`) ?? 0) * 10 + +!wardrobe.ready({ kind, variant: n }); if (c < best) { best = c; v = n } }
+  /** Somebody who fits. `near` = people standing close by: nobody of the same type if it can be helped, never the same person. `far` = only the second. */
+  next(w: Where = {}, near: { look: Look; far?: boolean }[] = []): CastLook {
+    const fit = whoFits(w), close = new Set(near.filter(p => !p.far).map(p => ('kind' in p.look ? (p.look as CastLook).kind : ''))); let kind: Kind = fit[0]?.[0] ?? 'bapak'; for (let i = 0; i < 6; i++) { let p = this.r.next(); for (const [k, s] of fit) if ((p -= s) < 0) { kind = k; break } if (!close.has(kind)) break }
+    let v = 1, best = 1e9; const o = this.r.int(0, VARIANTS - 2); for (let i = 0; i < VARIANTS - 1; i++) { const n = 1 + ((i + o) % (VARIANTS - 1)), c = (near.some(p => (p.look as CastLook).kind === kind && (p.look as CastLook).variant === n) ? 1000 : 0) + (this.out.get(`${kind}|${n}`) ?? 0) * 10 + +!wardrobe.ready({ kind, variant: n }); if (c < best) { best = c; v = n } }
     const id = `${kind}|${v}`; this.out.set(id, (this.out.get(id) ?? 0) + 1); return castAs(kind, v, this.r.int(1, 99999), this.r.next())
   }
+  /** This one is back. */
+  came(k: CastLook) { const id = `${k.kind}|${k.variant}`; this.out.set(id, (this.out.get(id) ?? 0) + 1) }
   /** This one has gone home. */
   gone(k: CastLook) { const id = `${k.kind}|${k.variant}`; this.out.set(id, Math.max(0, (this.out.get(id) ?? 0) - 1)) }
 }
@@ -92,7 +94,7 @@ const PLAIN_AX = .182 * lerp(.9, 1.1, clamp((1 - .85) / .4)), EMPTY = new THREE.
 /** The finished body and material of one person, made on the spot if need be. */
 export function castParts(k: CastLook) { const o = wardrobe.get(k.kind, k.variant); wardrobe.now(o); return { g: o.near!, m: o.mat! } }
 /** Beyond this many metres people wear the version without a texture; a little hysteresis keeps them from changing to and fro. */
-const FAR_AT = 42, NEAR_AT = 39
+const FAR_AT = 37, NEAR_AT = 34
 /** A Person with a body from this file. With an ordinary Look (police, the player) it is exactly the Person of people.ts. */
 export class Actor extends Person {
   /** Set by a page with many people: whoever is far away is drawn there, all of them together. */ static throng: Throng | null = null
@@ -106,7 +108,8 @@ export class Actor extends Person {
     const more = (this.more = extraOf(c, q).map(([p, x, y, z]) => this.bone(p, x, y, z))), lid = (this.lid = this.bone(J.Head, 0, 1.6, .1)); this.g.updateMatrixWorld(true)
     const mesh = (this.skin = new THREE.SkinnedMesh(EMPTY, farMaterial())); mesh.bind(new THREE.Skeleton([...this.bones, ...more, lid]), new THREE.Matrix4()); this.seat = { g: this.g, bones: mesh.skeleton.bones, rest: mesh.skeleton.boneInverses, shown: n => { o.seen = n }, lost: () => { this.joined = false; mesh.castShadow = this.casts; mesh.visible = true }, near: false, casts: true }; mesh.castShadow = mesh.receiveShadow = true; mesh.visible = false; mesh.boundingSphere = new THREE.Sphere(v3(0, .95, 0), 1.35); mesh.onBeforeRender = () => { o.seen = performance.now(); if (this.close) o.used = o.seen }; this.g.add(mesh); this.bones[J.Head].scale.setScalar(c.headScale ?? 1.13); this.g.scale.setScalar(cast.height)
     // loose cloth and things to carry are placed at the last moment, so they also follow poses that other parts of the game put on the bones
-    if (c.hang || c.gear) { const g = this.g, base = g.updateMatrixWorld; g.updateMatrixWorld = force => { if (g.visible) { if (this.things.length) this.stow(); c.hang?.(this.bones, more, this.swing, me.t) } base.call(g, force) } }
+    // whoever cannot be seen, or keeps still far away, costs no arithmetic for thirty bones. Whoever comes into view or was put somewhere else is worked out in full first: otherwise half of the bones would still be in the old place, and the body is drawn all the way between the two
+    { const g = this.g, base = g.updateMatrixWorld, at = v3(); let whole = false; g.updateMatrixWorld = force => { if (!g.visible) { whole = false; if (g.matrixAutoUpdate) g.updateMatrix(); return } if (whole && this.frozen && at.distanceToSquared(g.position) < .2) return; if (this.things.length) this.stow(); c.hang?.(this.bones, more, this.swing, me.t); base.call(g, force || !whole); whole = true; at.copy(g.position) } }
     me.t = r.range(0, 40); this.phase = r.next(); me.hipSide = me.shift = r.chance(.5) ? 1 : -1; me.nextShift = r.range(1, 6)
     const S = c.style, A = c.air, old2 = q.years === 'tua' && c.mix ? 1 : 0; me.style = { ...S, stride: S.stride * r.range(.96, 1.04) * (1 - .08 * old2), arms: S.arms * r.range(.92, 1.08), sway: S.sway * r.range(.92, 1.08) * (q.female && c.mix && c.mix.women < 1 ? 1.2 : 1), stoop: S.stoop + old2 * 3, carry: 'own' }
     // its own way of standing, waiting and walking goes in before the angles reach the bones, so jumps, landings and car doors still blend
@@ -120,6 +123,7 @@ export class Actor extends Person {
     me.holding = (w, jog, p) => { if (!inside) hand(w, () => { const k = smooth(.35, .95, jog); A.walk(w, p, 1 - smooth(.05, .55, jog), H); if (k > 0) A.run(w, p, k, H) }) }
     H.belly = +(q.build === 'gempal'); H.L = +this.has('L'); H.R = +this.has('R'); if (wardrobe.live) { if (!o.far || o.keep) wardrobe.ask(o, o.keep) } else wardrobe.now(o); this.wear(o)
   }
+  /** Nothing moved since the last picture: the bones stay as they are. */ frozen = false
   private things: Gear[] = []; private outfit: Outfit | null = null; private more: THREE.Bone[] = []; private lid: THREE.Bone | null = null; private close = true; private hold = { L: 0, R: 0, belly: 0 }
   private skin: THREE.SkinnedMesh | null = null; private swing = 0; private wink = Math.random() * 3
   private bone(p: number, x: number, y: number, z: number) { const b = new THREE.Bone(); b.position.set(x, y, z).sub(this.bones[p].getWorldPosition(v3())); this.bones[p].add(b); return b }
@@ -162,7 +166,7 @@ export class Actor extends Person {
     if (!far && o.near) { m.geometry = o.near; if (this.own) this.own.map = o.mat!.map; m.material = this.own ?? o.mat!; m.visible = true; o.worn.add(this) } else if (o.far) { m.geometry = o.far; m.material = farMaterial(); if (!this.close) o.worn.delete(this); else o.worn.add(this); m.visible = !this.joined } else { m.visible = false; o.worn.add(this) }
   }
   update(dt: number, talk = false) {
-    super.update(dt, talk); const o = this.outfit; if (!o || !this.lid) return; if (this.things.length && !(this as unknown as Inner).acc) this.note(); this.dressed()
+    this.frozen = false; super.update(dt, talk); const o = this.outfit; if (!o || !this.lid) return; if (this.things.length && !(this as unknown as Inner).acc) this.note(); this.dressed()
     const v = this.sit ? 0 : (this as unknown as { v: number }).v; this.swing += (Math.sin(this.phase * TAU - .7) * Math.min(.17, v * .05) - this.swing) * (1 - Math.exp(-dt * 9)); if (!this.close) return
     if ((this.wink -= dt) < -.17) this.wink = Math.random() < .15 ? .12 : 1.6 + Math.random() * 4.2; const shut = Math.max(this.lids, this.wink < 0 ? Math.sin((-this.wink / .17) * Math.PI) : 0); this.lid.scale.set(1, 1 - .94 * shut, 1 - .75 * shut)
   }

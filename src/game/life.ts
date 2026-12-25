@@ -2,6 +2,7 @@ import * as THREE from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import { Rng, clamp, lerp, smooth } from '../util'
 import { Person } from '../people'
+import type { CastLook } from '../cast'
 import { casting } from './casting'
 import { ucap } from './ucapan'
 import type { Panggang } from './bara'
@@ -22,7 +23,7 @@ export type Meal = { shop: Shop; item: string; price: number; drink: boolean; si
 export type PoseHint = { target: THREE.Vector3 | null; bare: boolean }
 export type Say = { who: Actor | null; text: string; t: number }
 
-const WAKE = 45, SLEEP = 52, FULL = 35, SEEN = 150, ME = 'life', TAU = Math.PI * 2
+const WAKE = 45, SLEEP = 52, FULL = 35, SEEN = 230, ME = 'life', TAU = Math.PI * 2
 const wrap = (a: number) => { a = (a + Math.PI) % TAU; return a < 0 ? a + Math.PI : a - Math.PI }
 const rp = (n: number) => String(n).replace(/\B(?=(\d{3})+$)/g, '.')
 const LEFT = 7, HAND = 10, BONES = 21, NONE = 0, PLATE = 1, CUP = 2, BAG = 3
@@ -63,7 +64,7 @@ const grills = (s: Stall) => s.kind === 'gerobak' && (/\bsate\b/i.test(s.name) |
 const behind = (s: Stall) => { const [A, B] = s.solid ?? [], k = s.keeper; if (!A || !B) return { x: k.x, z: k.z, a: k.a }; const a = Math.atan2(A.z - B.z, B.x - A.x), x = (A.x + B.x) / 2 - Math.sin(a) * .78, z = (A.z + B.z) / 2 - Math.cos(a) * .78; return gap({ x, z }, k) < .3 ? { x, z, a } : { x: k.x, z: k.z, a: k.a } }
 class Desk {
   line: Guest[] = []; taken: (Guest | null)[]; dry: (Guest | null)[]; gate: (XZ | null)[] = []; wings: number[][] = []; scout = 0; wait = 0; k: Keeper | null = null; trade: Trade
-  phase = 0; pt = 0; pmax = 0; next = 0; dist = 1e9; awake = false; ready = false; state: 'shut' | 'open' | 'closing' = 'shut'; st = 0; roll = 1; sold = 0; /** a vehicle stands where people pay */ jam = false; jamT = 0; mate: Desk | null = null; tick = 0; drawn = -1; lost = 0; due = 0
+  phase = 0; pt = 0; pmax = 0; next = 0; dist = 1e9; awake = false; ready = false; state: 'shut' | 'open' | 'closing' = 'shut'; st = 0; roll = 1; sold = 0; /** a vehicle stands where people pay */ jam = false; jamT = 0; mate: Desk | null = null; tick = 0; drawn = -1; lost = 0; due = 0; /** too far off to be seen when it was last looked at */ away = true
   /** who was there when it was last looked at: numbers of the cast, or -1 */ farSeat: Int16Array; farLine: Int16Array
   constructor(public s: Stall, public id: number) { this.trade = tradeFor(s); this.taken = s.seats.map(() => null); this.dry = (s.shelter ?? []).map(() => null); this.farSeat = new Int16Array(s.seats.length).fill(-1); this.farLine = new Int16Array(s.queue.length + 1).fill(-1) }
 }
@@ -91,7 +92,7 @@ export class Life {
   day = 4
   stats = { served: 0, byHour: new Array<number>(24).fill(0), turned: 0, gaveUp: 0, forced: 0, longest: 0, arrived: 0, late: '' }
   desks: Desk[]; guests: Guest[] = []
-  private nav: Nav; private cast: Cast[] = []; private seen: Uint8Array; private frame = 0; private last = -1; private others: Actor[] = []; private lent: { k: number; t: number }[] = []; private askT = 0; private sayT = 0; private now!: Now; private choosing = 0; private first = true; private n = 0
+  private nav: Nav; private cast: Cast[] = []; private seen: Uint8Array; private frame = 0; private last = -1; /** the player was put somewhere else in this step */ private cut = false; private wasX = 1e9; private wasZ = 0; private others: Actor[] = []; private lent: { k: number; t: number }[] = []; private askT = 0; private sayT = 0; private now!: Now; private choosing = 0; private first = true; private n = 0
   private ex = 0; private ez = 0; private vx = 0; private vz = 1
   private bx = new Float32Array(160); private bz = new Float32Array(160); private bv = new Float32Array(160); private bh = new Float32Array(160); private bo: (object | null)[] = new Array(160).fill(null); private bn = 0
   /** how bad things are out there, from Heat */ private hot = 0
@@ -112,7 +113,7 @@ export class Life {
     this.props = [inst(plate, 40), inst(cup, 40), inst(sack, 40)]
     const top = [tube(.15, .19, .52, 0, 1.17, 0, '#ffffff', 8), tube(.05, .04, .5, .23, 1.13, .04, '#f2f0ec', 5), tube(.05, .04, .5, -.23, 1.13, .04, '#f2f0ec', 5), tube(.05, .05, .1, 0, 1.47, 0, '#b98a68', 6), paint(new THREE.SphereGeometry(.105, 8, 6).translate(0, 1.59, .01), '#c0906c'), paint(new THREE.SphereGeometry(.115, 8, 5, 0, TAU, 0, 1.7).translate(0, 1.61, -.012), '#2a211c')], leg = (x: number) => tube(.06, .085, .9, x, .47, 0, '#4a4a52', 6)
     const lap = (x: number) => [paint(new THREE.CylinderGeometry(.075, .085, .44, 6).rotateX(Math.PI / 2).translate(x, .92, .22), '#4a4a52'), tube(.055, .07, .46, x, .68, .44, '#4a4a52', 6)]
-    this.figs = [inst(mergeGeometries([...top, leg(.09), leg(-.09)]), 80), inst(mergeGeometries([...top, ...lap(.1), ...lap(-.1)]), 80)]
+    this.figs = [inst(mergeGeometries([...top, leg(.09), leg(-.09)]), 160), inst(mergeGeometries([...top, ...lap(.1), ...lap(-.1)]), 160)]
     const slats = [paint(new THREE.BoxGeometry(1, 1, .7).translate(0, -.5, 0), '#8a9094')]; for (let i = 0; i < 14; i++) slats.push(paint(new THREE.BoxGeometry(1, 1 / 14 - .012, 1).translate(0, -(i + .5) / 14, 0), '#ffffff')); this.covers = inst(mergeGeometries(slats), Math.max(1, shops.length), true)
     bus.on(e => this.hear(e))
   }
@@ -175,7 +176,7 @@ export class Life {
     const eye = Person.eye; this.vx = Math.sin(p.heading); this.vz = Math.cos(p.heading); this.ex = p.x; this.ez = p.z; if (eye) { const dx = p.x - eye.x, dz = p.z - eye.z, L = Math.hypot(dx, dz); if (L > .4 && L < 14) { this.vx = dx / L; this.vz = dz / L; this.ex = eye.x; this.ez = eye.z } }
     if ((this.askT -= dt) < 0) { this.askT = .25; this.others.length = 0; this.fetch(); for (const a of this.people.near(p.x, p.z, 32)) if (a.by !== ME && this.others.length < 60) this.others.push(a) }
     this.sayT -= dt; for (const s of this.says) if (s.t > 0 && (s.t -= dt) <= 0) s.who = null; this.choosing -= dt
-    let hired = this.first ? 99 : 1; for (const d of this.desks) { d.dist = gap(p, d.s.serve); const open = isOpen(d.s, now.hour); if (!d.k && d.dist < WAKE + 14 && hired > 0) { hired--; this.hire(d) } if (d.awake && d.dist > SLEEP && this.home(d)) this.sleep(d); if (!d.awake) { this.farTick(d, dt, open); if (d.dist < WAKE && d.k) this.wake(d, open) } }
+    this.cut = Math.hypot(p.x - this.wasX, p.z - this.wasZ) > 40; this.wasX = p.x; this.wasZ = p.z; let hired = this.first ? 99 : this.cut ? 12 : 1; for (const d of this.desks) { d.dist = gap(p, d.s.serve); const open = isOpen(d.s, now.hour); if (!d.k && d.dist < WAKE + 14 && hired > 0) { hired--; this.hire(d) } if (d.awake && d.dist > SLEEP && this.home(d)) this.sleep(d); if (!d.awake) { this.farTick(d, dt, open); if (d.dist < WAKE && d.k) this.wake(d, open) } }
     this.collect(); for (const d of this.desks) if (d.awake) { this.trade(d, dt); this.keep(d, dt) }
     for (let i = this.guests.length; i-- > 0;) { const g = this.guests[i]; if (g.step !== 'gone') this.live(g, dt); if (g.step === 'gone') { this.guests[i] = this.guests[this.guests.length - 1]; this.guests.pop() } }
     this.player(dt); this.draw(dt); this.first = false
@@ -186,7 +187,8 @@ export class Life {
     for (const g of this.guests) if (g.step !== 'gone') put(g, g.a.x, g.a.z, g.a.v, g.a.p.heading); for (const d of this.desks) if (d.awake && d.k && d.k.job !== 'off') put(d.k, d.k.a.x, d.k.a.z, d.k.a.v, d.k.a.p.heading)
     for (const a of this.others) if (a.by !== ME) put(a, a.x, a.z, a.v, a.p.heading); const p = this.now.player; if (!p.ride) put(this.me, this.me.a.x, this.me.a.z, p.speed, p.heading); for (let i = n; i < this.bn; i++) this.bo[i] = null; this.bn = n
   }
-  private unseen(x: number, z: number, far = 44) { const dx = x - this.ex, dz = z - this.ez, L = Math.hypot(dx, dz); return L > far || (L > 6 && (dx * this.vx + dz * this.vz) / L < .38) }
+  /** Can the player see somebody there, or could he a moment ago? main.ts sets it, see engine/unseen.ts. */ hid: ((x: number, z: number, wide?: number) => boolean) | null = null
+  private unseen(x: number, z: number, far = 44) { if (this.hid && far < 1e6) return this.hid(x, z); const dx = x - this.ex, dz = z - this.ez, L = Math.hypot(dx, dz); return L > far || (L > 6 && (dx * this.vx + dz * this.vz) / L < .38) }
   private say(b: Body, list: readonly string[], p = 1) {
     if (b.dist > 15 || this.sayT > 0 || !this.rng.chance(p) || (b as Guest).me) return; if (this.segar) list = list.filter(this.segar); if (!list.length) return; for (const s of this.says) if (s.who === b.a) return; for (const s of this.says) if (s.t <= 0) { s.who = b.a; s.text = this.rng.pick(list); s.t = 1.5 + s.text.length * .055; this.sayT = 1.5; this.onSay?.(b.a, s.text); return }
   }
@@ -267,15 +269,15 @@ export class Life {
       case 'hold': { const L = g.lead; if (g.next < 0) { g.next = r.range(4, 9); this.chatter(g, T.table) } if (L && L.d === d && L.has && (L.step === 'eat' || L.step === 'sit')) { g.item = L.item; g.has = g.item?.drink ? CUP : PLATE; this.dine(g); g.meal = L.meal + r.range(-4, 3) } else if (late || !L || L.d !== d || L.step === 'leave' || L.step === 'back' || L.step === 'gone' || L.has === BAG) { g.act(''); this.leave(g) } break }
       case 'eat': this.eating(g); break
       case 'rise': if (this.settle(g, dt)) { g.lead = null; if (g.join && this.hot > 1) { this.lend(g); return } this.leave(g, g.flee ? g.hurry : 1, g.flee ? { x: g.fx, z: g.fz } : null) } break
-      case 'leave': case 'back': if (this.step(g, dt)) { if (g.home && g.step === 'back' && !g.far) { g.far = 1; this.go(g, g.home.x, g.home.z, g.home.a) } else if (g.home) this.release(g); else this.further(g) } else if (g.home ? g.dist > SLEEP || late : (g.dist > SLEEP && this.unseen(g.a.x, g.a.z)) || (g.dist > 16 && this.unseen(g.a.x, g.a.z, 60))) this.release(g); else if (late) this.further(g); break
+      case 'leave': case 'back': if (this.step(g, dt)) { if (g.home && g.step === 'back' && !g.far) { g.far = 1; this.go(g, g.home.x, g.home.z, g.home.a) } else if (g.home) this.release(g); else this.further(g) } else if (g.home ? g.dist > SLEEP || late : g.dist > 16 && (this.frame + g.n) % 8 === 0 && this.unseen(g.a.x, g.a.z)) this.release(g); else if (late) this.further(g); break
     }
     if ((g.step as Step) !== 'gone') this.show(g, dt)
   }
   private force(g: Guest) { this.stats.forced++; this.stats.late = `${g.step} at ${g.d?.s.name} after ${g.t.toFixed(0)} s` }
   /** At the end of the known way but still in view: keep walking away from the player. */
   private further(g: Guest) {
-    if (this.unseen(g.a.x, g.a.z)) { this.release(g); return } const r = this.rng, h = Math.atan2(g.a.x - this.ex, g.a.z - this.ez); if (g.far++ < 6) for (const o of [0, .5, -.5, 1, -1, 1.6, -1.6, 2.6]) { const e = { x: g.a.x + Math.sin(h + o) * 16, z: g.a.z + Math.cos(h + o) * 16 }; if (!this.open(e)) continue; if (this.nav.path(g.a, e, g.way, null, false, 700)) { g.i = 0; g.face = NaN; g.best = 1e9; g.stuck = g.tries = 0; g.to('leave', 40); return } }
-    if (g.far < 40) { g.act('phone'); g.i = g.way.length; g.face = NaN; g.to('leave', 1e9); g.far++; g.max = r.range(1, 2) } else this.release(g) // stands with the phone until nobody looks
+    if (this.unseen(g.a.x, g.a.z)) { this.release(g); return } const r = this.rng, h = Math.atan2(g.a.x - this.ex, g.a.z - this.ez); if (g.far++ < 14) for (const o of [0, .5, -.5, 1, -1, 1.6, -1.6, 2.6]) { const e = { x: g.a.x + Math.sin(h + o) * 16, z: g.a.z + Math.cos(h + o) * 16 }; if (!this.open(e)) continue; if (this.nav.path(g.a, e, g.way, null, false, 700)) { g.i = 0; g.face = NaN; g.best = 1e9; g.stuck = g.tries = 0; g.to('leave', 40); return } }
+    if (g.far < 400) { g.act('phone'); g.i = g.way.length; g.face = NaN; g.to('leave', 1e9); g.far++; g.max = r.range(1, 2) } else this.release(g) // stands with the phone until nobody looks
   }
   /** At the door: is it worth it? */
   private decide(g: Guest) {
@@ -359,7 +361,7 @@ export class Life {
 
   /* ---------------- the keeper ---------------- */
   private hire(d: Desk) {
-    const sate = grills(d.s), look = casting.keeper(d.trade, d.s.boss, d.id, sate ? 'sate' : undefined)
+    const sate = grills(d.s), look = casting.keeper(d.trade, d.s.boss, d.id, this.desks.flatMap(o => (o !== d && o.k && gap(o.s.keeper, d.s.keeper) < 45 ? [o.k.a.p.look as CastLook] : [])), sate ? 'sate' : undefined)
     const a = this.people.add(look, { ...d.s.keeper }); this.people.take(a, ME); this.staff.add(a); a.p.g.visible = false; d.k = new Keeper(a); d.k.n = this.n++; d.k.pace = 1.15; d.k.walls = false; a.brave = this.rng.next(); if (sate) this.fires.set(d, { ...behind(d.s), y: this.place.h(d.s.keeper.x, d.s.keeper.z), on: false, p: null })
   }
   private fires = new Map<Desk, Panggang>(); /** Every sate grill that has somebody, see bara.ts. */ get panggang(): Panggang[] { const o: Panggang[] = []; for (const [d, g] of this.fires) { g.on = d.awake && d.state === 'open' && !!d.k && d.k.job !== 'off'; g.p = g.on && d.k!.job === 'work' ? d.k!.a.p : null; o.push(g) } return o }
@@ -371,7 +373,7 @@ export class Life {
   /** How far the shutter is down when its edge is where the hands are. */
   private pulled(d: Desk, k: Keeper) { const f = d.s.front!, H = f.top ?? 2.7, t = k.t; let i = 1; while (i < HANDS.length - 1 && t > HANDS[i][0]) i++; const [a, u] = HANDS[i - 1], [b, v] = HANDS[i], y = lerp(u, v, clamp((t - a) / (b - a))) * k.a.p.look.height; return y <= 0 ? 1 : clamp(1 - (y + this.place.h(k.a.x, k.a.z) - (f.y ?? this.place.h(f.x - Math.sin(f.a) * .3, f.z - Math.cos(f.a) * .3))) / H) }
   private pull(d: Desk): Spot { const f = d.s.front; return f ? { x: f.x + Math.sin(f.a) * .55, z: f.z + Math.cos(f.a) * .55, a: f.a + Math.PI } : d.s.keeper }
-  private openUp(d: Desk) { const k = d.k!, w = this.wing(d, true); if (!w && (d.due < 6 || (d.due < 40 && !this.unseen(d.s.keeper.x, d.s.keeper.z)))) return; d.due = 0; k.t = 0; k.a.p.reset(); k.a.p.sit = 0; k.act(''); d.phase = 0; if (!w) { this.post(d); d.state = 'open'; d.roll = 0; d.next = 3; return } const e = w.length; k.a.x = w[e - 2]; k.a.z = w[e - 1]; const pts: XZ[] = []; for (let i = e - 4; i >= 0; i -= 2) pts.push({ x: w[i], z: w[i + 1] }); pts.push(d.s.door); if (d.s.front) pts.push(this.pull(d)); else if (d.s.out) pts.push(...[...d.s.out].reverse(), d.s.keeper); else pts.push(d.s.keeper); this.along(k, pts, this.pull(d).a); k.a.p.heading = Math.atan2(pts[0].x - k.a.x, pts[0].z - k.a.z); k.job = 'arrive'; k.max = 70 }
+  private openUp(d: Desk) { const k = d.k!, w = this.wing(d, true); if (!w && (d.due < 6 || !this.unseen(d.s.keeper.x, d.s.keeper.z))) return; d.due = 0; k.t = 0; k.a.p.reset(); k.a.p.sit = 0; k.act(''); d.phase = 0; if (!w) { this.post(d); d.state = 'open'; d.roll = 0; d.next = 3; return } const e = w.length; k.a.x = w[e - 2]; k.a.z = w[e - 1]; const pts: XZ[] = []; for (let i = e - 4; i >= 0; i -= 2) pts.push({ x: w[i], z: w[i + 1] }); pts.push(d.s.door); if (d.s.front) pts.push(this.pull(d)); else if (d.s.out) pts.push(...[...d.s.out].reverse(), d.s.keeper); else pts.push(d.s.keeper); this.along(k, pts, this.pull(d).a); k.a.p.heading = Math.atan2(pts[0].x - k.a.x, pts[0].z - k.a.z); k.job = 'arrive'; k.max = 70 }
   private shutDown(d: Desk) { const k = d.k!, p = this.pull(d); k.job = 'close'; k.t = 0; k.max = 40; k.chat = null; k.yaw = null; k.act(''); this.along(k, d.s.front && d.s.out ? [...d.s.out.slice(0, 2), p] : [p], p.a) }
   private keep(d: Desk, dt: number) {
     const k = d.k!, r = this.rng, s = d.s, hour = this.now.hour; if (k.job === 'off') { if (k.a.p.g.visible || k.a.z < 5000) this.stow(k); return } k.t += dt; if (k.job === 'chase') { this.absent(d, k, dt); return } k.calm -= dt; const late = k.t > k.max
@@ -388,7 +390,7 @@ export class Life {
       case 'arrive': if (this.step(k, dt) || late) { k.job = 'lift'; k.t = 0; k.max = 4 } break
       case 'lift': k.act(s.front ? 'shutter' : 'wipe'); this.turn(k.a, this.pull(d).a, dt); d.roll = 1 - smooth(2.2, 3.2, k.t); if (late) { k.act(''); d.roll = 0; if (s.front && s.out) { k.job = 'in'; k.t = 0; k.max = 14; this.along(k, [...s.out.slice(0, 2)].reverse().concat(s.keeper), s.keeper.a) } else { this.post(d); d.state = 'open'; d.st = 0; d.next = r.range(2, 7) } } break
       case 'close': if (this.step(k, dt) || late) { const p: Pose = s.front ? 'shutter' : 'wipe'; if (k.pose !== p) { k.t = 0; k.max = 4.2; k.act(p) } d.roll = s.front ? Math.max(d.roll, this.pulled(d, k)) : smooth(.85, 2.05, k.t); if (k.t > 4) { d.roll = 1; k.act(''); k.job = 'home'; k.t = 0; k.max = 70; const w = this.wing(d, false), pts: XZ[] = s.front || !s.out ? [] : [...s.out]; pts.push(s.door); if (w) for (let i = 0; i < w.length; i += 2) pts.push({ x: w[i], z: w[i + 1] }); this.along(k, pts) } } break
-      case 'home': if (this.step(k, dt) || late || (gap(k.a, s.door) > 6 && this.unseen(k.a.x, k.a.z))) { if (this.unseen(k.a.x, k.a.z, 26) || k.t > 110) { this.stow(k); return } k.act('phone') } break
+      case 'home': if (this.step(k, dt) || late || (gap(k.a, s.door) > 6 && this.unseen(k.a.x, k.a.z))) { if (this.unseen(k.a.x, k.a.z) || k.t > 400) { this.stow(k); return } k.act('phone') } break
     }
     this.show(k, dt)
   }
@@ -447,9 +449,11 @@ export class Life {
 
   /* ---------------- far away ---------------- */
   private farTick(d: Desk, dt: number, open: boolean) {
+    // a shop is as busy as it should be before it comes into sight; from then on somebody only comes or goes there while nobody looks
+    const all = this.first || this.cut || d.away; d.away = d.dist > SEEN + 30; if (d.away && !this.first) return; if (!all && (d.tick -= dt) > 0 && open === (d.state === 'open')) return; if (!all && this.hid && !this.hid(d.s.serve.x, d.s.serve.z, 2.6)) { d.tick = this.rng.range(.6, 1.4); return }
     if (!open) { if (d.state !== 'shut' || d.roll < 1) { d.state = 'shut'; d.roll = 1; d.st = 9 } d.farSeat.fill(-1); d.farLine.fill(-1); return } if (d.state !== 'open') { d.state = 'open'; d.roll = 0; d.tick = 0 }
-    if (d.dist > SEEN + 40 && !this.first) return; if ((d.tick -= dt) > 0 && !this.first) return; const r = this.rng, b = demand(d.trade, this.now.hour, this.day % 7 > 4, this.now.rain), F = d.farSeat, L = d.farLine; d.tick = r.range(4, 9); const pick = () => r.int(0, this.cast.length - 1)
-    for (let q = this.first ? 14 : 1; q > 0; q--) { if (F.length && d.s.menu.some(m => m.here)) { let n = 0; for (const c of F) if (c >= 0) n++; const i = r.int(0, F.length - 1), want = Math.min(F.length, b * F.length * .75); if (F[i] < 0 && n < want) F[i] = pick(); else if (F[i] >= 0 && n > want - .5 && r.chance(.5)) F[i] = -1 } let n = 0; while (n < L.length && L[n] >= 0) n++; const w = b * 2.6 * r.range(.4, 1.3); if (n < w && n < L.length) L[n] = pick(); else if (n > w && n) { L.copyWithin(0, 1); L[L.length - 1] = -1 } }
+    const r = this.rng, b = demand(d.trade, this.now.hour, this.day % 7 > 4, this.now.rain), F = d.farSeat, L = d.farLine; d.tick = r.range(4, 9); const pick = () => r.int(0, this.cast.length - 1)
+    for (let q = all ? 14 : 1; q > 0; q--) { if (F.length && d.s.menu.some(m => m.here)) { let n = 0; for (const c of F) if (c >= 0) n++; const i = r.int(0, F.length - 1), want = Math.min(F.length, b * F.length * .75); if (F[i] < 0 && n < want) F[i] = pick(); else if (F[i] >= 0 && n > want - .5 && r.chance(.5)) F[i] = -1 } let n = 0; while (n < L.length && L[n] >= 0) n++; const w = b * 2.6 * r.range(.4, 1.3); if (n < w && n < L.length) L[n] = pick(); else if (n > w && n) { L.copyWithin(0, 1); L[L.length - 1] = -1 } }
   }
   /** The clock was moved: start again as if you had just walked up. */
   private settleDown() { for (const d of this.desks) if (d.awake && this.home(d)) this.sleep(d); for (const g of this.guests) if (g.step !== 'gone') this.release(g); this.guests.length = 0; for (const d of this.desks) { d.farSeat.fill(-1); d.farLine.fill(-1); d.state = 'shut' } this.first = true }

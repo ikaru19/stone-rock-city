@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import { P2, Rng, clamp, lerp } from '../util'
+import { Rng, clamp, lerp } from '../util'
 import { Look, Person } from '../people'
 import { Actor as Cast, CAST, CastLook } from '../cast'
 import { Crowd, Mover, Traffic, Walker } from '../traffic'
@@ -16,7 +16,6 @@ const { hypot, abs, exp, sin, cos, max } = Math
  * ================================================================== */
 type Man = Actor & { w: Walker | null; /** steered by somebody else right now, so the crowd does not have them */ out: boolean; /** came for a module; leaves the town when nobody looks */ guest: boolean; /** the module that made them owns them for good, whatever happens to them in between */ kept: boolean; /** their place on a mat or a bench, kept for them */ seat?: { x: number; z: number; y: number; a: number; face: number | null }; /** where the crowd lost them */ home: Spot
   /** run into by a vehicle: seconds until back on their feet, and did they fall */ down: number; hard: boolean }
-type Line = { p: P2[]; ds: number; len: number }
 /** 0 runs, 1 steps in: the type sets the middle, and everybody is a little different. */
 const nerve = (p: Person) => { const r = new Rng(p.look.seed * 7 + 3), k = 'kind' in p.look ? CAST[(p.look as CastLook).kind].brave : r.range(-.05, 1); return clamp(k + r.range(-.28, .28)) }
 export class Townsfolk implements People {
@@ -35,20 +34,20 @@ export class Townsfolk implements People {
   take(a: Actor, by: string) { const m = a as Man; if ((a.by && a.by !== by && !(a.by === LANDING && by === 'jatuh')) || m.down > 0) return false; if (!m.out) this.pull(m); if (by === 'life' && m.guest && !m.w) m.kept = true; a.by = by; return true }
   private leave(w: Walker) { for (const l of [this.crowd.walkers, (this.crowd as unknown as { rest: Walker[] }).rest]) { const i = l.indexOf(w); if (i >= 0) l.splice(i, 1) } this.crowd.onRoad(w, false) }
   private pull(m: Man) {
-    const w = m.w!; if (w.role === 'sit') m.seat = { x: w.x, z: w.z, y: w.y, a: m.p.heading, face: w.face }; if (w.p !== m.p) { m.p = w.p; m.brave = nerve(w.p) } this.leave(w); w.gone = false; w.away = true; m.out = true; m.x = w.x; m.z = w.z; m.v = w.v; m.home.x = w.x; m.home.z = w.z; m.home.a = m.p.heading; m.p.lookYaw = null; this.ours.push(m)
+    const w = m.w!; if (w.role === 'sit') m.seat = { x: w.x, z: w.z, y: w.y, a: m.p.heading, face: w.face }; if (w.p !== m.p) { m.p = w.p; m.brave = nerve(w.p) } this.leave(w); if (w.role === 'rest') { const sat = m.p.sit; this.crowd.calm?.leave(w); w.role = 'street'; m.p.sit = sat /* whoever takes them lets them get up */ } w.gone = false; w.away = true; m.out = true; m.x = w.x; m.z = w.z; m.v = w.v; m.home.x = w.x; m.home.z = w.z; m.home.a = m.p.heading; m.p.lookYaw = null; (m.p as Cast).frozen = false; this.ours.push(m)
   }
   give(a: Actor) {
     const m = a as Man; if (m.out && aloft.has(m.p)) { a.by = LANDING /* half way over a fence: vault.ts gives them back */; return } a.by = null; if (!m.out) return; this.ours.splice(this.ours.indexOf(m), 1); m.out = false; m.p.lookYaw = null
     const w = (m.w ??= { p: m.p, x: m.x, z: m.z, vx: 0, vz: 0, pace: 1.2, v: 0, role: 'street', way: null, s: 0, dir: 1, lat: 0, side: .3, legs: [], after: null, t: 0, hold: 0, face: null, far: false, back: 0, hurry: 0, y: m.p.g.position.y, stuck: 0 }), same = !m.guest && hypot(m.x - m.home.x, m.z - m.home.z) < .6
-    w.x = m.x; w.z = m.z; w.v = w.vx = w.vz = w.stuck = 0; w.far = !m.p.g.visible; w.away = false; if (!same && !w.lead) this.join(w); if (same && m.seat) { w.role = 'sit'; w.y = m.seat.y; w.face = m.seat.face; m.p.heading = m.seat.a } this.crowd.walkers.push(w); this.crowd.onRoad(w, true); if (this.crowd.walkers.length > this.most) this.thin()
+    w.x = m.x; w.z = m.z; if (!m.seat) w.y = m.p.g.position.y; w.v = w.vx = w.vz = w.stuck = 0; w.far = !m.p.g.visible; w.away = false; if ((!same || (w.role === 'street' && !w.way && !w.legs.length)) && !w.lead) this.join(w); if (same && m.seat) { w.role = 'sit'; w.y = m.seat.y; w.face = m.seat.face; m.p.heading = m.seat.a } this.crowd.walkers.push(w); this.crowd.onRoad(w, true); if (this.crowd.walkers.length > this.most) this.thin()
   }
   /** One too many: the passer-by furthest away goes home. Shopkeepers and regular customers stay in town. */
-  private thin() { let f: Man | null = null, d = -1; for (const m of this.all) if (!m.out && !m.kept && m.w && m.w.role !== 'sit' && !m.w.party && !m.w.lead) { const q = hypot(m.w.x - this.P.x, m.w.z - this.P.z); if (q > d) { d = q; f = m } } if (f) this.remove(f); return !!f }
+  private thin() { let f: Man | null = null, d = -1; for (const m of this.all) if (!m.out && !m.kept && m.w && m.w.role !== 'sit' && m.w.role !== 'rest' && !m.w.party && !m.w.lead) { const q = hypot(m.w.x - this.P.x, m.w.z - this.P.z); if (q > d) { d = q; f = m } } if (f) this.remove(f); return !!f }
   /** All is quiet and nobody looks: back on the mat they ran away from. */
   private reseat(m: Man) { const w = m.w!, s = m.seat!; this.crowd.onRoad(w, false); w.role = 'sit'; w.x = s.x; w.z = s.z; w.y = s.y; w.face = s.face; w.v = w.vx = w.vz = w.hold = w.t = w.stuck = w.hurry = 0; w.way = null; w.legs = []; w.after = null; m.p.heading = s.a; m.p.lookYaw = null }
   /** From wherever they are to the closest walking line, and on along it. */
   private join(w: Walker) {
-    const L = (this.crowd as unknown as { ways: (Line & NonNullable<Walker['way']>)[] }).ways; let best: typeof L[number] | null = null, at = 0, d = 1e9
+    const L = [...this.crowd.ways, ...(this.crowd.here ?? [])]; let best: typeof L[number] | null = null, at = 0, d = 1e9
     for (const y of L) for (let i = 1; i < y.p.length - 1; i++) { const q = y.p[i], e = abs(q[0] - w.x) + abs(q[1] - w.z); if (e < d) { d = e; best = y; at = i } }
     w.role = 'street'; w.hold = w.t = 0; w.face = null; w.way = null; w.legs = []; w.after = null; if (!best) return; const y = best, [x, z] = y.p[at]
     w.legs = [{ x, z }]; w.after = () => { w.way = y; w.s = at * y.ds; w.lat = 0; w.dir = at < 3 ? 1 : at > y.p.length - 4 ? -1 : w.p.look.seed % 2 ? 1 : -1 }

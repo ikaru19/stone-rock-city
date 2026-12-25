@@ -185,9 +185,9 @@ export class Rides {
   }
   private carMind(r: Ride) { const c = r.car!, m = this.mind(r, carKind(c.m.spec)); m.body = c.g.children.filter(o => (o as THREE.Mesh).isMesh); m.open = r.owner === 'player'; this.rest(m); return m }
   /** All of them stand on their side stand and are drawn in a handful of calls. Each one can be taken. */
-  parkScooters(spots: Spot[], seed: number) {
+  parkScooters(spots: Spot[], seed: number, look?: { sport: boolean; paint: string }) {
     const q = new Rng(seed); for (const s of spots) {
-      const sport = q.chance(.42), paint = q.pick(ONES), g = new THREE.Group(), r: Ride = { id: ids++, kind: 'scooter', name: sport ? 'Belalang 125' : 'Capung 110', g, x: s.x, z: s.z, heading: s.a, speed: 0, lean: STAND, owner: 'someone', hard: clamp((sport ? .4 : .15) + q.range(0, .35)), on: false, driver: null }
+      const sport = look?.sport ?? q.chance(.42), paint = look?.paint ?? q.pick(ONES), g = new THREE.Group(), r: Ride = { id: ids++, kind: 'scooter', name: sport ? 'Belalang 125' : 'Capung 110', g, x: s.x, z: s.z, heading: s.a, speed: 0, lean: STAND, owner: 'someone', hard: clamp((sport ? .4 : .15) + q.range(0, .35)), on: false, driver: null }
       const m = this.mind(r, BIKE); m.paint = paint; m.sport = sport; m.lean.set(STAND); this.rest(m)
     }
   }
@@ -257,7 +257,8 @@ export class Rides {
   }
   /** Back among the ones that are drawn together. */
   private stow(m: Mind) { const r = m.r, p = r.g.position, s = (m.slot ??= this.fleet.park(p.x, p.y, p.z, r.heading, m.paint, m.sport)); s.x = p.x; s.y = p.y; s.z = p.z; s.a = r.heading; s.m = m.mat; s.on = true; this.fleet.changed(); if (m.dress) { m.mat.decompose(m.dress.position, m.dress.quaternion, m.dress.scale); this.scene.add(m.dress) } }
-  private wall(m: Mind) { if (!this.solids || m.r.kind === 'car') return; if (m.walls.length && Math.hypot(m.walls[0].x - m.lumps[0].x, m.walls[0].z - m.lumps[0].z) < .01) { m.walls.forEach((w, i) => (w.r = m.lumps[i].r)); return } m.walls = m.lumps.map(l => ({ ...l })); this.solids.push(...m.walls) }
+  private wall(m: Mind) { if (!this.solids || m.r.kind === 'car') return; if (m.walls.length && Math.hypot(m.walls[0].x - m.lumps[0].x, m.walls[0].z - m.lumps[0].z) < .01) { m.walls.forEach((w, i) => (w.r = m.lumps[i].r)); return } const k = `${Math.round(m.lumps[0].x * 50)}_${Math.round(m.lumps[0].z * 50)}_${Math.round(m.lumps[2].x * 50)}`, old = this.stood.get(k); if (old && old[0].r < 0) { old.forEach((w, i) => { w.r = m.lumps[i].r; w.top = m.lumps[i].top }); m.walls = old; return } m.walls = m.lumps.map(l => ({ ...l })); this.stood.set(k, m.walls); this.solids.push(...m.walls) }
+  /** Obstacles of places where a scooter has stood before: used again, so the town's list does not grow for ever. */ private stood = new Map<string, Solid[]>()
   private unwall(m: Mind) { for (const w of m.walls) w.r = -99 }
   /** From the pile to a vehicle of its own. */
   private wake(m: Mind) {

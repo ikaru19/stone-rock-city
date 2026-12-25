@@ -84,8 +84,8 @@ class Kind {
     helper.ask([[list(whole), OFF.slice(1)], [list(b), [OFF[1]]], [list(w), [OFF[1]]]], ([far, [one], [rim]]) => { const f = far.map(solid); f.slice(1).forEach((g, i) => this.body[i + 2].swap(g)); this.body[1].swap(solid(one)); this.wheel[1].swap(solid(rim)); for (const h of [this.still, this.live]) h.forEach((q, i) => q.swap(f[i])); ready() })
   }
 }
-/** A parked scooter. Set `on` to false when somebody rides off with it, then call `fleet.changed()`. */
-export type Parked = { x: number; y: number; z: number; a: number; color: THREE.Color; sport: boolean; on: boolean; m: THREE.Matrix4 }
+/** Something that stands parked: a scooter, or a car that nobody can touch yet. Set `on` to false when somebody rides off with it, then call `fleet.changed()`. */
+export type Parked = { x: number; y: number; z: number; a: number; color: THREE.Color; sport: boolean; on: boolean; m: THREE.Matrix4; kind: Kind; /** 0 for a scooter; a car that is only drawn has its wheels on from this level of detail */ from: number; r: number }
 type Ride = { g: THREE.Object3D; kind: Kind; r: number; car: Car | null; parts: THREE.Mesh[]; wheels: THREE.Mesh[]; color: THREE.Color; count: number; own: boolean; moves: boolean; /** is it part of the kept shadows, and of the ones being made? */ kept: boolean; next: boolean; quiet: number; x: number; z: number; a: number; steady: boolean }
 const flat = (g: THREE.BufferGeometry): Part => ({ g, look: [.5, .3, 0, 0] }), KEY = '#c08040'
 
@@ -102,8 +102,9 @@ export class Fleet extends THREE.LOD {
     this.caster = { owner: this, version: 1, still: s => this.shade(s), kept: () => { for (const r of this.rides) r.kept = r.next }, moving: (_, seen) => this.shade(null, seen) }; casters.add(this.caster)
   }
   /** True once all simpler shapes are there. Before that the full ones are drawn. */ get complete() { return !helper.open.size }
+  /** While this is set, changes need no new shadows: far away, or one thing takes the place of the same thing. */ quiet = false
   /** Something that stands still was moved, added or taken away. */
-  changed() { this.caster.version++ }
+  changed() { if (!this.quiet) this.caster.version++ }
   private kinds() { return [...this.cars.values(), ...this.bikes.values()] }
   private keep(k: Kind) { for (const h of k.all) this.add(h.mesh); this.parent?.dispatchEvent({ type: 'childadded', child: this } as never); return k }
   private carKind(m: Model) {
@@ -120,9 +121,11 @@ export class Fleet extends THREE.LOD {
   }
   /** A scooter that is ridden: its group, the body mesh and the two wheels. */
   addBike(g: THREE.Object3D, body: THREE.Mesh, wheels: THREE.Mesh[], color: string, sport: boolean) { this.rides.push({ g, kind: this.bikeKind(sport, false), r: 1.15, car: null, parts: [body], wheels, color: new THREE.Color(color), count: 0, own: false, moves: true, kept: false, next: false, quiet: 0, x: 1e9, z: 0, a: 0, steady: true }) }
-  park(x: number, y: number, z: number, a: number, color: string, sport: boolean) { this.bikeKind(sport, true); const m = new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(0, a, -.1, 'YXZ')).setPosition(x, y, z), p: Parked = { x, y, z, a, color: new THREE.Color(color), sport, on: true, m }; this.parked.push(p); this.changed(); return p }
+  park(x: number, y: number, z: number, a: number, color: string, sport: boolean) { const m = new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(0, a, -.1, 'YXZ')).setPosition(x, y, z), p: Parked = { x, y, z, a, color: new THREE.Color(color), sport, on: true, m, kind: this.bikeKind(sport, true), from: 0, r: 1.15 }; this.parked.push(p); this.changed(); return p }
+  /** A car that only stands there to be seen from afar. The caller fills in its place: `m`, x, y, z. */
+  parkCar(m: Model, color: string) { const p: Parked = { x: 0, y: 0, z: 0, a: 0, color: new THREE.Color(color), sport: false, on: true, m: new THREE.Matrix4(), kind: this.carKind(m), from: 2, r: m.spec.L / 2 + .3 }; this.parked.push(p); this.changed(); return p }
 
-  /** Takes a scooter that stood parked out of the picture for good. */
+  /** Takes something that stood parked out of the picture for good. */
   unpark(p: Parked) { const i = this.parked.indexOf(p); if (i >= 0) { this.parked.splice(i, 1); this.changed() } }
   /** Lets go of a vehicle: from now on it draws its own parts, or it is gone. */
   drop(g: THREE.Object3D) { const i = this.rides.findIndex(r => r.g === g); if (i < 0) return; const [r] = this.rides.splice(i, 1); for (const p of [...r.parts, ...r.wheels]) p.visible = true; this.changed() }
@@ -131,7 +134,7 @@ export class Fleet extends THREE.LOD {
   private changedBy(r: Ride) { if (!r.car) return r.parts[0].parent !== r.g; const m = r.car.m, p = r.parts; return r.g.children.length !== r.count || p[0].geometry !== m.paint || p[1].geometry !== m.trim || p[2].geometry !== m.glass || p[2].material !== vmat.glass }
   override update(cam: THREE.Camera) {
     const s = this.sight.from(cam), f = this.levels[1].distance / 100, K = this.kinds(), level = (d: number) => { let l = LAST; while (l && d < FROM[l] * f) l--; return l }; lampOn.value = vmat.tail.emissiveIntensity; for (const k of K) for (const h of k.all) h.n = 0
-    for (const p of this.parked) { if (!p.on || !s.ball(p.x, p.y + .6, p.z, 1.15)) continue; const l = level(Math.hypot(p.x - s.x, p.y - s.y, p.z - s.z)); this.bikeKind(p.sport, true).body[l].add(p.m.elements, p.color) }
+    for (const p of this.parked) { if (!p.on || !s.ball(p.x, p.y + .6, p.z, p.r)) continue; const l = Math.max(p.from, level(Math.hypot(p.x - s.x, p.y - s.y, p.z - s.z))); p.kind.body[l].add(p.m.elements, p.color) }
     for (const r of this.rides) {
       const e = r.g.matrixWorld.elements, x = e[12], y = e[13], z = e[14]; if (Math.abs(x - r.x) + Math.abs(z - r.z) + Math.abs(e[8] - r.a) > 1e-4) { r.quiet = 0; if (!r.moves) { r.moves = true; this.changed() } } else if (r.moves && !r.steady && ++r.quiet > 600) { r.moves = false; this.changed() } r.x = x; r.z = z; r.a = e[8]
       const d = Math.hypot(x - s.x, y - s.y, z - s.z), own = this.changedBy(r) && d < (r.own ? 95 : 88); if (own !== r.own) { r.own = own; this.changed() } for (const p of r.parts) if (p.visible !== own) p.visible = own; for (const w of r.wheels) if (w.visible !== own) w.visible = own
@@ -142,7 +145,7 @@ export class Fleet extends THREE.LOD {
   /** Shapes for the shadow picture: what stands still when `s` is given, otherwise what moves. A car right beside the player always counts as moving: they may drive off with it, and its kept shadow would stay behind for some frames. */
   private shade(s: SunSight | null, seen?: (x: number, y: number, z: number, r: number) => boolean) {
     const K = this.kinds(), out: THREE.Object3D[] = [], E = this.sight, near = (x: number, z: number) => { const d = Math.hypot(x - (s ? s.cx : E.x), z - (s ? s.cz : E.z)); return d < DARK[1] ? 0 : d < DARK[2] ? 1 : 2 }, use = (k: Kind) => s ? k.still : k.live; for (const k of K) for (const h of use(k)) h.n = 0
-    if (s) for (const p of this.parked) if (p.on && s.ball(p.x, p.y + .6, p.z, 1.15)) use(this.bikeKind(p.sport, true))[near(p.x, p.z)].add(p.m.elements)
+    if (s) for (const p of this.parked) if (p.on && s.ball(p.x, p.y + .6, p.z, p.r)) use(p.kind)[near(p.x, p.z)].add(p.m.elements)
     for (const r of this.rides) { if (s) r.next = false; if (r.own || (s ? r.moves : !r.moves && r.kept) || !r.g.visible || !r.g.parent) continue; if (s) r.next = true; const e = r.g.matrixWorld.elements; if (!(s ? s.ball(e[12], e[13] + .7, e[14], r.r) : seen!(e[12], e[13] + .7, e[14], r.r))) continue; if (s && Math.hypot(e[12] - s.cx, e[14] - s.cz) < 5) { r.next = false; continue } use(r.kind)[near(e[12], e[14])].add(e) }
     for (const k of K) for (const h of use(k)) if (h.done()) { h.mesh.userData.cost = (h.mesh.geometry.index!.count / 3) * h.n; out.push(h.mesh) } return out
   }

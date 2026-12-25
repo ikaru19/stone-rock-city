@@ -279,6 +279,8 @@ export function openCabin(car: Car, o: CabinOpts = {}): Cabin {
   open.set(car, cab); if (broken.has(car)) cab.fit(); return cab
 }
 
+/** Metres: from here one can look into a car that stands empty. */
+const EMPTY = 11
 /** Opens the nearest cars and closes them again. `cars` have a driver, `parked` are empty. One new car per frame at most, so nothing stutters. */
 export class Cabins {
   private list: Cabin[] = []; private hot = new Set<Car>()
@@ -291,9 +293,10 @@ export class Cabins {
   alight() { this.mine?.close(); this.mine = null }
   update(dt: number, cars: readonly Car[], parked: readonly Car[], eye: { x: number; z: number }, now: { night: number; rain: number; player?: { x: number; z: number } | null }) {
     const far = (c: Car) => Math.hypot(c.g.position.x - eye.x, c.g.position.z - eye.z) - (broken.has(c) ? 12 : 0) /* one without a door shows its inside: these first */, L = this.list; let room = this.max - L.length, worst = -1, wd = 0
-    for (let i = L.length - 1; i >= 0; i--) { const c = L[i].car, d = far(c); if (c !== this.hold && (d > this.range + 5 || !c.g.parent || cabinOf(c) !== L[i])) { L[i].close(); L.splice(i, 1); this.hot.delete(c); worst = -1; wd = 0; room++; continue } if (c !== this.hold && d > wd) { wd = d; worst = i } }
-    let best: Car | null = null, bd = this.range, empty = false; for (const q of [cars, parked]) for (const c of q) { if (this.hot.has(c) || open.has(c)) continue; const d = far(c) + (q === parked ? 6 : 0); if (d < bd) { bd = d; best = c; empty = q === parked } }
-    if (best && room <= 0 && worst >= 0 && worst < L.length && bd < wd - 4) { this.hot.delete(L[worst].car); L[worst].close(); L.splice(worst, 1); room++ }
+    for (let i = L.length - 1; i >= 0; i--) { const c = L[i].car, d = far(c); if (c !== this.hold && (d > (parked.includes(c) ? EMPTY + 5 : this.range + 5) || !c.g.parent || cabinOf(c) !== L[i])) { L[i].close(); L.splice(i, 1); this.hot.delete(c); worst = -1; wd = 0; room++; continue } const k = d + (parked.includes(c) ? 30 : 0) /* there is nobody in it: it makes room first */; if (c !== this.hold && k > wd) { wd = k; worst = i } }
+    let best: Car | null = null, bd = this.range, empty = false; for (const q of [cars, parked]) for (const c of q) { if (this.hot.has(c) || open.has(c)) continue; let d = far(c); if (q === parked) { if (d > EMPTY) continue; d += 6 } if (d < bd) { bd = d; best = c; empty = q === parked } }
+    if (best && empty) { const E = L.filter(q => parked.includes(q.car) && q.car !== this.hold).sort((a, b) => far(b.car) - far(a.car)); if (E.length) { const w = E[0]; if (far(w.car) > far(best) + 3) { this.hot.delete(w.car); w.close(); L.splice(L.indexOf(w), 1); room++; worst = -1 } else best = null } else if (room <= 0) best = null } // one at a time is enough: there is nobody in them
+    if (best && room <= 0 && worst >= 0 && worst < L.length && bd < wd - (bd < 15 ? 1.5 : 4)) { this.hot.delete(L[worst].car); L[worst].close(); L.splice(worst, 1); room++ }
     if (best && room > 0) { const id = best.g.id * 7, n = nameOf(best.m); L.push(openCabin(best, { seed: id, empty, passengers: empty ? 0 : n === 'angkot' ? id % 5 : id % 3 === 0 ? 1 + (id % 2) : 0 })); this.hot.add(best) }
     this.mine?.update(dt, { steer: this.mine.car.st, speed: this.mine.car.speed, player: null, night: now.night, rain: now.rain })
     for (const c of L) c.update(dt, { steer: c.car.st, speed: c.car.speed, player: now.player, night: now.night, rain: now.rain })
